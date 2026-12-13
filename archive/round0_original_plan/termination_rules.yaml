@@ -1,0 +1,59 @@
+# Project SPECTRA — Early Falsification, Pruning & Termination Rules
+# Paper/preprint authoring (.tex / .pdf) is STRICTLY PROHIBITED throughout Pure Discovery.
+
+project_id: "PROJECT-SPECTRA-V1"
+phase: "PURE_DISCOVERY_SPRINT_01"
+gate_0_status: "LOCKED"
+paper_packaging_frozen: true
+
+prohibited_domains_and_artifacts:
+  - "Number-theoretic conjectures (abc conjecture, Riemann Hypothesis, arithmetic height claims)"
+  - "Black-box neural network fitting prior to exact algebraic/convex characterization"
+  - "LaTeX (.tex) or PDF (.pdf) manuscript files"
+  - "Any modification to predecessor repositories (project-atlas, project-janus)"
+
+gate_0_criteria:
+  calibration_pass_rate_required: 1.0
+  ast_assert_count_required: 0
+  sha256_manifest_pass_rate_required: 1.0
+  min_exploratory_vein_survival: 1
+  unlock_to_review_threshold:
+    min_total_score: 85
+    min_per_axis_score: 15
+    consecutive_blind_passes_required: 2
+    current_score: "NOT_ASSIGNED_GATE_0"
+
+post_sprint01_decision_tree:
+  case_A_FOCUS_ROUTE1_SPECTRAL_RIGIDITY:
+    trigger: >
+      Route 1 exploratory tests succeed (S1 confirms ker(D)={0} via exact Mobius inversion while
+      dim ker(M) > 0 for n>=4; S2 certified exact_local_restriction morphisms strictly tighten
+      non-diagonal intervals [L_N, U_N] while leaving a non-zero residual gap U_N - L_N > 1e-4 not
+      closed by singleton/bipartition quantum functionals on >=1 4-site geometry), WHEREAS Route 2
+      (S3) shows negligible or optimization-artifact-only 2-copy collective advantage (<5% error
+      reduction over exhaustive single-copy product baseline across tested pairs).
+    action: "Prune Route 2 immediately after Sprint 01; concentrate Sprint 02 100% on Route 1 (exact dual witnesses, multi-copy / Strassen functional gap, and 4-site tetrahedral vs planar rigidity)."
+
+  case_B_FOCUS_ROUTE2_COLLECTIVE_CONVERSION:
+    trigger: >
+      Route 1 collapses to triviality (either exact 1-copy restrictions + standard singleton/bipartition
+      quantum functionals already pin U_N(T) - L_N(T) == 0 everywhere, or exact 1-copy restrictions
+      provide zero non-trivial tightening beyond elementary slice rank), WHEREAS Route 2 (S3)
+      demonstrates a robust, analytically lower-bounded >=15% finite-budget 2-copy collective error
+      reduction over the best single-copy product bound after strict two-copy error accounting.
+    action: "Archive Route 1 as a closed identifiability note; pivot Sprint 02 to analytical lower-bound certification of finite-budget 2-copy catalysis/collective conversion (carefully bounded away from asymptotic arXiv:2409.01130)."
+
+  case_C_PARALLEL_DUAL_TRACK_CONTINUATION:
+    trigger: >
+      BOTH Route 1 (residual non-diagonal interval freedom + non-trivial exact restriction tightening
+      + quantum functional discrepancy on n=4) AND Route 2 (verified >=15% 2-copy collective error
+      advantage backed by singular-value / unfolding obstruction) pass their pre-registered Sprint 01
+      exploratory thresholds independently.
+    action: "Advance Route 1 (Primary) and Route 2 (Challenger) in parallel into Sprint 02 WITHOUT forcing artificial cross-route unification."
+
+  case_D_EARLY_PROJECT_TERMINATION:
+    trigger: >
+      Calibration checks (P01, P02, P03, P07, P08) fail reproducibly OR both Route 1 and Route 2
+      exploratory claims collapse to known quantum-functional / border-rank-divergence results with
+      zero novel structural residual.
+    action: "Execute immediate honest early exit after Sprint 01; freeze repository as a verified negative-result ledger with zero follow-up sprints."

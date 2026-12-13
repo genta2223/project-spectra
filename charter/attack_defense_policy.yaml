@@ -1,0 +1,53 @@
+# Project SPECTRA — Round 0-R Governance Policy: 50% Attack x 50% Defense
+# Doctrine: "Observe first. Explain next. Certify when ready."
+# Paper/preprint authoring (.tex / .pdf) remains STRICTLY PROHIBITED (0 files).
+
+policy_id: "SPECTRA-ATTACK-DEFENSE-50-50-V1"
+round_id: "SPECTRA-TOT-R0R"
+effective_date: "2026-12-13"
+paper_packaging_frozen: true
+
+core_doctrine:
+  motto: "Observe first. Explain next. Certify when ready."
+  separation_of_phases:
+    discovery_phase: "High-variance scouting across relaxed axioms, phase walls, inverted operational geometries, and neural/grokking probes (L0-L2)."
+    certification_phase: "Held-out replication, exact rational/SVD/SymPy proof, and prior-art differential verification (L3-L5) ONLY for surviving discoveries."
+  anti_forced_unification: true
+  max_probes_promoted_to_sprint02: 2
+
+attack_50_percent_mechanisms:
+  - id: "ATK-01_AXIOM_RELAXATION"
+    probe: "Probe A (AXIOM-SOFT)"
+    description: "Melt monotonicity (tau_M), direct-sum log-sum-exp (tau_A), and product additivity (tau_P) individually and jointly to expose soft spectral modes and super-additive coupling."
+  - id: "ATK-02_BOUNDARY_AND_QUANTIZATION_SCAN"
+    probe: "Probe B (PHASE-WALL)"
+    description: "Scan 2D tensor slices under finite operator budgets B and coarse operator quantization (delta=0.05) to catch sharp conversion ridges and non-uniform quantization wall collapse."
+  - id: "ATK-03_ADVERSARIAL_TWIN_SEARCH"
+    probe: "Probe B (PHASE-WALL) & Probe A (Colab)"
+    description: "Search for tensor pairs with identical flattening ranks and nearly identical local singular spectra (<0.05) whose finite-budget conversion errors diverge by >=2x, plus repulsion loss away from singleton entropies."
+  - id: "ATK-04_OPERATION_TO_GEOMETRY_INVERSION"
+    probe: "Probe C (GEO-COMPILER)"
+    description: "Vary allowed operational rules (bounded linear O1, non-negative O2, quantized O3, and directed 1-bit communication graphs) and invert the emergent metric into Euclidean, Poincare-hyperbolic, tree, or asymmetric directed geometry."
+  - id: "ATK-05_NEURAL_AND_GROKKING_PRISM"
+    probe: "Probe A (Colab) & Probe D (HEAD-PRISM Colab)"
+    description: "Use adversarial neural pricing on 255 binary tensor supports and track functional convex-hull mean width vs head ablation synergy/interior blind spots across modular-addition Grokking."
+
+defense_50_percent_safeguards:
+  - id: "DEF-01_KNOWN_CALIBRATION_ANCHORS"
+    description: "Verify exact zero-cost identity conversions, exact diagonal anchor prices, triangle inequalities on path-closed metrics, and known rank/entropy bounds (zero novelty credit)."
+  - id: "DEF-02_GAUGE_INVARIANCE_CONTROLS"
+    description: "Enforce Value/Output gauge transformation invariance (V' = V A, W_O' = A^{-1} W_O) in HEAD-PRISM (functional ablation geometry must remain invariant while raw representation width drifts) and local basis permutation controls in tensor probes."
+  - id: "DEF-03_SHUFFLE_AND_NULL_CONTROLS"
+    description: "Include corrupted/shuffled-label control in Grokking (HEAD-PRISM) and held-out pair splitting in metric embedding stress comparisons (GEO-COMPILER) so overfitting is never mistaken for geometry."
+  - id: "DEF-04_ORBIT_GROUP_DISCOVERY_CONFIRMATION_SPLIT"
+    description: "Split 255 binary tensors by local permutation/relabeling orbit groups (75%/25% train/holdout) in Adversarial Neural Spectrum and evaluate geometry stress strictly on held-out pairs."
+  - id: "DEF-05_L0_TO_L5_ANOMALY_LADDER"
+    description: "Tag every observed phenomenon honestly along L0..L5 without premature elevation to theorem status."
+
+anomaly_maturity_levels:
+  L0_NULL_OR_CALIBRATION: "Expected baseline, exact calibration check, or null outcome confirming no effect."
+  L1_RAW_SCOUT_OBSERVATION: "Interesting single-grid or single-seed numerical pattern observed in fast scout; unconfirmed."
+  L2_CONTROLLED_SCOUT_ANOMALY: "Survives immediate local negative controls (held-out pairs, multi-restart check, or twin spectrum match <0.05) in Sprint 01-R."
+  L3_MULTI_SEED_HELD_OUT_CONFIRMED: "Reproduced across independent seeds/architectures/orbits on held-out confirmation splits."
+  L4_MECHANISTICALLY_ISOLATED: "Causal intervention or exact dual witness isolates the governing invariant and rules out confounders."
+  L5_CERTIFIED_THEOREM_OR_LAW: "Closed-form mathematical proof / exact rational or interval certificate with full prior-art separation."

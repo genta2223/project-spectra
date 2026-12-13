@@ -1,0 +1,7 @@
+system,rule,reachability_rate,one_way_infinite_pairs,mean_finite_asymmetry,max_finite_asymmetry,delta4_max_over_diam,delta4_mean_over_diam,holdout_Euclidean_2D,holdout_Poincare_2D,holdout_Euclidean_4D,holdout_Poincare_4D,holdout_Tree_Metric,winner_2d_vs_tree,winner_overall
+C1_2x2x2_Tensors,O1_bounded_linear,0.5789,138,0.2544,0.5616,0.12698,0.0232,0.15353,0.23933,0.15983,0.18502,0.31577,Euclidean_2D,Euclidean_2D
+C1_2x2x2_Tensors,O2_nonneg_cone,0.2526,86,0.1462,0.3679,0.0,0.0,-1.0,-1.0,-1.0,-1.0,-1.0,NA,NA
+C1_2x2x2_Tensors,O3_quantized_0p1,0.5789,138,0.2673,0.6669,0.12839,0.02518,0.25482,0.23536,0.22712,0.24453,0.17902,Tree_Metric,Tree_Metric
+C2_1Bit_Comm_42States,undirected_complete,1.0,0,0.0,0.0,0.5,0.0924,0.4767,0.38763,0.22173,0.2207,0.32996,Tree_Metric,Poincare_4D
+C2_1Bit_Comm_42States,directed_chain,0.2195,168,0.0,0.0,0.5,0.14085,0.29044,0.59722,0.37411,0.34437,0.84675,Euclidean_2D,Euclidean_2D
+C2_1Bit_Comm_42States,directed_cycle,1.0,0,0.0833,0.6667,0.5,0.0794,0.44703,0.4131,0.16772,0.17294,0.27737,Tree_Metric,Euclidean_4D

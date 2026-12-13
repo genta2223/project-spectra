@@ -1,0 +1,89 @@
+{
+  "project": "Project SPECTRA",
+  "sprint": "Sprint 01",
+  "round_id": "SPECTRA-TOT-R0",
+  "registered_at_utc": "2026-12-13T12:10:00+00:00",
+  "governance_note": "Known mathematical identities and numerical calibrations (category == 'known_identity_or_calibration') are mandatory correctness gates earning ZERO novelty credit. Only 'exploratory' predictions carry discovery weight.",
+  "predictions": [
+    {
+      "id": "P01",
+      "script": "S1",
+      "category": "known_identity_or_calibration",
+      "novelty_credit": 0,
+      "title": "Pairwise Cut-Matrix Rank Collapse vs Full Subset-Price Injectivity Across n = 3..8",
+      "decision_threshold": "Exact rational SymPy computation over n in {3,4,5,6,7,8} verifies rank(M) == n*(n-1)//2, dim ker(M) == (2^(n-1) - 1) - n*(n-1)//2 (0 at n=3, >0 for all n>=4, reaching 99 at n=8), and rank(D) == 2^(n-1) - 1 with dim ker(D) == 0 via exact Mobius/Boolean inversion recovery (0 reconstruction error)."
+    },
+    {
+      "id": "P02",
+      "script": "S1",
+      "category": "known_identity_or_calibration",
+      "novelty_credit": 0,
+      "title": "Exact 4-Site Pairwise-Isometric Cut Witness (w_A vs w_B)",
+      "decision_threshold": "At n=4 (7 cuts), w_A = (1,1,1,1,0,0,0) (4 singleton cuts) and w_B = (0,0,0,0,1,1,1) (3 balanced 2|2 cuts) satisfy exact M w_A == M w_B == (2,2,2,2,2,2)^T while full 4-site shared price separates strictly: (D w_A)_{[4]} == 4 != 3 == (D w_B)_{[4]}."
+    },
+    {
+      "id": "P03",
+      "script": "S2",
+      "category": "known_identity_or_calibration",
+      "novelty_credit": 0,
+      "title": "3-Site Pairwise Distance Uniqueness of Singleton Quantum-Functional Weights",
+      "decision_threshold": "On both three_sites_collinear and three_sites_equilateral, matching the 3 pairwise distances d_{12}, d_{13}, d_{23} uniquely determines the 3 cut weights (theta_1, theta_2, theta_3) >= 0 with 0 residual cut-kernel degrees of freedom, making diagonal price identical to weighted singleton entropy sum_i theta_i H_i."
+    },
+    {
+      "id": "P04",
+      "script": "S2",
+      "category": "exploratory",
+      "novelty_credit": 1,
+      "title": "Strict Tightening of Non-Diagonal Admissible Log-Price Intervals [L_N(T), U_N(T)] via Certified Exact Local Restrictions",
+      "decision_threshold": "Adding machine-certified exact_local_restriction morphisms (plus Kronecker additivity and direct-sum log-sum-exp constraints, strictly excluding asymptotic border degenerations) reduces admissible interval width U_N(T) - L_N(T) by >= 15% relative to coarse slice/rank bounds on at least 3 non-diagonal tensor x geometry pairs (including <2,2,2> or W_3 / W_4)."
+    },
+    {
+      "id": "P05",
+      "script": "S2",
+      "category": "exploratory",
+      "novelty_credit": 1,
+      "title": "Irreducible Non-Diagonal Price Freedom Beyond Exact 1-Copy Restrictions & Diagonal Anchors",
+      "decision_threshold": "Even after imposing all certified exact_local_restriction, product, and direct-sum constraints anchored to exact diagonal prices (Rank-1, GHZ, EPR pairs & products), W_3, W_4, and <2,2,2> retain strictly positive admissible price interval widths U_N(T) - L_N(T) >= 0.05 across all 4 geometries (proving 1-copy exact restrictions + diagonal prices do NOT uniquely pin non-diagonal prices)."
+    },
+    {
+      "id": "P06",
+      "script": "S2",
+      "category": "exploratory",
+      "novelty_credit": 1,
+      "title": "4-Site Balanced-Cut Separation Between Full ETG Cut Geometry and Singleton / Single Non-Crossing Planar Quantum Functionals",
+      "decision_threshold": "On 4-site geometries with strictly positive balanced 2|2 cut weights (four_sites_square and 3D four_sites_regular_tetrahedron), no single singleton quantum functional can match all diagonal anchor prices simultaneously (min L_inf anchor mismatch >= 0.15), and 3D regular tetrahedron (where all three crossing 2|2 cuts carry positive weight w_{2|2} > 0) exhibits strictly positive anchor mismatch (>= 0.05) against every single non-crossing planar bipartition functional."
+    },
+    {
+      "id": "P07",
+      "script": "S3",
+      "category": "known_identity_or_calibration",
+      "novelty_credit": 0,
+      "title": "Calibration 1 — Exact Matrix Norm-Bounded Conversion Threshold B_0(T -> S)",
+      "decision_threshold": "Across 32 normalized matrix conversion trials (d in {2,3,4} x cond in {1,10,100,1000} x 2 seeds), PyTorch float64 optimization matches exact theoretical threshold B_0 = max_{j: s_j > 0}(s_j / t_j): zero-error feasibility (< 1e-6 Frobenius error) at budget B = 1.005 * B_0 and strictly positive error matching analytical Eckart-Young/SVD lower bound within 1e-4 at B = 0.70 * B_0 on >= 31/32 trials."
+    },
+    {
+      "id": "P08",
+      "script": "S3",
+      "category": "known_identity_or_calibration",
+      "novelty_credit": 0,
+      "title": "Calibration 2 — Centered-Difference GHZ_3 -> W_3 Border-Rank-2 Divergence Exponent (-1/2)",
+      "decision_threshold": "Across t in {1e-1, 3e-2, 1e-2, 3e-3, 1e-3, 3e-4, 1e-4}, D_t = ((e_0 + t e_1)^{otimes 3} - (e_0 - t e_1)^{otimes 3}) / (2t) satisfies ||D_t - W_3||_F == t^2 to <= 1e-12 relative error, and log-log slope of required rank-1 summand / local operator-norm product vs approximation error eps = t^2 lies in [-0.52, -0.48]."
+    },
+    {
+      "id": "P09",
+      "script": "S3",
+      "category": "exploratory",
+      "novelty_credit": 1,
+      "title": "Challenger B — Finite-Budget 2-Copy Collective Local Operator Advantage Over Independent 1-Copy Products",
+      "decision_threshold": "Across at least 1 tested 2x2x2 tensor pair and >= 2 interior finite operator-norm budgets B (where per-copy 2-copy operator spectral norm <= B^2 matches product of two per-copy budget-B operators, with exact 2-copy Frobenius error ||S^{otimes 2} - tilde{S}^{(2)}||_F), 8-restart float64 2-copy collective local operators A_i^{(2)} in R^{4x4} achieve >= 15% relative Frobenius error reduction over the best 1-copy product baseline (including asymmetric A_i^{(1)} otimes tilde{A}_i^{(1)})."
+    },
+    {
+      "id": "P10",
+      "script": "S2_S3",
+      "category": "exploratory",
+      "novelty_credit": 1,
+      "title": "3D Regular Tetrahedron vs 2D Square Cut-Weight Positivity & Post-Sprint-01 Route Discrimination",
+      "decision_threshold": "Exact Mobius cut-weight inversion on four_sites_regular_tetrahedron (using true 3D mean width) yields strictly positive weights w_b > 0.05 on ALL 3 crossing balanced 2|2 cuts ({1,2}|{3,4}, {1,3}|{2,4}, {1,4}|{2,3}) — contrasting with planar four_sites_square where diagonal crossing cut has weight 0.0 — and Sprint 01 triggers a clean, unambiguous branch in charter/termination_rules.yaml (case_A, case_B, or case_C)."
+    }
+  ]
+}

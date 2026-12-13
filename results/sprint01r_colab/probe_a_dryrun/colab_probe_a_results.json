@@ -1,0 +1,202 @@
+{
+  "project": "Project SPECTRA",
+  "probe": "Probe A Colab (Adversarial Neural Spectrum)",
+  "dry_run": true,
+  "timestamp_utc": "2026-12-13T12:52:49+00:00",
+  "device": "cpu",
+  "dataset_total_tensors": 300,
+  "binary_orbits_total": 21,
+  "holdout_orbit_ids": [
+    11,
+    14,
+    16,
+    22
+  ],
+  "n_train_tensors": 241,
+  "n_holdout_tensors": 59,
+  "n_seeds_per_arm": 1,
+  "epochs_per_seed": 2,
+  "aggregate_metrics": {
+    "no_repulsion_holdout_QF_L1": 0.1731,
+    "no_repulsion_holdout_viol_rate": 0.0,
+    "with_repulsion_holdout_QF_L1": 0.19888,
+    "with_repulsion_holdout_viol_rate": 0.0,
+    "with_repulsion_anchor_mae": 0.43187,
+    "R0R-P03_repulsion_survival_passed": true
+  },
+  "top_10_holdout_divergent_candidates": [
+    {
+      "id": "STR_W_GL2_10",
+      "kind": "W_GL2",
+      "orbit_id": 22,
+      "ranks": [
+        2,
+        2,
+        2
+      ],
+      "h_singleton_qf": 0.07018,
+      "h_neural_no_repulsion": 0.56809,
+      "h_neural_with_repulsion": 0.61986,
+      "seed_std": 0.0,
+      "abs_gap_from_singleton_qf": 0.54968
+    },
+    {
+      "id": "STR_W_GL2_05",
+      "kind": "W_GL2",
+      "orbit_id": 22,
+      "ranks": [
+        2,
+        2,
+        2
+      ],
+      "h_singleton_qf": 0.14558,
+      "h_neural_no_repulsion": 0.56905,
+      "h_neural_with_repulsion": 0.6195,
+      "seed_std": 0.0,
+      "abs_gap_from_singleton_qf": 0.47392
+    },
+    {
+      "id": "STR_W_GL2_08",
+      "kind": "W_GL2",
+      "orbit_id": 22,
+      "ranks": [
+        2,
+        2,
+        2
+      ],
+      "h_singleton_qf": 0.20293,
+      "h_neural_no_repulsion": 0.57088,
+      "h_neural_with_repulsion": 0.61983,
+      "seed_std": 0.0,
+      "abs_gap_from_singleton_qf": 0.4169
+    },
+    {
+      "id": "STR_W_GL2_11",
+      "kind": "W_GL2",
+      "orbit_id": 22,
+      "ranks": [
+        2,
+        2,
+        2
+      ],
+      "h_singleton_qf": 0.25352,
+      "h_neural_no_repulsion": 0.57242,
+      "h_neural_with_repulsion": 0.61953,
+      "seed_std": 0.0,
+      "abs_gap_from_singleton_qf": 0.366
+    },
+    {
+      "id": "STR_W_GL2_09",
+      "kind": "W_GL2",
+      "orbit_id": 22,
+      "ranks": [
+        2,
+        2,
+        2
+      ],
+      "h_singleton_qf": 0.32709,
+      "h_neural_no_repulsion": 0.57339,
+      "h_neural_with_repulsion": 0.62144,
+      "seed_std": 0.0,
+      "abs_gap_from_singleton_qf": 0.29435
+    },
+    {
+      "id": "STR_W_GL2_14",
+      "kind": "W_GL2",
+      "orbit_id": 22,
+      "ranks": [
+        2,
+        2,
+        2
+      ],
+      "h_singleton_qf": 0.33572,
+      "h_neural_no_repulsion": 0.57513,
+      "h_neural_with_repulsion": 0.62272,
+      "seed_std": 0.0,
+      "abs_gap_from_singleton_qf": 0.287
+    },
+    {
+      "id": "BIN_119",
+      "kind": "binary_255",
+      "orbit_id": 14,
+      "ranks": [
+        1,
+        2,
+        2
+      ],
+      "h_singleton_qf": 0.3667,
+      "h_neural_no_repulsion": 0.56993,
+      "h_neural_with_repulsion": 0.62483,
+      "seed_std": 0.0,
+      "abs_gap_from_singleton_qf": 0.25813
+    },
+    {
+      "id": "BIN_187",
+      "kind": "binary_255",
+      "orbit_id": 14,
+      "ranks": [
+        1,
+        2,
+        2
+      ],
+      "h_singleton_qf": 0.3667,
+      "h_neural_no_repulsion": 0.56993,
+      "h_neural_with_repulsion": 0.62483,
+      "seed_std": 0.0,
+      "abs_gap_from_singleton_qf": 0.25813
+    },
+    {
+      "id": "BIN_221",
+      "kind": "binary_255",
+      "orbit_id": 14,
+      "ranks": [
+        1,
+        2,
+        2
+      ],
+      "h_singleton_qf": 0.3667,
+      "h_neural_no_repulsion": 0.56993,
+      "h_neural_with_repulsion": 0.62483,
+      "seed_std": 0.0,
+      "abs_gap_from_singleton_qf": 0.25813
+    },
+    {
+      "id": "BIN_238",
+      "kind": "binary_255",
+      "orbit_id": 14,
+      "ranks": [
+        1,
+        2,
+        2
+      ],
+      "h_singleton_qf": 0.3667,
+      "h_neural_no_repulsion": 0.56993,
+      "h_neural_with_repulsion": 0.62483,
+      "seed_std": 0.0,
+      "abs_gap_from_singleton_qf": 0.25813
+    }
+  ],
+  "seed_summaries_no_repulsion": [
+    {
+      "seed": 1000,
+      "repulsion_weight": 0.0,
+      "anchor_mae": 0.4162,
+      "holdout_monotonicity_viol_rate_gt_0025": 0.0,
+      "holdout_max_monotonicity_viol": 0.01444,
+      "holdout_L1_distance_from_singleton_QF": 0.1731
+    }
+  ],
+  "seed_summaries_with_repulsion": [
+    {
+      "seed": 2000,
+      "repulsion_weight": 0.25,
+      "anchor_mae": 0.43187,
+      "holdout_monotonicity_viol_rate_gt_0025": 0.0,
+      "holdout_max_monotonicity_viol": 0.00921,
+      "holdout_L1_distance_from_singleton_QF": 0.19888
+    }
+  ],
+  "figure_path": "C:\\Users\\genta\\project-spectra\\results\\sprint01r_colab\\probe_a_dryrun\\probe_a_adversarial_spectrum_vs_qf.png",
+  "figure_renderer": "pure_python_png_fallback",
+  "runtime_sec": 2.013
+}

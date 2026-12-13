@@ -1,0 +1,264 @@
+{
+  "project": "Project SPECTRA",
+  "round": "Round 0-R",
+  "probe": "Probe B (PHASE-WALL)",
+  "experiment_id": "SPECTRA-S01R-B-CONVERSION-LANDSCAPE-AND-TWINS",
+  "timestamp_utc": "2026-12-13T12:45:45+00:00",
+  "environment": {
+    "python": "3.11.9",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "cpu_workers": 12
+  },
+  "b1_2d_conversion_wall_scan": {
+    "grid_shape": [
+      17,
+      17
+    ],
+    "u_range": [
+      -2.0,
+      2.0
+    ],
+    "v_range": [
+      -2.0,
+      2.0
+    ],
+    "B2p0_max_grad_norm": 0.70671,
+    "B2p0_median_grad_norm": 0.08274,
+    "B2p0_max_over_median_grad_ratio": 8.541,
+    "B8p0_max_grad_norm": 0.88647,
+    "B8p0_median_grad_norm": 1e-05,
+    "B8p0_max_over_median_grad_ratio": 156706.859,
+    "peak_wall_coordinates_B8": {
+      "u": 2.0,
+      "v": 1.25
+    },
+    "origin_W_error_B2_vs_B8": [
+      0.16978,
+      0.31189
+    ]
+  },
+  "b2_quantization_distortion_delta005": {
+    "B2p0_p95_distortion": 0.04871,
+    "B2p0_median_distortion": 0.0266,
+    "B2p0_p95_over_median_ratio": 1.831,
+    "B8p0_p95_distortion": 0.06909,
+    "B8p0_median_distortion": 0.03992,
+    "B8p0_p95_over_median_ratio": 1.731
+  },
+  "b3_adversarial_twin_search": {
+    "candidates_evaluated": 96,
+    "total_twin_pairs_found": 191,
+    "strict_twins_both_err_ge_0p02_count": 49,
+    "pure_random_gaussian_strict_twins_count": 2,
+    "top_5_strict_twins": [
+      {
+        "pair_id": "S_WDEF_09_vs_S_NEGHD_08__err_from_GHZ_B3p0",
+        "cid_1": "S_WDEF_09",
+        "family_1": "structured_w_curve",
+        "cid_2": "S_NEGHD_08",
+        "family_2": "structured_neghd_curve",
+        "matched_flattening_ranks": [
+          2,
+          2,
+          2
+        ],
+        "max_3mode_sv_L2_diff": 0.032722,
+        "metric": "err_from_GHZ_B3p0",
+        "err_1": 0.032225,
+        "err_2": 0.444206,
+        "error_ratio_hi_over_max_lo_1e4": 13.784,
+        "error_ratio_strict_both_ge_0p02": 13.784,
+        "both_errors_ge_0p02": true
+      },
+      {
+        "pair_id": "S_WDEF_09_vs_S_NEGHD_15__err_from_GHZ_B3p0",
+        "cid_1": "S_WDEF_09",
+        "family_1": "structured_w_curve",
+        "cid_2": "S_NEGHD_15",
+        "family_2": "structured_neghd_curve",
+        "matched_flattening_ranks": [
+          2,
+          2,
+          2
+        ],
+        "max_3mode_sv_L2_diff": 0.031078,
+        "metric": "err_from_GHZ_B3p0",
+        "err_1": 0.032225,
+        "err_2": 0.24511,
+        "error_ratio_hi_over_max_lo_1e4": 7.606,
+        "error_ratio_strict_both_ge_0p02": 7.606,
+        "both_errors_ge_0p02": true
+      },
+      {
+        "pair_id": "S_WDEF_08_vs_S_NEGHD_08__err_from_GHZ_B3p0",
+        "cid_1": "S_WDEF_08",
+        "family_1": "structured_w_curve",
+        "cid_2": "S_NEGHD_08",
+        "family_2": "structured_neghd_curve",
+        "matched_flattening_ranks": [
+          2,
+          2,
+          2
+        ],
+        "max_3mode_sv_L2_diff": 0.025963,
+        "metric": "err_from_GHZ_B3p0",
+        "err_1": 0.066098,
+        "err_2": 0.444206,
+        "error_ratio_hi_over_max_lo_1e4": 6.72,
+        "error_ratio_strict_both_ge_0p02": 6.72,
+        "both_errors_ge_0p02": true
+      },
+      {
+        "pair_id": "S_WDEF_04_vs_S_WDEF_09__err_from_GHZ_B3p0",
+        "cid_1": "S_WDEF_04",
+        "family_1": "structured_w_curve",
+        "cid_2": "S_WDEF_09",
+        "family_2": "structured_w_curve",
+        "matched_flattening_ranks": [
+          2,
+          2,
+          2
+        ],
+        "max_3mode_sv_L2_diff": 0.049955,
+        "metric": "err_from_GHZ_B3p0",
+        "err_1": 0.198003,
+        "err_2": 0.032225,
+        "error_ratio_hi_over_max_lo_1e4": 6.144,
+        "error_ratio_strict_both_ge_0p02": 6.144,
+        "both_errors_ge_0p02": true
+      },
+      {
+        "pair_id": "S_WDEF_08_vs_S_NEGHD_07__err_from_GHZ_B3p0",
+        "cid_1": "S_WDEF_08",
+        "family_1": "structured_w_curve",
+        "cid_2": "S_NEGHD_07",
+        "family_2": "structured_neghd_curve",
+        "matched_flattening_ranks": [
+          2,
+          2,
+          2
+        ],
+        "max_3mode_sv_L2_diff": 0.041722,
+        "metric": "err_from_GHZ_B3p0",
+        "err_1": 0.066098,
+        "err_2": 0.400725,
+        "error_ratio_hi_over_max_lo_1e4": 6.063,
+        "error_ratio_strict_both_ge_0p02": 6.063,
+        "both_errors_ge_0p02": true
+      }
+    ],
+    "top_5_overall_gap_twins": [
+      {
+        "pair_id": "S_GHZ_00_vs_S_NEGHD_11__err_from_GHZ_B3p0",
+        "cid_1": "S_GHZ_00",
+        "family_1": "structured_ghz_curve",
+        "cid_2": "S_NEGHD_11",
+        "family_2": "structured_neghd_curve",
+        "matched_flattening_ranks": [
+          2,
+          2,
+          2
+        ],
+        "max_3mode_sv_L2_diff": 0.008893,
+        "metric": "err_from_GHZ_B3p0",
+        "err_1": 0.0,
+        "err_2": 0.532144,
+        "error_ratio_hi_over_max_lo_1e4": 5321.443,
+        "error_ratio_strict_both_ge_0p02": -1.0,
+        "both_errors_ge_0p02": false
+      },
+      {
+        "pair_id": "S_GHZ_01_vs_S_NEGHD_11__err_from_GHZ_B3p0",
+        "cid_1": "S_GHZ_01",
+        "family_1": "structured_ghz_curve",
+        "cid_2": "S_NEGHD_11",
+        "family_2": "structured_neghd_curve",
+        "matched_flattening_ranks": [
+          2,
+          2,
+          2
+        ],
+        "max_3mode_sv_L2_diff": 0.02893,
+        "metric": "err_from_GHZ_B3p0",
+        "err_1": 0.0,
+        "err_2": 0.532144,
+        "error_ratio_hi_over_max_lo_1e4": 5321.443,
+        "error_ratio_strict_both_ge_0p02": -1.0,
+        "both_errors_ge_0p02": false
+      },
+      {
+        "pair_id": "S_GHZ_02_vs_S_NEGHD_11__err_from_GHZ_B3p0",
+        "cid_1": "S_GHZ_02",
+        "family_1": "structured_ghz_curve",
+        "cid_2": "S_NEGHD_11",
+        "family_2": "structured_neghd_curve",
+        "matched_flattening_ranks": [
+          2,
+          2,
+          2
+        ],
+        "max_3mode_sv_L2_diff": 0.049028,
+        "metric": "err_from_GHZ_B3p0",
+        "err_1": 0.0,
+        "err_2": 0.532144,
+        "error_ratio_hi_over_max_lo_1e4": 5321.443,
+        "error_ratio_strict_both_ge_0p02": -1.0,
+        "both_errors_ge_0p02": false
+      },
+      {
+        "pair_id": "S_GHZ_01_vs_S_NEGHD_10__err_from_GHZ_B3p0",
+        "cid_1": "S_GHZ_01",
+        "family_1": "structured_ghz_curve",
+        "cid_2": "S_NEGHD_10",
+        "family_2": "structured_neghd_curve",
+        "matched_flattening_ranks": [
+          2,
+          2,
+          2
+        ],
+        "max_3mode_sv_L2_diff": 0.001876,
+        "metric": "err_from_GHZ_B3p0",
+        "err_1": 0.0,
+        "err_2": 0.52148,
+        "error_ratio_hi_over_max_lo_1e4": 5214.797,
+        "error_ratio_strict_both_ge_0p02": -1.0,
+        "both_errors_ge_0p02": false
+      },
+      {
+        "pair_id": "S_GHZ_00_vs_S_NEGHD_10__err_from_GHZ_B3p0",
+        "cid_1": "S_GHZ_00",
+        "family_1": "structured_ghz_curve",
+        "cid_2": "S_NEGHD_10",
+        "family_2": "structured_neghd_curve",
+        "matched_flattening_ranks": [
+          2,
+          2,
+          2
+        ],
+        "max_3mode_sv_L2_diff": 0.018161,
+        "metric": "err_from_GHZ_B3p0",
+        "err_1": 0.0,
+        "err_2": 0.52148,
+        "error_ratio_hi_over_max_lo_1e4": 5214.797,
+        "error_ratio_strict_both_ge_0p02": -1.0,
+        "both_errors_ge_0p02": false
+      }
+    ]
+  },
+  "prediction_checks": {
+    "R0R-P04_steep_conversion_wall_4x": {
+      "passed": true,
+      "max_over_median_grad_ratio": 156706.859
+    },
+    "R0R-P05_adversarial_twins_2x": {
+      "passed": true,
+      "strict_twins_count": 49,
+      "random_twins_count": 2
+    },
+    "R0R-P06_nonuniform_quant_distortion_3x": {
+      "passed": false,
+      "max_p95_over_median_ratio": 1.831
+    }
+  },
+  "runtime_sec": 20.495
+}

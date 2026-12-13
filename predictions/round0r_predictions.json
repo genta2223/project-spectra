@@ -1,0 +1,121 @@
+{
+  "project": "Project SPECTRA",
+  "round_id": "SPECTRA-TOT-R0R",
+  "sprint": "Sprint 01-R (CPU Scouts + Colab GPU Scripts)",
+  "registered_at_utc": "2026-12-13T12:35:00+00:00",
+  "policy_ref": "charter/attack_defense_policy.yaml",
+  "predictions": [
+    {
+      "id": "R0R-P01",
+      "probe": "Probe_A_CPU",
+      "execution_target": "local_cpu",
+      "category": "control_calibration",
+      "title": "Exact Diagonal Anchor Feasibility & Zero-Tolerance Consistency Check",
+      "threshold": "At strict zero relaxation (tau_M = tau_A = tau_P = 0) with diagonal anchors fixed (Rank-1=0, EPR=1, GHZ_3=1.5), a valid log-price vector h exists with total axiom residual <= 1e-9, and non-diagonal baseline widths satisfy Omega_0(T) >= 0."
+    },
+    {
+      "id": "R0R-P02",
+      "probe": "Probe_A_CPU",
+      "execution_target": "local_cpu",
+      "category": "exploratory",
+      "title": "Asymmetric Axiom Dominance & Spectral Soft Modes Under Individual vs Joint Melting",
+      "threshold": "Melting monotonicity (tau_M=0.15) vs direct-sum (tau_A=0.15) vs product additivity (tau_P=0.15) produces >= 2.0x differential width expansion across non-diagonal 2x2x2 tensors, AND the normalized constraint Jacobian exhibits at least one non-diagonal Spectral Soft Mode (sigma_min / sigma_max <= 0.15)."
+    },
+    {
+      "id": "R0R-P03",
+      "probe": "Probe_A_Colab",
+      "execution_target": "colab_gpu",
+      "category": "high_risk_exploratory",
+      "title": "Adversarial Neural Spectrum Repulsion Survival on Held-Out 2x2x2 Binary Orbits",
+      "threshold": "On 25% orbit-grouped held-out binary supports among all 255 non-zero 2x2x2 tensors, enabling Repulsion Loss increases L1 distance from singleton quantum-functional baseline by >= 0.15 while keeping held-out monotonicity violation rate <= 0.10 across 8 seeds."
+    },
+    {
+      "id": "R0R-P04",
+      "probe": "Probe_B_CPU",
+      "execution_target": "local_cpu",
+      "category": "exploratory",
+      "title": "Sharp Finite-Budget Conversion Phase Wall on 17x17 2x2x2 Tensor Slice",
+      "threshold": "On the 17x17 normalized slice T(u,v) = normalize(W + u*GHZ + v*T_rand), finite-budget conversion error E_B(u,v) exhibits a localized steep ridge where max finite-difference gradient norm exceeds median gradient norm across the plane by >= 4.0x."
+    },
+    {
+      "id": "R0R-P05",
+      "probe": "Probe_B_CPU",
+      "execution_target": "local_cpu",
+      "category": "high_risk_exploratory",
+      "title": "Adversarial Twin Separation Under Matched Flattening Ranks & Local Singular Spectra",
+      "threshold": "Random/structured 2x2x2 twin search discovers >= 1 twin pair (T_1, T_2) with identical 3-mode flattening ranks (r_1, r_2, r_3) and max 3-mode local singular-value L2 discrepancy < 0.05 whose fixed-budget conversion errors E_B to target W (or GHZ) differ by ratio >= 2.0x (with both errors >= 0.02)."
+    },
+    {
+      "id": "R0R-P06",
+      "probe": "Probe_B_CPU",
+      "execution_target": "local_cpu",
+      "category": "exploratory",
+      "title": "Non-Uniform Operator Quantization Distortion Concentrated Near Conversion Wall",
+      "threshold": "Quantizing local operators to step delta = 0.05 across the 17x17 plane induces highly non-uniform error inflation Delta E_quant = E_quant - E_float64 whose 95th-percentile-to-median ratio is >= 3.0x."
+    },
+    {
+      "id": "R0R-P07",
+      "probe": "Probe_C_CPU",
+      "execution_target": "local_cpu",
+      "category": "exploratory",
+      "title": "Operation-Induced Geometry Shift Across Bounded Linear (O1), Non-Negative (O2), and Quantized (O3) Rules",
+      "threshold": "Switching local operation rules among O1 (bounded linear), O2_nonneg (non-negative matrices), and O3_quant (grid 0.1) shifts normalized Gromov 4-point hyperbolicity delta_4/diam by >= 0.03 OR flips the lowest-stress held-out embedding geometry family (Euclidean vs Poincare-Hyperbolic vs Tree)."
+    },
+    {
+      "id": "R0R-P08",
+      "probe": "Probe_C_CPU",
+      "execution_target": "local_cpu",
+      "category": "exploratory",
+      "title": "Directed 1-Bit Communication Topology Induces Strong Metric Asymmetry Breaking Undirected Embeddings",
+      "threshold": "In 3-site shared-label protocols (C2), undirected_complete has exact asymmetry 0.0, whereas directed_chain and/or directed_cycle exhibit finite-pair directed asymmetry |D_ij - D_ji|/(D_ij + D_ji) >= 0.20 or one-way infinite barriers (D_ij < inf, D_ji = inf)."
+    },
+    {
+      "id": "R0R-P09",
+      "probe": "Probe_C_CPU",
+      "execution_target": "local_cpu",
+      "category": "control_calibration",
+      "title": "Shortest-Path Closure Triangle-Inequality & Zero-Self-Distance Sanity Control",
+      "threshold": "All path-closed finite distance matrices D_ij in C1 and C2 satisfy exact D_ii == 0 and 0 violations of the directed triangle inequality D_ik <= D_ij + D_jk + 1e-12 across all finite triples."
+    },
+    {
+      "id": "R0R-P10",
+      "probe": "Probe_C_CPU",
+      "execution_target": "local_cpu",
+      "category": "high_risk_exploratory",
+      "title": "Held-Out Non-Euclidean (Poincare or Tree) Victory Under Restricted Cone/Discrete Operations",
+      "threshold": "Under restricted cone or quantized rules (O2_nonneg or O3_quant), held-out distance stress of 2D/4D Poincare hyperbolic embedding or ultrametric/additive tree fit beats equal-dimension Euclidean embedding stress by >= 10% relative reduction."
+    },
+    {
+      "id": "R0R-P11",
+      "probe": "Probe_D_Colab",
+      "execution_target": "colab_gpu",
+      "category": "exploratory",
+      "title": "Grokking Functional Mean-Width Transition on Modular Addition (mod 53)",
+      "threshold": "Across unshuffled Grokking seeds on (a+b) mod 53, test accuracy jumps from <= 0.15 (memorization) to >= 0.95 (grokked), accompanied by >= 25% shift in normalized functional head-response mean width W(S) or pairwise head synergy sum |S_{ij}|."
+    },
+    {
+      "id": "R0R-P12",
+      "probe": "Probe_D_Colab",
+      "execution_target": "colab_gpu",
+      "category": "high_risk_exploratory",
+      "title": "Interior Functionality Gap (Essential Head Inside Convex Hull With Near-Zero Marginal Width)",
+      "threshold": "In grokked modular-addition Transformers, >= 1 attention head exhibits normalized ablation importance I_i / max_j I_j >= 0.25 while its marginal convex-hull mean-width contribution Delta_i W / W(all) is <= 0.05 (exposing the interior blind spot of pure hull-span pricing)."
+    },
+    {
+      "id": "R0R-P13",
+      "probe": "Probe_D_Colab",
+      "execution_target": "colab_gpu",
+      "category": "control_calibration",
+      "title": "Value/Output Gauge Invariance of Functional Width vs Raw Representation Width Drift",
+      "threshold": "Applying invertible head-wise Value/Output gauge transform (V' = V A, W_O' = A^{-1} W_O with cond(A) >= 5) leaves functional logit-response mean width W_func(S) invariant to <= 1e-5 relative error while shifting raw V-space mean width W_raw(S) by >= 20%."
+    },
+    {
+      "id": "R0R-P14",
+      "probe": "Probe_D_Colab",
+      "execution_target": "colab_gpu",
+      "category": "control_calibration",
+      "title": "Shuffled-Label Negative Control Suppresses Test Grokking & Organized Synergy Jump",
+      "threshold": "Under fixed random label permutation on (a+b) mod 53, train accuracy reaches >= 0.95 while test accuracy remains <= 0.08 across all 10,000 steps without the post-grokking functional geometry consolidation."
+    }
+  ]
+}

@@ -1,0 +1,114 @@
+{
+  "project": "Project SPECTRA",
+  "round_id": "SPECTRA-TOT-R0R",
+  "timestamp_utc": "2026-12-13T12:53:36+00:00",
+  "colab_dryrun_verified": {
+    "probe_a_adversarial_neural_spectrum": true,
+    "probe_d_head_prism_grokking": true
+  },
+  "counts": {
+    "CONFIRMED_CPU": 7,
+    "FALSIFIED_OR_BELOW_BAR_CPU": 2,
+    "PENDING_COLAB_GPU_DRYRUN_OK": 5
+  },
+  "predictions": [
+    {
+      "id": "R0R-P01",
+      "probe": "Probe_A_CPU",
+      "category": "control_calibration",
+      "status": "CONFIRMED_CPU",
+      "summary": "Strict tau=0 max 4-axiom residual = 2.22e-16 <= 1e-9."
+    },
+    {
+      "id": "R0R-P02",
+      "probe": "Probe_A_CPU",
+      "category": "exploratory",
+      "status": "FALSIFIED_OR_BELOW_BAR_CPU",
+      "summary": "Single-axiom selectivity ratio = 6000.0x (>=2.0x), softest barrier-augmented mode sigma_min/sigma_max = 0.1630 (3 exact continuous equality-null dimensions; borderline vs 0.15 bar)."
+    },
+    {
+      "id": "R0R-P03",
+      "probe": "Probe_A_Colab",
+      "category": "high_risk_exploratory",
+      "status": "PENDING_COLAB_GPU_DRYRUN_OK",
+      "summary": "Dry-run verified locally; full GPU training ready for Google Colab."
+    },
+    {
+      "id": "R0R-P04",
+      "probe": "Probe_B_CPU",
+      "category": "exploratory",
+      "status": "CONFIRMED_CPU",
+      "summary": "17x17 conversion ridge max/median gradient norm ratio = 156706.86x (>=4.0x)."
+    },
+    {
+      "id": "R0R-P05",
+      "probe": "Probe_B_CPU",
+      "category": "high_risk_exploratory",
+      "status": "CONFIRMED_CPU",
+      "summary": "Discovered 49 strict twins (2 pure random Gaussian twins) with matched ranks [2,2,2], SV diff < 0.05, and >=2.0x conversion error split (max 13.78x)."
+    },
+    {
+      "id": "R0R-P06",
+      "probe": "Probe_B_CPU",
+      "category": "exploratory",
+      "status": "FALSIFIED_OR_BELOW_BAR_CPU",
+      "summary": "delta=0.05 operator quantization P95/median distortion ratio = 1.831x (< 3.0x bar; broad distortion across plane)."
+    },
+    {
+      "id": "R0R-P07",
+      "probe": "Probe_C_CPU",
+      "category": "exploratory",
+      "status": "CONFIRMED_CPU",
+      "summary": "Gromov delta_4/diam spread = 0.12839, 2D/Tree winners = ['Euclidean_2D', 'Tree_Metric'], overall winners = ['Euclidean_2D', 'Tree_Metric']."
+    },
+    {
+      "id": "R0R-P08",
+      "probe": "Probe_C_CPU",
+      "category": "exploratory",
+      "status": "CONFIRMED_CPU",
+      "summary": "undirected_complete max asym = 0.0000, directed_cycle max finite asym = 0.6667, directed_chain 1-way infinite barriers = 168."
+    },
+    {
+      "id": "R0R-P09",
+      "probe": "Probe_C_CPU",
+      "category": "control_calibration",
+      "status": "CONFIRMED_CPU",
+      "summary": "0 triangle-inequality violations and exact D_ii == 0 across all C1 & C2 path closures."
+    },
+    {
+      "id": "R0R-P10",
+      "probe": "Probe_C_CPU",
+      "category": "high_risk_exploratory",
+      "status": "CONFIRMED_CPU",
+      "summary": "Max restricted-rule non-Euclidean held-out stress reduction over Euclidean = 29.75%."
+    },
+    {
+      "id": "R0R-P11",
+      "probe": "Probe_D_Colab",
+      "category": "exploratory",
+      "status": "PENDING_COLAB_GPU_DRYRUN_OK",
+      "summary": "Dry-run verified locally; full GPU training ready for Google Colab."
+    },
+    {
+      "id": "R0R-P12",
+      "probe": "Probe_D_Colab",
+      "category": "high_risk_exploratory",
+      "status": "PENDING_COLAB_GPU_DRYRUN_OK",
+      "summary": "Dry-run verified locally; full GPU training ready for Google Colab."
+    },
+    {
+      "id": "R0R-P13",
+      "probe": "Probe_D_Colab",
+      "category": "control_calibration",
+      "status": "PENDING_COLAB_GPU_DRYRUN_OK",
+      "summary": "Already verified in 6-step dry-run: W_func gauge error = 2.00e-08 vs W_raw drift = 0.374 (PASS=True); full 10k-step Colab run ready."
+    },
+    {
+      "id": "R0R-P14",
+      "probe": "Probe_D_Colab",
+      "category": "control_calibration",
+      "status": "PENDING_COLAB_GPU_DRYRUN_OK",
+      "summary": "Dry-run verified locally; full GPU training ready for Google Colab."
+    }
+  ]
+}
