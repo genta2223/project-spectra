@@ -1,0 +1,205 @@
+{
+  "project": "Project SPECTRA",
+  "round_id": "SPECTRA-TOT-R2",
+  "sprint": "Sprint 03 (GEO-ATLAS CPU + HEAD-UNIVERSALITY Colab T4 GPU)",
+  "timestamp_utc": "2026-12-13T14:46:58+00:00",
+  "total_predictions": 6,
+  "outcome_counts": {
+    "CONFIRMED": 4,
+    "FALSIFIED": 2
+  },
+  "head_universality_max_parseval_rel_error": 4.216e-16,
+  "multiplication_window_stats": [
+    {
+      "seed": 5300,
+      "memorization_steps": [
+        500,
+        1500
+      ],
+      "generalized_from_step": 2500,
+      "P_ge_2_mem": 0.21708,
+      "P_ge_2_gen": 0.05793,
+      "Delta_P_ge_2": -0.15915,
+      "E_1_mem": 19726.79,
+      "E_1_gen": 55547.83,
+      "E_1_ratio": 2.8159,
+      "E_ge_2_mem": 5142.55,
+      "E_ge_2_gen": 3537.33,
+      "E_ge_2_ratio": 0.6879,
+      "P2_split_step0": {
+        "cross_L0xL1": 0.94536,
+        "within_L0xL0": 0.04249,
+        "within_L1xL1": 0.01215
+      },
+      "P2_split_mem": {
+        "cross_L0xL1": 0.8019,
+        "within_L0xL0": 0.1079,
+        "within_L1xL1": 0.0902
+      },
+      "P2_split_gen": {
+        "cross_L0xL1": 0.6056,
+        "within_L0xL0": 0.1746,
+        "within_L1xL1": 0.2198
+      },
+      "P2_split_final": {
+        "cross_L0xL1": 0.51541,
+        "within_L0xL0": 0.21016,
+        "within_L1xL1": 0.27443
+      }
+    },
+    {
+      "seed": 5301,
+      "memorization_steps": [
+        500,
+        1000
+      ],
+      "generalized_from_step": 3000,
+      "P_ge_2_mem": 0.21293,
+      "P_ge_2_gen": 0.07327,
+      "Delta_P_ge_2": -0.13966,
+      "E_1_mem": 17339.81,
+      "E_1_gen": 72530.44,
+      "E_1_ratio": 4.1829,
+      "E_ge_2_mem": 4579.8,
+      "E_ge_2_gen": 5706.89,
+      "E_ge_2_ratio": 1.2461,
+      "P2_split_step0": {
+        "cross_L0xL1": 0.95316,
+        "within_L0xL0": 0.03375,
+        "within_L1xL1": 0.01309
+      },
+      "P2_split_mem": {
+        "cross_L0xL1": 0.8291,
+        "within_L0xL0": 0.0886,
+        "within_L1xL1": 0.0823
+      },
+      "P2_split_gen": {
+        "cross_L0xL1": 0.5803,
+        "within_L0xL0": 0.3083,
+        "within_L1xL1": 0.1114
+      },
+      "P2_split_final": {
+        "cross_L0xL1": 0.43979,
+        "within_L0xL0": 0.36315,
+        "within_L1xL1": 0.19707
+      }
+    }
+  ],
+  "addition_reference_windows": [
+    {
+      "seed": 5300,
+      "Delta_P_ge_2": -0.15986,
+      "E_1_ratio_gen_over_mem": 2.228
+    },
+    {
+      "seed": 5301,
+      "Delta_P_ge_2": -0.17725,
+      "E_1_ratio_gen_over_mem": 2.3197
+    },
+    {
+      "seed": 5302,
+      "Delta_P_ge_2": -0.13398,
+      "E_1_ratio_gen_over_mem": 3.3054
+    }
+  ],
+  "post_generalization_slingshots": [
+    {
+      "seed": 5300,
+      "pre_step": 3250,
+      "dip_step": 3500,
+      "recovery_step": 3750,
+      "test_acc_pre_dip_rec": [
+        0.9988,
+        0.3988,
+        1.0
+      ],
+      "M1_cos_pre_vs_dip": 0.87289,
+      "M1_cos_pre_vs_recovery": 0.86339,
+      "P_ge_2_pre_dip_rec": [
+        0.0609,
+        0.02035,
+        0.04816
+      ]
+    },
+    {
+      "seed": 5301,
+      "pre_step": 3750,
+      "dip_step": 4000,
+      "recovery_step": 4250,
+      "test_acc_pre_dip_rec": [
+        1.0,
+        0.1377,
+        1.0
+      ],
+      "M1_cos_pre_vs_dip": 0.82433,
+      "M1_cos_pre_vs_recovery": 0.89206,
+      "P_ge_2_pre_dip_rec": [
+        0.08491,
+        0.0713,
+        0.06216
+      ]
+    },
+    {
+      "seed": 5301,
+      "pre_step": 8750,
+      "dip_step": 9000,
+      "recovery_step": 9250,
+      "test_acc_pre_dip_rec": [
+        1.0,
+        0.5804,
+        1.0
+      ],
+      "M1_cos_pre_vs_dip": 0.79923,
+      "M1_cos_pre_vs_recovery": 0.77711,
+      "P_ge_2_pre_dip_rec": [
+        0.07702,
+        0.09783,
+        0.07696
+      ]
+    }
+  ],
+  "predictions": [
+    {
+      "id": "R2-P01",
+      "title": "Delta flips Euclidean/Poincare preference at fixed epsilon",
+      "threshold": "Exists an epsilon column with one Delta having G >= +0.10 and another Delta having G <= -0.10 (G = (Stress_E - Stress_H)/Stress_E, mean over 3 splits)",
+      "outcome": "CONFIRMED",
+      "summary": "Fixed epsilon: Delta=0 favors Euclidean (G=-0.250) while Delta>=0.05 favors Poincare (G up to +0.515) in all 4 epsilon columns (3-split means)."
+    },
+    {
+      "id": "R2-P02",
+      "title": "Epsilon flips Euclidean/Poincare preference at fixed Delta",
+      "threshold": "Exists a Delta row with one epsilon having G >= +0.10 and another epsilon having G <= -0.10",
+      "outcome": "CONFIRMED",
+      "summary": "Fixed Delta=0.15: eps=0.055 G=-0.187 vs eps=0.075/0.100 G=+0.226/+0.426."
+    },
+    {
+      "id": "R2-P03",
+      "title": "Robust Poincare advantage",
+      "threshold": "At least 1 of 20 conditions where Poincare stress is >= 20% lower than Euclidean on all 3 splits (per-split G >= 0.20)",
+      "outcome": "FALSIFIED",
+      "summary": "No condition has per-split G >= 0.20 on all 3 splits (split variance very large, e.g. Delta=0: -0.54/-1.15/+0.40)."
+    },
+    {
+      "id": "R2-P04",
+      "title": "Multiplication grokking also collapses P_ge2",
+      "threshold": "In generalized (a*b) mod 53 runs, mean P_ge2 drops by >= 0.10 from memorization (train_acc >= 0.90, test_acc < 0.55) to generalized (from first of 2 consecutive test_acc >= 0.95 grid points)",
+      "outcome": "CONFIRMED",
+      "summary": "Multiplication Delta P_ge2 (mem -> gen) = 5300: 0.2171->0.0579 (-0.1592), 5301: 0.2129->0.0733 (-0.1397)"
+    },
+    {
+      "id": "R2-P05",
+      "title": "First-order absolute energy amplification",
+      "threshold": "E_1(generalized mean) / E_1(memorization mean) >= 2.0 for multiplication",
+      "outcome": "CONFIRMED",
+      "summary": "E_1 gen/mem = 5300: 2.82x, 5301: 4.18x; absolute E_>=2 gen/mem = 5300: 0.69x, 5301: 1.25x"
+    },
+    {
+      "id": "R2-P06",
+      "title": "First-order Walsh direction survives post-generalization Slingshot",
+      "threshold": "Exists a post-generalization Slingshot (test acc drop >= 0.20) with cos(V_1 pre, V_1 recovery) >= 0.90; NOT_TESTED if none observed",
+      "outcome": "FALSIFIED",
+      "summary": "3 post-generalization Slingshots; cos(V_1 pre, recovery) = 5300@3500: 0.8634, 5301@4000: 0.8921, 5301@9000: 0.7771 (all < 0.90; max 0.892)"
+    }
+  ]
+}

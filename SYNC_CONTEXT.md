@@ -4,12 +4,12 @@
 > **Workspace**: `C:\Users\genta\project-spectra` $\leftrightarrow$ GitHub `https://github.com/genta2223/project-spectra` (`main`, Private) $\leftrightarrow$ `G:\マイドライブ\project-spectra`
 > **Independence & Freeze Invariant**: Completely independent from closed `project-atlas` (`66/100 CLOSED_LOCKED`) & `project-janus`. Paper/PDF authoring **STRICTLY FROZEN (`0` `.tex`/`.pdf` files)**. Number-theoretic conjectures (`abc`/Riemann) quarantined.
 > **Round 1-R Promotion Decision (`meta/tot_round1r_blind_comparison.md`)**: Gemini $\times$ ChatGPT converged unanimously — **Promote Probe C (`GEO-MORPH`, CPU) + Probe D (`HEAD-SPECTRUM`, Colab GPU)**; **HOLD Probe B**; **ARCHIVE Probe A**.
-> **Last Automated Sync (UTC)**: `2026-12-13T14:37:27+00:00`
+> **Last Automated Sync (UTC)**: `2026-12-13T14:47:16+00:00`
 
 ---
 
 ## 1. Audit Integrity & Scorecard Overview
-- **Audit Status**: **`AST assert == 0`** across `14` `.py` files (`PASS`), SHA-256 manifests (`manifests/sprint02_cpu.sha256` & `manifests/sprint01r_cpu.sha256`) **`60/60` (`100% PASS`)**, `11` logged L1–L3 anomalies (`anomalies/anomaly_registry.jsonl`), `0` `.tex`/`.pdf` files.
+- **Audit Status**: **`AST assert == 0`** across `15` `.py` files (`PASS`), SHA-256 manifests (`manifests/sprint02_cpu.sha256` & `manifests/sprint01r_cpu.sha256`) **`64/64` (`100% PASS`)**, `13` logged L1–L3 anomalies (`anomalies/anomaly_registry.jsonl`), `0` `.tex`/`.pdf` files.
 - **Round 0-R Scorecard (`results/sprint01r/round0r_full_scorecard.json`)**: **`CONFIRMED: 10` | `PARTIALLY_CONFIRMED: 2` | `FALSIFIED: 2`** (`14` predictions).
 - **Round 1-R Scorecard (`predictions/round1r_predictions.json`, `6` predictions)**:
   - **CPU `GEO-MORPH` (`R1R-P01..P03`, Complete)**: **`R1R-P01: FALSIFIED`** | **`R1R-P02: FALSIFIED`** | **`R1R-P03 (Jackpot): CONFIRMED`**.
@@ -66,7 +66,9 @@
 - **`ANOM-S01R-D-COLAB-02` (`L3` — Probe D Colab GPU (HEAD-PRISM Grokking vs Shuffled Control))**: Grokking Functional Mean-Width Expansion (+38.5% to +57.7%) & 10x Redundant-Circuit Negative Synergy Surge vs Shuffled Control
 - **`ANOM-S02-C-GEOMORPH-01` (`L2` — Probe C Sprint 02 (GEO-MORPH))**: Fixed-Pair Control Dissolves Sprint 01-R Tree Advantage; Poincare_2D Wins 9/10 Quantization Steps with Euclidean Re-Entry at Delta=0.075
 - **`ANOM-S02-D-HEADSPECTRUM-01` (`L3` — Probe D Sprint 02 Colab GPU (HEAD-SPECTRUM))**: Grokking Collapses Higher-Order Head Interaction Energy (P_ge2 -0.14..-0.18, 3/3 seeds) While Shuffled Control Rises (+0.062); Slingshot Dips Reset Spectrum
-- **`ANOM-S03-C-GEOATLAS-01` (`L2` — Probe C Sprint 03 (GEO-ATLAS))**: Decoupled Delta x Epsilon Geometry Atlas (common pairs N=35): P01=CONFIRMED, P02=CONFIRMED, P03=FALSIFIED
+- **`ANOM-S03-C-GEOATLAS-01` (`L1` — Probe C Sprint 03 (GEO-ATLAS))**: Decoupled Delta x Epsilon Atlas: Mean Preference Flips (P01/P02 CONFIRMED) but Split Variance Prevents Robust Poincare Claim (P03 FALSIFIED)
+- **`ANOM-S03-D-UNIVERSALITY-01` (`L3` — Probe D Sprint 03 Colab GPU (HEAD-UNIVERSALITY))**: Functional Re-Additivization Reproduces on (a*b) mod 53 — Driven by E_1 Growth, Not E_>=2 Loss
+- **`ANOM-S03-D-UNIVERSALITY-02` (`L2` — Probe D Sprint 03 Colab GPU (HEAD-UNIVERSALITY))**: First-Order Walsh Direction V_1 Rotates Across Post-Generalization Slingshots (cos 0.78-0.89 < 0.90)
 - **Immediate Action**: Convene **ToT Round 2** on `results/sprint02/round1r_full_scorecard.json` (`4/6 CONFIRMED`) to decide L4 confirmation targets (larger fixed-pair holdout for `GEO-MORPH`; more seeds / finer checkpoints for `HEAD-SPECTRUM`).
 
 ---
@@ -85,4 +87,8 @@
 
 - **Predictions**: `R2-P01: CONFIRMED` | `R2-P02: CONFIRMED` | `R2-P03 (Jackpot): FALSIFIED`.
 - **Caveat**: per-split G varies widely (e.g. Δ=0 splits −0.54 / −1.15 / +0.40), so no condition is robust across all 3 splits. The Δ=0 row is identical for every ε because continuous solutions converge to near-zero error.
-- **`HEAD-UNIVERSALITY` (Colab GPU, `R2-P04..P06` pending)**: `colab/colab_sprint03_d_head_universality.py` passed the local `--dry-run` (`ParsevalErr = 2.79e-16`).
+- **`HEAD-UNIVERSALITY` (Colab T4, `(a*b) mod 53`, seeds 5300/5301, `ParsevalErr = 4.22e-16`)**: `R2-P04: CONFIRMED` | `R2-P05: CONFIRMED` | `R2-P06: FALSIFIED` → **Round 2 total `4/6 CONFIRMED`** (`results/sprint03/round2_full_scorecard.json`).
+  - **Re-additivization reproduces on multiplication**: $P_{\ge 2}$ `0.217 -> 0.058` (5300) and `0.213 -> 0.073` (5301), matching addition ($-0.13..-0.18$).
+  - **The drop comes from $E_1$ growth**: $E_1$ grows `x2.82 / x4.18`, while absolute $E_{\ge 2}$ changes only `x0.69 / x1.25`. The fraction falls mainly because first-order energy is amplified.
+  - **$V_1$ rotation**: across 3 post-generalization Slingshots, cos($V_1$ pre, recovery) = `0.863 / 0.892 / 0.777` (all < 0.90). Test accuracy recovers fully, but the additive head-effect direction rotates.
+  - **$P_2$ layer split**: cross-layer (L0×L1) share falls `0.95 (init) -> 0.80/0.83 (memorization) -> 0.61/0.58 (generalized) -> 0.52/0.44 (final)`, with within-layer pairs growing.

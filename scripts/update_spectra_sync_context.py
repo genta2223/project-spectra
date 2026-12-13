@@ -381,7 +381,11 @@ def render_sprint03_section(s03: dict[str, Any]) -> str:
         "",
         f"- **Predictions**: `R2-P01: {pc['R2-P01_fixed_eps_delta_flip_10pct']['outcome']}` | `R2-P02: {pc['R2-P02_fixed_delta_eps_flip_10pct']['outcome']}` | `R2-P03 (Jackpot): {pc['R2-P03_poincare_20pct_all_3_splits']['outcome']}`.",
         "- **Caveat**: per-split G varies widely (e.g. Δ=0 splits −0.54 / −1.15 / +0.40), so no condition is robust across all 3 splits. The Δ=0 row is identical for every ε because continuous solutions converge to near-zero error.",
-        "- **`HEAD-UNIVERSALITY` (Colab GPU, `R2-P04..P06` pending)**: `colab/colab_sprint03_d_head_universality.py` passed the local `--dry-run` (`ParsevalErr = 2.79e-16`).",
+        "- **`HEAD-UNIVERSALITY` (Colab T4, `(a*b) mod 53`, seeds 5300/5301, `ParsevalErr = 4.22e-16`)**: `R2-P04: CONFIRMED` | `R2-P05: CONFIRMED` | `R2-P06: FALSIFIED` → **Round 2 total `4/6 CONFIRMED`** (`results/sprint03/round2_full_scorecard.json`).",
+        "  - **Re-additivization reproduces on multiplication**: $P_{\\ge 2}$ `0.217 -> 0.058` (5300) and `0.213 -> 0.073` (5301), matching addition ($-0.13..-0.18$).",
+        "  - **The drop comes from $E_1$ growth**: $E_1$ grows `x2.82 / x4.18`, while absolute $E_{\\ge 2}$ changes only `x0.69 / x1.25`. The fraction falls mainly because first-order energy is amplified.",
+        "  - **$V_1$ rotation**: across 3 post-generalization Slingshots, cos($V_1$ pre, recovery) = `0.863 / 0.892 / 0.777` (all < 0.90). Test accuracy recovers fully, but the additive head-effect direction rotates.",
+        "  - **$P_2$ layer split**: cross-layer (L0×L1) share falls `0.95 (init) -> 0.80/0.83 (memorization) -> 0.61/0.58 (generalized) -> 0.52/0.44 (final)`, with within-layer pairs growing.",
         "",
     ])
 
