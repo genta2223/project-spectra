@@ -1,0 +1,57 @@
+{
+  "project": "Project SPECTRA",
+  "round_id": "SPECTRA-TOT-R2",
+  "sprint": "Sprint 03 (Geometry Playground II)",
+  "registered_before_execution": true,
+  "evidence_commit": "66de6bf",
+  "predictions": [
+    {
+      "id": "R2-P01",
+      "probe": "C",
+      "execution_target": "CPU (GEO-ATLAS)",
+      "category": "exploratory",
+      "title": "Delta flips Euclidean/Poincare preference at fixed epsilon",
+      "threshold": "Exists an epsilon column with one Delta having G >= +0.10 and another Delta having G <= -0.10 (G = (Stress_E - Stress_H)/Stress_E, mean over 3 splits)"
+    },
+    {
+      "id": "R2-P02",
+      "probe": "C",
+      "execution_target": "CPU (GEO-ATLAS)",
+      "category": "exploratory",
+      "title": "Epsilon flips Euclidean/Poincare preference at fixed Delta",
+      "threshold": "Exists a Delta row with one epsilon having G >= +0.10 and another epsilon having G <= -0.10"
+    },
+    {
+      "id": "R2-P03",
+      "probe": "C",
+      "execution_target": "CPU (GEO-ATLAS)",
+      "category": "high_risk_jackpot",
+      "title": "Robust Poincare advantage",
+      "threshold": "At least 1 of 20 conditions where Poincare stress is >= 20% lower than Euclidean on all 3 splits (per-split G >= 0.20)"
+    },
+    {
+      "id": "R2-P04",
+      "probe": "D",
+      "execution_target": "Colab GPU (HEAD-UNIVERSALITY)",
+      "category": "exploratory",
+      "title": "Multiplication grokking also collapses P_ge2",
+      "threshold": "In generalized (a*b) mod 53 runs, mean P_ge2 drops by >= 0.10 from memorization (train_acc >= 0.90, test_acc < 0.55) to generalized (from first of 2 consecutive test_acc >= 0.95 grid points)"
+    },
+    {
+      "id": "R2-P05",
+      "probe": "D",
+      "execution_target": "Colab GPU (HEAD-UNIVERSALITY)",
+      "category": "exploratory",
+      "title": "First-order absolute energy amplification",
+      "threshold": "E_1(generalized mean) / E_1(memorization mean) >= 2.0 for multiplication"
+    },
+    {
+      "id": "R2-P06",
+      "probe": "D",
+      "execution_target": "Colab GPU (HEAD-UNIVERSALITY)",
+      "category": "high_risk_jackpot",
+      "title": "First-order Walsh direction survives post-generalization Slingshot",
+      "threshold": "Exists a post-generalization Slingshot (test acc drop >= 0.20) with cos(V_1 pre, V_1 recovery) >= 0.90; NOT_TESTED if none observed"
+    }
+  ]
+}

@@ -355,6 +355,37 @@ def build_full_round0r_scorecard(
     }
 
 
+def render_sprint03_section(s03: dict[str, Any]) -> str:
+    """Append-only Sprint 03 section (GEO-ATLAS results + HEAD-UNIVERSALITY readiness)."""
+    pr = s03["protocol"]
+    pc = s03["prediction_checks"]
+    rows = []
+    for e in pr["tolerances"]:
+        cells = []
+        for d in pr["deltas"]:
+            r = next(x for x in s03["grid_summary"] if x["delta"] == d and x["tolerance"] == e)
+            cells.append("n/a" if r["G_mean"] is None else f"{r['G_mean']:+.3f}")
+        rows.append(f"| ε=`{e:.3f}` | " + " | ".join(f"`{c}`" for c in cells) + " |")
+    excl = ", ".join(f"(Δ={x['delta']:.3f}, ε={x['tolerance']:.3f}: {x['mutual_finite_pairs']} pairs)" for x in pr["excluded_conditions_insufficient_pairs"])
+    return "\n".join([
+        "---",
+        "",
+        "## 5. Sprint 03 (`Geometry Playground II`, Round 2: Probe C `GEO-ATLAS` + Probe D `HEAD-UNIVERSALITY`)",
+        "- **Round 2 decision (`meta/tot_round2_blind_comparison.md`)**: Found two confounds by reading the code: the Δ–ε coupling and absolute $E_1$ amplification. Promote C + D; HOLD B; ARCHIVE A.",
+        f"- **`GEO-ATLAS` (CPU, `{s03['runtime_sec']:.1f}s`)**: tolerance applied after the search; Euclidean_2D vs Poincare_2D; common pairs `{pr['common_pairs_count']}` across `{pr['common_nodes_count']}` nodes (strict all-20 intersection = `{pr['strict_all20_common_pairs_count']}`); 3 fixed splits (`27/8`). Excluded as INCONCLUSIVE: {excl}.",
+        "- **G(Δ, ε) = (Stress_E − Stress_H)/Stress_E** (positive = Poincaré better, mean over 3 splits):",
+        "",
+        "| ε \\ Δ | " + " | ".join(f"`{d:.3f}`" for d in pr["deltas"]) + " |",
+        "| :--- | " + " | ".join(":---:" for _ in pr["deltas"]) + " |",
+        *rows,
+        "",
+        f"- **Predictions**: `R2-P01: {pc['R2-P01_fixed_eps_delta_flip_10pct']['outcome']}` | `R2-P02: {pc['R2-P02_fixed_delta_eps_flip_10pct']['outcome']}` | `R2-P03 (Jackpot): {pc['R2-P03_poincare_20pct_all_3_splits']['outcome']}`.",
+        "- **Caveat**: per-split G varies widely (e.g. Δ=0 splits −0.54 / −1.15 / +0.40), so no condition is robust across all 3 splits. The Δ=0 row is identical for every ε because continuous solutions converge to near-zero error.",
+        "- **`HEAD-UNIVERSALITY` (Colab GPU, `R2-P04..P06` pending)**: `colab/colab_sprint03_d_head_universality.py` passed the local `--dry-run` (`ParsevalErr = 2.79e-16`).",
+        "",
+    ])
+
+
 def render_sync_context(
     pa: dict[str, Any],
     pb: dict[str, Any],
@@ -496,17 +527,23 @@ def main() -> int:
 
     manifest_s01r = "manifests/sprint01r_cpu.sha256"
     manifest_s02 = "manifests/sprint02_cpu.sha256"
+    manifest_s03 = "manifests/sprint03_cpu.sha256"
     generate_sha256_manifest(REPO_ROOT, manifest_s02)
     prelim = verify_sha256_manifest(REPO_ROOT, manifest_s02)
 
     sync_md = render_sync_context(
         pa, pb, pc, ca_prod, cd_prod, cd_analysis, full_sc, s02_c, anomalies, ast_audit, prelim["total_entries"]
     )
+    s03_path = REPO_ROOT / "results" / "sprint03" / "probe_c" / "sprint03_c_geo_atlas.json"
+    if s03_path.exists():
+        sync_md = sync_md.rstrip("\n") + "\n\n" + render_sprint03_section(json.loads(s03_path.read_text(encoding="utf-8")))
     sync_path.write_text(sync_md, encoding="utf-8", newline="\n")
 
     generate_sha256_manifest(REPO_ROOT, manifest_s01r)
     generate_sha256_manifest(REPO_ROOT, manifest_s02)
+    generate_sha256_manifest(REPO_ROOT, manifest_s03)
     final_s01r = verify_sha256_manifest(REPO_ROOT, manifest_s01r)
+    final_s03 = verify_sha256_manifest(REPO_ROOT, manifest_s03)
     final_rep = verify_sha256_manifest(REPO_ROOT, manifest_s02)
     sync_lines = len(sync_md.splitlines())
 
@@ -516,6 +553,7 @@ def main() -> int:
     print(f"[SPECTRA-AUDIT] Prohibited .tex/.pdf files -> {len(prohibited)}")
     print(f"[SPECTRA-AUDIT] {manifest_s01r} -> {final_s01r['verified_entries']}/{final_s01r['total_entries']} PASS={final_s01r['passed']}")
     print(f"[SPECTRA-AUDIT] {manifest_s02} -> {final_rep['verified_entries']}/{final_rep['total_entries']} PASS={final_rep['passed']}")
+    print(f"[SPECTRA-AUDIT] {manifest_s03} -> {final_s03['verified_entries']}/{final_s03['total_entries']} PASS={final_s03['passed']}")
 
     if args.verify and (
         not ast_audit["passed"]
@@ -523,6 +561,7 @@ def main() -> int:
         or sync_lines > 200
         or not final_s01r["passed"]
         or not final_rep["passed"]
+        or not final_s03["passed"]
     ):
         return 1
     return 0

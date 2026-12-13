@@ -4,12 +4,12 @@
 > **Workspace**: `C:\Users\genta\project-spectra` $\leftrightarrow$ GitHub `https://github.com/genta2223/project-spectra` (`main`, Private) $\leftrightarrow$ `G:\マイドライブ\project-spectra`
 > **Independence & Freeze Invariant**: Completely independent from closed `project-atlas` (`66/100 CLOSED_LOCKED`) & `project-janus`. Paper/PDF authoring **STRICTLY FROZEN (`0` `.tex`/`.pdf` files)**. Number-theoretic conjectures (`abc`/Riemann) quarantined.
 > **Round 1-R Promotion Decision (`meta/tot_round1r_blind_comparison.md`)**: Gemini $\times$ ChatGPT converged unanimously — **Promote Probe C (`GEO-MORPH`, CPU) + Probe D (`HEAD-SPECTRUM`, Colab GPU)**; **HOLD Probe B**; **ARCHIVE Probe A**.
-> **Last Automated Sync (UTC)**: `2026-12-13T14:09:57+00:00`
+> **Last Automated Sync (UTC)**: `2026-12-13T14:37:27+00:00`
 
 ---
 
 ## 1. Audit Integrity & Scorecard Overview
-- **Audit Status**: **`AST assert == 0`** across `12` `.py` files (`PASS`), SHA-256 manifests (`manifests/sprint02_cpu.sha256` & `manifests/sprint01r_cpu.sha256`) **`54/54` (`100% PASS`)**, `10` logged L1–L3 anomalies (`anomalies/anomaly_registry.jsonl`), `0` `.tex`/`.pdf` files.
+- **Audit Status**: **`AST assert == 0`** across `14` `.py` files (`PASS`), SHA-256 manifests (`manifests/sprint02_cpu.sha256` & `manifests/sprint01r_cpu.sha256`) **`60/60` (`100% PASS`)**, `11` logged L1–L3 anomalies (`anomalies/anomaly_registry.jsonl`), `0` `.tex`/`.pdf` files.
 - **Round 0-R Scorecard (`results/sprint01r/round0r_full_scorecard.json`)**: **`CONFIRMED: 10` | `PARTIALLY_CONFIRMED: 2` | `FALSIFIED: 2`** (`14` predictions).
 - **Round 1-R Scorecard (`predictions/round1r_predictions.json`, `6` predictions)**:
   - **CPU `GEO-MORPH` (`R1R-P01..P03`, Complete)**: **`R1R-P01: FALSIFIED`** | **`R1R-P02: FALSIFIED`** | **`R1R-P03 (Jackpot): CONFIRMED`**.
@@ -66,4 +66,23 @@
 - **`ANOM-S01R-D-COLAB-02` (`L3` — Probe D Colab GPU (HEAD-PRISM Grokking vs Shuffled Control))**: Grokking Functional Mean-Width Expansion (+38.5% to +57.7%) & 10x Redundant-Circuit Negative Synergy Surge vs Shuffled Control
 - **`ANOM-S02-C-GEOMORPH-01` (`L2` — Probe C Sprint 02 (GEO-MORPH))**: Fixed-Pair Control Dissolves Sprint 01-R Tree Advantage; Poincare_2D Wins 9/10 Quantization Steps with Euclidean Re-Entry at Delta=0.075
 - **`ANOM-S02-D-HEADSPECTRUM-01` (`L3` — Probe D Sprint 02 Colab GPU (HEAD-SPECTRUM))**: Grokking Collapses Higher-Order Head Interaction Energy (P_ge2 -0.14..-0.18, 3/3 seeds) While Shuffled Control Rises (+0.062); Slingshot Dips Reset Spectrum
+- **`ANOM-S03-C-GEOATLAS-01` (`L2` — Probe C Sprint 03 (GEO-ATLAS))**: Decoupled Delta x Epsilon Geometry Atlas (common pairs N=35): P01=CONFIRMED, P02=CONFIRMED, P03=FALSIFIED
 - **Immediate Action**: Convene **ToT Round 2** on `results/sprint02/round1r_full_scorecard.json` (`4/6 CONFIRMED`) to decide L4 confirmation targets (larger fixed-pair holdout for `GEO-MORPH`; more seeds / finer checkpoints for `HEAD-SPECTRUM`).
+
+---
+
+## 5. Sprint 03 (`Geometry Playground II`, Round 2: Probe C `GEO-ATLAS` + Probe D `HEAD-UNIVERSALITY`)
+- **Round 2 decision (`meta/tot_round2_blind_comparison.md`)**: Found two confounds by reading the code: the Δ–ε coupling and absolute $E_1$ amplification. Promote C + D; HOLD B; ARCHIVE A.
+- **`GEO-ATLAS` (CPU, `40.3s`)**: tolerance applied after the search; Euclidean_2D vs Poincare_2D; common pairs `35` across `13` nodes (strict all-20 intersection = `0`); 3 fixed splits (`27/8`). Excluded as INCONCLUSIVE: (Δ=0.150, ε=0.022: 0 pairs), (Δ=0.100, ε=0.022: 12 pairs), (Δ=0.075, ε=0.022: 21 pairs).
+- **G(Δ, ε) = (Stress_E − Stress_H)/Stress_E** (positive = Poincaré better, mean over 3 splits):
+
+| ε \ Δ | `0.000` | `0.050` | `0.075` | `0.100` | `0.150` |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| ε=`0.022` | `-0.250` | `+0.364` | `n/a` | `n/a` | `n/a` |
+| ε=`0.055` | `-0.250` | `+0.289` | `+0.162` | `+0.223` | `-0.187` |
+| ε=`0.075` | `-0.250` | `+0.378` | `+0.162` | `+0.515` | `+0.226` |
+| ε=`0.100` | `-0.250` | `+0.451` | `+0.162` | `+0.515` | `+0.426` |
+
+- **Predictions**: `R2-P01: CONFIRMED` | `R2-P02: CONFIRMED` | `R2-P03 (Jackpot): FALSIFIED`.
+- **Caveat**: per-split G varies widely (e.g. Δ=0 splits −0.54 / −1.15 / +0.40), so no condition is robust across all 3 splits. The Δ=0 row is identical for every ε because continuous solutions converge to near-zero error.
+- **`HEAD-UNIVERSALITY` (Colab GPU, `R2-P04..P06` pending)**: `colab/colab_sprint03_d_head_universality.py` passed the local `--dry-run` (`ParsevalErr = 2.79e-16`).
