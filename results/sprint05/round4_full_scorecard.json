@@ -1,0 +1,199 @@
+{
+  "project": "Project SPECTRA",
+  "round_id": "SPECTRA-TOT-R4",
+  "sprint": "Sprint 05 (BLOCK-SPECTRA CPU + FIBER-SPLIT Colab T4 GPU)",
+  "timestamp_utc": "2026-12-13T22:01:22+00:00",
+  "total_predictions": 6,
+  "outcome_counts": {
+    "CONFIRMED": 5,
+    "FALSIFIED": 1
+  },
+  "block_spectra_curves_normalized": {
+    "S3 sqrt(6)E_B": [
+      1.291958,
+      1.077642,
+      1.007514,
+      1.000603
+    ],
+    "D4 sqrt(8)E_B": [
+      1.292672,
+      1.077233,
+      1.00753,
+      1.000522
+    ],
+    "M2 F_2": [
+      1.288521,
+      1.076599,
+      1.007445,
+      1.000487
+    ],
+    "M2+M2 copy /sqrt2": [
+      1.288521,
+      1.076599,
+      1.007445,
+      1.000487
+    ],
+    "M2+M2 mixed /sqrt2": [
+      1.288521,
+      1.076599,
+      1.007445,
+      1.000487
+    ],
+    "M3 F_3": [
+      2.017986,
+      1.732051,
+      1.732051,
+      1.732051
+    ]
+  },
+  "fiber_split_max_parseval_rel_error": 2.127e-16,
+  "fiber_split_region_definition": "after generalization established, te >= 0.95 points only, Layer-1 Q_fiber <= 0.20",
+  "fiber_split_region_per_seed": [
+    {
+      "group": "C24",
+      "seed": 5301,
+      "n_points": 2,
+      "steps": [
+        2500,
+        3000
+      ],
+      "test_acc_mean": 1.0,
+      "Q_fiber_L1": 0.03216,
+      "P_ge_2": 0.06878,
+      "E_1": 29949.8,
+      "E_ge_2": 2232.8,
+      "H2": 0.60823
+    },
+    {
+      "group": "C24",
+      "seed": 5302,
+      "n_points": 2,
+      "steps": [
+        2000,
+        3000
+      ],
+      "test_acc_mean": 0.993,
+      "Q_fiber_L1": 0.06284,
+      "P_ge_2": 0.08555,
+      "E_1": 22242.0,
+      "E_ge_2": 2154.8,
+      "H2": 0.54174
+    },
+    {
+      "group": "S4",
+      "seed": 5301,
+      "n_points": 0
+    },
+    {
+      "group": "S4",
+      "seed": 5302,
+      "n_points": 2,
+      "steps": [
+        8500,
+        9000
+      ],
+      "test_acc_mean": 0.9861,
+      "Q_fiber_L1": 0.11356,
+      "P_ge_2": 0.16213,
+      "E_1": 23585.6,
+      "E_ge_2": 4598.6,
+      "H2": 0.21743
+    }
+  ],
+  "fiber_split_region_group_mean_over_seeds": {
+    "C24": {
+      "Q_fiber_L1": 0.0475,
+      "P_ge_2": 0.07716,
+      "E_1": 26095.9,
+      "E_ge_2": 2193.8,
+      "H2": 0.57499,
+      "n_seeds_with_region": 2
+    },
+    "S4": {
+      "Q_fiber_L1": 0.11356,
+      "P_ge_2": 0.16213,
+      "E_1": 23585.6,
+      "E_ge_2": 4598.6,
+      "H2": 0.21743,
+      "n_seeds_with_region": 1
+    }
+  },
+  "fiber_split_run_summaries": [
+    {
+      "group": "C24",
+      "seed": 5301,
+      "generalization_established_step": 2500,
+      "early_stopped_at": 3500,
+      "final_train_acc": 0.6435,
+      "final_test_acc": 0.4375
+    },
+    {
+      "group": "C24",
+      "seed": 5302,
+      "generalization_established_step": 2000,
+      "early_stopped_at": 3000,
+      "final_train_acc": 1.0,
+      "final_test_acc": 1.0
+    },
+    {
+      "group": "S4",
+      "seed": 5301,
+      "generalization_established_step": null,
+      "early_stopped_at": 20000,
+      "final_train_acc": 1.0,
+      "final_test_acc": 0.7986
+    },
+    {
+      "group": "S4",
+      "seed": 5302,
+      "generalization_established_step": 8500,
+      "early_stopped_at": 9500,
+      "final_train_acc": 0.4375,
+      "final_test_acc": 0.3472
+    }
+  ],
+  "predictions": [
+    {
+      "id": "R4-P01",
+      "title": "M_2 block curve reproduces S3/D4 saturation",
+      "threshold": "|F_2(B) - sqrt(n) E_B(G)| <= 0.03 for G in {S3, D4} at all 4 budgets",
+      "outcome": "CONFIRMED",
+      "summary": "M2 curve vs S3/D4 max diff 0.0042 (<= 0.03)."
+    },
+    {
+      "id": "R4-P02",
+      "title": "Mixing two M_2 blocks beats independent copies",
+      "threshold": "Exists B with F_{2+2}^mixed(B)/sqrt(2) <= 0.95 * F_2(B)",
+      "outcome": "FALSIFIED",
+      "summary": "Mixed M2+M2 equals independent copy at every budget (0% improvement): additive."
+    },
+    {
+      "id": "R4-P03",
+      "title": "Larger block costs more",
+      "threshold": "F_3(8) >= 1.5 * F_2(8)",
+      "outcome": "CONFIRMED",
+      "summary": "F_3(8)/F_2(8) = 1.73121 (M3 sits at sqrt(3))."
+    },
+    {
+      "id": "R4-P04",
+      "title": "S4 generalizes at train_frac 0.75",
+      "threshold": "At least 1 of S4 seeds 5301/5302 reaches te >= 0.95 at 2 consecutive measurement points",
+      "outcome": "CONFIRMED",
+      "summary": "S4 seed 5302 reached te >= 0.95 at 2 consecutive points (established step 8500); seed 5301 did not (final te 0.799)."
+    },
+    {
+      "id": "R4-P05",
+      "title": "Representation-function decoupling: S4 keeps higher-order function at equal fiber contraction",
+      "threshold": "In the stable region (te >= 0.95 points only, Q_fiber <= 0.20) of both groups, mean P_ge2(S4) - mean P_ge2(C24) >= 0.08 (seed mean, then group mean)",
+      "outcome": "CONFIRMED",
+      "summary": "Region (te>=0.95 & Q_L1<=0.20): P_ge2 S4 0.1621 vs C24 0.0772, difference 0.0850 (>= 0.08; margin thin, S4 = 1 seed / 2 points)."
+    },
+    {
+      "id": "R4-P06",
+      "title": "S4 keeps cross-layer dominance",
+      "threshold": "In the same region, mean H2(S4) is >= 0.15 lower than C24 and H2(S4) < 0.5",
+      "outcome": "CONFIRMED",
+      "summary": "Same region: H2 S4 0.2174 vs C24 0.5750, difference 0.3576 (>= 0.15, H2(S4) < 0.5)."
+    }
+  ]
+}

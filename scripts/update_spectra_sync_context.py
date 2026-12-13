@@ -372,7 +372,9 @@ def render_sprint05_section(s05: dict[str, Any]) -> str:
         "",
         f"- **Predictions**: `R4-P01: {pc['R4-P01_M2_matches_S3_D4_within_0p03']['outcome']}` (max diff `0.0042`) | `R4-P02 (Jackpot): {pc['R4-P02_mixed_beats_M2_by_5pct']['outcome']}` (mixed = copy at every B) | `R4-P03: {pc['R4-P03_M3_over_M2_at_B8_ge_1p5']['outcome']}` (ratio `{pc['R4-P03_M3_over_M2_at_B8_ge_1p5']['ratio']}`).",
         "- **Readout**: the isolated $M_2$ block reproduces the S3/D4 curves to within 0.004. That is direct numerical support that the non-abelian saturation is the $M_2(\\mathbb{C})$ block. $M_3$ sits at exactly $\\sqrt{3}$ from B=2 onward; this may be a local optimum under the lightened search and needs a check.",
-        "- **`FIBER-SPLIT` (Colab GPU, `R4-P04..P06` pending)**: `colab/colab_sprint05_d_fiber_split.py` passed the local `--dry-run`; the post-generalization scoring was checked on synthetic checkpoints.",
+        "- **`FIBER-SPLIT` (Colab T4, train_frac 0.75, seeds 5301/5302, `ParsevalErr = 2.13e-16`)**: `R4-P04/P05/P06 = CONFIRMED` → **Round 4 total `5/6 CONFIRMED`** (`results/sprint05/round4_full_scorecard.json`).",
+        "  - **Region = te ≥ 0.95 & Layer-1 $Q_{\\mathrm{fiber}} \\le 0.20$ (after generalization established)**: C24 `P_ge2 0.077`, `H2 0.575`, `Q 0.048`; S4 (seed 5302, steps 8500/9000) `P_ge2 0.162`, `H2 0.217`, `Q 0.114` → differences `+0.085` (threshold 0.08) and `−0.358` (threshold 0.15).",
+        "  - **Reservations**: S4 stable generalization in 1 of 2 seeds (seed 5301 final te 0.799), only 2 region points, and seed 5302 collapsed at the next point (te 0.347 at step 9500). The $P_{\\ge 2}$ margin is thin.",
         "",
     ])
 
