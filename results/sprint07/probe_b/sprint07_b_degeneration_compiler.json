@@ -1,0 +1,229 @@
+{
+  "project": "Project SPECTRA",
+  "round": "Round 6",
+  "sprint": "Sprint 07",
+  "probe": "Probe B (DEGENERATION-COMPILER)",
+  "timestamp_utc": "2026-12-13T22:50:22+00:00",
+  "environment": {
+    "python": "3.11.9",
+    "platform": "Windows-10-10.0.26300-SP0"
+  },
+  "m2_explicit": [
+    {
+      "budget_target": 4.0,
+      "budget_measured": 4.0,
+      "t_param": 0.125,
+      "error": 1.0077822185373186,
+      "error_sq": 1.0156249999999998,
+      "B4_F2_minus_1": 3.999999999999943,
+      "rel_err_vs_4": 1.4210854715202004e-14
+    },
+    {
+      "budget_target": 8.0,
+      "budget_measured": 8.0,
+      "t_param": 0.03125,
+      "error": 1.0004881620988826,
+      "error_sq": 1.0009765625,
+      "B4_F2_minus_1": 4.0,
+      "rel_err_vs_4": 0.0
+    },
+    {
+      "budget_target": 16.0,
+      "budget_measured": 16.0,
+      "t_param": 0.0078125,
+      "error": 1.000030517112478,
+      "error_sq": 1.00006103515625,
+      "B4_F2_minus_1": 4.0,
+      "rel_err_vs_4": 0.0
+    }
+  ],
+  "m3_explicit": [
+    {
+      "budget_target": 4.0,
+      "budget_measured": 4.0,
+      "t_param": 0.756542875,
+      "error": 2.3311247773682124,
+      "error_sq": 5.434142727659998,
+      "F2_minus_2_measured": 3.4341427276599976,
+      "F2_minus_2_theory": 3.434142727659996,
+      "rel_err_vs_theory": 3.2688814564227873e-16
+    },
+    {
+      "budget_target": 8.0,
+      "budget_measured": 8.0,
+      "t_param": 0.600468478,
+      "error": 2.040434844698824,
+      "error_sq": 4.163374355461114,
+      "F2_minus_2_measured": 2.163374355461114,
+      "F2_minus_2_theory": 2.1633743554611122,
+      "rel_err_vs_theory": 4.2666277104536545e-16
+    },
+    {
+      "budget_target": 16.0,
+      "budget_measured": 16.0,
+      "t_param": 0.476592146,
+      "error": 1.8338049090958681,
+      "error_sq": 3.3628404446241054,
+      "F2_minus_2_measured": 1.3628404446241054,
+      "F2_minus_2_theory": 1.362840444624105,
+      "rel_err_vs_theory": 1.3205776996050805e-16
+    },
+    {
+      "budget_target": 32.0,
+      "budget_measured": 32.0,
+      "t_param": 0.378271437,
+      "error": 1.690720462381348,
+      "error_sq": 2.8585356819149994,
+      "F2_minus_2_measured": 0.8585356819149994,
+      "F2_minus_2_theory": 0.858535681914999,
+      "rel_err_vs_theory": 1.5535548940657512e-16
+    },
+    {
+      "budget_target": 64.0,
+      "budget_measured": 64.0,
+      "t_param": 0.300234239,
+      "error": 1.5940023804452985,
+      "error_sq": 2.540843588865278,
+      "F2_minus_2_measured": 0.5408435888652781,
+      "F2_minus_2_theory": 0.5408435888652781,
+      "rel_err_vs_theory": 0.0
+    },
+    {
+      "budget_target": 128.0,
+      "budget_measured": 128.0,
+      "t_param": 0.238296073,
+      "error": 1.5299379435637337,
+      "error_sq": 2.3407101111560262,
+      "F2_minus_2_measured": 0.34071011115602623,
+      "F2_minus_2_theory": 0.34071011115602623,
+      "rel_err_vs_theory": 0.0
+    },
+    {
+      "budget_target": 256.0,
+      "budget_measured": 256.0,
+      "t_param": 0.189135719,
+      "error": 1.4881646147112726,
+      "error_sq": 2.21463392047875,
+      "F2_minus_2_measured": 0.21463392047875018,
+      "F2_minus_2_theory": 0.21463392047874974,
+      "rel_err_vs_theory": 2.005248839293771e-16
+    },
+    {
+      "budget_target": 512.0,
+      "budget_measured": 512.0,
+      "t_param": 0.150117119,
+      "error": 1.4612360853798814,
+      "error_sq": 2.1352108972163197,
+      "F2_minus_2_measured": 0.13521089721631974,
+      "F2_minus_2_theory": 0.13521089721631974,
+      "rel_err_vs_theory": 0.0
+    },
+    {
+      "budget_target": 1024.0,
+      "budget_measured": 1024.0,
+      "t_param": 0.119148037,
+      "error": 1.4440143793567315,
+      "error_sq": 2.0851775277890066,
+      "F2_minus_2_measured": 0.08517752778900656,
+      "F2_minus_2_theory": 0.08517752778900656,
+      "rel_err_vs_theory": 0.0
+    }
+  ],
+  "m3_lp": {
+    "success": true,
+    "gamma": 3.0,
+    "alpha": 0.66666667,
+    "l_bounds": [
+      1.0,
+      -20.0,
+      16.0
+    ]
+  },
+  "m3_lp_curve": [
+    {
+      "budget_target": 4.0,
+      "budget_measured": 4.0,
+      "t_param": 0.756542875,
+      "error": 2.331124777368212,
+      "error_sq": 5.434142727659996
+    },
+    {
+      "budget_target": 8.0,
+      "budget_measured": 8.0,
+      "t_param": 0.600468478,
+      "error": 2.0404348446988236,
+      "error_sq": 4.163374355461112
+    },
+    {
+      "budget_target": 16.0,
+      "budget_measured": 16.0,
+      "t_param": 0.476592146,
+      "error": 1.8338049090958681,
+      "error_sq": 3.3628404446241054
+    },
+    {
+      "budget_target": 32.0,
+      "budget_measured": 32.0,
+      "t_param": 0.378271437,
+      "error": 1.6907204623813479,
+      "error_sq": 2.858535681914999
+    },
+    {
+      "budget_target": 64.0,
+      "budget_measured": 64.0,
+      "t_param": 0.300234239,
+      "error": 1.5940023804452985,
+      "error_sq": 2.540843588865278
+    },
+    {
+      "budget_target": 128.0,
+      "budget_measured": 128.0,
+      "t_param": 0.238296073,
+      "error": 1.5299379435637337,
+      "error_sq": 2.3407101111560262
+    },
+    {
+      "budget_target": 256.0,
+      "budget_measured": 256.0,
+      "t_param": 0.189135719,
+      "error": 1.4881646147112726,
+      "error_sq": 2.21463392047875
+    },
+    {
+      "budget_target": 512.0,
+      "budget_measured": 512.0,
+      "t_param": 0.150117119,
+      "error": 1.4612360853798814,
+      "error_sq": 2.1352108972163197
+    },
+    {
+      "budget_target": 1024.0,
+      "budget_measured": 1024.0,
+      "t_param": 0.119148037,
+      "error": 1.4440143793567315,
+      "error_sq": 2.0851775277890066
+    }
+  ],
+  "prediction_checks": {
+    "R6-P01_M2_B4_F2_minus_1_eq_4": {
+      "outcome": "CONFIRMED",
+      "rel_errs": {
+        "4": 1.4210854715202004e-14,
+        "8": 0.0,
+        "16": 0.0
+      }
+    },
+    "R6-P02_M3_7slot_reaches_sqrt2_plus_0p05": {
+      "outcome": "CONFIRMED",
+      "min_error_B_le_1024": 1.444014
+    },
+    "R6-P03_LP_improves_gamma_20pct": {
+      "outcome": "FALSIFIED",
+      "gamma": 3.0,
+      "alpha": 0.66666667
+    }
+  },
+  "figure_path": "results/sprint07/probe_b/constructive_degeneration_frontier.png",
+  "figure_renderer": "pure_python_png_fallback",
+  "runtime_sec": 0.07
+}

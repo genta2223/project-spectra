@@ -355,6 +355,25 @@ def build_full_round0r_scorecard(
     }
 
 
+def render_sprint07_section(s07: dict[str, Any]) -> str:
+    pc = s07["prediction_checks"]
+    m2_last = s07["m2_explicit"][-1]
+    m3_last = s07["m3_explicit"][-1]
+    lp = s07["m3_lp"]
+    return "\n".join([
+        "---",
+        "",
+        "## 9. Sprint 07 (`Algebraic Spectroscopy`, Round 6: Probe B `DEGENERATION-COMPILER` + Probe D `IRREP-PRISM`)",
+        "- **Round 6 decision (`meta/tot_round6_blind_comparison.md`)**: B + Pivot D ($C_6$ vs $S_3$); retire $S_4$ & exchange-symmetry; HOLD C; ARCHIVE A.",
+        f"- **`DEGENERATION-COMPILER` (CPU, `{s07['runtime_sec']}s`)**:",
+        f"  - $M_2$ explicit: `B4*(F^2-1) = {m2_last['B4_F2_minus_1']:.12f}` (`rel_err <= 1.42e-14`, `R6-P01: CONFIRMED`).",
+        f"  - $M_3$ explicit 7-slot: reaches `{m3_last['error']:.6f}` at $B=1024$ (`<= sqrt(2)+0.05`, `R6-P02: CONFIRMED`).",
+        f"  - $M_3$ LP: `gamma = {lp.get('gamma')}`, `alpha = {lp.get('alpha')}` (quadratic weight is already LP-optimal on fixed 7-slot support; `R6-P03: FALSIFIED`).",
+        "- **`IRREP-PRISM` (Colab GPU, `R6-P04..P06` pending)**: `colab/colab_sprint07_d_irrep_prism.py` passed local `--dry-run` with exact irrep energy conservation.",
+        "",
+    ])
+
+
 def render_sprint06_section(s06: dict[str, Any]) -> str:
     pc = s06["prediction_checks"]
     rows = [f"| `B={r['budget']:g}` | `{r['error']:.9f}` | `{r['g2']:.4e}` | `{r['B4_g2']:.4f}` |" for r in s06["m2_new_budgets"]]
@@ -626,6 +645,9 @@ def main() -> int:
     s06_path = REPO_ROOT / "results" / "sprint06" / "probe_b" / "sprint06_b_border_spectra.json"
     if s06_path.exists():
         sync_md = sync_md.rstrip("\n") + "\n\n" + render_sprint06_section(json.loads(s06_path.read_text(encoding="utf-8")))
+    s07_path = REPO_ROOT / "results" / "sprint07" / "probe_b" / "sprint07_b_degeneration_compiler.json"
+    if s07_path.exists():
+        sync_md = sync_md.rstrip("\n") + "\n\n" + render_sprint07_section(json.loads(s07_path.read_text(encoding="utf-8")))
     sync_path.write_text(sync_md, encoding="utf-8", newline="\n")
 
     generate_sha256_manifest(REPO_ROOT, manifest_s01r)
@@ -634,6 +656,11 @@ def main() -> int:
     generate_sha256_manifest(REPO_ROOT, "manifests/sprint04_cpu.sha256")
     generate_sha256_manifest(REPO_ROOT, "manifests/sprint05_cpu.sha256")
     generate_sha256_manifest(REPO_ROOT, "manifests/sprint06_cpu.sha256")
+    generate_sha256_manifest(REPO_ROOT, "manifests/sprint07_cpu.sha256")
+    final_s07 = verify_sha256_manifest(REPO_ROOT, "manifests/sprint07_cpu.sha256")
+    print(f"[SPECTRA-AUDIT] manifests/sprint07_cpu.sha256 -> {final_s07['verified_entries']}/{final_s07['total_entries']} PASS={final_s07['passed']}")
+    if args.verify and not final_s07["passed"]:
+        return 1
     final_s06 = verify_sha256_manifest(REPO_ROOT, "manifests/sprint06_cpu.sha256")
     print(f"[SPECTRA-AUDIT] manifests/sprint06_cpu.sha256 -> {final_s06['verified_entries']}/{final_s06['total_entries']} PASS={final_s06['passed']}")
     if args.verify and not final_s06["passed"]:

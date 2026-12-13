@@ -1,0 +1,57 @@
+{
+  "project": "Project SPECTRA",
+  "round_id": "SPECTRA-TOT-R6",
+  "sprint": "Sprint 07 (Algebraic Spectroscopy)",
+  "registered_before_execution": true,
+  "evidence_commit": "9382ba8",
+  "predictions": [
+    {
+      "id": "R6-P01",
+      "probe": "B",
+      "execution_target": "CPU (DEGENERATION-COMPILER)",
+      "category": "calibration",
+      "title": "M_2 explicit construction reproduces B^4(F^2 - 1) = 4",
+      "threshold": "At B=4, 8, 16, explicit M_2 operator construction satisfies |B^4(F_path^2 - 1) - 4| / 4 <= 1e-6"
+    },
+    {
+      "id": "R6-P02",
+      "probe": "B",
+      "execution_target": "CPU (DEGENERATION-COMPILER)",
+      "category": "calibration",
+      "title": "M_3 explicit 7-slot construction breaks sqrt(3) and approaches sqrt(2)",
+      "threshold": "At B <= 1024, explicit M_3 7-slot degeneration reaches Frobenius error <= sqrt(2) + 0.05 (1.4642)"
+    },
+    {
+      "id": "R6-P03",
+      "probe": "B",
+      "execution_target": "CPU (DEGENERATION-COMPILER)",
+      "category": "high_risk_jackpot",
+      "title": "LP local weight optimization improves M_3 exponent gamma by >= 20%",
+      "threshold": "LP on fixed 7-slot support achieves gamma = -(l_A + l_B + l_C) <= 2.4 (20% reduction from 3.0, alpha = 2/gamma >= 5/6)"
+    },
+    {
+      "id": "R6-P04",
+      "probe": "D",
+      "execution_target": "Colab GPU (IRREP-PRISM)",
+      "category": "exploratory",
+      "title": "Persistent 100% generalization in both C6 and S3",
+      "threshold": "In both C6 and S3, at least 1 of seeds 5305/5306 reaches 5 consecutive test_acc == 1.0"
+    },
+    {
+      "id": "R6-P05",
+      "probe": "D",
+      "execution_target": "Colab GPU (IRREP-PRISM)",
+      "category": "high_risk_jackpot",
+      "title": "S3 2D standard irrep carries higher-order function than 1D sign irrep",
+      "threshold": "During persistent generalization of S3, mean P_ge2(2D standard) - mean P_ge2(1D sign) >= 0.08"
+    },
+    {
+      "id": "R6-P06",
+      "probe": "D",
+      "execution_target": "Colab GPU (IRREP-PRISM)",
+      "category": "high_risk_jackpot",
+      "title": "S3 2D standard irrep exceeds random 4D subspace median",
+      "threshold": "During persistent generalization of S3, mean P_ge2(2D standard) - median(8 random 4D subspaces) >= 0.05"
+    }
+  ]
+}
