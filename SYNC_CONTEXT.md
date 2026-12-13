@@ -4,12 +4,12 @@
 > **Workspace**: `C:\Users\genta\project-spectra` $\leftrightarrow$ GitHub `https://github.com/genta2223/project-spectra` (`main`, Private) $\leftrightarrow$ `G:\マイドライブ\project-spectra`
 > **Independence & Freeze Invariant**: Completely independent from closed `project-atlas` (`66/100 CLOSED_LOCKED`) & `project-janus`. Paper/PDF authoring **STRICTLY FROZEN (`0` `.tex`/`.pdf` files)**. Number-theoretic conjectures (`abc`/Riemann) quarantined.
 > **Round 1-R Promotion Decision (`meta/tot_round1r_blind_comparison.md`)**: Gemini $\times$ ChatGPT converged unanimously — **Promote Probe C (`GEO-MORPH`, CPU) + Probe D (`HEAD-SPECTRUM`, Colab GPU)**; **HOLD Probe B**; **ARCHIVE Probe A**.
-> **Last Automated Sync (UTC)**: `2026-12-13T22:26:00+00:00`
+> **Last Automated Sync (UTC)**: `2026-12-13T22:39:20+00:00`
 
 ---
 
 ## 1. Audit Integrity & Scorecard Overview
-- **Audit Status**: **`AST assert == 0`** across `24` `.py` files (`PASS`), SHA-256 manifests (`manifests/sprint02_cpu.sha256` & `manifests/sprint01r_cpu.sha256`) **`94/94` (`100% PASS`)**, `19` logged L1–L3 anomalies (`anomalies/anomaly_registry.jsonl`), `0` `.tex`/`.pdf` files.
+- **Audit Status**: **`AST assert == 0`** across `25` `.py` files (`PASS`), SHA-256 manifests (`manifests/sprint02_cpu.sha256` & `manifests/sprint01r_cpu.sha256`) **`98/98` (`100% PASS`)**, `20` logged L1–L3 anomalies (`anomalies/anomaly_registry.jsonl`), `0` `.tex`/`.pdf` files.
 - **Round 0-R Scorecard (`results/sprint01r/round0r_full_scorecard.json`)**: **`CONFIRMED: 10` | `PARTIALLY_CONFIRMED: 2` | `FALSIFIED: 2`** (`14` predictions).
 - **Round 1-R Scorecard (`predictions/round1r_predictions.json`, `6` predictions)**:
   - **CPU `GEO-MORPH` (`R1R-P01..P03`, Complete)**: **`R1R-P01: FALSIFIED`** | **`R1R-P02: FALSIFIED`** | **`R1R-P03 (Jackpot): CONFIRMED`**.
@@ -74,7 +74,8 @@
 - **`ANOM-S04-D-S4REVENGE-01` (`L2` — Probe D Sprint 04 Colab GPU (FIBER-PRISM S4 revenge))**: Decoupling of Representational Fiber Organization and Functional Order Reduction in S4
 - **`ANOM-S05-B-BLOCKSPECTRA-01` (`L3` — Probe B Sprint 05 (BLOCK-SPECTRA))**: Non-Abelian Saturation Reduces to the M_2(C) Block: M_2 Matches S3/D4 (<= 0.0042), M_2+M_2 Is Additive, M_3 -> sqrt(3)
 - **`ANOM-S05-D-FIBERSPLIT-01` (`L3` — Probe D Sprint 05 Colab GPU (FIBER-SPLIT))**: C24 vs S4 Separation Under Identical 75% Data: Same Fiber Contraction, Higher-Order Function and Within-Layer Index Differ
-- **`ANOM-S06-B-BORDERSPECTRA-01` (`L2` — Probe B Sprint 06 (BORDER-SPECTRA))**: M_2 B^4 g_2 at B=8/12/16 = [3.9887, 3.9983, 4.0002]; M_3 exact I_7 restriction found = False
+- **`ANOM-S06-B-BORDERSPECTRA-01` (`L3` — Probe B Sprint 06 (BORDER-SPECTRA))**: M_2 Residual Error-Squared Converges to 4/B^4: B^4(F_2(B)^2 - 1) = 3.9887 -> 3.9983 -> 4.0002 at B=8,12,16
+- **`ANOM-S06-D-COMMUTATOR-01` (`L2` — Probe D Sprint 06 Colab GPU (COMMUTATOR-SPECTRUM))**: S4 Exchange Spectroscopy: z_sym Surges to Join z_anti at Generalization (Falsifying P05)
 - **Immediate Action**: Convene **ToT Round 2** on `results/sprint02/round1r_full_scorecard.json` (`4/6 CONFIRMED`) to decide L4 confirmation targets (larger fixed-pair holdout for `GEO-MORPH`; more seeds / finer checkpoints for `HEAD-SPECTRUM`).
 
 ---
@@ -156,4 +157,6 @@
 
 - **Predictions**: `R5-P01: CONFIRMED` | `R5-P02: NOT_TESTED` | `R5-P03: NOT_TESTED`.
 - **$M_3$ supplementary exact restriction ($I_7 \le M_3$)**: `exact_restriction_found=False`, `reported_error=None`, `reported_budget=None`.
-- **`COMMUTATOR-SPECTRUM` (Colab GPU, `R5-P04..P06` pending)**: `colab/colab_sprint06_d_commutator_spectrum.py` passed local `--dry-run` + synthetic orthogonal conservation check.
+- **`COMMUTATOR-SPECTRUM` (Colab T4, S4 `5303/5304`, `OrthErr = 3.70e-10`)**: `R5-P04/P05/P06 = FALSIFIED` → **Round 5 total `1 CONFIRMED / 3 FALSIFIED / 2 NOT_TESTED`** (`results/sprint06/round5_full_scorecard.json`).
+  - **Seed 5303** reached `te >= 0.95` at step 11500 (2-consec) but not 5-consec (`final 0.924`); **Seed 5304** did not reach (`final 0.535`).
+  - **Exchange spectroscopy**: before generalization `z_anti` $P_{\ge 2}$ (`0.40–0.47`) > `z_sym` (`0.18–0.31`), but at generalization `z_sym` surges to `0.334–0.450` (region mean `0.392` vs `0.433`, diff `+0.040 < 0.08`). `H2_sym=0.088 < H2_anti=0.236` (opposite to P06).

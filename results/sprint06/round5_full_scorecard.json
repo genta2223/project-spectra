@@ -1,0 +1,78 @@
+{
+  "project": "Project SPECTRA",
+  "round_id": "SPECTRA-TOT-R5",
+  "sprint": "Sprint 06 (BORDER-SPECTRA CPU + COMMUTATOR-SPECTRUM Colab T4 GPU)",
+  "timestamp_utc": "2026-12-13T22:39:19+00:00",
+  "total_predictions": 6,
+  "outcome_counts": {
+    "CONFIRMED": 1,
+    "NOT_TESTED": 2,
+    "FALSIFIED": 3
+  },
+  "border_spectra_m2_B4_g2": {
+    "8": 3.9887,
+    "12": 3.9983,
+    "16": 4.0002
+  },
+  "commutator_max_orth_rel_error": 3.699e-10,
+  "commutator_per_seed_region": [
+    {
+      "seed": 5303,
+      "n_region_points": 2,
+      "P_ge_2_sym": 0.39205,
+      "P_ge_2_anti": 0.4325,
+      "diff_P_ge_2": 0.04045,
+      "H2_sym": 0.08816,
+      "H2_anti": 0.2356,
+      "diff_H2": -0.14744
+    },
+    {
+      "seed": 5304,
+      "n_region_points": 0
+    }
+  ],
+  "predictions": [
+    {
+      "id": "R5-P01",
+      "title": "M_2 B^-4 scaling law",
+      "threshold": "At both B=12 and B=16, B^4 * (F_2(B)^2 - 1) is in [3.2, 4.8]",
+      "outcome": "CONFIRMED",
+      "summary": "B^4 (F_2(B)^2 - 1) at B=8,12,16: 3.9887 -> 3.9983 -> 4.0002 (converges to 4.000, in [3.2, 4.8])."
+    },
+    {
+      "id": "R5-P02",
+      "title": "M_3 explicit 7-slot degeneration breaks sqrt(3) wall",
+      "threshold": "Explicit 7-slot degeneration for M_3 reaches error < 1.60 at B <= 1024 (NOT_TESTED if no explicit literature construction verified)",
+      "outcome": "NOT_TESTED",
+      "summary": "No explicit literature border-subrank-7 construction implemented/verified; supplementary I_7 <= M_3 search found exact_restriction_found=false."
+    },
+    {
+      "id": "R5-P03",
+      "title": "M_3 7-slot degeneration approaches sqrt(2)",
+      "threshold": "Explicit 7-slot degeneration for M_3 reaches error <= sqrt(2) + 0.05 (1.4642) at B <= 1024 (NOT_TESTED if no explicit literature construction verified)",
+      "outcome": "NOT_TESTED",
+      "summary": "Same as R5-P02."
+    },
+    {
+      "id": "R5-P04",
+      "title": "Persistent S4 generalization in new seeds",
+      "threshold": "At least 1 of S4 seeds 5303/5304 (train_frac=0.75) reaches both 2 consecutive te >= 0.95 (reached) and 5 consecutive te >= 0.95 (persistent)",
+      "outcome": "FALSIFIED",
+      "summary": "Seed 5303 reached 2-consec te >= 0.95 at step 11500 but not 5-consec (persist=None, final te 0.9236); seed 5304 did not reach."
+    },
+    {
+      "id": "R5-P05",
+      "title": "Antisymmetric component carries higher-order function",
+      "threshold": "In te >= 0.95 & Q_fiber_L1 <= 0.20, at least 1 new seed has mean P_ge2(z_anti) - mean P_ge2(z_sym) >= 0.08",
+      "outcome": "FALSIFIED",
+      "summary": "Seed 5303 (te>=0.95 & Q_L1<=0.20, 2 pts): P_ge2(z_anti)=0.4325 vs P_ge2(z_sym)=0.3921, diff=+0.0404 (< 0.08)."
+    },
+    {
+      "id": "R5-P06",
+      "title": "Antisymmetric component retains cross-layer dominance",
+      "threshold": "In the same region, at least 1 new seed has mean H2(z_sym) - mean H2(z_anti) >= 0.15",
+      "outcome": "FALSIFIED",
+      "summary": "Seed 5303 same region: H2(z_sym)=0.0882 vs H2(z_anti)=0.2356, diff=-0.1474 (opposite sign to >= +0.15)."
+    }
+  ]
+}

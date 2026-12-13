@@ -372,7 +372,9 @@ def render_sprint06_section(s06: dict[str, Any]) -> str:
         "",
         f"- **Predictions**: `R5-P01: {pc['R5-P01_M2_B4_g2_in_3p2_4p8_at_B12_B16']['outcome']}` | `R5-P02: {pc['R5-P02_M3_below_1p60_via_explicit_7slot']['outcome']}` | `R5-P03: {pc['R5-P03_M3_7slot_reaches_sqrt2_plus_0p05']['outcome']}`.",
         f"- **$M_3$ supplementary exact restriction ($I_7 \\le M_3$)**: `exact_restriction_found={supp.get('exact_restriction_found')}`, `reported_error={supp.get('reported_error')}`, `reported_budget={supp.get('reported_budget')}`.",
-        "- **`COMMUTATOR-SPECTRUM` (Colab GPU, `R5-P04..P06` pending)**: `colab/colab_sprint06_d_commutator_spectrum.py` passed local `--dry-run` + synthetic orthogonal conservation check.",
+        "- **`COMMUTATOR-SPECTRUM` (Colab T4, S4 `5303/5304`, `OrthErr = 3.70e-10`)**: `R5-P04/P05/P06 = FALSIFIED` → **Round 5 total `1 CONFIRMED / 3 FALSIFIED / 2 NOT_TESTED`** (`results/sprint06/round5_full_scorecard.json`).",
+        "  - **Seed 5303** reached `te >= 0.95` at step 11500 (2-consec) but not 5-consec (`final 0.924`); **Seed 5304** did not reach (`final 0.535`).",
+        "  - **Exchange spectroscopy**: before generalization `z_anti` $P_{\\ge 2}$ (`0.40–0.47`) > `z_sym` (`0.18–0.31`), but at generalization `z_sym` surges to `0.334–0.450` (region mean `0.392` vs `0.433`, diff `+0.040 < 0.08`). `H2_sym=0.088 < H2_anti=0.236` (opposite to P06).",
         "",
     ])
 
