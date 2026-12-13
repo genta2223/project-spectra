@@ -1,10 +1,10 @@
 # Project SPECTRA — Cross-AI Synchronization Context (`SYNC_CONTEXT.md`)
 
 > **Doctrine (`Round 0-R`, `50% Attack × 50% Defense`)**: ***"Observe first. Explain next. Certify when ready."***
-> **Workspace**: `C:\Users\genta\project-spectra` $\leftrightarrow$ Mirrored to `G:\マイドライブ\project-spectra`
+> **Workspace**: `C:\Users\genta\project-spectra` $\leftrightarrow$ GitHub `https://github.com/genta2223/project-spectra` (`main`, Private) $\leftrightarrow$ `G:\マイドライブ\project-spectra`
 > **Independence & Freeze Invariant**: Completely independent from closed `project-atlas` (`66/100 CLOSED_LOCKED`) & `project-janus`. Paper/PDF authoring **STRICTLY FROZEN (`0` `.tex`/`.pdf` files)**. Number-theoretic conjectures (`abc`/Riemann) quarantined.
 > **Promotion Cap (`charter/attack_defense_policy.yaml`)**: No forced unification; **at most 2 probes** advance to Sprint 02.
-> **Last Automated Sync (UTC)**: `2026-12-13T13:18:35+00:00`
+> **Last Automated Sync (UTC)**: `2026-12-13T13:24:49+00:00`
 
 ---
 
