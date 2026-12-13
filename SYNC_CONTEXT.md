@@ -4,16 +4,17 @@
 > **Workspace**: `C:\Users\genta\project-spectra` $\leftrightarrow$ GitHub `https://github.com/genta2223/project-spectra` (`main`, Private) $\leftrightarrow$ `G:\マイドライブ\project-spectra`
 > **Independence & Freeze Invariant**: Completely independent from closed `project-atlas` (`66/100 CLOSED_LOCKED`) & `project-janus`. Paper/PDF authoring **STRICTLY FROZEN (`0` `.tex`/`.pdf` files)**. Number-theoretic conjectures (`abc`/Riemann) quarantined.
 > **Round 1-R Promotion Decision (`meta/tot_round1r_blind_comparison.md`)**: Gemini $\times$ ChatGPT converged unanimously — **Promote Probe C (`GEO-MORPH`, CPU) + Probe D (`HEAD-SPECTRUM`, Colab GPU)**; **HOLD Probe B**; **ARCHIVE Probe A**.
-> **Last Automated Sync (UTC)**: `2026-12-13T13:49:03+00:00`
+> **Last Automated Sync (UTC)**: `2026-12-13T14:09:57+00:00`
 
 ---
 
 ## 1. Audit Integrity & Scorecard Overview
-- **Audit Status**: **`AST assert == 0`** across `11` `.py` files (`PASS`), SHA-256 manifests (`manifests/sprint02_cpu.sha256` & `manifests/sprint01r_cpu.sha256`) **`50/50` (`100% PASS`)**, `9` logged L1–L3 anomalies (`anomalies/anomaly_registry.jsonl`), `0` `.tex`/`.pdf` files.
+- **Audit Status**: **`AST assert == 0`** across `12` `.py` files (`PASS`), SHA-256 manifests (`manifests/sprint02_cpu.sha256` & `manifests/sprint01r_cpu.sha256`) **`54/54` (`100% PASS`)**, `10` logged L1–L3 anomalies (`anomalies/anomaly_registry.jsonl`), `0` `.tex`/`.pdf` files.
 - **Round 0-R Scorecard (`results/sprint01r/round0r_full_scorecard.json`)**: **`CONFIRMED: 10` | `PARTIALLY_CONFIRMED: 2` | `FALSIFIED: 2`** (`14` predictions).
 - **Round 1-R Scorecard (`predictions/round1r_predictions.json`, `6` predictions)**:
   - **CPU `GEO-MORPH` (`R1R-P01..P03`, Complete)**: **`R1R-P01: FALSIFIED`** | **`R1R-P02: FALSIFIED`** | **`R1R-P03 (Jackpot): CONFIRMED`**.
-  - **Colab GPU `HEAD-SPECTRUM` (`R1R-P04..P06`, Ready for T4 Run)**: Self-contained script `colab/colab_sprint02_d_head_spectrum.py` verified via local `--dry-run` (`ParsevalErr = 4.26e-16`).
+  - **Colab GPU `HEAD-SPECTRUM` (`R1R-P04..P06`, T4 Complete, `ParsevalErr = 3.62e-16`)**: **`R1R-P04: CONFIRMED`** | **`R1R-P05: CONFIRMED`** | **`R1R-P06 (Jackpot): CONFIRMED`**.
+  - **Round 1-R Total (`results/sprint02/round1r_full_scorecard.json`)**: **`4/6 CONFIRMED`, `2/6 FALSIFIED`** (`P01`, `P02`).
 
 ---
 
@@ -40,6 +41,9 @@
 
 ### 2.2 Colab GPU Script ②: `HEAD-SPECTRUM` (`colab/colab_sprint02_d_head_spectrum.py`)
 - Evaluates all $2^8 = 256$ head-ablation masks across `11+` checkpoints (`[0, 500, 1000, 1500, 2000, 2500, 4000, 5500, 7000, 8500, 10000]` + dynamic Slingshot catch) on `Seeds 5300, 5301, 5302` + shuffled control `Seed 5399`, applying exact 8D Fast Walsh–Hadamard Transform (FWHT) to class-centered logits to track higher-order cooperative energy $P_{\ge 2} = \sum_{k=2}^8 P_k$ (`R1R-P04..P06`).
+- **Result — Grokking makes head circuits near-additive**: memorization-window $P_{\ge 2}$ (steps 500–1500) `0.231 / 0.238 / 0.205` $\to$ post-grok (4000–10000) `0.072 / 0.059 / 0.068` (Seeds `5300/5301/5302`, $\Delta = -0.159 / -0.179 / -0.138$, all DECREASE, $P_1 \approx 0.92$–`0.95`).
+- **Shuffled control (`Seed 5399`) moves the opposite way**: $P_{\ge 2}$ `0.154 -> 0.217` (INCREASE, `+0.062`; step 10000 `0.256`, $P_2$ `0.204`) $\implies$ grokked seeds' $|\Delta|$ = `2.55x / 2.87x / 2.20x` of control.
+- **Slingshot (`11` events)**: early dips reset $P_{\ge 2}$ to init level (Seed `5300` step 500 $\to$ 1000: `0.325 -> 0.070`; Seed `5302` 500 $\to$ 750: `0.278 -> 0.073`); late post-grok slingshots change $P_{\ge 2}$ by $\le 0.03$.
 
 ---
 
@@ -60,5 +64,6 @@
 - **`ANOM-S01R-A-COLAB-01` (`L2` — Probe A Colab GPU (Adversarial Neural Spectrum))**: Universal Adversarial Monotonicity Collapse of Smooth SVD/Amplitude Neural Pricers (ViolRate 74.6% -> 82.2%, Zero Low-Violation Survivors)
 - **`ANOM-S01R-D-COLAB-01` (`L3` — Probe D Colab GPU (HEAD-PRISM))**: 8 Interior Functionality Gap Heads Across 3/3 Grokked Modular-Addition Transformers (High Causal Importance Inside Convex Hull)
 - **`ANOM-S01R-D-COLAB-02` (`L3` — Probe D Colab GPU (HEAD-PRISM Grokking vs Shuffled Control))**: Grokking Functional Mean-Width Expansion (+38.5% to +57.7%) & 10x Redundant-Circuit Negative Synergy Surge vs Shuffled Control
-- **`ANOM-S02-C-GEOMORPH-01` (`L2` — Probe C Sprint 02 (GEO-MORPH))**: 10-Step Operator Quantization Phase Diagram on Fixed Common Pairs (N=12): Winner Sequence ['Poincare_2D', 'Poincare_2D', 'Poincare_2D', 'Poincare_2D', 'Euclidean_2D', 'Poincare_2D', 'Poincare_2D', 'Poincare_2D', 'Poincare_2D', 'Poincare_2D']
-- **Immediate Action**: Run `colab_sprint02_d_head_spectrum.py` on Colab T4 GPU, pull `results/sprint02_colab/probe_d/` back to local, and finalize `R1R-P01..P06`.
+- **`ANOM-S02-C-GEOMORPH-01` (`L2` — Probe C Sprint 02 (GEO-MORPH))**: Fixed-Pair Control Dissolves Sprint 01-R Tree Advantage; Poincare_2D Wins 9/10 Quantization Steps with Euclidean Re-Entry at Delta=0.075
+- **`ANOM-S02-D-HEADSPECTRUM-01` (`L3` — Probe D Sprint 02 Colab GPU (HEAD-SPECTRUM))**: Grokking Collapses Higher-Order Head Interaction Energy (P_ge2 -0.14..-0.18, 3/3 seeds) While Shuffled Control Rises (+0.062); Slingshot Dips Reset Spectrum
+- **Immediate Action**: Convene **ToT Round 2** on `results/sprint02/round1r_full_scorecard.json` (`4/6 CONFIRMED`) to decide L4 confirmation targets (larger fixed-pair holdout for `GEO-MORPH`; more seeds / finer checkpoints for `HEAD-SPECTRUM`).

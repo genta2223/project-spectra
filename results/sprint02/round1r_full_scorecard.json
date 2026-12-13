@@ -1,0 +1,584 @@
+{
+  "project": "Project SPECTRA",
+  "round_id": "SPECTRA-TOT-R1R",
+  "sprint": "Sprint 02 (GEO-MORPH CPU + HEAD-SPECTRUM Colab T4 GPU)",
+  "timestamp_utc": "2026-12-13T14:09:35+00:00",
+  "total_predictions": 6,
+  "outcome_counts": {
+    "CONFIRMED": 4,
+    "PARTIALLY_CONFIRMED": 0,
+    "FALSIFIED": 2,
+    "NOT_TESTED": 0
+  },
+  "head_spectrum_max_parseval_rel_error": 3.62e-16,
+  "head_spectrum_key_step_trajectories": {
+    "5300": [
+      {
+        "step": 0,
+        "train_acc": 0.016,
+        "test_acc": 0.0154,
+        "P_1": 0.92486,
+        "P_2": 0.07291,
+        "P_3": 0.00212,
+        "P_4_to_8": 0.0001,
+        "P_ge_2": 0.07514
+      },
+      {
+        "step": 500,
+        "train_acc": 1.0,
+        "test_acc": 0.3899,
+        "P_1": 0.67504,
+        "P_2": 0.25089,
+        "P_3": 0.05498,
+        "P_4_to_8": 0.01908,
+        "P_ge_2": 0.32496
+      },
+      {
+        "step": 1000,
+        "train_acc": 0.0623,
+        "test_acc": 0.032,
+        "P_1": 0.92992,
+        "P_2": 0.06799,
+        "P_3": 0.00197,
+        "P_4_to_8": 0.00012,
+        "P_ge_2": 0.07008
+      },
+      {
+        "step": 1500,
+        "train_acc": 1.0,
+        "test_acc": 0.4665,
+        "P_1": 0.8622,
+        "P_2": 0.10649,
+        "P_3": 0.02365,
+        "P_4_to_8": 0.00765,
+        "P_ge_2": 0.1378
+      },
+      {
+        "step": 2000,
+        "train_acc": 0.9973,
+        "test_acc": 0.9685,
+        "P_1": 0.91913,
+        "P_2": 0.05807,
+        "P_3": 0.01849,
+        "P_4_to_8": 0.00431,
+        "P_ge_2": 0.08087
+      },
+      {
+        "step": 2500,
+        "train_acc": 1.0,
+        "test_acc": 1.0,
+        "P_1": 0.94221,
+        "P_2": 0.03982,
+        "P_3": 0.01494,
+        "P_4_to_8": 0.00304,
+        "P_ge_2": 0.05779
+      },
+      {
+        "step": 4000,
+        "train_acc": 1.0,
+        "test_acc": 1.0,
+        "P_1": 0.92078,
+        "P_2": 0.05404,
+        "P_3": 0.02021,
+        "P_4_to_8": 0.00496,
+        "P_ge_2": 0.07922
+      },
+      {
+        "step": 7000,
+        "train_acc": 1.0,
+        "test_acc": 0.9887,
+        "P_1": 0.93543,
+        "P_2": 0.04341,
+        "P_3": 0.01672,
+        "P_4_to_8": 0.00444,
+        "P_ge_2": 0.06457
+      },
+      {
+        "step": 10000,
+        "train_acc": 0.9973,
+        "test_acc": 0.9721,
+        "P_1": 0.91766,
+        "P_2": 0.05116,
+        "P_3": 0.02404,
+        "P_4_to_8": 0.00714,
+        "P_ge_2": 0.08234
+      }
+    ],
+    "5301": [
+      {
+        "step": 0,
+        "train_acc": 0.0151,
+        "test_acc": 0.0184,
+        "P_1": 0.9227,
+        "P_2": 0.07535,
+        "P_3": 0.00187,
+        "P_4_to_8": 8e-05,
+        "P_ge_2": 0.0773
+      },
+      {
+        "step": 500,
+        "train_acc": 1.0,
+        "test_acc": 0.3982,
+        "P_1": 0.73877,
+        "P_2": 0.20474,
+        "P_3": 0.04266,
+        "P_4_to_8": 0.01383,
+        "P_ge_2": 0.26123
+      },
+      {
+        "step": 1000,
+        "train_acc": 1.0,
+        "test_acc": 0.3976,
+        "P_1": 0.75167,
+        "P_2": 0.20471,
+        "P_3": 0.03309,
+        "P_4_to_8": 0.01053,
+        "P_ge_2": 0.24833
+      },
+      {
+        "step": 1500,
+        "train_acc": 1.0,
+        "test_acc": 0.4226,
+        "P_1": 0.79411,
+        "P_2": 0.1706,
+        "P_3": 0.02742,
+        "P_4_to_8": 0.00786,
+        "P_ge_2": 0.20589
+      },
+      {
+        "step": 2000,
+        "train_acc": 1.0,
+        "test_acc": 0.9953,
+        "P_1": 0.91329,
+        "P_2": 0.06576,
+        "P_3": 0.0165,
+        "P_4_to_8": 0.00445,
+        "P_ge_2": 0.08671
+      },
+      {
+        "step": 2500,
+        "train_acc": 1.0,
+        "test_acc": 0.9887,
+        "P_1": 0.93487,
+        "P_2": 0.04607,
+        "P_3": 0.01568,
+        "P_4_to_8": 0.00338,
+        "P_ge_2": 0.06513
+      },
+      {
+        "step": 4000,
+        "train_acc": 1.0,
+        "test_acc": 1.0,
+        "P_1": 0.94246,
+        "P_2": 0.03585,
+        "P_3": 0.01833,
+        "P_4_to_8": 0.00336,
+        "P_ge_2": 0.05754
+      },
+      {
+        "step": 7000,
+        "train_acc": 1.0,
+        "test_acc": 1.0,
+        "P_1": 0.9482,
+        "P_2": 0.02758,
+        "P_3": 0.0204,
+        "P_4_to_8": 0.00381,
+        "P_ge_2": 0.0518
+      },
+      {
+        "step": 10000,
+        "train_acc": 1.0,
+        "test_acc": 0.997,
+        "P_1": 0.93316,
+        "P_2": 0.03914,
+        "P_3": 0.02312,
+        "P_4_to_8": 0.00458,
+        "P_ge_2": 0.06684
+      }
+    ],
+    "5302": [
+      {
+        "step": 0,
+        "train_acc": 0.0187,
+        "test_acc": 0.0136,
+        "P_1": 0.90991,
+        "P_2": 0.08727,
+        "P_3": 0.00267,
+        "P_4_to_8": 0.00014,
+        "P_ge_2": 0.09009
+      },
+      {
+        "step": 500,
+        "train_acc": 1.0,
+        "test_acc": 0.3786,
+        "P_1": 0.72197,
+        "P_2": 0.21852,
+        "P_3": 0.04445,
+        "P_4_to_8": 0.01506,
+        "P_ge_2": 0.27803
+      },
+      {
+        "step": 1000,
+        "train_acc": 0.8861,
+        "test_acc": 0.2938,
+        "P_1": 0.87639,
+        "P_2": 0.10355,
+        "P_3": 0.01606,
+        "P_4_to_8": 0.004,
+        "P_ge_2": 0.12361
+      },
+      {
+        "step": 1500,
+        "train_acc": 1.0,
+        "test_acc": 0.4457,
+        "P_1": 0.86771,
+        "P_2": 0.1058,
+        "P_3": 0.02069,
+        "P_4_to_8": 0.0058,
+        "P_ge_2": 0.13229
+      },
+      {
+        "step": 2000,
+        "train_acc": 0.6005,
+        "test_acc": 0.4451,
+        "P_1": 0.96105,
+        "P_2": 0.02919,
+        "P_3": 0.00882,
+        "P_4_to_8": 0.00094,
+        "P_ge_2": 0.03895
+      },
+      {
+        "step": 2500,
+        "train_acc": 1.0,
+        "test_acc": 0.9958,
+        "P_1": 0.93783,
+        "P_2": 0.04045,
+        "P_3": 0.01792,
+        "P_4_to_8": 0.0038,
+        "P_ge_2": 0.06217
+      },
+      {
+        "step": 4000,
+        "train_acc": 1.0,
+        "test_acc": 1.0,
+        "P_1": 0.93581,
+        "P_2": 0.03744,
+        "P_3": 0.02299,
+        "P_4_to_8": 0.00377,
+        "P_ge_2": 0.06419
+      },
+      {
+        "step": 7000,
+        "train_acc": 0.992,
+        "test_acc": 0.965,
+        "P_1": 0.93234,
+        "P_2": 0.04265,
+        "P_3": 0.02153,
+        "P_4_to_8": 0.00348,
+        "P_ge_2": 0.06766
+      },
+      {
+        "step": 10000,
+        "train_acc": 0.9964,
+        "test_acc": 0.9763,
+        "P_1": 0.93048,
+        "P_2": 0.04666,
+        "P_3": 0.01995,
+        "P_4_to_8": 0.0029,
+        "P_ge_2": 0.06952
+      }
+    ],
+    "5399": [
+      {
+        "step": 0,
+        "train_acc": 0.0169,
+        "test_acc": 0.0184,
+        "P_1": 0.92013,
+        "P_2": 0.07802,
+        "P_3": 0.00177,
+        "P_4_to_8": 8e-05,
+        "P_ge_2": 0.07987
+      },
+      {
+        "step": 500,
+        "train_acc": 1.0,
+        "test_acc": 0.0154,
+        "P_1": 0.7303,
+        "P_2": 0.21032,
+        "P_3": 0.04497,
+        "P_4_to_8": 0.0144,
+        "P_ge_2": 0.2697
+      },
+      {
+        "step": 1000,
+        "train_acc": 1.0,
+        "test_acc": 0.0166,
+        "P_1": 0.81482,
+        "P_2": 0.14898,
+        "P_3": 0.02796,
+        "P_4_to_8": 0.00824,
+        "P_ge_2": 0.18518
+      },
+      {
+        "step": 1500,
+        "train_acc": 0.677,
+        "test_acc": 0.0208,
+        "P_1": 0.90529,
+        "P_2": 0.08194,
+        "P_3": 0.01052,
+        "P_4_to_8": 0.00225,
+        "P_ge_2": 0.09471
+      },
+      {
+        "step": 2000,
+        "train_acc": 1.0,
+        "test_acc": 0.0178,
+        "P_1": 0.81541,
+        "P_2": 0.1503,
+        "P_3": 0.02602,
+        "P_4_to_8": 0.00828,
+        "P_ge_2": 0.18459
+      },
+      {
+        "step": 2500,
+        "train_acc": 1.0,
+        "test_acc": 0.019,
+        "P_1": 0.79702,
+        "P_2": 0.16474,
+        "P_3": 0.02904,
+        "P_4_to_8": 0.00919,
+        "P_ge_2": 0.20298
+      },
+      {
+        "step": 4000,
+        "train_acc": 1.0,
+        "test_acc": 0.0178,
+        "P_1": 0.80817,
+        "P_2": 0.15402,
+        "P_3": 0.02803,
+        "P_4_to_8": 0.00977,
+        "P_ge_2": 0.19183
+      },
+      {
+        "step": 7000,
+        "train_acc": 1.0,
+        "test_acc": 0.0172,
+        "P_1": 0.77662,
+        "P_2": 0.18306,
+        "P_3": 0.02994,
+        "P_4_to_8": 0.01038,
+        "P_ge_2": 0.22338
+      },
+      {
+        "step": 10000,
+        "train_acc": 1.0,
+        "test_acc": 0.0142,
+        "P_1": 0.74424,
+        "P_2": 0.20395,
+        "P_3": 0.03662,
+        "P_4_to_8": 0.01519,
+        "P_ge_2": 0.25576
+      }
+    ]
+  },
+  "head_spectrum_slingshot_events": [
+    {
+      "seed": 5300,
+      "pre_step": 500,
+      "dip_step": 1000,
+      "recovery_step": 1500,
+      "train_acc_drop": 0.9377,
+      "test_acc_drop": 0.3579,
+      "P_ge_2_pre_dip_rec": [
+        0.32496,
+        0.07008,
+        0.1378
+      ],
+      "max_abs_delta_P_ge_2": 0.25488
+    },
+    {
+      "seed": 5300,
+      "pre_step": 1500,
+      "dip_step": 1750,
+      "recovery_step": 2500,
+      "train_acc_drop": 0.3701,
+      "test_acc_drop": 0.0451,
+      "P_ge_2_pre_dip_rec": [
+        0.1378,
+        0.06561,
+        0.05779
+      ],
+      "max_abs_delta_P_ge_2": 0.07219
+    },
+    {
+      "seed": 5300,
+      "pre_step": 7500,
+      "dip_step": 8250,
+      "recovery_step": 8500,
+      "train_acc_drop": 0.4395,
+      "test_acc_drop": 0.4748,
+      "P_ge_2_pre_dip_rec": [
+        0.06179,
+        0.06108,
+        0.08529
+      ],
+      "max_abs_delta_P_ge_2": 0.02421
+    },
+    {
+      "seed": 5301,
+      "pre_step": 2000,
+      "dip_step": 2250,
+      "recovery_step": 4000,
+      "train_acc_drop": 0.8532,
+      "test_acc_drop": 0.8546,
+      "P_ge_2_pre_dip_rec": [
+        0.08671,
+        0.05762,
+        0.05754
+      ],
+      "max_abs_delta_P_ge_2": 0.02909
+    },
+    {
+      "seed": 5301,
+      "pre_step": 7000,
+      "dip_step": 7500,
+      "recovery_step": 8500,
+      "train_acc_drop": 0.2598,
+      "test_acc_drop": 0.2849,
+      "P_ge_2_pre_dip_rec": [
+        0.0518,
+        0.05393,
+        0.06037
+      ],
+      "max_abs_delta_P_ge_2": 0.00644
+    },
+    {
+      "seed": 5301,
+      "pre_step": 7500,
+      "dip_step": 8000,
+      "recovery_step": 8500,
+      "train_acc_drop": 0.6156,
+      "test_acc_drop": 0.5828,
+      "P_ge_2_pre_dip_rec": [
+        0.05393,
+        0.04303,
+        0.06037
+      ],
+      "max_abs_delta_P_ge_2": 0.01734
+    },
+    {
+      "seed": 5302,
+      "pre_step": 500,
+      "dip_step": 750,
+      "recovery_step": 1500,
+      "train_acc_drop": 0.8692,
+      "test_acc_drop": 0.3507,
+      "P_ge_2_pre_dip_rec": [
+        0.27803,
+        0.07324,
+        0.13229
+      ],
+      "max_abs_delta_P_ge_2": 0.20479
+    },
+    {
+      "seed": 5302,
+      "pre_step": 1500,
+      "dip_step": 2000,
+      "recovery_step": 4000,
+      "train_acc_drop": 0.3995,
+      "test_acc_drop": 0.0006,
+      "P_ge_2_pre_dip_rec": [
+        0.13229,
+        0.03895,
+        0.06419
+      ],
+      "max_abs_delta_P_ge_2": 0.09334
+    },
+    {
+      "seed": 5302,
+      "pre_step": 4000,
+      "dip_step": 4250,
+      "recovery_step": 5000,
+      "train_acc_drop": 0.4875,
+      "test_acc_drop": 0.5774,
+      "P_ge_2_pre_dip_rec": [
+        0.06419,
+        0.04716,
+        0.076
+      ],
+      "max_abs_delta_P_ge_2": 0.02884
+    },
+    {
+      "seed": 5302,
+      "pre_step": 5000,
+      "dip_step": 5250,
+      "recovery_step": 5500,
+      "train_acc_drop": 0.1192,
+      "test_acc_drop": 0.2065,
+      "P_ge_2_pre_dip_rec": [
+        0.076,
+        0.07784,
+        0.08479
+      ],
+      "max_abs_delta_P_ge_2": 0.00695
+    },
+    {
+      "seed": 5302,
+      "pre_step": 5500,
+      "dip_step": 6250,
+      "recovery_step": 7500,
+      "train_acc_drop": 0.2286,
+      "test_acc_drop": 0.1282,
+      "P_ge_2_pre_dip_rec": [
+        0.08479,
+        0.05989,
+        0.06917
+      ],
+      "max_abs_delta_P_ge_2": 0.0249
+    }
+  ],
+  "predictions": [
+    {
+      "id": "R1R-P01",
+      "title": "Common-Pair Fixed-Split Tree Victory Over Euclidean_2D at Delta = 0.10",
+      "threshold": "Under strict fixed comparison conditions (evaluating ONLY the common mutually reachable pair set across all 10 Delta values with identical 75%/25% train/holdout split and identical optimization settings), Tree_Metric improves held-out distance stress over Euclidean_2D by >= 15% relative reduction at Delta = 0.10.",
+      "outcome": "FALSIFIED",
+      "summary": "Delta=0.10 Tree vs Euclidean held-out gain = -159.4% (threshold >= +15%) on N=12 fixed common pairs."
+    },
+    {
+      "id": "R1R-P02",
+      "title": "Contiguous Non-Zero Quantization Window Where Tree Beats Euclidean_2D",
+      "threshold": "Under the common-pair fixed-split protocol, Tree_Metric achieves strictly lower held-out distance stress than Euclidean_2D across >= 2 adjacent non-zero quantization steps Delta in [0.01, 0.50].",
+      "outcome": "FALSIFIED",
+      "summary": "Adjacent non-zero Delta windows with Tree < Euclidean = 0 (Tree stress 0.96-1.71 at every Delta)."
+    },
+    {
+      "id": "R1R-P03",
+      "title": "Intermediate Hyperbolic (Poincare_2D) Regime OR >= 2 Winning-Geometry Phase Transitions Across Delta",
+      "threshold": "Across the ordered 10-point sweep Delta in [0.00, 0.01, 0.025, 0.05, 0.075, 0.10, 0.15, 0.20, 0.30, 0.50] on common pairs, EITHER Poincare_2D achieves the lowest held-out stress at >= 1 intermediate Delta (0 < Delta < 0.50), OR the lowest-stress geometry family among {Euclidean_2D, Poincare_2D, Tree_Metric} switches >= 2 times along the sweep.",
+      "outcome": "CONFIRMED",
+      "summary": "Poincare_2D wins 9/10 Deltas (7 intermediate: [0.01, 0.025, 0.05, 0.1, 0.15, 0.2, 0.3]); winner switches = 2 (Euclidean re-entry at Delta=0.075)."
+    },
+    {
+      "id": "R1R-P04",
+      "title": "Consistent Grokking Higher-Order Walsh-Fourier Energy Shift (|Delta P_{>=2}| >= 0.10)",
+      "threshold": "From pre-grokking memorization (before_grokking: step in [500, 1500] with train_acc >= 0.90 and test_acc < 0.55) to post-grokking consolidation (after_grokking: mean over steps >= 4000 with test_acc >= 0.95), higher-order interaction energy fraction P_{>=2} = sum_{k=2}^8 P_k changes by >= 0.10 (10 percentage points) in the SAME sign direction on >= 2 of the 3 unshuffled seeds (5300, 5301, 5302).",
+      "outcome": "CONFIRMED",
+      "summary": "Delta P_ge2 (pre 500-1500 -> post 4000-10000) = 5300: -0.1591, 5301: -0.1794, 5302: -0.1375; 3/3 seeds same direction (DECREASE) with |dP| >= 0.10."
+    },
+    {
+      "id": "R1R-P05",
+      "title": "Grokking Higher-Order Spectral Shift Exceeds Shuffled-Label Control by >= 2.0x",
+      "threshold": "For >= 2 of the 3 unshuffled seeds (5300, 5301, 5302), the magnitude |Delta P_{>=2}| between matched pre-grokking and post-grokking step windows is >= 2.0x the corresponding step-window change |Delta P_{>=2}| of the shuffled-label control (Seed 5399).",
+      "outcome": "CONFIRMED",
+      "summary": "Shuffled control |Delta P_ge2| = 0.0624 (INCREASE 0.1542 -> 0.2166); ratios 5300: 2.55x, 5301: 2.87x, 5302: 2.20x -> 3/3 seeds >= 2x."
+    },
+    {
+      "id": "R1R-P06",
+      "title": "Slingshot Instability Higher-Order Walsh-Fourier Energy Spike/Drop (>= 0.10) When Observed",
+      "threshold": "If an observable Slingshot accuracy dip occurs after initial memorization/grokking (train_acc or test_acc drops by >= 0.15 between consecutive evaluated checkpoints and subsequently recovers), P_{>=2} shifts by >= 0.10 across the Slingshot event (pre-dip -> dip or dip -> post-recovery); if no Slingshot dip >= 0.15 is observed on evaluated checkpoints, scored honestly as NOT_TESTED.",
+      "outcome": "CONFIRMED",
+      "summary": "11 Slingshot events observed; max |Delta P_ge2| = 0.2549 (Seed 5300 step 500->1000: 0.3250 -> 0.0701; Seed 5302 step 500->750: 0.2780 -> 0.0732). Only early-phase events exceed 0.10; late post-grok slingshots stay <= 0.03."
+    }
+  ]
+}
