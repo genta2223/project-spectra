@@ -373,7 +373,10 @@ def render_sprint04_section(s04: dict[str, Any]) -> str:
         "",
         f"- **Predictions**: `R3-P01: {pc['R3-P01_singular_values_1_over_sqrt_n']['outcome']}` | `R3-P02: {pc['R3-P02_abelian_exact_nonabelian_ge_0p05']['outcome']}` | `R3-P03 (Jackpot): {pc['R3-P03_nonabelian_30pct_reduction_B1_to_B8']['outcome']}` (B1→B8 reduction S3 `22.6%`, D4 `22.6%` < 30%).",
         "- **Observation (numerical, unproven)**: non-abelian errors saturate at ≈ $1/\\sqrt{n}$ (S3 `0.4085` vs `0.4082`; D4 `0.3537` vs `0.3536`). This is consistent with exactly one diagonal slot being unreachable.",
-        "- **`FIBER-PRISM` (Colab GPU, `R3-P04..P06` pending)**: `colab/colab_sprint04_d_fiber_prism.py` passed the local `--dry-run` (`ParsevalErr = 2.57e-16`).",
+        "- **`FIBER-PRISM` (Colab T4, `ParsevalErr = 3.46e-16`)**: `R3-P04/P05/P06 = NOT_TESTED` because S4 did not generalize (test acc `0.038 / 0.038` at train_frac 0.40). **Round 3 total: `2 CONFIRMED / 1 FALSIFIED / 3 NOT_TESTED`** (`results/sprint04/round3_full_scorecard.json`).",
+        "  - **C24 generalized** (te `0.916 / 1.000`, from steps 4000 / 5000): Layer-1 $Q_{\\mathrm{fiber}}$ `0.739 -> 0.184` (−75%) and `0.757 -> 0.146` (−81%), against a shuffled baseline of ≈0.93. $P_{\\ge 2}$ dropped only `−0.033 / −0.010`, much less than mod 53 ($-0.14..-0.18$).",
+        "  - **C24 seed 5300 $R_{\\mathrm{horizontal}}$ is unstable**: mean 962, because $E_{2,\\mathrm{cross}} \\to 0$ during late test-accuracy dips (0.67–0.92). Seed 5301 stays at ≈0.95.",
+        "  - **S4 memorized but did not generalize**: Layer-1 $Q_{\\mathrm{fiber}}$ only `0.93 -> 0.78..0.84`. Revenge run: `--train-frac 0.65 --max-steps 20000 --groups S4 --out-suffix s4_revenge`.",
         "",
     ])
 

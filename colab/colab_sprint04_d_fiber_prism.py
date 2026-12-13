@@ -215,11 +215,11 @@ def fiber_geometry(feats: np.ndarray, labels: np.ndarray, rng: np.random.Generat
             "H_fiber": round(delta / max(diam, 1e-30), 5), "n_classes_present": int(len(classes))}
 
 
-def run_seed(group: str, seed: int, max_steps: int, eval_every: int, probe: int, device: torch.device) -> dict[str, Any]:
+def run_seed(group: str, seed: int, max_steps: int, eval_every: int, probe: int, device: torch.device, train_frac: float = 0.40) -> dict[str, Any]:
     torch.manual_seed(seed)
     np.random.seed(seed)
     rng = np.random.default_rng(seed + 99)
-    data = build_dataset(group, seed)
+    data = build_dataset(group, seed, train_frac)
     x_tr, y_tr = data["x_train"].to(device), data["y_train"].to(device)
     x_te, y_te = data["x_test"].to(device), data["y_test"].to(device)
     x_probe = x_te[:probe]
@@ -361,21 +361,30 @@ def main() -> int:
     ap.add_argument("--max-steps", type=int, default=10000)
     ap.add_argument("--probe-inputs", type=int, default=128)
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--train-frac", type=float, default=0.40, help="Training fraction of the 576 pairs (default 0.40).")
+    ap.add_argument("--out-suffix", type=str, default="", help="If set, save to results/sprint04_colab/probe_d_<suffix>/ (never overwrites the default run).")
+    ap.add_argument("--groups", type=str, default="C24,S4", help="Comma-separated subset of groups to run (default C24,S4).")
     args = ap.parse_args()
+    groups = [g.strip() for g in args.groups.split(",") if g.strip()]
+    if not groups or any(g not in GROUPS for g in groups):
+        raise ValueError(f"--groups must be a subset of {GROUPS}")
+    if not 0.0 < args.train_frac < 1.0:
+        raise ValueError("--train-frac must be in (0, 1)")
     t0 = time.perf_counter()
     root = resolve_project_root(args.output_root or None)
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    base = "probe_d" + (f"_{args.out_suffix}" if args.out_suffix else "")
     if args.dry_run:
         max_steps, eval_every, probe = 40, 20, 16
-        out_dir = root / "results" / "sprint04_colab" / "probe_d_dryrun"
+        out_dir = root / "results" / "sprint04_colab" / f"{base}_dryrun"
     else:
         max_steps, eval_every, probe = args.max_steps, 500, args.probe_inputs
-        out_dir = root / "results" / "sprint04_colab" / "probe_d"
+        out_dir = root / "results" / "sprint04_colab" / base
 
     runs = []
-    for g in GROUPS:
+    for g in groups:
         for sd in SEEDS:
-            r = run_seed(g, sd, max_steps, eval_every, probe, device)
+            r = run_seed(g, sd, max_steps, eval_every, probe, device, args.train_frac)
             runs.append(r)
             print(f"[FIBER-PRISM] {g} seed {sd}: final tr={r['final_train_acc']:.4f} te={r['final_test_acc']:.4f} ({time.perf_counter() - t0:.1f}s)")
     max_parseval = max(c["parseval_rel_error"] for r in runs for c in r["checkpoints"])
@@ -388,8 +397,9 @@ def main() -> int:
         "project": "Project SPECTRA", "round": "Round 3", "sprint": "Sprint 04",
         "probe": "Probe D Colab GPU (FIBER-PRISM: C24 vs S4)", "dry_run": bool(args.dry_run),
         "timestamp_utc": utc_now_iso(), "device": str(device),
-        "hyperparameters": {"arch": "2L-4H d64", "lr": 1.5e-3, "weight_decay": 1.0, "train_frac": 0.40, "max_steps": max_steps,
-                            "eval_every": eval_every, "probe_inputs": probe, "masks": 256, "groups": GROUPS, "seeds": SEEDS},
+        "hyperparameters": {"arch": "2L-4H d64", "lr": 1.5e-3, "weight_decay": 1.0, "train_frac": args.train_frac, "max_steps": max_steps,
+                            "eval_every": eval_every, "probe_inputs": probe, "masks": 256, "groups": groups, "seeds": SEEDS,
+                            "out_suffix": args.out_suffix},
         "max_parseval_identity_rel_error": max_parseval,
         "prediction_scores": sc,
         "runs": runs,
