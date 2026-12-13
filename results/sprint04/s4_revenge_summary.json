@@ -1,0 +1,172 @@
+{
+  "project": "Project SPECTRA",
+  "sprint": "Sprint 04",
+  "run": "FIBER-PRISM S4 revenge",
+  "timestamp_utc": "2026-12-13T21:21:23+00:00",
+  "hyperparameters": {
+    "arch": "2L-4H d64",
+    "lr": 0.0015,
+    "weight_decay": 1.0,
+    "train_frac": 0.65,
+    "max_steps": 20000,
+    "eval_every": 500,
+    "probe_inputs": 128,
+    "masks": 256,
+    "groups": [
+      "S4"
+    ],
+    "seeds": [
+      5300,
+      5301
+    ],
+    "out_suffix": "s4_revenge"
+  },
+  "max_parseval_identity_rel_error": 2.58e-16,
+  "per_seed": [
+    {
+      "seed": 5300,
+      "generalized_by_rule": false,
+      "peak_step": 20000,
+      "phases": {
+        "init": {
+          "steps": [
+            0
+          ],
+          "test_acc": 0.0446,
+          "Q_fiber_L1": 0.9177,
+          "P_ge_2": 0.1089,
+          "E_1": 174.78,
+          "E_ge_2": 21.359,
+          "within_frac_E2": 0.0545,
+          "H_fiber_L1": 0.1806
+        },
+        "memorization_mean": {
+          "steps": "34 checkpoints (500..20000)",
+          "test_acc": 0.2397,
+          "Q_fiber_L1": 0.5834,
+          "P_ge_2": 0.2008,
+          "E_1": 18416.0,
+          "E_ge_2": 4776.0,
+          "within_frac_E2": 0.1504,
+          "H_fiber_L1": 0.2424
+        },
+        "peak": {
+          "steps": [
+            20000
+          ],
+          "test_acc": 0.4158,
+          "Q_fiber_L1": 0.433,
+          "P_ge_2": 0.2436,
+          "E_1": 24100.0,
+          "E_ge_2": 7762.2,
+          "within_frac_E2": 0.1151,
+          "H_fiber_L1": 0.2583
+        },
+        "final": {
+          "steps": [
+            20000
+          ],
+          "test_acc": 0.4158,
+          "Q_fiber_L1": 0.433,
+          "P_ge_2": 0.2436,
+          "E_1": 24100.0,
+          "E_ge_2": 7762.2,
+          "within_frac_E2": 0.1151,
+          "H_fiber_L1": 0.2583
+        },
+        "late_15000_20000_mean": {
+          "steps": "11 checkpoints (15000..20000)",
+          "test_acc": 0.3465,
+          "Q_fiber_L1": 0.4811,
+          "P_ge_2": 0.2325,
+          "E_1": 21526.0,
+          "E_ge_2": 6557.7,
+          "within_frac_E2": 0.1356,
+          "H_fiber_L1": 0.2601
+        }
+      }
+    },
+    {
+      "seed": 5301,
+      "generalized_by_rule": false,
+      "peak_step": 11500,
+      "phases": {
+        "init": {
+          "steps": [
+            0
+          ],
+          "test_acc": 0.0446,
+          "Q_fiber_L1": 0.9146,
+          "P_ge_2": 0.1126,
+          "E_1": 205.02,
+          "E_ge_2": 26.015,
+          "within_frac_E2": 0.0746,
+          "H_fiber_L1": 0.1943
+        },
+        "memorization_mean": {
+          "steps": "12 checkpoints (500..7000)",
+          "test_acc": 0.2826,
+          "Q_fiber_L1": 0.5707,
+          "P_ge_2": 0.1755,
+          "E_1": 14019.0,
+          "E_ge_2": 2839.4,
+          "within_frac_E2": 0.2733,
+          "H_fiber_L1": 0.2238
+        },
+        "peak": {
+          "steps": [
+            11500
+          ],
+          "test_acc": 0.9554,
+          "Q_fiber_L1": 0.1193,
+          "P_ge_2": 0.2685,
+          "E_1": 24610.0,
+          "E_ge_2": 9031.7,
+          "within_frac_E2": 0.173,
+          "H_fiber_L1": 0.2855
+        },
+        "final": {
+          "steps": [
+            20000
+          ],
+          "test_acc": 0.7822,
+          "Q_fiber_L1": 0.2135,
+          "P_ge_2": 0.1875,
+          "E_1": 28532.0,
+          "E_ge_2": 6585.9,
+          "within_frac_E2": 0.2255,
+          "H_fiber_L1": 0.2598
+        },
+        "late_15000_20000_mean": {
+          "steps": "11 checkpoints (15000..20000)",
+          "test_acc": 0.7169,
+          "Q_fiber_L1": 0.2059,
+          "P_ge_2": 0.1914,
+          "E_1": 25822.0,
+          "E_ge_2": 6144.1,
+          "within_frac_E2": 0.2558,
+          "H_fiber_L1": 0.2567
+        }
+      }
+    }
+  ],
+  "c24_reference_train_frac_0p40": [
+    {
+      "seed": 5300,
+      "generalized_from_step": 4000,
+      "P_ge_2_gen": 0.11299,
+      "Q_fiber_L1_gen": 0.18357
+    },
+    {
+      "seed": 5301,
+      "generalized_from_step": 5000,
+      "P_ge_2_gen": 0.09207,
+      "Q_fiber_L1_gen": 0.14629
+    }
+  ],
+  "caveats": [
+    "train_frac 0.65 (vs 0.40 for C24)",
+    "no seed reached 2 consecutive te >= 0.95 checkpoints -> R3-P04..P06 remain NOT_TESTED",
+    "only seed 5301 shows strong fiber contraction (Q ~0.12-0.20); seed 5300 Q ~0.41-0.45 at te ~0.42"
+  ]
+}

@@ -376,7 +376,9 @@ def render_sprint04_section(s04: dict[str, Any]) -> str:
         "- **`FIBER-PRISM` (Colab T4, `ParsevalErr = 3.46e-16`)**: `R3-P04/P05/P06 = NOT_TESTED` because S4 did not generalize (test acc `0.038 / 0.038` at train_frac 0.40). **Round 3 total: `2 CONFIRMED / 1 FALSIFIED / 3 NOT_TESTED`** (`results/sprint04/round3_full_scorecard.json`).",
         "  - **C24 generalized** (te `0.916 / 1.000`, from steps 4000 / 5000): Layer-1 $Q_{\\mathrm{fiber}}$ `0.739 -> 0.184` (−75%) and `0.757 -> 0.146` (−81%), against a shuffled baseline of ≈0.93. $P_{\\ge 2}$ dropped only `−0.033 / −0.010`, much less than mod 53 ($-0.14..-0.18$).",
         "  - **C24 seed 5300 $R_{\\mathrm{horizontal}}$ is unstable**: mean 962, because $E_{2,\\mathrm{cross}} \\to 0$ during late test-accuracy dips (0.67–0.92). Seed 5301 stays at ≈0.95.",
-        "  - **S4 memorized but did not generalize**: Layer-1 $Q_{\\mathrm{fiber}}$ only `0.93 -> 0.78..0.84`. Revenge run: `--train-frac 0.65 --max-steps 20000 --groups S4 --out-suffix s4_revenge`.",
+        "  - **S4 memorized but did not generalize**: Layer-1 $Q_{\\mathrm{fiber}}$ only `0.93 -> 0.78..0.84`.",
+        "  - **S4 revenge (`train_frac 0.65`, 20k steps, `results/sprint04/s4_revenge_summary.json`)**: final te `0.416 / 0.782`, peak `0.401@19500 / 0.955@11500` (no seed meets the 2-consecutive te ≥ 0.95 rule, so R3-P04..P06 stay NOT_TESTED).",
+        "    - **Seed 5301 separates representation geometry from functional order**: late Layer-1 $Q_{\\mathrm{fiber}}$ ≈0.12–0.27 while $P_{\\ge 2}$ stays ≈0.17–0.28. C24 at 0.40 data had Q 0.15–0.18 with $P_{\\ge 2}$ 0.09–0.11. Seed 5300 reaches only Q ≈0.43, $P_{\\ge 2}$ 0.24 (`ANOM-S04-D-S4REVENGE-01`, L2, with reservations).",
         "",
     ])
 
