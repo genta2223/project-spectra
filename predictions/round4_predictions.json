@@ -1,0 +1,27 @@
+{
+  "project": "Project SPECTRA",
+  "round_id": "SPECTRA-TOT-R4",
+  "sprint": "Sprint 05 (Geometry Beyond Additivity)",
+  "registered_before_execution": true,
+  "evidence_commit": "11429c7",
+  "predictions": [
+    {"id": "R4-P01", "probe": "B", "execution_target": "CPU (BLOCK-SPECTRA)", "category": "exploratory",
+     "title": "M_2 block curve reproduces S3/D4 saturation",
+     "threshold": "|F_2(B) - sqrt(n) E_B(G)| <= 0.03 for G in {S3, D4} at all 4 budgets"},
+    {"id": "R4-P02", "probe": "B", "execution_target": "CPU (BLOCK-SPECTRA)", "category": "high_risk_jackpot",
+     "title": "Mixing two M_2 blocks beats independent copies",
+     "threshold": "Exists B with F_{2+2}^mixed(B)/sqrt(2) <= 0.95 * F_2(B)"},
+    {"id": "R4-P03", "probe": "B", "execution_target": "CPU (BLOCK-SPECTRA)", "category": "exploratory",
+     "title": "Larger block costs more",
+     "threshold": "F_3(8) >= 1.5 * F_2(8)"},
+    {"id": "R4-P04", "probe": "D", "execution_target": "Colab GPU (FIBER-SPLIT)", "category": "exploratory",
+     "title": "S4 generalizes at train_frac 0.75",
+     "threshold": "At least 1 of S4 seeds 5301/5302 reaches te >= 0.95 at 2 consecutive measurement points"},
+    {"id": "R4-P05", "probe": "D", "execution_target": "Colab GPU (FIBER-SPLIT)", "category": "high_risk_jackpot",
+     "title": "Representation-function decoupling: S4 keeps higher-order function at equal fiber contraction",
+     "threshold": "In the stable region (te >= 0.95 points only, Q_fiber <= 0.20) of both groups, mean P_ge2(S4) - mean P_ge2(C24) >= 0.08 (seed mean, then group mean)"},
+    {"id": "R4-P06", "probe": "D", "execution_target": "Colab GPU (FIBER-SPLIT)", "category": "high_risk_jackpot",
+     "title": "S4 keeps cross-layer dominance",
+     "threshold": "In the same region, mean H2(S4) is >= 0.15 lower than C24 and H2(S4) < 0.5"}
+  ]
+}

@@ -355,6 +355,28 @@ def build_full_round0r_scorecard(
     }
 
 
+def render_sprint05_section(s05: dict[str, Any]) -> str:
+    cv = s05["curves_normalized"]
+    pc = s05["prediction_checks"]
+    rows = [f"| {k} | " + " | ".join(f"`{x:.5f}`" for x in v) + " |" for k, v in cv.items()]
+    return "\n".join([
+        "---",
+        "",
+        "## 7. Sprint 05 (`Geometry Beyond Additivity`, Round 4: Probe B `BLOCK-SPECTRA` + Probe D `FIBER-SPLIT`)",
+        "- **Round 4 decision (`meta/tot_round4_blind_comparison.md`)**: B + D; HOLD C; ARCHIVE A. Measurement fixes: bounded $H_2$, Walsh and fiber computed on the same full test set, stable window = te ≥ 0.95 points only, and the same train_frac (0.75) for C24 and S4.",
+        f"- **`BLOCK-SPECTRA` (CPU, `{s05['runtime_sec']:.0f}s`, complex128, 4 restarts + warm start per budget; M3 lightened to 2000 steps)**, normalized error (B = 1, 2, 4, 8):",
+        "",
+        "| Curve | B=1 | B=2 | B=4 | B=8 |",
+        "| :--- | :---: | :---: | :---: | :---: |",
+        *rows,
+        "",
+        f"- **Predictions**: `R4-P01: {pc['R4-P01_M2_matches_S3_D4_within_0p03']['outcome']}` (max diff `0.0042`) | `R4-P02 (Jackpot): {pc['R4-P02_mixed_beats_M2_by_5pct']['outcome']}` (mixed = copy at every B) | `R4-P03: {pc['R4-P03_M3_over_M2_at_B8_ge_1p5']['outcome']}` (ratio `{pc['R4-P03_M3_over_M2_at_B8_ge_1p5']['ratio']}`).",
+        "- **Readout**: the isolated $M_2$ block reproduces the S3/D4 curves to within 0.004. That is direct numerical support that the non-abelian saturation is the $M_2(\\mathbb{C})$ block. $M_3$ sits at exactly $\\sqrt{3}$ from B=2 onward; this may be a local optimum under the lightened search and needs a check.",
+        "- **`FIBER-SPLIT` (Colab GPU, `R4-P04..P06` pending)**: `colab/colab_sprint05_d_fiber_split.py` passed the local `--dry-run`; the post-generalization scoring was checked on synthetic checkpoints.",
+        "",
+    ])
+
+
 def render_sprint04_section(s04: dict[str, Any]) -> str:
     """Append-only Sprint 04 section (ALGEBRA-TWINS results + FIBER-PRISM readiness)."""
     et = s04["error_table"]
@@ -572,12 +594,20 @@ def main() -> int:
     s04_path = REPO_ROOT / "results" / "sprint04" / "probe_b" / "sprint04_b_algebra_twins.json"
     if s04_path.exists():
         sync_md = sync_md.rstrip("\n") + "\n\n" + render_sprint04_section(json.loads(s04_path.read_text(encoding="utf-8")))
+    s05_path = REPO_ROOT / "results" / "sprint05" / "probe_b" / "sprint05_b_block_spectra.json"
+    if s05_path.exists():
+        sync_md = sync_md.rstrip("\n") + "\n\n" + render_sprint05_section(json.loads(s05_path.read_text(encoding="utf-8")))
     sync_path.write_text(sync_md, encoding="utf-8", newline="\n")
 
     generate_sha256_manifest(REPO_ROOT, manifest_s01r)
     generate_sha256_manifest(REPO_ROOT, manifest_s02)
     generate_sha256_manifest(REPO_ROOT, manifest_s03)
     generate_sha256_manifest(REPO_ROOT, "manifests/sprint04_cpu.sha256")
+    generate_sha256_manifest(REPO_ROOT, "manifests/sprint05_cpu.sha256")
+    final_s05 = verify_sha256_manifest(REPO_ROOT, "manifests/sprint05_cpu.sha256")
+    print(f"[SPECTRA-AUDIT] manifests/sprint05_cpu.sha256 -> {final_s05['verified_entries']}/{final_s05['total_entries']} PASS={final_s05['passed']}")
+    if args.verify and not final_s05["passed"]:
+        return 1
     final_s04 = verify_sha256_manifest(REPO_ROOT, "manifests/sprint04_cpu.sha256")
     print(f"[SPECTRA-AUDIT] manifests/sprint04_cpu.sha256 -> {final_s04['verified_entries']}/{final_s04['total_entries']} PASS={final_s04['passed']}")
     if args.verify and not final_s04["passed"]:

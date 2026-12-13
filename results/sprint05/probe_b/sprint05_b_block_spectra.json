@@ -1,0 +1,578 @@
+{
+  "project": "Project SPECTRA",
+  "round": "Round 4",
+  "sprint": "Sprint 05",
+  "probe": "Probe B (BLOCK-SPECTRA)",
+  "timestamp_utc": "2026-12-13T21:49:10+00:00",
+  "environment": {
+    "python": "3.11.9",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "pytorch": "2.15.0+cpu"
+  },
+  "protocol": {
+    "budgets": [
+      1.0,
+      2.0,
+      4.0,
+      8.0
+    ],
+    "random_restarts_per_budget": 4,
+    "adam_steps": 3000,
+    "adam_steps_M3": 2000,
+    "warm_start": true,
+    "dtype": "complex128",
+    "budget_projection": "A_i = M_i / max(1, ||M_i||_op / B^(1/3))"
+  },
+  "calibration_norms": {
+    "U2_frobenius": 2.0,
+    "I4_frobenius": 2.0,
+    "U3_frobenius": 3.0,
+    "I9_frobenius": 3.0,
+    "U2pU2_frobenius": 2.828427124746,
+    "I8_frobenius": 2.828427124746
+  },
+  "curves_normalized": {
+    "S3 sqrt(6)E_B": [
+      1.291958,
+      1.077642,
+      1.007514,
+      1.000603
+    ],
+    "D4 sqrt(8)E_B": [
+      1.292672,
+      1.077233,
+      1.00753,
+      1.000522
+    ],
+    "M2 F_2": [
+      1.288521,
+      1.076599,
+      1.007445,
+      1.000487
+    ],
+    "M2+M2 copy /sqrt2": [
+      1.288521,
+      1.076599,
+      1.007445,
+      1.000487
+    ],
+    "M2+M2 mixed /sqrt2": [
+      1.288521,
+      1.076599,
+      1.007445,
+      1.000487
+    ],
+    "M3 F_3": [
+      2.017986,
+      1.732051,
+      1.732051,
+      1.732051
+    ]
+  },
+  "raw": {
+    "F2": [
+      1.2885212804016561,
+      1.0765990009446769,
+      1.0074449624330881,
+      1.0004867525954686
+    ],
+    "F3": [
+      2.017986287397322,
+      1.7320508075688772,
+      1.7320508075688772,
+      1.7320508075688772
+    ],
+    "F2p2_copy": [
+      1.822244270150368,
+      1.5225409083732866,
+      1.4247423292173262,
+      1.4149019344951268
+    ],
+    "F2p2_mixed_search": [
+      1.8222928911288898,
+      1.522561164059512,
+      1.4247448558163585,
+      1.4149019471901179
+    ],
+    "F2p2_mixed_reported": [
+      1.822244270150368,
+      1.5225409083732866,
+      1.4247423292173262,
+      1.4149019344951268
+    ]
+  },
+  "copy_control": [
+    {
+      "budget": 1.0,
+      "error": 1.822244270150368,
+      "effective_budget": 1.0000000000000002,
+      "sqrt2_times_F2": 1.822244270150368
+    },
+    {
+      "budget": 2.0,
+      "error": 1.5225409083732866,
+      "effective_budget": 1.9999999999999998,
+      "sqrt2_times_F2": 1.5225409083732866
+    },
+    {
+      "budget": 4.0,
+      "error": 1.4247423292173262,
+      "effective_budget": 4.0,
+      "sqrt2_times_F2": 1.4247423292173265
+    },
+    {
+      "budget": 8.0,
+      "error": 1.4149019344951268,
+      "effective_budget": 8.0,
+      "sqrt2_times_F2": 1.4149019344951272
+    }
+  ],
+  "prediction_checks": {
+    "R4-P01_M2_matches_S3_D4_within_0p03": {
+      "outcome": "CONFIRMED",
+      "max_abs_diff_per_budget": [
+        0.00415,
+        0.00104,
+        9e-05,
+        0.00012
+      ]
+    },
+    "R4-P02_mixed_beats_M2_by_5pct": {
+      "outcome": "FALSIFIED",
+      "relative_improvement_per_budget": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "R4-P03_M3_over_M2_at_B8_ge_1p5": {
+      "outcome": "CONFIRMED",
+      "ratio": 1.73121
+    }
+  },
+  "runs": {
+    "M2": [
+      {
+        "budget": 1.0,
+        "best_error": 1.2885212804016561,
+        "best_init": "random_gaussian_1",
+        "effective_budget": 1.0000000000000002,
+        "restarts": [
+          {
+            "init": "identity",
+            "error": 1.4736303329,
+            "effective_budget": 1.0
+          },
+          {
+            "init": "random_unitary_0",
+            "error": 1.288524064,
+            "effective_budget": 1.0
+          },
+          {
+            "init": "random_gaussian_1",
+            "error": 1.2885212804,
+            "effective_budget": 1.0
+          },
+          {
+            "init": "random_unitary_2",
+            "error": 1.3071271865,
+            "effective_budget": 1.0
+          }
+        ],
+        "steps": 3000
+      },
+      {
+        "budget": 2.0,
+        "best_error": 1.0765990009446769,
+        "best_init": "random_gaussian_1",
+        "effective_budget": 1.9999999999999998,
+        "restarts": [
+          {
+            "init": "identity",
+            "error": 1.4142144992,
+            "effective_budget": 1.4142129374
+          },
+          {
+            "init": "random_unitary_0",
+            "error": 1.0766052971,
+            "effective_budget": 2.0
+          },
+          {
+            "init": "random_gaussian_1",
+            "error": 1.0765990009,
+            "effective_budget": 2.0
+          },
+          {
+            "init": "random_unitary_2",
+            "error": 1.0766006802,
+            "effective_budget": 2.0
+          },
+          {
+            "init": "warm_start_prev_budget",
+            "error": 1.0765992227,
+            "effective_budget": 2.0
+          }
+        ],
+        "steps": 3000
+      },
+      {
+        "budget": 4.0,
+        "best_error": 1.0074449624330881,
+        "best_init": "random_gaussian_1",
+        "effective_budget": 3.9999999999999996,
+        "restarts": [
+          {
+            "init": "identity",
+            "error": 1.4142144992,
+            "effective_budget": 1.4142129374
+          },
+          {
+            "init": "random_unitary_0",
+            "error": 1.0074450461,
+            "effective_budget": 4.0
+          },
+          {
+            "init": "random_gaussian_1",
+            "error": 1.0074449624,
+            "effective_budget": 4.0
+          },
+          {
+            "init": "random_unitary_2",
+            "error": 1.0074450415,
+            "effective_budget": 4.0
+          },
+          {
+            "init": "warm_start_prev_budget",
+            "error": 1.0074451685,
+            "effective_budget": 4.0
+          }
+        ],
+        "steps": 3000
+      },
+      {
+        "budget": 8.0,
+        "best_error": 1.0004867525954686,
+        "best_init": "warm_start_prev_budget",
+        "effective_budget": 8.0,
+        "restarts": [
+          {
+            "init": "identity",
+            "error": 1.4142144992,
+            "effective_budget": 1.4142129374
+          },
+          {
+            "init": "random_unitary_0",
+            "error": 1.0005014782,
+            "effective_budget": 8.0
+          },
+          {
+            "init": "random_gaussian_1",
+            "error": 1.0004907248,
+            "effective_budget": 8.0
+          },
+          {
+            "init": "random_unitary_2",
+            "error": 1.0004903287,
+            "effective_budget": 8.0
+          },
+          {
+            "init": "warm_start_prev_budget",
+            "error": 1.0004867526,
+            "effective_budget": 8.0
+          }
+        ],
+        "steps": 3000
+      }
+    ],
+    "M3": [
+      {
+        "budget": 1.0,
+        "best_error": 2.017986287397322,
+        "best_init": "random_gaussian_1",
+        "effective_budget": 0.9999999999999999,
+        "restarts": [
+          {
+            "init": "identity",
+            "error": 2.5565865804,
+            "effective_budget": 1.0
+          },
+          {
+            "init": "random_unitary_0",
+            "error": 2.0179906083,
+            "effective_budget": 1.0
+          },
+          {
+            "init": "random_gaussian_1",
+            "error": 2.0179862874,
+            "effective_budget": 1.0
+          },
+          {
+            "init": "random_unitary_2",
+            "error": 2.0180404046,
+            "effective_budget": 1.0
+          }
+        ],
+        "steps": 2000
+      },
+      {
+        "budget": 2.0,
+        "best_error": 1.7320508075688772,
+        "best_init": "random_unitary_0",
+        "effective_budget": 2.0000000000000004,
+        "restarts": [
+          {
+            "init": "identity",
+            "error": 2.449497704,
+            "effective_budget": 1.7320432903
+          },
+          {
+            "init": "random_unitary_0",
+            "error": 1.7320508076,
+            "effective_budget": 2.0
+          },
+          {
+            "init": "random_gaussian_1",
+            "error": 1.7320508076,
+            "effective_budget": 2.0
+          },
+          {
+            "init": "random_unitary_2",
+            "error": 1.7320508076,
+            "effective_budget": 2.0
+          },
+          {
+            "init": "warm_start_prev_budget",
+            "error": 1.7320508076,
+            "effective_budget": 2.0
+          }
+        ],
+        "steps": 2000
+      },
+      {
+        "budget": 4.0,
+        "best_error": 1.7320508075688772,
+        "best_init": "random_unitary_0",
+        "effective_budget": 3.999999999999999,
+        "restarts": [
+          {
+            "init": "identity",
+            "error": 2.449497704,
+            "effective_budget": 1.7320432903
+          },
+          {
+            "init": "random_unitary_0",
+            "error": 1.7320508076,
+            "effective_budget": 4.0
+          },
+          {
+            "init": "random_gaussian_1",
+            "error": 1.7320508076,
+            "effective_budget": 4.0
+          },
+          {
+            "init": "random_unitary_2",
+            "error": 1.7320508076,
+            "effective_budget": 4.0
+          },
+          {
+            "init": "warm_start_prev_budget",
+            "error": 1.7320508076,
+            "effective_budget": 1.9362027553
+          }
+        ],
+        "steps": 2000
+      },
+      {
+        "budget": 8.0,
+        "best_error": 1.7320508075688772,
+        "best_init": "random_unitary_0",
+        "effective_budget": 7.127458728271148,
+        "restarts": [
+          {
+            "init": "identity",
+            "error": 2.449497704,
+            "effective_budget": 1.7320432903
+          },
+          {
+            "init": "random_unitary_0",
+            "error": 1.7320508076,
+            "effective_budget": 7.1274587283
+          },
+          {
+            "init": "random_gaussian_1",
+            "error": 1.7320508076,
+            "effective_budget": 8.0
+          },
+          {
+            "init": "random_unitary_2",
+            "error": 1.7320508076,
+            "effective_budget": 7.9976102976
+          },
+          {
+            "init": "warm_start_prev_budget",
+            "error": 1.7320508076,
+            "effective_budget": 3.4025280304
+          }
+        ],
+        "steps": 2000
+      }
+    ],
+    "M2pM2_mixed": [
+      {
+        "budget": 1.0,
+        "best_error": 1.8222928911288898,
+        "best_init": "copy_warm_start",
+        "effective_budget": 0.9999999999999993,
+        "restarts": [
+          {
+            "init": "identity",
+            "error": 2.0840280027,
+            "effective_budget": 1.0
+          },
+          {
+            "init": "random_unitary_0",
+            "error": 1.9698521179,
+            "effective_budget": 1.0
+          },
+          {
+            "init": "random_gaussian_1",
+            "error": 1.8354821298,
+            "effective_budget": 1.0
+          },
+          {
+            "init": "random_unitary_2",
+            "error": 1.8485851683,
+            "effective_budget": 1.0
+          },
+          {
+            "init": "copy_warm_start",
+            "error": 1.8222928911,
+            "effective_budget": 1.0
+          }
+        ],
+        "steps": 3000
+      },
+      {
+        "budget": 2.0,
+        "best_error": 1.522561164059512,
+        "best_init": "copy_warm_start",
+        "effective_budget": 1.9999999999999993,
+        "restarts": [
+          {
+            "init": "identity",
+            "error": 2.0000013249,
+            "effective_budget": 1.4142129374
+          },
+          {
+            "init": "random_unitary_0",
+            "error": 1.5225721221,
+            "effective_budget": 2.0
+          },
+          {
+            "init": "random_gaussian_1",
+            "error": 1.7552482348,
+            "effective_budget": 2.0
+          },
+          {
+            "init": "random_unitary_2",
+            "error": 1.5225616981,
+            "effective_budget": 2.0
+          },
+          {
+            "init": "warm_start_prev_budget",
+            "error": 1.5225687263,
+            "effective_budget": 2.0
+          },
+          {
+            "init": "copy_warm_start",
+            "error": 1.5225611641,
+            "effective_budget": 2.0
+          }
+        ],
+        "steps": 3000
+      },
+      {
+        "budget": 4.0,
+        "best_error": 1.4247448558163585,
+        "best_init": "warm_start_prev_budget",
+        "effective_budget": 4.000000000000001,
+        "restarts": [
+          {
+            "init": "identity",
+            "error": 2.0000013249,
+            "effective_budget": 1.4142129374
+          },
+          {
+            "init": "random_unitary_0",
+            "error": 1.4247456807,
+            "effective_budget": 4.0
+          },
+          {
+            "init": "random_gaussian_1",
+            "error": 1.7321910441,
+            "effective_budget": 4.0
+          },
+          {
+            "init": "random_unitary_2",
+            "error": 1.4247457462,
+            "effective_budget": 4.0
+          },
+          {
+            "init": "warm_start_prev_budget",
+            "error": 1.4247448558,
+            "effective_budget": 4.0
+          },
+          {
+            "init": "copy_warm_start",
+            "error": 1.4247475687,
+            "effective_budget": 4.0
+          }
+        ],
+        "steps": 3000
+      },
+      {
+        "budget": 8.0,
+        "best_error": 1.4149019471901179,
+        "best_init": "copy_warm_start",
+        "effective_budget": 8.0,
+        "restarts": [
+          {
+            "init": "identity",
+            "error": 2.0000013249,
+            "effective_budget": 1.4142129374
+          },
+          {
+            "init": "random_unitary_0",
+            "error": 1.414903968,
+            "effective_budget": 8.0
+          },
+          {
+            "init": "random_gaussian_1",
+            "error": 1.4149056086,
+            "effective_budget": 8.0
+          },
+          {
+            "init": "random_unitary_2",
+            "error": 1.4149041988,
+            "effective_budget": 8.0
+          },
+          {
+            "init": "warm_start_prev_budget",
+            "error": 1.4149020097,
+            "effective_budget": 8.0
+          },
+          {
+            "init": "copy_warm_start",
+            "error": 1.4149019472,
+            "effective_budget": 8.0
+          }
+        ],
+        "steps": 3000
+      }
+    ]
+  },
+  "figure_path": "results/sprint05/probe_b/block_scaling_frontier.png",
+  "figure_renderer": "pure_python_png_lines",
+  "runtime_sec": 281.16
+}

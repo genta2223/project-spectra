@@ -17,6 +17,7 @@ MANIFEST_REL_PATHS = {
     "manifests/sprint02_cpu.sha256",
     "manifests/sprint03_cpu.sha256",
     "manifests/sprint04_cpu.sha256",
+    "manifests/sprint05_cpu.sha256",
 }
 
 

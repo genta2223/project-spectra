@@ -4,12 +4,12 @@
 > **Workspace**: `C:\Users\genta\project-spectra` $\leftrightarrow$ GitHub `https://github.com/genta2223/project-spectra` (`main`, Private) $\leftrightarrow$ `G:\マイドライブ\project-spectra`
 > **Independence & Freeze Invariant**: Completely independent from closed `project-atlas` (`66/100 CLOSED_LOCKED`) & `project-janus`. Paper/PDF authoring **STRICTLY FROZEN (`0` `.tex`/`.pdf` files)**. Number-theoretic conjectures (`abc`/Riemann) quarantined.
 > **Round 1-R Promotion Decision (`meta/tot_round1r_blind_comparison.md`)**: Gemini $\times$ ChatGPT converged unanimously — **Promote Probe C (`GEO-MORPH`, CPU) + Probe D (`HEAD-SPECTRUM`, Colab GPU)**; **HOLD Probe B**; **ARCHIVE Probe A**.
-> **Last Automated Sync (UTC)**: `2026-12-13T21:21:24+00:00`
+> **Last Automated Sync (UTC)**: `2026-12-13T21:49:39+00:00`
 
 ---
 
 ## 1. Audit Integrity & Scorecard Overview
-- **Audit Status**: **`AST assert == 0`** across `19` `.py` files (`PASS`), SHA-256 manifests (`manifests/sprint02_cpu.sha256` & `manifests/sprint01r_cpu.sha256`) **`78/78` (`100% PASS`)**, `16` logged L1–L3 anomalies (`anomalies/anomaly_registry.jsonl`), `0` `.tex`/`.pdf` files.
+- **Audit Status**: **`AST assert == 0`** across `21` `.py` files (`PASS`), SHA-256 manifests (`manifests/sprint02_cpu.sha256` & `manifests/sprint01r_cpu.sha256`) **`84/84` (`100% PASS`)**, `17` logged L1–L3 anomalies (`anomalies/anomaly_registry.jsonl`), `0` `.tex`/`.pdf` files.
 - **Round 0-R Scorecard (`results/sprint01r/round0r_full_scorecard.json`)**: **`CONFIRMED: 10` | `PARTIALLY_CONFIRMED: 2` | `FALSIFIED: 2`** (`14` predictions).
 - **Round 1-R Scorecard (`predictions/round1r_predictions.json`, `6` predictions)**:
   - **CPU `GEO-MORPH` (`R1R-P01..P03`, Complete)**: **`R1R-P01: FALSIFIED`** | **`R1R-P02: FALSIFIED`** | **`R1R-P03 (Jackpot): CONFIRMED`**.
@@ -72,6 +72,7 @@
 - **`ANOM-S04-B-ALGEBRATWINS-01` (`L2` — Probe B Sprint 04 (ALGEBRA-TWINS))**: Non-Abelian Group Tensors Saturate at sqrt(n) E_B -> 1 (One Unreachable Diagonal Slot; M_2(C) Block Degeneration Curve)
 - **`ANOM-S04-D-FIBERPRISM-01` (`L2` — Probe D Sprint 04 Colab GPU (FIBER-PRISM))**: C24 Fiber Contraction (Layer-1 Q_fiber -75%/-81%) Without Strong Re-Additivization; S4 Fails to Generalize at 40% Data
 - **`ANOM-S04-D-S4REVENGE-01` (`L2` — Probe D Sprint 04 Colab GPU (FIBER-PRISM S4 revenge))**: Decoupling of Representational Fiber Organization and Functional Order Reduction in S4
+- **`ANOM-S05-B-BLOCKSPECTRA-01` (`L2` — Probe B Sprint 05 (BLOCK-SPECTRA))**: M_2 block curve vs S3/D4 (P01=CONFIRMED), mixed M2+M2 (P02=FALSIFIED), M3/M2 at B=8 = 1.731
 - **Immediate Action**: Convene **ToT Round 2** on `results/sprint02/round1r_full_scorecard.json` (`4/6 CONFIRMED`) to decide L4 confirmation targets (larger fixed-pair holdout for `GEO-MORPH`; more seeds / finer checkpoints for `HEAD-SPECTRUM`).
 
 ---
@@ -117,3 +118,22 @@
   - **S4 memorized but did not generalize**: Layer-1 $Q_{\mathrm{fiber}}$ only `0.93 -> 0.78..0.84`.
   - **S4 revenge (`train_frac 0.65`, 20k steps, `results/sprint04/s4_revenge_summary.json`)**: final te `0.416 / 0.782`, peak `0.401@19500 / 0.955@11500` (no seed meets the 2-consecutive te ≥ 0.95 rule, so R3-P04..P06 stay NOT_TESTED).
     - **Seed 5301 separates representation geometry from functional order**: late Layer-1 $Q_{\mathrm{fiber}}$ ≈0.12–0.27 while $P_{\ge 2}$ stays ≈0.17–0.28. C24 at 0.40 data had Q 0.15–0.18 with $P_{\ge 2}$ 0.09–0.11. Seed 5300 reaches only Q ≈0.43, $P_{\ge 2}$ 0.24 (`ANOM-S04-D-S4REVENGE-01`, L2, with reservations).
+
+---
+
+## 7. Sprint 05 (`Geometry Beyond Additivity`, Round 4: Probe B `BLOCK-SPECTRA` + Probe D `FIBER-SPLIT`)
+- **Round 4 decision (`meta/tot_round4_blind_comparison.md`)**: B + D; HOLD C; ARCHIVE A. Measurement fixes: bounded $H_2$, Walsh and fiber computed on the same full test set, stable window = te ≥ 0.95 points only, and the same train_frac (0.75) for C24 and S4.
+- **`BLOCK-SPECTRA` (CPU, `281s`, complex128, 4 restarts + warm start per budget; M3 lightened to 2000 steps)**, normalized error (B = 1, 2, 4, 8):
+
+| Curve | B=1 | B=2 | B=4 | B=8 |
+| :--- | :---: | :---: | :---: | :---: |
+| S3 sqrt(6)E_B | `1.29196` | `1.07764` | `1.00751` | `1.00060` |
+| D4 sqrt(8)E_B | `1.29267` | `1.07723` | `1.00753` | `1.00052` |
+| M2 F_2 | `1.28852` | `1.07660` | `1.00744` | `1.00049` |
+| M2+M2 copy /sqrt2 | `1.28852` | `1.07660` | `1.00744` | `1.00049` |
+| M2+M2 mixed /sqrt2 | `1.28852` | `1.07660` | `1.00744` | `1.00049` |
+| M3 F_3 | `2.01799` | `1.73205` | `1.73205` | `1.73205` |
+
+- **Predictions**: `R4-P01: CONFIRMED` (max diff `0.0042`) | `R4-P02 (Jackpot): FALSIFIED` (mixed = copy at every B) | `R4-P03: CONFIRMED` (ratio `1.73121`).
+- **Readout**: the isolated $M_2$ block reproduces the S3/D4 curves to within 0.004. That is direct numerical support that the non-abelian saturation is the $M_2(\mathbb{C})$ block. $M_3$ sits at exactly $\sqrt{3}$ from B=2 onward; this may be a local optimum under the lightened search and needs a check.
+- **`FIBER-SPLIT` (Colab GPU, `R4-P04..P06` pending)**: `colab/colab_sprint05_d_fiber_split.py` passed the local `--dry-run`; the post-generalization scoring was checked on synthetic checkpoints.
