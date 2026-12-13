@@ -1,0 +1,27 @@
+{
+  "project": "Project SPECTRA",
+  "round_id": "SPECTRA-TOT-R3",
+  "sprint": "Sprint 04 (Algebra Meets Geometry)",
+  "registered_before_execution": true,
+  "evidence_commit": "26a9c04",
+  "predictions": [
+    {"id": "R3-P01", "probe": "B", "execution_target": "CPU (ALGEBRA-TWINS)", "category": "calibration",
+     "title": "Mode singular values equal 1/sqrt(n) for all 4 groups",
+     "threshold": "All mode-unfolding normalized singular values of C6, S3, C8, D4 match 1/sqrt(n) within 1e-10"},
+    {"id": "R3-P02", "probe": "B", "execution_target": "CPU (ALGEBRA-TWINS)", "category": "exploratory",
+     "title": "Commutativity split at B=1",
+     "threshold": "At B=1, abelian C6/C8 conversion error <= 1e-8 (incl. explicit DFT) while both non-abelian S3/D4 numerical errors >= 0.05"},
+    {"id": "R3-P03", "probe": "B", "execution_target": "CPU (ALGEBRA-TWINS)", "category": "high_risk_jackpot",
+     "title": "Budget relief for non-abelian groups",
+     "threshold": "For at least one non-abelian group, error decreases >= 30% from B=1 to B=8"},
+    {"id": "R3-P04", "probe": "D", "execution_target": "Colab GPU (FIBER-PRISM)", "category": "exploratory",
+     "title": "S4 grokking collapses P_ge2",
+     "threshold": "In generalized S4 runs, mean P_ge2 drops >= 0.10 from memorization (tr >= 0.90, te < 0.55) to generalized (from first of 2 consecutive te >= 0.95)"},
+    {"id": "R3-P05", "probe": "D", "execution_target": "Colab GPU (FIBER-PRISM)", "category": "exploratory",
+     "title": "Layer-1 fiber contraction in both groups",
+     "threshold": "Layer-1 Q_fiber decreases >= 30% vs memorization in >= 1 run of BOTH C24 and S4"},
+    {"id": "R3-P06", "probe": "D", "execution_target": "Colab GPU (FIBER-PRISM)", "category": "high_risk_jackpot",
+     "title": "Group-dependent horizontal interaction ratio",
+     "threshold": "Mean generalized R_horizontal = (E_2,within/12)/(E_2,cross/16) differs >= 1.5x between C24 and S4 (evaluated only if both have generalized runs)"}
+  ]
+}

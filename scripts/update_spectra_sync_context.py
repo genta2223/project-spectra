@@ -355,6 +355,29 @@ def build_full_round0r_scorecard(
     }
 
 
+def render_sprint04_section(s04: dict[str, Any]) -> str:
+    """Append-only Sprint 04 section (ALGEBRA-TWINS results + FIBER-PRISM readiness)."""
+    et = s04["error_table"]
+    pc = s04["prediction_checks"]
+    rows = [f"| `{g}` | {'abelian' if s04['calibration'][g]['abelian'] else 'non-abelian'} | " + " | ".join(f"`{et[g][b]:.3e}`" for b in ("1", "2", "4", "8")) + " |" for g in et]
+    return "\n".join([
+        "---",
+        "",
+        "## 6. Sprint 04 (`Algebra Meets Geometry`, Round 3: Probe B `ALGEBRA-TWINS` + Probe D `FIBER-PRISM`)",
+        "- **Round 3 decision (`meta/tot_round3_blind_comparison.md`)**: REVIVE B, CONTINUE D, HOLD C, ARCHIVE A.",
+        f"- **`ALGEBRA-TWINS` (CPU, `{s04['runtime_sec']:.0f}s`, complex128, 8 restarts × 2500 Adam steps, exact budget projection)**: $E_B(G) = \\min \\|(A_1\\otimes A_2\\otimes A_3)T_G - D_n\\|_F$:",
+        "",
+        "| Group | Type | B=1 | B=2 | B=4 | B=8 |",
+        "| :--- | :--- | :---: | :---: | :---: | :---: |",
+        *rows,
+        "",
+        f"- **Predictions**: `R3-P01: {pc['R3-P01_singular_values_1_over_sqrt_n']['outcome']}` | `R3-P02: {pc['R3-P02_abelian_exact_nonabelian_ge_0p05']['outcome']}` | `R3-P03 (Jackpot): {pc['R3-P03_nonabelian_30pct_reduction_B1_to_B8']['outcome']}` (B1→B8 reduction S3 `22.6%`, D4 `22.6%` < 30%).",
+        "- **Observation (numerical, unproven)**: non-abelian errors saturate at ≈ $1/\\sqrt{n}$ (S3 `0.4085` vs `0.4082`; D4 `0.3537` vs `0.3536`). This is consistent with exactly one diagonal slot being unreachable.",
+        "- **`FIBER-PRISM` (Colab GPU, `R3-P04..P06` pending)**: `colab/colab_sprint04_d_fiber_prism.py` passed the local `--dry-run` (`ParsevalErr = 2.57e-16`).",
+        "",
+    ])
+
+
 def render_sprint03_section(s03: dict[str, Any]) -> str:
     """Append-only Sprint 03 section (GEO-ATLAS results + HEAD-UNIVERSALITY readiness)."""
     pr = s03["protocol"]
@@ -541,11 +564,19 @@ def main() -> int:
     s03_path = REPO_ROOT / "results" / "sprint03" / "probe_c" / "sprint03_c_geo_atlas.json"
     if s03_path.exists():
         sync_md = sync_md.rstrip("\n") + "\n\n" + render_sprint03_section(json.loads(s03_path.read_text(encoding="utf-8")))
+    s04_path = REPO_ROOT / "results" / "sprint04" / "probe_b" / "sprint04_b_algebra_twins.json"
+    if s04_path.exists():
+        sync_md = sync_md.rstrip("\n") + "\n\n" + render_sprint04_section(json.loads(s04_path.read_text(encoding="utf-8")))
     sync_path.write_text(sync_md, encoding="utf-8", newline="\n")
 
     generate_sha256_manifest(REPO_ROOT, manifest_s01r)
     generate_sha256_manifest(REPO_ROOT, manifest_s02)
     generate_sha256_manifest(REPO_ROOT, manifest_s03)
+    generate_sha256_manifest(REPO_ROOT, "manifests/sprint04_cpu.sha256")
+    final_s04 = verify_sha256_manifest(REPO_ROOT, "manifests/sprint04_cpu.sha256")
+    print(f"[SPECTRA-AUDIT] manifests/sprint04_cpu.sha256 -> {final_s04['verified_entries']}/{final_s04['total_entries']} PASS={final_s04['passed']}")
+    if args.verify and not final_s04["passed"]:
+        return 1
     final_s01r = verify_sha256_manifest(REPO_ROOT, manifest_s01r)
     final_s03 = verify_sha256_manifest(REPO_ROOT, manifest_s03)
     final_rep = verify_sha256_manifest(REPO_ROOT, manifest_s02)

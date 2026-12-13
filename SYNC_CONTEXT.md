@@ -4,12 +4,12 @@
 > **Workspace**: `C:\Users\genta\project-spectra` $\leftrightarrow$ GitHub `https://github.com/genta2223/project-spectra` (`main`, Private) $\leftrightarrow$ `G:\マイドライブ\project-spectra`
 > **Independence & Freeze Invariant**: Completely independent from closed `project-atlas` (`66/100 CLOSED_LOCKED`) & `project-janus`. Paper/PDF authoring **STRICTLY FROZEN (`0` `.tex`/`.pdf` files)**. Number-theoretic conjectures (`abc`/Riemann) quarantined.
 > **Round 1-R Promotion Decision (`meta/tot_round1r_blind_comparison.md`)**: Gemini $\times$ ChatGPT converged unanimously — **Promote Probe C (`GEO-MORPH`, CPU) + Probe D (`HEAD-SPECTRUM`, Colab GPU)**; **HOLD Probe B**; **ARCHIVE Probe A**.
-> **Last Automated Sync (UTC)**: `2026-12-13T14:47:16+00:00`
+> **Last Automated Sync (UTC)**: `2026-12-13T15:06:31+00:00`
 
 ---
 
 ## 1. Audit Integrity & Scorecard Overview
-- **Audit Status**: **`AST assert == 0`** across `15` `.py` files (`PASS`), SHA-256 manifests (`manifests/sprint02_cpu.sha256` & `manifests/sprint01r_cpu.sha256`) **`64/64` (`100% PASS`)**, `13` logged L1–L3 anomalies (`anomalies/anomaly_registry.jsonl`), `0` `.tex`/`.pdf` files.
+- **Audit Status**: **`AST assert == 0`** across `17` `.py` files (`PASS`), SHA-256 manifests (`manifests/sprint02_cpu.sha256` & `manifests/sprint01r_cpu.sha256`) **`70/70` (`100% PASS`)**, `14` logged L1–L3 anomalies (`anomalies/anomaly_registry.jsonl`), `0` `.tex`/`.pdf` files.
 - **Round 0-R Scorecard (`results/sprint01r/round0r_full_scorecard.json`)**: **`CONFIRMED: 10` | `PARTIALLY_CONFIRMED: 2` | `FALSIFIED: 2`** (`14` predictions).
 - **Round 1-R Scorecard (`predictions/round1r_predictions.json`, `6` predictions)**:
   - **CPU `GEO-MORPH` (`R1R-P01..P03`, Complete)**: **`R1R-P01: FALSIFIED`** | **`R1R-P02: FALSIFIED`** | **`R1R-P03 (Jackpot): CONFIRMED`**.
@@ -69,6 +69,7 @@
 - **`ANOM-S03-C-GEOATLAS-01` (`L1` — Probe C Sprint 03 (GEO-ATLAS))**: Decoupled Delta x Epsilon Atlas: Mean Preference Flips (P01/P02 CONFIRMED) but Split Variance Prevents Robust Poincare Claim (P03 FALSIFIED)
 - **`ANOM-S03-D-UNIVERSALITY-01` (`L3` — Probe D Sprint 03 Colab GPU (HEAD-UNIVERSALITY))**: Functional Re-Additivization Reproduces on (a*b) mod 53 — Driven by E_1 Growth, Not E_>=2 Loss
 - **`ANOM-S03-D-UNIVERSALITY-02` (`L2` — Probe D Sprint 03 Colab GPU (HEAD-UNIVERSALITY))**: First-Order Walsh Direction V_1 Rotates Across Post-Generalization Slingshots (cos 0.78-0.89 < 0.90)
+- **`ANOM-S04-B-ALGEBRATWINS-01` (`L2` — Probe B Sprint 04 (ALGEBRA-TWINS))**: Same-Spectrum Group Tensors Split by Commutativity in Budgeted Conversion to Diagonal
 - **Immediate Action**: Convene **ToT Round 2** on `results/sprint02/round1r_full_scorecard.json` (`4/6 CONFIRMED`) to decide L4 confirmation targets (larger fixed-pair holdout for `GEO-MORPH`; more seeds / finer checkpoints for `HEAD-SPECTRUM`).
 
 ---
@@ -92,3 +93,20 @@
   - **The drop comes from $E_1$ growth**: $E_1$ grows `x2.82 / x4.18`, while absolute $E_{\ge 2}$ changes only `x0.69 / x1.25`. The fraction falls mainly because first-order energy is amplified.
   - **$V_1$ rotation**: across 3 post-generalization Slingshots, cos($V_1$ pre, recovery) = `0.863 / 0.892 / 0.777` (all < 0.90). Test accuracy recovers fully, but the additive head-effect direction rotates.
   - **$P_2$ layer split**: cross-layer (L0×L1) share falls `0.95 (init) -> 0.80/0.83 (memorization) -> 0.61/0.58 (generalized) -> 0.52/0.44 (final)`, with within-layer pairs growing.
+
+---
+
+## 6. Sprint 04 (`Algebra Meets Geometry`, Round 3: Probe B `ALGEBRA-TWINS` + Probe D `FIBER-PRISM`)
+- **Round 3 decision (`meta/tot_round3_blind_comparison.md`)**: REVIVE B, CONTINUE D, HOLD C, ARCHIVE A.
+- **`ALGEBRA-TWINS` (CPU, `340s`, complex128, 8 restarts × 2500 Adam steps, exact budget projection)**: $E_B(G) = \min \|(A_1\otimes A_2\otimes A_3)T_G - D_n\|_F$:
+
+| Group | Type | B=1 | B=2 | B=4 | B=8 |
+| :--- | :--- | :---: | :---: | :---: | :---: |
+| `C6` | abelian | `2.223e-15` | `2.223e-15` | `2.223e-15` | `1.400e-15` |
+| `S3` | non-abelian | `5.274e-01` | `4.399e-01` | `4.113e-01` | `4.085e-01` |
+| `C8` | abelian | `5.104e-15` | `5.104e-15` | `5.104e-15` | `5.104e-15` |
+| `D4` | non-abelian | `4.570e-01` | `3.809e-01` | `3.562e-01` | `3.537e-01` |
+
+- **Predictions**: `R3-P01: CONFIRMED` | `R3-P02: CONFIRMED` | `R3-P03 (Jackpot): FALSIFIED` (B1→B8 reduction S3 `22.6%`, D4 `22.6%` < 30%).
+- **Observation (numerical, unproven)**: non-abelian errors saturate at ≈ $1/\sqrt{n}$ (S3 `0.4085` vs `0.4082`; D4 `0.3537` vs `0.3536`). This is consistent with exactly one diagonal slot being unreachable.
+- **`FIBER-PRISM` (Colab GPU, `R3-P04..P06` pending)**: `colab/colab_sprint04_d_fiber_prism.py` passed the local `--dry-run` (`ParsevalErr = 2.57e-16`).

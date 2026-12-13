@@ -1,0 +1,913 @@
+{
+  "project": "Project SPECTRA",
+  "round": "Round 3",
+  "sprint": "Sprint 04",
+  "probe": "Probe B (ALGEBRA-TWINS)",
+  "timestamp_utc": "2026-12-13T15:06:01+00:00",
+  "environment": {
+    "python": "3.11.9",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "pytorch": "2.15.0+cpu"
+  },
+  "protocol": {
+    "budgets": [
+      1.0,
+      2.0,
+      4.0,
+      8.0
+    ],
+    "restarts": 8,
+    "adam_steps": 2500,
+    "dtype": "complex128",
+    "budget_projection": "A_i = M_i / max(1, ||M_i||_op / B^(1/3))",
+    "inits": [
+      "identity",
+      "dft",
+      "random_unitary x3",
+      "random_gaussian x3"
+    ],
+    "note": "Explicit irrep block-diagonalization init for non-abelian groups not implemented; DFT/random inits used."
+  },
+  "calibration": {
+    "C6": {
+      "order": 6,
+      "abelian": true,
+      "frobenius_norm": 1.0,
+      "max_singular_value_error_vs_1_over_sqrt_n": 1.11e-16,
+      "explicit_dft_error": 2.223e-15,
+      "explicit_dft_effective_budget": 1.0
+    },
+    "S3": {
+      "order": 6,
+      "abelian": false,
+      "frobenius_norm": 1.0,
+      "max_singular_value_error_vs_1_over_sqrt_n": 1.11e-16
+    },
+    "C8": {
+      "order": 8,
+      "abelian": true,
+      "frobenius_norm": 1.0,
+      "max_singular_value_error_vs_1_over_sqrt_n": 5.551e-17,
+      "explicit_dft_error": 5.104e-15,
+      "explicit_dft_effective_budget": 1.0
+    },
+    "D4": {
+      "order": 8,
+      "abelian": false,
+      "frobenius_norm": 1.0,
+      "max_singular_value_error_vs_1_over_sqrt_n": 5.551e-17
+    }
+  },
+  "error_table": {
+    "C6": {
+      "1": 2.223e-15,
+      "2": 2.223e-15,
+      "4": 2.223e-15,
+      "8": 1.399848e-15
+    },
+    "S3": {
+      "1": 0.5274395,
+      "2": 0.4399457,
+      "4": 0.411316,
+      "8": 0.4084943
+    },
+    "C8": {
+      "1": 5.104e-15,
+      "2": 5.104e-15,
+      "4": 5.104e-15,
+      "8": 5.104e-15
+    },
+    "D4": {
+      "1": 0.4570287,
+      "2": 0.3808594,
+      "4": 0.3562158,
+      "8": 0.3537378
+    }
+  },
+  "nonabelian_reduction_B1_to_B8": {
+    "S3": 0.22551,
+    "D4": 0.22601
+  },
+  "prediction_checks": {
+    "R3-P01_singular_values_1_over_sqrt_n": {
+      "outcome": "CONFIRMED"
+    },
+    "R3-P02_abelian_exact_nonabelian_ge_0p05": {
+      "outcome": "CONFIRMED",
+      "abelian_ok": true,
+      "nonabelian_ok": true
+    },
+    "R3-P03_nonabelian_30pct_reduction_B1_to_B8": {
+      "outcome": "FALSIFIED",
+      "reductions": {
+        "S3": 0.22551,
+        "D4": 0.22601
+      }
+    }
+  },
+  "optimization_runs": [
+    {
+      "group": "C6",
+      "budget": 1.0,
+      "best_error": 0.0006083262535284847,
+      "best_init": "random_gaussian_5",
+      "best_effective_budget": 0.9999999999999999,
+      "restarts": [
+        {
+          "init": "identity",
+          "error": 0.574815233752,
+          "effective_budget": 1.0
+        },
+        {
+          "init": "dft",
+          "error": 0.00515041485,
+          "effective_budget": 1.0
+        },
+        {
+          "init": "random_unitary_0",
+          "error": 0.006364517503,
+          "effective_budget": 1.0
+        },
+        {
+          "init": "random_gaussian_1",
+          "error": 0.029687394854,
+          "effective_budget": 1.0
+        },
+        {
+          "init": "random_unitary_2",
+          "error": 0.027942520706,
+          "effective_budget": 1.0
+        },
+        {
+          "init": "random_gaussian_3",
+          "error": 0.016277737292,
+          "effective_budget": 1.0
+        },
+        {
+          "init": "random_unitary_4",
+          "error": 0.002655233338,
+          "effective_budget": 1.0
+        },
+        {
+          "init": "random_gaussian_5",
+          "error": 0.000608326254,
+          "effective_budget": 1.0
+        }
+      ],
+      "reported_error": 2.223e-15
+    },
+    {
+      "group": "C6",
+      "budget": 2.0,
+      "best_error": 1.6227592008673505e-14,
+      "best_init": "random_unitary_4",
+      "best_effective_budget": 1.9434049370136783,
+      "restarts": [
+        {
+          "init": "identity",
+          "error": 0.531643098902,
+          "effective_budget": 2.0
+        },
+        {
+          "init": "dft",
+          "error": 0.001034002901,
+          "effective_budget": 1.0015911106
+        },
+        {
+          "init": "random_unitary_0",
+          "error": 0.0,
+          "effective_budget": 1.8781004325
+        },
+        {
+          "init": "random_gaussian_1",
+          "error": 0.57735026919,
+          "effective_budget": 2.0
+        },
+        {
+          "init": "random_unitary_2",
+          "error": 0.002038535032,
+          "effective_budget": 2.0
+        },
+        {
+          "init": "random_gaussian_3",
+          "error": 0.012917922457,
+          "effective_budget": 2.0
+        },
+        {
+          "init": "random_unitary_4",
+          "error": 0.0,
+          "effective_budget": 1.943404937
+        },
+        {
+          "init": "random_gaussian_5",
+          "error": 0.001899280959,
+          "effective_budget": 2.0
+        }
+      ],
+      "reported_error": 2.223e-15
+    },
+    {
+      "group": "C6",
+      "budget": 4.0,
+      "best_error": 2.337211869793377e-15,
+      "best_init": "random_unitary_4",
+      "best_effective_budget": 2.1657041533832833,
+      "restarts": [
+        {
+          "init": "identity",
+          "error": 0.509681940148,
+          "effective_budget": 4.0
+        },
+        {
+          "init": "dft",
+          "error": 0.001034002901,
+          "effective_budget": 1.0015911106
+        },
+        {
+          "init": "random_unitary_0",
+          "error": 1.665859e-06,
+          "effective_budget": 2.0817624277
+        },
+        {
+          "init": "random_gaussian_1",
+          "error": 6.4034372e-05,
+          "effective_budget": 4.0
+        },
+        {
+          "init": "random_unitary_2",
+          "error": 5.9918764e-05,
+          "effective_budget": 3.6057839112
+        },
+        {
+          "init": "random_gaussian_3",
+          "error": 7.085121e-05,
+          "effective_budget": 4.0
+        },
+        {
+          "init": "random_unitary_4",
+          "error": 0.0,
+          "effective_budget": 2.1657041534
+        },
+        {
+          "init": "random_gaussian_5",
+          "error": 0.0,
+          "effective_budget": 4.0
+        }
+      ],
+      "reported_error": 2.223e-15
+    },
+    {
+      "group": "C6",
+      "budget": 8.0,
+      "best_error": 1.399847717479486e-15,
+      "best_init": "random_unitary_0",
+      "best_effective_budget": 1.5702467433223506,
+      "restarts": [
+        {
+          "init": "identity",
+          "error": 0.502569003906,
+          "effective_budget": 8.0
+        },
+        {
+          "init": "dft",
+          "error": 0.001034002901,
+          "effective_budget": 1.0015911106
+        },
+        {
+          "init": "random_unitary_0",
+          "error": 0.0,
+          "effective_budget": 1.5702467433
+        },
+        {
+          "init": "random_gaussian_1",
+          "error": 0.0,
+          "effective_budget": 3.9848814853
+        },
+        {
+          "init": "random_unitary_2",
+          "error": 3.1e-11,
+          "effective_budget": 2.0968944531
+        },
+        {
+          "init": "random_gaussian_3",
+          "error": 0.408248290464,
+          "effective_budget": 2.4209536191
+        },
+        {
+          "init": "random_unitary_4",
+          "error": 0.001895836616,
+          "effective_budget": 5.2737166786
+        },
+        {
+          "init": "random_gaussian_5",
+          "error": 0.002609375227,
+          "effective_budget": 2.1721115805
+        }
+      ],
+      "reported_error": 1.399847717479486e-15
+    },
+    {
+      "group": "S3",
+      "budget": 1.0,
+      "best_error": 0.5274394644385832,
+      "best_init": "random_unitary_2",
+      "best_effective_budget": 0.9999999999999999,
+      "restarts": [
+        {
+          "init": "identity",
+          "error": 0.535176982922,
+          "effective_budget": 1.0
+        },
+        {
+          "init": "dft",
+          "error": 0.535414349575,
+          "effective_budget": 1.0
+        },
+        {
+          "init": "random_unitary_0",
+          "error": 0.528037027683,
+          "effective_budget": 1.0
+        },
+        {
+          "init": "random_gaussian_1",
+          "error": 0.53493068218,
+          "effective_budget": 1.0
+        },
+        {
+          "init": "random_unitary_2",
+          "error": 0.527439464439,
+          "effective_budget": 1.0
+        },
+        {
+          "init": "random_gaussian_3",
+          "error": 0.535363568154,
+          "effective_budget": 1.0
+        },
+        {
+          "init": "random_unitary_4",
+          "error": 0.528199394519,
+          "effective_budget": 1.0
+        },
+        {
+          "init": "random_gaussian_5",
+          "error": 0.528311914482,
+          "effective_budget": 1.0
+        }
+      ],
+      "reported_error": 0.5274394644385832
+    },
+    {
+      "group": "S3",
+      "budget": 2.0,
+      "best_error": 0.4399457208419639,
+      "best_init": "random_unitary_2",
+      "best_effective_budget": 1.9999999999999993,
+      "restarts": [
+        {
+          "init": "identity",
+          "error": 0.527085096138,
+          "effective_budget": 2.0
+        },
+        {
+          "init": "dft",
+          "error": 0.439976751421,
+          "effective_budget": 2.0
+        },
+        {
+          "init": "random_unitary_0",
+          "error": 0.440459884912,
+          "effective_budget": 2.0
+        },
+        {
+          "init": "random_gaussian_1",
+          "error": 0.440228717463,
+          "effective_budget": 2.0
+        },
+        {
+          "init": "random_unitary_2",
+          "error": 0.439945720842,
+          "effective_budget": 2.0
+        },
+        {
+          "init": "random_gaussian_3",
+          "error": 0.440170721827,
+          "effective_budget": 2.0
+        },
+        {
+          "init": "random_unitary_4",
+          "error": 0.440187962487,
+          "effective_budget": 2.0
+        },
+        {
+          "init": "random_gaussian_5",
+          "error": 0.439970257258,
+          "effective_budget": 2.0
+        }
+      ],
+      "reported_error": 0.4399457208419639
+    },
+    {
+      "group": "S3",
+      "budget": 4.0,
+      "best_error": 0.4113160376206382,
+      "best_init": "random_gaussian_1",
+      "best_effective_budget": 3.999999999999996,
+      "restarts": [
+        {
+          "init": "identity",
+          "error": 0.527046276702,
+          "effective_budget": 2.2602523528
+        },
+        {
+          "init": "dft",
+          "error": 0.411352245587,
+          "effective_budget": 4.0
+        },
+        {
+          "init": "random_unitary_0",
+          "error": 0.411342229749,
+          "effective_budget": 4.0
+        },
+        {
+          "init": "random_gaussian_1",
+          "error": 0.411316037621,
+          "effective_budget": 4.0
+        },
+        {
+          "init": "random_unitary_2",
+          "error": 0.411345696765,
+          "effective_budget": 4.0
+        },
+        {
+          "init": "random_gaussian_3",
+          "error": 0.411351329817,
+          "effective_budget": 4.0
+        },
+        {
+          "init": "random_unitary_4",
+          "error": 0.411359093049,
+          "effective_budget": 4.0
+        },
+        {
+          "init": "random_gaussian_5",
+          "error": 0.411328078035,
+          "effective_budget": 4.0
+        }
+      ],
+      "reported_error": 0.4113160376206382
+    },
+    {
+      "group": "S3",
+      "budget": 8.0,
+      "best_error": 0.40849431680012854,
+      "best_init": "random_unitary_0",
+      "best_effective_budget": 7.999999999999997,
+      "restarts": [
+        {
+          "init": "identity",
+          "error": 0.527046276702,
+          "effective_budget": 2.2602523528
+        },
+        {
+          "init": "dft",
+          "error": 0.408558173597,
+          "effective_budget": 8.0
+        },
+        {
+          "init": "random_unitary_0",
+          "error": 0.4084943168,
+          "effective_budget": 8.0
+        },
+        {
+          "init": "random_gaussian_1",
+          "error": 0.408521945252,
+          "effective_budget": 8.0
+        },
+        {
+          "init": "random_unitary_2",
+          "error": 0.408516058332,
+          "effective_budget": 8.0
+        },
+        {
+          "init": "random_gaussian_3",
+          "error": 0.408515495182,
+          "effective_budget": 8.0
+        },
+        {
+          "init": "random_unitary_4",
+          "error": 0.408702336679,
+          "effective_budget": 8.0
+        },
+        {
+          "init": "random_gaussian_5",
+          "error": 0.5773502692,
+          "effective_budget": 3.8635128427
+        }
+      ],
+      "reported_error": 0.40849431680012854
+    },
+    {
+      "group": "C8",
+      "budget": 1.0,
+      "best_error": 0.009649632403446174,
+      "best_init": "random_unitary_2",
+      "best_effective_budget": 1.0000000000000002,
+      "restarts": [
+        {
+          "init": "identity",
+          "error": 0.619086533659,
+          "effective_budget": 1.0
+        },
+        {
+          "init": "dft",
+          "error": 0.035385855217,
+          "effective_budget": 1.0
+        },
+        {
+          "init": "random_unitary_0",
+          "error": 0.035166986595,
+          "effective_budget": 1.0
+        },
+        {
+          "init": "random_gaussian_1",
+          "error": 0.021792707802,
+          "effective_budget": 1.0
+        },
+        {
+          "init": "random_unitary_2",
+          "error": 0.009649632403,
+          "effective_budget": 1.0
+        },
+        {
+          "init": "random_gaussian_3",
+          "error": 0.02030981248,
+          "effective_budget": 1.0
+        },
+        {
+          "init": "random_unitary_4",
+          "error": 0.055169772316,
+          "effective_budget": 1.0
+        },
+        {
+          "init": "random_gaussian_5",
+          "error": 0.017635617952,
+          "effective_budget": 1.0
+        }
+      ],
+      "reported_error": 5.104e-15
+    },
+    {
+      "group": "C8",
+      "budget": 2.0,
+      "best_error": 1.8324453766154504e-13,
+      "best_init": "random_gaussian_3",
+      "best_effective_budget": 2.0,
+      "restarts": [
+        {
+          "init": "identity",
+          "error": 0.512036687973,
+          "effective_budget": 2.0
+        },
+        {
+          "init": "dft",
+          "error": 0.001216020544,
+          "effective_budget": 1.0068454605
+        },
+        {
+          "init": "random_unitary_0",
+          "error": 3.954407e-06,
+          "effective_budget": 2.0
+        },
+        {
+          "init": "random_gaussian_1",
+          "error": 0.353557700054,
+          "effective_budget": 2.0
+        },
+        {
+          "init": "random_unitary_2",
+          "error": 8.72095e-07,
+          "effective_budget": 2.0
+        },
+        {
+          "init": "random_gaussian_3",
+          "error": 0.0,
+          "effective_budget": 2.0
+        },
+        {
+          "init": "random_unitary_4",
+          "error": 0.353553390593,
+          "effective_budget": 2.0
+        },
+        {
+          "init": "random_gaussian_5",
+          "error": 1.0414e-07,
+          "effective_budget": 2.0
+        }
+      ],
+      "reported_error": 5.104e-15
+    },
+    {
+      "group": "C8",
+      "budget": 4.0,
+      "best_error": 4.5377450675776786e-07,
+      "best_init": "random_unitary_2",
+      "best_effective_budget": 1.6997607670456976,
+      "restarts": [
+        {
+          "init": "identity",
+          "error": 0.45843363653,
+          "effective_budget": 4.0
+        },
+        {
+          "init": "dft",
+          "error": 0.001216020544,
+          "effective_budget": 1.0068454605
+        },
+        {
+          "init": "random_unitary_0",
+          "error": 1.271567e-06,
+          "effective_budget": 1.616108858
+        },
+        {
+          "init": "random_gaussian_1",
+          "error": 0.353553390593,
+          "effective_budget": 4.0
+        },
+        {
+          "init": "random_unitary_2",
+          "error": 4.53775e-07,
+          "effective_budget": 1.699760767
+        },
+        {
+          "init": "random_gaussian_3",
+          "error": 7.400735e-05,
+          "effective_budget": 4.0
+        },
+        {
+          "init": "random_unitary_4",
+          "error": 0.000262129969,
+          "effective_budget": 2.1879178035
+        },
+        {
+          "init": "random_gaussian_5",
+          "error": 0.353553390593,
+          "effective_budget": 4.0
+        }
+      ],
+      "reported_error": 5.104e-15
+    },
+    {
+      "group": "C8",
+      "budget": 8.0,
+      "best_error": 1.4587915295480931e-09,
+      "best_init": "random_gaussian_1",
+      "best_effective_budget": 2.778935855301533,
+      "restarts": [
+        {
+          "init": "identity",
+          "error": 0.439788869731,
+          "effective_budget": 8.0
+        },
+        {
+          "init": "dft",
+          "error": 0.001216020544,
+          "effective_budget": 1.0068454605
+        },
+        {
+          "init": "random_unitary_0",
+          "error": 6.8005451e-05,
+          "effective_budget": 2.1902632639
+        },
+        {
+          "init": "random_gaussian_1",
+          "error": 1.459e-09,
+          "effective_budget": 2.7789358553
+        },
+        {
+          "init": "random_unitary_2",
+          "error": 0.005101820454,
+          "effective_budget": 3.1725138726
+        },
+        {
+          "init": "random_gaussian_3",
+          "error": 0.35355357755,
+          "effective_budget": 2.4309880991
+        },
+        {
+          "init": "random_unitary_4",
+          "error": 5.753294e-06,
+          "effective_budget": 1.7208981188
+        },
+        {
+          "init": "random_gaussian_5",
+          "error": 0.353569718397,
+          "effective_budget": 2.9336329238
+        }
+      ],
+      "reported_error": 5.104e-15
+    },
+    {
+      "group": "D4",
+      "budget": 1.0,
+      "best_error": 0.4570286659588612,
+      "best_init": "random_gaussian_5",
+      "best_effective_budget": 0.9999999999999992,
+      "restarts": [
+        {
+          "init": "identity",
+          "error": 0.463516253225,
+          "effective_budget": 1.0
+        },
+        {
+          "init": "dft",
+          "error": 0.459176558704,
+          "effective_budget": 1.0
+        },
+        {
+          "init": "random_unitary_0",
+          "error": 0.46412304894,
+          "effective_budget": 1.0
+        },
+        {
+          "init": "random_gaussian_1",
+          "error": 0.463653982769,
+          "effective_budget": 1.0
+        },
+        {
+          "init": "random_unitary_2",
+          "error": 0.463914208686,
+          "effective_budget": 1.0
+        },
+        {
+          "init": "random_gaussian_3",
+          "error": 0.464592019101,
+          "effective_budget": 1.0
+        },
+        {
+          "init": "random_unitary_4",
+          "error": 0.464650639275,
+          "effective_budget": 1.0
+        },
+        {
+          "init": "random_gaussian_5",
+          "error": 0.457028665959,
+          "effective_budget": 1.0
+        }
+      ],
+      "reported_error": 0.4570286659588612
+    },
+    {
+      "group": "D4",
+      "budget": 2.0,
+      "best_error": 0.38085942383635757,
+      "best_init": "random_gaussian_5",
+      "best_effective_budget": 1.9999999999999998,
+      "restarts": [
+        {
+          "init": "identity",
+          "error": 0.380890717934,
+          "effective_budget": 2.0
+        },
+        {
+          "init": "dft",
+          "error": 0.381194570058,
+          "effective_budget": 2.0
+        },
+        {
+          "init": "random_unitary_0",
+          "error": 0.380883986348,
+          "effective_budget": 2.0
+        },
+        {
+          "init": "random_gaussian_1",
+          "error": 0.381221081712,
+          "effective_budget": 2.0
+        },
+        {
+          "init": "random_unitary_2",
+          "error": 0.500000000001,
+          "effective_budget": 2.0
+        },
+        {
+          "init": "random_gaussian_3",
+          "error": 0.5,
+          "effective_budget": 2.0
+        },
+        {
+          "init": "random_unitary_4",
+          "error": 0.381213000608,
+          "effective_budget": 2.0
+        },
+        {
+          "init": "random_gaussian_5",
+          "error": 0.380859423836,
+          "effective_budget": 2.0
+        }
+      ],
+      "reported_error": 0.38085942383635757
+    },
+    {
+      "group": "D4",
+      "budget": 4.0,
+      "best_error": 0.35621584902645365,
+      "best_init": "random_gaussian_5",
+      "best_effective_budget": 4.000000000000001,
+      "restarts": [
+        {
+          "init": "identity",
+          "error": 0.356227618521,
+          "effective_budget": 4.0
+        },
+        {
+          "init": "dft",
+          "error": 0.356244466901,
+          "effective_budget": 4.0
+        },
+        {
+          "init": "random_unitary_0",
+          "error": 0.35637453137,
+          "effective_budget": 4.0
+        },
+        {
+          "init": "random_gaussian_1",
+          "error": 0.356222623605,
+          "effective_budget": 4.0
+        },
+        {
+          "init": "random_unitary_2",
+          "error": 0.356266837957,
+          "effective_budget": 4.0
+        },
+        {
+          "init": "random_gaussian_3",
+          "error": 0.500000000163,
+          "effective_budget": 4.0
+        },
+        {
+          "init": "random_unitary_4",
+          "error": 0.500000000304,
+          "effective_budget": 3.1542969114
+        },
+        {
+          "init": "random_gaussian_5",
+          "error": 0.356215849026,
+          "effective_budget": 4.0
+        }
+      ],
+      "reported_error": 0.35621584902645365
+    },
+    {
+      "group": "D4",
+      "budget": 8.0,
+      "best_error": 0.3537378222687584,
+      "best_init": "random_gaussian_1",
+      "best_effective_budget": 8.0,
+      "restarts": [
+        {
+          "init": "identity",
+          "error": 0.353755317692,
+          "effective_budget": 8.0
+        },
+        {
+          "init": "dft",
+          "error": 0.353747277808,
+          "effective_budget": 8.0
+        },
+        {
+          "init": "random_unitary_0",
+          "error": 0.500000027041,
+          "effective_budget": 3.8852985046
+        },
+        {
+          "init": "random_gaussian_1",
+          "error": 0.353737822269,
+          "effective_budget": 8.0
+        },
+        {
+          "init": "random_unitary_2",
+          "error": 0.353854566932,
+          "effective_budget": 8.0
+        },
+        {
+          "init": "random_gaussian_3",
+          "error": 0.500000060434,
+          "effective_budget": 4.1101846538
+        },
+        {
+          "init": "random_unitary_4",
+          "error": 0.353832916548,
+          "effective_budget": 8.0
+        },
+        {
+          "init": "random_gaussian_5",
+          "error": 0.353847594435,
+          "effective_budget": 8.0
+        }
+      ],
+      "reported_error": 0.3537378222687584
+    }
+  ],
+  "figure_path": "results/sprint04/probe_b/algebraic_conversion_frontier.png",
+  "figure_renderer": "pure_python_png_lines",
+  "runtime_sec": 340.46
+}
