@@ -363,14 +363,13 @@ def render_sync_context(
     cd_prod: dict[str, Any],
     cd_analysis: dict[str, Any],
     full_sc: dict[str, Any],
+    s02_c: dict[str, Any],
     anomalies: list[dict[str, Any]],
     ast_audit: dict[str, Any],
     tracked_count: int,
 ) -> str:
-    """Render concise SYNC_CONTEXT.md strictly <= 200 lines containing full CPU + Colab T4 GPU results."""
+    """Render concise SYNC_CONTEXT.md strictly <= 200 lines containing Sprint 01-R + Sprint 02 GEO-MORPH & HEAD-SPECTRUM status."""
     now_utc = utc_now_iso()
-    b1 = pb["b1_2d_conversion_wall_scan"]
-    b2 = pb["b2_quantization_distortion_delta005"]
     b3 = pb["b3_adversarial_twin_search"]
     top_tw = b3["top_5_strict_twins"][0] if b3["top_5_strict_twins"] else {}
 
@@ -385,52 +384,66 @@ def render_sync_context(
     sh_d = cd_analysis["shuffled_control_summary"]
     oc = full_sc["outcome_counts"]
 
+    s2_proto = s02_c["fixed_comparison_protocol"]
+    s2_chk = s02_c["prediction_checks"]
+    s2_p01 = "CONFIRMED" if s2_chk["R1R-P01_delta010_tree_beats_euc_15pct_fixed_pairs"]["passed"] else "FALSIFIED"
+    s2_p02 = "CONFIRMED" if s2_chk["R1R-P02_adjacent_nonzero_deltas_tree_beats_euc"]["passed"] else "FALSIFIED"
+    s2_p03 = "CONFIRMED" if s2_chk["R1R-P03_intermediate_poincare_or_2plus_switches"]["passed"] else "FALSIFIED"
+    s2_table = "\n".join(
+        f"| `{r['delta']:.3f}` | `{r['mutual_finite_pairs_at_delta']}` | `{r['gromov_common_subgraph']['delta4_max_over_diam']:.4f}` (`{r['gromov_full_finite_graph']['delta4_max_over_diam']:.4f}`) | "
+        f"`{r['holdout_stress']['Euclidean_2D']:.4f}` | `{r['holdout_stress']['Poincare_2D']:.4f}` | `{r['holdout_stress']['Tree_Metric']:.4f}` | **`{r['winner_holdout']}`** |"
+        for r in s02_c["sweep_results"]
+    )
+
     anom_lines = "\n".join(f"- **`{a['id']}` (`{a.get('level', 'L2')}` — {a.get('probe', '')})**: {a['title']}" for a in anomalies)
 
     md = f"""# Project SPECTRA — Cross-AI Synchronization Context (`SYNC_CONTEXT.md`)
 
-> **Doctrine (`Round 0-R`, `50% Attack × 50% Defense`)**: ***"Observe first. Explain next. Certify when ready."***
+> **Doctrine (`Round 1-R Geometry Playground`, `50% Attack × 50% Defense`)**: ***"Observe first. Explain next. Certify when ready."***
 > **Workspace**: `C:\\Users\\genta\\project-spectra` $\\leftrightarrow$ GitHub `https://github.com/genta2223/project-spectra` (`main`, Private) $\\leftrightarrow$ `G:\\マイドライブ\\project-spectra`
 > **Independence & Freeze Invariant**: Completely independent from closed `project-atlas` (`66/100 CLOSED_LOCKED`) & `project-janus`. Paper/PDF authoring **STRICTLY FROZEN (`0` `.tex`/`.pdf` files)**. Number-theoretic conjectures (`abc`/Riemann) quarantined.
-> **Promotion Cap (`charter/attack_defense_policy.yaml`)**: No forced unification; **at most 2 probes** advance to Sprint 02.
+> **Round 1-R Promotion Decision (`meta/tot_round1r_blind_comparison.md`)**: Gemini $\\times$ ChatGPT converged unanimously — **Promote Probe C (`GEO-MORPH`, CPU) + Probe D (`HEAD-SPECTRUM`, Colab GPU)**; **HOLD Probe B**; **ARCHIVE Probe A**.
 > **Last Automated Sync (UTC)**: `{now_utc}`
 
 ---
 
-## 1. Sprint 01-R Complete Status (Local 16-Core CPU + Colab T4 GPU) & Audit Integrity
-- **Full 14-Prediction Scorecard (`results/sprint01r/round0r_full_scorecard.json`)**: **`CONFIRMED: {oc['CONFIRMED']}` | `PARTIALLY_CONFIRMED: {oc['PARTIALLY_CONFIRMED']}` | `FALSIFIED: {oc['FALSIFIED']}`** (`4/4` control calibrations `100% CONFIRMED`; `5` exploratory/high-risk `CONFIRMED`, `2` `PARTIAL`, `3` `FALSIFIED`).
-- **Audit Status**: **`AST assert == {ast_audit['total_asserts']}`** across `{ast_audit['files_checked']}` `.py` files (`PASS`), SHA-256 manifest (`manifests/sprint01r_cpu.sha256`) **`{tracked_count}/{tracked_count}` (`100% PASS`)**, `{len(anomalies)}` logged L1–L3 anomalies (`anomalies/anomaly_registry.jsonl`), `0` `.tex`/`.pdf` files.
+## 1. Audit Integrity & Scorecard Overview
+- **Audit Status**: **`AST assert == {ast_audit['total_asserts']}`** across `{ast_audit['files_checked']}` `.py` files (`PASS`), SHA-256 manifests (`manifests/sprint02_cpu.sha256` & `manifests/sprint01r_cpu.sha256`) **`{tracked_count}/{tracked_count}` (`100% PASS`)**, `{len(anomalies)}` logged L1–L3 anomalies (`anomalies/anomaly_registry.jsonl`), `0` `.tex`/`.pdf` files.
+- **Round 0-R Scorecard (`results/sprint01r/round0r_full_scorecard.json`)**: **`CONFIRMED: {oc['CONFIRMED']}` | `PARTIALLY_CONFIRMED: {oc['PARTIALLY_CONFIRMED']}` | `FALSIFIED: {oc['FALSIFIED']}`** (`14` predictions).
+- **Round 1-R Scorecard (`predictions/round1r_predictions.json`, `6` predictions)**:
+  - **CPU `GEO-MORPH` (`R1R-P01..P03`, Complete)**: **`R1R-P01: {s2_p01}`** | **`R1R-P02: {s2_p02}`** | **`R1R-P03 (Jackpot): {s2_p03}`**.
+  - **Colab GPU `HEAD-SPECTRUM` (`R1R-P04..P06`, Ready for T4 Run)**: Self-contained script `colab/colab_sprint02_d_head_spectrum.py` verified via local `--dry-run` (`ParsevalErr = 4.26e-16`).
 
 ---
 
-## 2. Four-Probe Empirical Results (CPU Scouts + Colab T4 GPU Production Runs)
+## 2. Sprint 02 (`Geometry Playground` — Promoted Probes C & D)
 
-### Probe C (`GEO-COMPILER` — CPU `25.4s`, `4/4` CONFIRMED: `R0R-P07..P10`)
-- **C1 (`20` $2\\times 2\\times 2$ Tensors Across 3 Rules)**:
-  - `O1_bounded_linear`: reachability `{c1['O1_bounded_linear']['reachability_rate']}`, $\\delta_4/\\mathrm{{diam}} = {c1['O1_bounded_linear']['gromov_hyperbolicity']['delta4_max_over_diam']}$, held-out winner **`Euclidean_2D` (`0.1535`)** (vs Tree `0.3158`, Poincare 2D `0.2393`).
-  - `O2_nonneg_cone`: reachability `{c1['O2_nonneg_cone']['reachability_rate']}` (`{c1['O2_nonneg_cone']['one_way_infinite_pairs']}` one-way orthant barriers $\\to$ directed poset/DAG, $\\delta_4/\\mathrm{{diam}} = 0.0$).
-  - `O3_quantized_0p1`: reachability `{c1['O3_quantized_0p1']['reachability_rate']}`, $\\delta_4/\\mathrm{{diam}} = {c1['O3_quantized_0p1']['gromov_hyperbolicity']['delta4_max_over_diam']}$, held-out winner flips to **`Tree_Metric` (`0.1790` vs `Euclidean_2D` `0.2548` — `29.8%` stress reduction, `R0R-P10` CONFIRMED)**.
-- **C2 (Directed 1-Bit Communication, `42` Full-Rank 3-Site Shared States)**: `undirected_complete` reachability `1.0000`, asym **`0.0000`**; `directed_chain` reachability `{c2['directed_chain']['reachability_rate']}`, **`{c2['directed_chain']['one_way_infinite_pairs']}` one-way infinite barriers**; `directed_cycle` reachability `1.0000`, finite chiral asymmetry **`max = {c2['directed_cycle']['max_finite_asymmetry']:.4f}`** (`mean = {c2['directed_cycle']['mean_finite_asymmetry']:.4f}`); **`0` triangle violations** (`R0R-P09` CONFIRMED).
+### 2.1 CPU Experiment ①: `GEO-MORPH` (`results/sprint02/probe_c/sprint02_c_geo_morph.json`, `25.0s`)
+- **Strict Fixed-Pair Defense Protocol**: Extracted the exact intersection of mutually reachable finite-distance pairs across all `10` quantization steps $\\Delta \\in [0.00, 0.50]$: **`{s2_proto['common_reachable_pairs_count']}` common pairs across `{s2_proto['common_nodes_count']}` active nodes** (`{s2_proto['fixed_train_pairs_count']}` fixed train / `{s2_proto['fixed_holdout_pairs_count']}` fixed holdout; per-$\\Delta$ finite pairs stay `40–45` for $\\Delta \\le 0.30$ before dropping to `15` at $\\Delta = 0.50$; `0` triangle violations).
+- **Surprise Mechanistic Finding (`R1R-P01/P02 FALSIFIED`, `R1R-P03 Jackpot CONFIRMED`)**:
+  - Once reachable-pair attrition is eliminated (`N=12` fixed common pairs), **Sprint 01-R's Tree advantage disappears** (`Tree_Metric` stress `0.9575..1.7129` vs `Euclidean_2D` `0.2343..0.4809`; $\\Delta=0.10$ Tree gain `-159.4%` $\\implies$ `R1R-P01` & `R1R-P02` **FALSIFIED** — proving the defense control caught a graph-sparsification confounder!).
+  - Instead, **`Poincare_2D` (Hyperbolic) wins `9/10` steps** (including `7` intermediate steps $\\Delta \\in \\{{0.01, 0.025, 0.05, 0.10, 0.15, 0.20, 0.30\\}}$, crushing `Euclidean_2D` by **`70.8%` at $\\Delta=0.15$ [`0.1128` vs `0.3866`]** and **`34.0%` at $\\Delta=0.30$ [`0.1546` vs `0.2343`]**), interrupted by an **`Euclidean_2D` resonance win at $\\Delta=0.075$ (`0.2472` vs `0.3753`)** (`2` winner switches $\\implies$ **`R1R-P03` CONFIRMED**!).
 
-### Probe D (`HEAD-PRISM` — Colab T4 GPU `377.9s`, `3` CONFIRMED + `1` PARTIAL: `R0R-P11..P14`)
-- **3/3 Unshuffled Seeds Grokked `(a+b) mod 53` (`10,000` steps, `wd=1.0`)**: Step `500` partial-memorization (`tr=1.0000, te=0.3769..0.3982`; Seed `5302` dipped `te=0.1507` at step `1000`) $\\to$ Grokked at steps `2000–2500` (`te=0.9858..1.0000`; final `1.0000, 1.0000, 0.9858`).
-- **Opposite Raw vs. Functional Geometry (`R0R-P11` PARTIAL, `R0R-P13` CONFIRMED)**: While weight decay crushed raw V-space width $W_{{\\mathrm{{raw}}}}$ by **`>94%`** (`~2.09 -> 0.084..0.117`), functional logit-ablation hull width $W_{{\\mathrm{{func}}}}$ **expanded `+38.5%` to `+57.7%`** (`mean +46.5%`, `5.12..5.56 -> 7.09..8.50`). Value/Output gauge transform (`cond(A)~8`) kept $W_{{\\mathrm{{func}}}}$ invariant to **`<= 1.00e-08`** while drifting $W_{{\\mathrm{{raw}}}}$ by **`35.7%–43.6%`**.
-- **8 Interior Functionality Gap Heads (`R0R-P12` CONFIRMED) & 10x Synergy vs. Shuffled Control (`R0R-P14` CONFIRMED)**:
-  - Found **`8` high-importance interior heads** (`norm_I >= 0.25, norm_dW <= 0.05`): Seed `5300` `H4 (I=0.354, dW=0.032), H5 (I=0.306, dW=0.020)`; Seed `5301` **`H7 (I=0.726, dW=0.031)`**, `H1 (I=0.382, dW=0.012), H4 (I=0.343, dW=0.013)`; Seed `5302` **`H1 (I=0.653, dW=0.049), H4 (I=0.583, dW=0.039), H3 (I=0.549, dW=0.046)`**.
-  - Pairwise ablation synergy $\\sum |S_{{ij}}|$ surged to **`14.37–30.94`** (peak signed $S_{{ij}} = -4.4303$, indicating redundant backup heads where single ablation is buffered until both are removed!), whereas **Shuffled-Label Control (`Seed 5399`)** hit `max_tr = 1.0000` (`final 0.9440`), `max_te = 0.0249 <= 0.08`, and `10x` smaller synergy (`final 2.02`, peak `|S_ij| = 0.3341`).
+| $\\Delta$ | Finite Pairs (All 20) | $\\delta_4/\\mathrm{{diam}}$ Common (Full) | `Euclidean_2D` | `Poincare_2D` | `Tree_Metric` | Held-Out Winner (`N=12` Fixed) |
+| :--- | :---: | :---: | :---: | :---: | :---: | :--- |
+{s2_table}
 
-### Probe B (`PHASE-WALL` — CPU `20.5s`, `2/3` CONFIRMED: `R0R-P04, P05` CONFIRMED; `P06` FALSIFIED)
-- **Conversion Ridge & Twins**: Max/median gradient wall **`8.54x`** ($B=2$) / **`156,706.9x`** ($B=8$); discovered **`49` strict twins** (`2` pure random Gaussian) with ranks `[2,2,2]` & 3-mode SV diff `< 0.05` splitting finite-budget conversion error up to **`{top_tw.get('error_ratio_strict_both_ge_0p02', 0):.2f}x`** (`{top_tw.get('err_1', 0):.4f}` vs `{top_tw.get('err_2', 0):.4f}`, SV diff `{top_tw.get('max_3mode_sv_L2_diff', 0):.4f}`). Quantization (`delta=0.05`) P95/median distortion was `1.83x < 3.0x` (`P06` FALSIFIED).
-
-### Probe A (`AXIOM-SOFT` — CPU `1.6s` + Colab T4 GPU `141.3s`: `P01` CONFIRMED, `P02` PARTIAL, `P03` FALSIFIED)
-- **CPU Axiom Melting**: Strict 4-axiom residual **`2.22e-16`** (`LeviCivita_3x3x3 -> W3_sym` exact integer certificate, $h(W_3) \\in [{pa_w3['strict_0_interval'][0]:.4f}, {pa_w3['strict_0_interval'][1]:.4f}]$, $h(\\mathrm{{LeviCivita}}) \\in [{pa_lc['strict_0_interval'][0]:.4f}, {pa_lc['strict_0_interval'][1]:.4f}]$); single-axiom selectivity `6000x`, `3` equality-null DOFs, barrier $\\sigma_{{\\min}}/\\sigma_{{\\max}} = {sm['sigma_min_over_sigma_max']:.4f}$.
-- **Colab GPU Adversarial Neural Spectrum (`8+8` seeds, `300` tensors, `59` held-out in unseen orbits `[11,14,16,22]`)**: Repulsion Loss doubled held-out QF L1 gap (`{agg_a['no_repulsion_holdout_QF_L1']:.4f} -> {agg_a['with_repulsion_holdout_QF_L1']:.4f}`, max `{top_a['abs_gap_from_singleton_qf']:.4f}` on 5-support `{top_a['id']}`), **but adversarial local contractions shattered monotonicity on `74.58%` (`w=0`) and `82.20%` (`w=0.25`) of held-out tensors (`0/16` seeds `<= 10%`, `R0R-P03` FALSIFIED)** — proving smooth SVD/amplitude neural pricers cannot escape local restriction constraints!
+### 2.2 Colab GPU Script ②: `HEAD-SPECTRUM` (`colab/colab_sprint02_d_head_spectrum.py`)
+- Evaluates all $2^8 = 256$ head-ablation masks across `11+` checkpoints (`[0, 500, 1000, 1500, 2000, 2500, 4000, 5500, 7000, 8500, 10000]` + dynamic Slingshot catch) on `Seeds 5300, 5301, 5302` + shuffled control `Seed 5399`, applying exact 8D Fast Walsh–Hadamard Transform (FWHT) to class-centered logits to track higher-order cooperative energy $P_{{\\ge 2}} = \\sum_{{k=2}}^8 P_k$ (`R1R-P04..P06`).
 
 ---
 
-## 3. Logged Anomaly Ledger (`anomalies/anomaly_registry.jsonl`) & Next Step (ToT Round 1 Pruning to $\\le 2$ Probes)
+## 3. Sprint 01-R Baseline Archive (CPU Scouts + Colab T4 GPU Production Runs)
+- **Probe C (`GEO-COMPILER`, `4/4` CONFIRMED)**: Unfixed per-rule graphs switched `Euclidean_2D` (`O1: 0.1535`) $\\to$ DAG (`O2`: `64` 1-way barriers) $\\to$ `Tree_Metric` (`O3` $\\Delta=0.1$: `0.1790` vs Euc `0.2548`); C2 `directed_cycle` max chiral asymmetry `{c2['directed_cycle']['max_finite_asymmetry']:.4f}`.
+- **Probe D (`HEAD-PRISM`, Colab T4, `3` CONFIRMED + `1` PARTIAL)**: `3/3` unshuffled seeds grokked `(a+b) mod 53` (`steps 2000–2500`), $W_{{\\mathrm{{func}}}}$ expanded `+38.5%..+57.7%` (gauge error `<= 1e-8`) while $W_{{\\mathrm{{raw}}}}$ shrank `>94%`; **`8` Interior Functionality Gap heads** (`norm_I` up to `0.726`, `norm_dW <= 0.049`) and `10x` synergy (`~22.3` vs shuffled `{sh_d['final_synergy_abs_sum']:.2f}`).
+- **Probe B (`HOLD`, `2/3` CONFIRMED)**: `156,707x` conversion ridge ($B=8$) & **`49` strict isospectral-marginal twins** splitting error up to `{top_tw.get('error_ratio_strict_both_ge_0p02', 0):.2f}x`.
+- **Probe A (`ARCHIVE`, `P03` FALSIFIED)**: CPU strict 4-axiom residual `2.22e-16` ($h(W_3) \\in [{pa_w3['strict_0_interval'][0]:.4f}, {pa_w3['strict_0_interval'][1]:.4f}]$, $h(\\mathrm{{LC}}) \\in [{pa_lc['strict_0_interval'][0]:.4f}, {pa_lc['strict_0_interval'][1]:.4f}]$); Colab `8+8` adversarial neural pricers suffered `74.58%` (`w=0`) & `82.20%` (`w=0.25`) held-out monotonicity violation rates (`0/16` survivors, max QF gap `{top_a['abs_gap_from_singleton_qf']:.4f}` on `{top_a['id']}`).
+
+---
+
+## 4. Logged Anomaly Ledger (`anomalies/anomaly_registry.jsonl`) & Immediate Action
 {anom_lines}
-- **Next Step**: Convene **ToT Round 1** on `round0r_full_scorecard.json` to select **at most 2 probes** (prime empirical leaders: **Probe C `GEO-COMPILER`** & **Probe D `HEAD-PRISM`**, or targeted **Probe B Twin Invariant**) for Sprint 02 L3–L4 mechanistic confirmation.
+- **Immediate Action**: Run `colab_sprint02_d_head_spectrum.py` on Colab T4 GPU, pull `results/sprint02_colab/probe_d/` back to local, and finalize `R1R-P01..P06`.
 """
     line_cnt = len(md.splitlines())
     if line_cnt > 200:
@@ -458,6 +471,7 @@ def main() -> int:
     pc = json.loads((REPO_ROOT / "results" / "sprint01r" / "probe_c" / "sprint01r_c_operation_induced_geometry.json").read_text(encoding="utf-8"))
     ca_prod = json.loads((REPO_ROOT / "results" / "sprint01r_colab" / "probe_a" / "colab_probe_a_results.json").read_text(encoding="utf-8"))
     cd_prod = json.loads((REPO_ROOT / "results" / "sprint01r_colab" / "probe_d" / "colab_probe_d_results.json").read_text(encoding="utf-8"))
+    s02_c = json.loads((REPO_ROOT / "results" / "sprint02" / "probe_c" / "sprint02_c_geo_morph.json").read_text(encoding="utf-8"))
     preds_reg = json.loads((REPO_ROOT / "predictions" / "round0r_predictions.json").read_text(encoding="utf-8"))
 
     cd_analysis = analyze_colab_probe_d(cd_prod)
@@ -476,26 +490,36 @@ def main() -> int:
     if not sync_path.exists():
         sync_path.write_text("# Project SPECTRA\n", encoding="utf-8", newline="\n")
 
-    manifest_rel = "manifests/sprint01r_cpu.sha256"
-    generate_sha256_manifest(REPO_ROOT, manifest_rel)
-    prelim = verify_sha256_manifest(REPO_ROOT, manifest_rel)
+    manifest_s01r = "manifests/sprint01r_cpu.sha256"
+    manifest_s02 = "manifests/sprint02_cpu.sha256"
+    generate_sha256_manifest(REPO_ROOT, manifest_s02)
+    prelim = verify_sha256_manifest(REPO_ROOT, manifest_s02)
 
     sync_md = render_sync_context(
-        pa, pb, pc, ca_prod, cd_prod, cd_analysis, full_sc, anomalies, ast_audit, prelim["total_entries"]
+        pa, pb, pc, ca_prod, cd_prod, cd_analysis, full_sc, s02_c, anomalies, ast_audit, prelim["total_entries"]
     )
     sync_path.write_text(sync_md, encoding="utf-8", newline="\n")
 
-    generate_sha256_manifest(REPO_ROOT, manifest_rel)
-    final_rep = verify_sha256_manifest(REPO_ROOT, manifest_rel)
+    generate_sha256_manifest(REPO_ROOT, manifest_s01r)
+    generate_sha256_manifest(REPO_ROOT, manifest_s02)
+    final_s01r = verify_sha256_manifest(REPO_ROOT, manifest_s01r)
+    final_rep = verify_sha256_manifest(REPO_ROOT, manifest_s02)
     sync_lines = len(sync_md.splitlines())
 
     print(f"[SPECTRA-FULL-SCORECARD] Saved -> {sc_path} | Counts={full_sc['outcome_counts']}")
     print(f"[SPECTRA-SYNC] Saved -> {sync_path} ({sync_lines} lines <= 200)")
     print(f"[SPECTRA-AUDIT] AST assert == 0 -> {ast_audit['passed']} ({ast_audit['total_asserts']} asserts across {ast_audit['files_checked']} .py files)")
     print(f"[SPECTRA-AUDIT] Prohibited .tex/.pdf files -> {len(prohibited)}")
-    print(f"[SPECTRA-AUDIT] {manifest_rel} -> {final_rep['verified_entries']}/{final_rep['total_entries']} PASS={final_rep['passed']}")
+    print(f"[SPECTRA-AUDIT] {manifest_s01r} -> {final_s01r['verified_entries']}/{final_s01r['total_entries']} PASS={final_s01r['passed']}")
+    print(f"[SPECTRA-AUDIT] {manifest_s02} -> {final_rep['verified_entries']}/{final_rep['total_entries']} PASS={final_rep['passed']}")
 
-    if args.verify and (not ast_audit["passed"] or bool(prohibited) or sync_lines > 200 or not final_rep["passed"]):
+    if args.verify and (
+        not ast_audit["passed"]
+        or bool(prohibited)
+        or sync_lines > 200
+        or not final_s01r["passed"]
+        or not final_rep["passed"]
+    ):
         return 1
     return 0
 

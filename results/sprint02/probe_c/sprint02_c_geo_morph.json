@@ -1,0 +1,506 @@
+{
+  "project": "Project SPECTRA",
+  "round": "Round 1-R",
+  "sprint": "Sprint 02",
+  "probe": "Probe C (GEO-MORPH)",
+  "experiment_id": "SPECTRA-S02-C-GEO-MORPH-SWEEP",
+  "timestamp_utc": "2026-12-13T13:47:15+00:00",
+  "environment": {
+    "python": "3.11.9",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "pytorch": "2.15.0+cpu",
+    "cpu_workers": 12
+  },
+  "fixed_comparison_protocol": {
+    "common_pair_definition": "strict_intersection_all_10_deltas_0p00_to_0p50",
+    "deltas_requested": [
+      0.0,
+      0.01,
+      0.025,
+      0.05,
+      0.075,
+      0.1,
+      0.15,
+      0.2,
+      0.3,
+      0.5
+    ],
+    "deltas_evaluated": [
+      0.0,
+      0.01,
+      0.025,
+      0.05,
+      0.075,
+      0.1,
+      0.15,
+      0.2,
+      0.3,
+      0.5
+    ],
+    "common_reachable_pairs_count": 12,
+    "common_nodes_count": 9,
+    "fixed_train_pairs_count": 7,
+    "fixed_holdout_pairs_count": 5,
+    "per_delta_mutual_finite_pair_counts": {
+      "0.000": 40,
+      "0.010": 40,
+      "0.025": 42,
+      "0.050": 43,
+      "0.075": 42,
+      "0.100": 40,
+      "0.150": 40,
+      "0.200": 45,
+      "0.300": 43,
+      "0.500": 15
+    },
+    "zero_triangle_violations_all_deltas": true
+  },
+  "winner_sequence_across_deltas": [
+    {
+      "delta": 0.0,
+      "winner": "Poincare_2D",
+      "holdout_stress": {
+        "Euclidean_2D": 0.37293,
+        "Poincare_2D": 0.3619,
+        "Tree_Metric": 0.98115
+      }
+    },
+    {
+      "delta": 0.01,
+      "winner": "Poincare_2D",
+      "holdout_stress": {
+        "Euclidean_2D": 0.37311,
+        "Poincare_2D": 0.36383,
+        "Tree_Metric": 0.98063
+      }
+    },
+    {
+      "delta": 0.025,
+      "winner": "Poincare_2D",
+      "holdout_stress": {
+        "Euclidean_2D": 0.48089,
+        "Poincare_2D": 0.36551,
+        "Tree_Metric": 0.97333
+      }
+    },
+    {
+      "delta": 0.05,
+      "winner": "Poincare_2D",
+      "holdout_stress": {
+        "Euclidean_2D": 0.38193,
+        "Poincare_2D": 0.36845,
+        "Tree_Metric": 0.98626
+      }
+    },
+    {
+      "delta": 0.075,
+      "winner": "Euclidean_2D",
+      "holdout_stress": {
+        "Euclidean_2D": 0.24719,
+        "Poincare_2D": 0.37531,
+        "Tree_Metric": 0.9742
+      }
+    },
+    {
+      "delta": 0.1,
+      "winner": "Poincare_2D",
+      "holdout_stress": {
+        "Euclidean_2D": 0.37059,
+        "Poincare_2D": 0.37044,
+        "Tree_Metric": 0.96141
+      }
+    },
+    {
+      "delta": 0.15,
+      "winner": "Poincare_2D",
+      "holdout_stress": {
+        "Euclidean_2D": 0.38655,
+        "Poincare_2D": 0.11276,
+        "Tree_Metric": 0.95747
+      }
+    },
+    {
+      "delta": 0.2,
+      "winner": "Poincare_2D",
+      "holdout_stress": {
+        "Euclidean_2D": 0.26361,
+        "Poincare_2D": 0.23141,
+        "Tree_Metric": 0.9617
+      }
+    },
+    {
+      "delta": 0.3,
+      "winner": "Poincare_2D",
+      "holdout_stress": {
+        "Euclidean_2D": 0.23433,
+        "Poincare_2D": 0.15463,
+        "Tree_Metric": 0.97094
+      }
+    },
+    {
+      "delta": 0.5,
+      "winner": "Poincare_2D",
+      "holdout_stress": {
+        "Euclidean_2D": 0.47982,
+        "Poincare_2D": 0.47333,
+        "Tree_Metric": 1.71287
+      }
+    }
+  ],
+  "prediction_checks": {
+    "R1R-P01_delta010_tree_beats_euc_15pct_fixed_pairs": {
+      "passed": false,
+      "delta010_tree_rel_improvement": -1.5943,
+      "delta010_holdout_stress": {
+        "Euclidean_2D": 0.37059,
+        "Poincare_2D": 0.37044,
+        "Tree_Metric": 0.96141
+      }
+    },
+    "R1R-P02_adjacent_nonzero_deltas_tree_beats_euc": {
+      "passed": false,
+      "adjacent_winning_pair_count": 0,
+      "adjacent_delta_pairs": []
+    },
+    "R1R-P03_intermediate_poincare_or_2plus_switches": {
+      "passed": true,
+      "intermediate_poincare_winning_deltas": [
+        0.01,
+        0.025,
+        0.05,
+        0.1,
+        0.15,
+        0.2,
+        0.3
+      ],
+      "total_winner_switches": 2,
+      "winners_sequence": [
+        "Poincare_2D",
+        "Poincare_2D",
+        "Poincare_2D",
+        "Poincare_2D",
+        "Euclidean_2D",
+        "Poincare_2D",
+        "Poincare_2D",
+        "Poincare_2D",
+        "Poincare_2D",
+        "Poincare_2D"
+      ]
+    }
+  },
+  "sweep_results": [
+    {
+      "delta": 0.0,
+      "train_stress": {
+        "Euclidean_2D": 0.0,
+        "Poincare_2D": 0.0,
+        "Tree_Metric": 0.08153
+      },
+      "holdout_stress": {
+        "Euclidean_2D": 0.37293,
+        "Poincare_2D": 0.3619,
+        "Tree_Metric": 0.98115
+      },
+      "winner_holdout": "Poincare_2D",
+      "tree_rel_improvement_over_euclidean": -1.6309,
+      "poincare_rel_improvement_over_euclidean": 0.0296,
+      "gromov_common_subgraph": {
+        "diameter": 1.388373,
+        "delta4_max_over_diam": 0.00736,
+        "delta4_mean_over_diam": 0.00123,
+        "quadruples_evaluated": 6
+      },
+      "gromov_full_finite_graph": {
+        "diameter": 2.353651,
+        "delta4_max_over_diam": 0.0732,
+        "delta4_mean_over_diam": 0.01142,
+        "quadruples_evaluated": 85
+      },
+      "reachability_rate_all20": 0.6132,
+      "mutual_finite_pairs_at_delta": 40,
+      "triangle_violations": 0
+    },
+    {
+      "delta": 0.01,
+      "train_stress": {
+        "Euclidean_2D": 0.0,
+        "Poincare_2D": 0.0,
+        "Tree_Metric": 0.08124
+      },
+      "holdout_stress": {
+        "Euclidean_2D": 0.37311,
+        "Poincare_2D": 0.36383,
+        "Tree_Metric": 0.98063
+      },
+      "winner_holdout": "Poincare_2D",
+      "tree_rel_improvement_over_euclidean": -1.6283,
+      "poincare_rel_improvement_over_euclidean": 0.0249,
+      "gromov_common_subgraph": {
+        "diameter": 1.37916,
+        "delta4_max_over_diam": 0.00873,
+        "delta4_mean_over_diam": 0.00145,
+        "quadruples_evaluated": 6
+      },
+      "gromov_full_finite_graph": {
+        "diameter": 2.348259,
+        "delta4_max_over_diam": 0.07201,
+        "delta4_mean_over_diam": 0.0113,
+        "quadruples_evaluated": 85
+      },
+      "reachability_rate_all20": 0.6132,
+      "mutual_finite_pairs_at_delta": 40,
+      "triangle_violations": 0
+    },
+    {
+      "delta": 0.025,
+      "train_stress": {
+        "Euclidean_2D": 0.0,
+        "Poincare_2D": 0.0,
+        "Tree_Metric": 0.08059
+      },
+      "holdout_stress": {
+        "Euclidean_2D": 0.48089,
+        "Poincare_2D": 0.36551,
+        "Tree_Metric": 0.97333
+      },
+      "winner_holdout": "Poincare_2D",
+      "tree_rel_improvement_over_euclidean": -1.024,
+      "poincare_rel_improvement_over_euclidean": 0.2399,
+      "gromov_common_subgraph": {
+        "diameter": 1.392925,
+        "delta4_max_over_diam": 0.00853,
+        "delta4_mean_over_diam": 0.00142,
+        "quadruples_evaluated": 6
+      },
+      "gromov_full_finite_graph": {
+        "diameter": 2.353853,
+        "delta4_max_over_diam": 0.0714,
+        "delta4_mean_over_diam": 0.01132,
+        "quadruples_evaluated": 85
+      },
+      "reachability_rate_all20": 0.6132,
+      "mutual_finite_pairs_at_delta": 42,
+      "triangle_violations": 0
+    },
+    {
+      "delta": 0.05,
+      "train_stress": {
+        "Euclidean_2D": 0.0,
+        "Poincare_2D": 0.0,
+        "Tree_Metric": 0.08059
+      },
+      "holdout_stress": {
+        "Euclidean_2D": 0.38193,
+        "Poincare_2D": 0.36845,
+        "Tree_Metric": 0.98626
+      },
+      "winner_holdout": "Poincare_2D",
+      "tree_rel_improvement_over_euclidean": -1.5823,
+      "poincare_rel_improvement_over_euclidean": 0.0353,
+      "gromov_common_subgraph": {
+        "diameter": 1.325123,
+        "delta4_max_over_diam": 0.00606,
+        "delta4_mean_over_diam": 0.00101,
+        "quadruples_evaluated": 6
+      },
+      "gromov_full_finite_graph": {
+        "diameter": 2.351516,
+        "delta4_max_over_diam": 0.07573,
+        "delta4_mean_over_diam": 0.01154,
+        "quadruples_evaluated": 85
+      },
+      "reachability_rate_all20": 0.6132,
+      "mutual_finite_pairs_at_delta": 43,
+      "triangle_violations": 0
+    },
+    {
+      "delta": 0.075,
+      "train_stress": {
+        "Euclidean_2D": 0.0,
+        "Poincare_2D": 0.0,
+        "Tree_Metric": 0.08098
+      },
+      "holdout_stress": {
+        "Euclidean_2D": 0.24719,
+        "Poincare_2D": 0.37531,
+        "Tree_Metric": 0.9742
+      },
+      "winner_holdout": "Euclidean_2D",
+      "tree_rel_improvement_over_euclidean": -2.9411,
+      "poincare_rel_improvement_over_euclidean": -0.5183,
+      "gromov_common_subgraph": {
+        "diameter": 1.34525,
+        "delta4_max_over_diam": 0.01067,
+        "delta4_mean_over_diam": 0.00178,
+        "quadruples_evaluated": 6
+      },
+      "gromov_full_finite_graph": {
+        "diameter": 2.352922,
+        "delta4_max_over_diam": 0.07841,
+        "delta4_mean_over_diam": 0.01199,
+        "quadruples_evaluated": 85
+      },
+      "reachability_rate_all20": 0.6132,
+      "mutual_finite_pairs_at_delta": 42,
+      "triangle_violations": 0
+    },
+    {
+      "delta": 0.1,
+      "train_stress": {
+        "Euclidean_2D": 0.0,
+        "Poincare_2D": 0.0,
+        "Tree_Metric": 0.07917
+      },
+      "holdout_stress": {
+        "Euclidean_2D": 0.37059,
+        "Poincare_2D": 0.37044,
+        "Tree_Metric": 0.96141
+      },
+      "winner_holdout": "Poincare_2D",
+      "tree_rel_improvement_over_euclidean": -1.5943,
+      "poincare_rel_improvement_over_euclidean": 0.0004,
+      "gromov_common_subgraph": {
+        "diameter": 1.408333,
+        "delta4_max_over_diam": 0.00869,
+        "delta4_mean_over_diam": 0.00145,
+        "quadruples_evaluated": 6
+      },
+      "gromov_full_finite_graph": {
+        "diameter": 2.258656,
+        "delta4_max_over_diam": 0.08331,
+        "delta4_mean_over_diam": 0.01191,
+        "quadruples_evaluated": 85
+      },
+      "reachability_rate_all20": 0.6132,
+      "mutual_finite_pairs_at_delta": 40,
+      "triangle_violations": 0
+    },
+    {
+      "delta": 0.15,
+      "train_stress": {
+        "Euclidean_2D": 0.0,
+        "Poincare_2D": 0.0,
+        "Tree_Metric": 0.08178
+      },
+      "holdout_stress": {
+        "Euclidean_2D": 0.38655,
+        "Poincare_2D": 0.11276,
+        "Tree_Metric": 0.95747
+      },
+      "winner_holdout": "Poincare_2D",
+      "tree_rel_improvement_over_euclidean": -1.477,
+      "poincare_rel_improvement_over_euclidean": 0.7083,
+      "gromov_common_subgraph": {
+        "diameter": 1.482619,
+        "delta4_max_over_diam": 0.00747,
+        "delta4_mean_over_diam": 0.00125,
+        "quadruples_evaluated": 6
+      },
+      "gromov_full_finite_graph": {
+        "diameter": 2.279078,
+        "delta4_max_over_diam": 0.08872,
+        "delta4_mean_over_diam": 0.01878,
+        "quadruples_evaluated": 85
+      },
+      "reachability_rate_all20": 0.6132,
+      "mutual_finite_pairs_at_delta": 40,
+      "triangle_violations": 0
+    },
+    {
+      "delta": 0.2,
+      "train_stress": {
+        "Euclidean_2D": 0.0,
+        "Poincare_2D": 0.0,
+        "Tree_Metric": 0.07675
+      },
+      "holdout_stress": {
+        "Euclidean_2D": 0.26361,
+        "Poincare_2D": 0.23141,
+        "Tree_Metric": 0.9617
+      },
+      "winner_holdout": "Poincare_2D",
+      "tree_rel_improvement_over_euclidean": -2.6482,
+      "poincare_rel_improvement_over_euclidean": 0.1222,
+      "gromov_common_subgraph": {
+        "diameter": 1.404092,
+        "delta4_max_over_diam": 0.01171,
+        "delta4_mean_over_diam": 0.00517,
+        "quadruples_evaluated": 6
+      },
+      "gromov_full_finite_graph": {
+        "diameter": 2.4142,
+        "delta4_max_over_diam": 0.09152,
+        "delta4_mean_over_diam": 0.01511,
+        "quadruples_evaluated": 85
+      },
+      "reachability_rate_all20": 0.6132,
+      "mutual_finite_pairs_at_delta": 45,
+      "triangle_violations": 0
+    },
+    {
+      "delta": 0.3,
+      "train_stress": {
+        "Euclidean_2D": 0.0,
+        "Poincare_2D": 0.0,
+        "Tree_Metric": 0.08088
+      },
+      "holdout_stress": {
+        "Euclidean_2D": 0.23433,
+        "Poincare_2D": 0.15463,
+        "Tree_Metric": 0.97094
+      },
+      "winner_holdout": "Poincare_2D",
+      "tree_rel_improvement_over_euclidean": -3.1435,
+      "poincare_rel_improvement_over_euclidean": 0.3401,
+      "gromov_common_subgraph": {
+        "diameter": 1.347489,
+        "delta4_max_over_diam": 0.00713,
+        "delta4_mean_over_diam": 0.00119,
+        "quadruples_evaluated": 6
+      },
+      "gromov_full_finite_graph": {
+        "diameter": 2.367295,
+        "delta4_max_over_diam": 0.08817,
+        "delta4_mean_over_diam": 0.01919,
+        "quadruples_evaluated": 85
+      },
+      "reachability_rate_all20": 0.6132,
+      "mutual_finite_pairs_at_delta": 43,
+      "triangle_violations": 0
+    },
+    {
+      "delta": 0.5,
+      "train_stress": {
+        "Euclidean_2D": 0.0,
+        "Poincare_2D": 9e-05,
+        "Tree_Metric": 0.25385
+      },
+      "holdout_stress": {
+        "Euclidean_2D": 0.47982,
+        "Poincare_2D": 0.47333,
+        "Tree_Metric": 1.71287
+      },
+      "winner_holdout": "Poincare_2D",
+      "tree_rel_improvement_over_euclidean": -2.5698,
+      "poincare_rel_improvement_over_euclidean": 0.0135,
+      "gromov_common_subgraph": {
+        "diameter": 1.645605,
+        "delta4_max_over_diam": 0.01789,
+        "delta4_mean_over_diam": 0.00596,
+        "quadruples_evaluated": 6
+      },
+      "gromov_full_finite_graph": {
+        "diameter": 1.645605,
+        "delta4_max_over_diam": 0.01789,
+        "delta4_mean_over_diam": 0.00596,
+        "quadruples_evaluated": 6
+      },
+      "reachability_rate_all20": 0.4211,
+      "mutual_finite_pairs_at_delta": 15,
+      "triangle_violations": 0
+    }
+  ],
+  "figure_path": "results/sprint02/probe_c/geometry_phase_diagram.png",
+  "figure_renderer": "pure_python_png_canvas",
+  "runtime_sec": 24.947
+}

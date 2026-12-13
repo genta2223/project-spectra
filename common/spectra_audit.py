@@ -11,7 +11,11 @@ from typing import Any
 
 
 EXCLUDED_DIRS = {".git", "__pycache__", ".pytest_cache", ".venv", "venv"}
-MANIFEST_REL_PATHS = {"manifests/sprint01.sha256", "manifests/sprint01r_cpu.sha256"}
+MANIFEST_REL_PATHS = {
+    "manifests/sprint01.sha256",
+    "manifests/sprint01r_cpu.sha256",
+    "manifests/sprint02_cpu.sha256",
+}
 
 
 def utc_now_iso() -> str:

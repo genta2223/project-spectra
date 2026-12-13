@@ -1,0 +1,64 @@
+{
+  "project": "Project SPECTRA",
+  "round_id": "SPECTRA-TOT-R1R",
+  "sprint": "Sprint 02 (Geometry Playground: GEO-MORPH CPU + HEAD-SPECTRUM Colab GPU)",
+  "registered_at_utc": "2026-12-13T13:40:00+00:00",
+  "promoted_probes": [
+    "Probe_C_GEO_MORPH_CPU",
+    "Probe_D_HEAD_SPECTRUM_COLAB_GPU"
+  ],
+  "held_and_archived_probes": {
+    "Probe_B_PHASE_WALL": "HOLD",
+    "Probe_A_AXIOM_SOFT": "ARCHIVE"
+  },
+  "predictions": [
+    {
+      "id": "R1R-P01",
+      "probe": "Probe_C_GEO_MORPH_CPU",
+      "execution_target": "local_cpu",
+      "category": "confirmation_control",
+      "title": "Common-Pair Fixed-Split Tree Victory Over Euclidean_2D at Delta = 0.10",
+      "threshold": "Under strict fixed comparison conditions (evaluating ONLY the common mutually reachable pair set across all 10 Delta values with identical 75%/25% train/holdout split and identical optimization settings), Tree_Metric improves held-out distance stress over Euclidean_2D by >= 15% relative reduction at Delta = 0.10."
+    },
+    {
+      "id": "R1R-P02",
+      "probe": "Probe_C_GEO_MORPH_CPU",
+      "execution_target": "local_cpu",
+      "category": "exploratory",
+      "title": "Contiguous Non-Zero Quantization Window Where Tree Beats Euclidean_2D",
+      "threshold": "Under the common-pair fixed-split protocol, Tree_Metric achieves strictly lower held-out distance stress than Euclidean_2D across >= 2 adjacent non-zero quantization steps Delta in [0.01, 0.50]."
+    },
+    {
+      "id": "R1R-P03",
+      "probe": "Probe_C_GEO_MORPH_CPU",
+      "execution_target": "local_cpu",
+      "category": "jackpot_exploratory",
+      "title": "Intermediate Hyperbolic (Poincare_2D) Regime OR >= 2 Winning-Geometry Phase Transitions Across Delta",
+      "threshold": "Across the ordered 10-point sweep Delta in [0.00, 0.01, 0.025, 0.05, 0.075, 0.10, 0.15, 0.20, 0.30, 0.50] on common pairs, EITHER Poincare_2D achieves the lowest held-out stress at >= 1 intermediate Delta (0 < Delta < 0.50), OR the lowest-stress geometry family among {Euclidean_2D, Poincare_2D, Tree_Metric} switches >= 2 times along the sweep."
+    },
+    {
+      "id": "R1R-P04",
+      "probe": "Probe_D_HEAD_SPECTRUM_GPU",
+      "execution_target": "colab_gpu",
+      "category": "exploratory",
+      "title": "Consistent Grokking Higher-Order Walsh-Fourier Energy Shift (|Delta P_{>=2}| >= 0.10)",
+      "threshold": "From pre-grokking memorization (before_grokking: step in [500, 1500] with train_acc >= 0.90 and test_acc < 0.55) to post-grokking consolidation (after_grokking: mean over steps >= 4000 with test_acc >= 0.95), higher-order interaction energy fraction P_{>=2} = sum_{k=2}^8 P_k changes by >= 0.10 (10 percentage points) in the SAME sign direction on >= 2 of the 3 unshuffled seeds (5300, 5301, 5302)."
+    },
+    {
+      "id": "R1R-P05",
+      "probe": "Probe_D_HEAD_SPECTRUM_GPU",
+      "execution_target": "colab_gpu",
+      "category": "confirmation_control",
+      "title": "Grokking Higher-Order Spectral Shift Exceeds Shuffled-Label Control by >= 2.0x",
+      "threshold": "For >= 2 of the 3 unshuffled seeds (5300, 5301, 5302), the magnitude |Delta P_{>=2}| between matched pre-grokking and post-grokking step windows is >= 2.0x the corresponding step-window change |Delta P_{>=2}| of the shuffled-label control (Seed 5399)."
+    },
+    {
+      "id": "R1R-P06",
+      "probe": "Probe_D_HEAD_SPECTRUM_GPU",
+      "execution_target": "colab_gpu",
+      "category": "jackpot_exploratory",
+      "title": "Slingshot Instability Higher-Order Walsh-Fourier Energy Spike/Drop (>= 0.10) When Observed",
+      "threshold": "If an observable Slingshot accuracy dip occurs after initial memorization/grokking (train_acc or test_acc drops by >= 0.15 between consecutive evaluated checkpoints and subsequently recovers), P_{>=2} shifts by >= 0.10 across the Slingshot event (pre-dip -> dip or dip -> post-recovery); if no Slingshot dip >= 0.15 is observed on evaluated checkpoints, scored honestly as NOT_TESTED."
+    }
+  ]
+}
