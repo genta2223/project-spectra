@@ -1,0 +1,57 @@
+{
+  "project": "Project SPECTRA",
+  "round_id": "SPECTRA-TOT-R5",
+  "sprint": "Sprint 06 (Hidden Structure Spectroscopy)",
+  "registered_before_execution": true,
+  "evidence_commit": "1de04b0",
+  "predictions": [
+    {
+      "id": "R5-P01",
+      "probe": "B",
+      "execution_target": "CPU (BORDER-SPECTRA)",
+      "category": "exploratory",
+      "title": "M_2 B^-4 scaling law",
+      "threshold": "At both B=12 and B=16, B^4 * (F_2(B)^2 - 1) is in [3.2, 4.8]"
+    },
+    {
+      "id": "R5-P02",
+      "probe": "B",
+      "execution_target": "CPU (BORDER-SPECTRA)",
+      "category": "exploratory",
+      "title": "M_3 explicit 7-slot degeneration breaks sqrt(3) wall",
+      "threshold": "Explicit 7-slot degeneration for M_3 reaches error < 1.60 at B <= 1024 (NOT_TESTED if no explicit literature construction verified)"
+    },
+    {
+      "id": "R5-P03",
+      "probe": "B",
+      "execution_target": "CPU (BORDER-SPECTRA)",
+      "category": "high_risk_jackpot",
+      "title": "M_3 7-slot degeneration approaches sqrt(2)",
+      "threshold": "Explicit 7-slot degeneration for M_3 reaches error <= sqrt(2) + 0.05 (1.4642) at B <= 1024 (NOT_TESTED if no explicit literature construction verified)"
+    },
+    {
+      "id": "R5-P04",
+      "probe": "D",
+      "execution_target": "Colab GPU (COMMUTATOR-SPECTRUM)",
+      "category": "exploratory",
+      "title": "Persistent S4 generalization in new seeds",
+      "threshold": "At least 1 of S4 seeds 5303/5304 (train_frac=0.75) reaches both 2 consecutive te >= 0.95 (reached) and 5 consecutive te >= 0.95 (persistent)"
+    },
+    {
+      "id": "R5-P05",
+      "probe": "D",
+      "execution_target": "Colab GPU (COMMUTATOR-SPECTRUM)",
+      "category": "high_risk_jackpot",
+      "title": "Antisymmetric component carries higher-order function",
+      "threshold": "In te >= 0.95 & Q_fiber_L1 <= 0.20, at least 1 new seed has mean P_ge2(z_anti) - mean P_ge2(z_sym) >= 0.08"
+    },
+    {
+      "id": "R5-P06",
+      "probe": "D",
+      "execution_target": "Colab GPU (COMMUTATOR-SPECTRUM)",
+      "category": "high_risk_jackpot",
+      "title": "Antisymmetric component retains cross-layer dominance",
+      "threshold": "In the same region, at least 1 new seed has mean H2(z_sym) - mean H2(z_anti) >= 0.15"
+    }
+  ]
+}

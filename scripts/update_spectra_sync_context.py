@@ -355,6 +355,28 @@ def build_full_round0r_scorecard(
     }
 
 
+def render_sprint06_section(s06: dict[str, Any]) -> str:
+    pc = s06["prediction_checks"]
+    rows = [f"| `B={r['budget']:g}` | `{r['error']:.9f}` | `{r['g2']:.4e}` | `{r['B4_g2']:.4f}` |" for r in s06["m2_new_budgets"]]
+    supp = s06["m3_supplementary_exact_restriction"]
+    return "\n".join([
+        "---",
+        "",
+        "## 8. Sprint 06 (`Hidden Structure Spectroscopy`, Round 5: Probe B `BORDER-SPECTRA` + Probe D `COMMUTATOR-SPECTRUM`)",
+        "- **Round 5 decision (`meta/tot_round5_blind_comparison.md`)**: B + D; HOLD C; ARCHIVE A.",
+        "- **`BORDER-SPECTRA` (CPU, `complex128`, Adam + L-BFGS polish)**: $M_2$ $B^{-4}$ law:",
+        "",
+        "| Budget | $F_2(B)$ | $g_2(B) = F_2^2 - 1$ | $B^4 g_2(B)$ |",
+        "| :---: | :---: | :---: | :---: |",
+        *rows,
+        "",
+        f"- **Predictions**: `R5-P01: {pc['R5-P01_M2_B4_g2_in_3p2_4p8_at_B12_B16']['outcome']}` | `R5-P02: {pc['R5-P02_M3_below_1p60_via_explicit_7slot']['outcome']}` | `R5-P03: {pc['R5-P03_M3_7slot_reaches_sqrt2_plus_0p05']['outcome']}`.",
+        f"- **$M_3$ supplementary exact restriction ($I_7 \\le M_3$)**: `exact_restriction_found={supp.get('exact_restriction_found')}`, `reported_error={supp.get('reported_error')}`, `reported_budget={supp.get('reported_budget')}`.",
+        "- **`COMMUTATOR-SPECTRUM` (Colab GPU, `R5-P04..P06` pending)**: `colab/colab_sprint06_d_commutator_spectrum.py` passed local `--dry-run` + synthetic orthogonal conservation check.",
+        "",
+    ])
+
+
 def render_sprint05_section(s05: dict[str, Any]) -> str:
     cv = s05["curves_normalized"]
     pc = s05["prediction_checks"]
@@ -599,6 +621,9 @@ def main() -> int:
     s05_path = REPO_ROOT / "results" / "sprint05" / "probe_b" / "sprint05_b_block_spectra.json"
     if s05_path.exists():
         sync_md = sync_md.rstrip("\n") + "\n\n" + render_sprint05_section(json.loads(s05_path.read_text(encoding="utf-8")))
+    s06_path = REPO_ROOT / "results" / "sprint06" / "probe_b" / "sprint06_b_border_spectra.json"
+    if s06_path.exists():
+        sync_md = sync_md.rstrip("\n") + "\n\n" + render_sprint06_section(json.loads(s06_path.read_text(encoding="utf-8")))
     sync_path.write_text(sync_md, encoding="utf-8", newline="\n")
 
     generate_sha256_manifest(REPO_ROOT, manifest_s01r)
@@ -606,6 +631,11 @@ def main() -> int:
     generate_sha256_manifest(REPO_ROOT, manifest_s03)
     generate_sha256_manifest(REPO_ROOT, "manifests/sprint04_cpu.sha256")
     generate_sha256_manifest(REPO_ROOT, "manifests/sprint05_cpu.sha256")
+    generate_sha256_manifest(REPO_ROOT, "manifests/sprint06_cpu.sha256")
+    final_s06 = verify_sha256_manifest(REPO_ROOT, "manifests/sprint06_cpu.sha256")
+    print(f"[SPECTRA-AUDIT] manifests/sprint06_cpu.sha256 -> {final_s06['verified_entries']}/{final_s06['total_entries']} PASS={final_s06['passed']}")
+    if args.verify and not final_s06["passed"]:
+        return 1
     final_s05 = verify_sha256_manifest(REPO_ROOT, "manifests/sprint05_cpu.sha256")
     print(f"[SPECTRA-AUDIT] manifests/sprint05_cpu.sha256 -> {final_s05['verified_entries']}/{final_s05['total_entries']} PASS={final_s05['passed']}")
     if args.verify and not final_s05["passed"]:

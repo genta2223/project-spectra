@@ -4,12 +4,12 @@
 > **Workspace**: `C:\Users\genta\project-spectra` $\leftrightarrow$ GitHub `https://github.com/genta2223/project-spectra` (`main`, Private) $\leftrightarrow$ `G:\マイドライブ\project-spectra`
 > **Independence & Freeze Invariant**: Completely independent from closed `project-atlas` (`66/100 CLOSED_LOCKED`) & `project-janus`. Paper/PDF authoring **STRICTLY FROZEN (`0` `.tex`/`.pdf` files)**. Number-theoretic conjectures (`abc`/Riemann) quarantined.
 > **Round 1-R Promotion Decision (`meta/tot_round1r_blind_comparison.md`)**: Gemini $\times$ ChatGPT converged unanimously — **Promote Probe C (`GEO-MORPH`, CPU) + Probe D (`HEAD-SPECTRUM`, Colab GPU)**; **HOLD Probe B**; **ARCHIVE Probe A**.
-> **Last Automated Sync (UTC)**: `2026-12-13T22:01:23+00:00`
+> **Last Automated Sync (UTC)**: `2026-12-13T22:26:00+00:00`
 
 ---
 
 ## 1. Audit Integrity & Scorecard Overview
-- **Audit Status**: **`AST assert == 0`** across `22` `.py` files (`PASS`), SHA-256 manifests (`manifests/sprint02_cpu.sha256` & `manifests/sprint01r_cpu.sha256`) **`88/88` (`100% PASS`)**, `18` logged L1–L3 anomalies (`anomalies/anomaly_registry.jsonl`), `0` `.tex`/`.pdf` files.
+- **Audit Status**: **`AST assert == 0`** across `24` `.py` files (`PASS`), SHA-256 manifests (`manifests/sprint02_cpu.sha256` & `manifests/sprint01r_cpu.sha256`) **`94/94` (`100% PASS`)**, `19` logged L1–L3 anomalies (`anomalies/anomaly_registry.jsonl`), `0` `.tex`/`.pdf` files.
 - **Round 0-R Scorecard (`results/sprint01r/round0r_full_scorecard.json`)**: **`CONFIRMED: 10` | `PARTIALLY_CONFIRMED: 2` | `FALSIFIED: 2`** (`14` predictions).
 - **Round 1-R Scorecard (`predictions/round1r_predictions.json`, `6` predictions)**:
   - **CPU `GEO-MORPH` (`R1R-P01..P03`, Complete)**: **`R1R-P01: FALSIFIED`** | **`R1R-P02: FALSIFIED`** | **`R1R-P03 (Jackpot): CONFIRMED`**.
@@ -74,6 +74,7 @@
 - **`ANOM-S04-D-S4REVENGE-01` (`L2` — Probe D Sprint 04 Colab GPU (FIBER-PRISM S4 revenge))**: Decoupling of Representational Fiber Organization and Functional Order Reduction in S4
 - **`ANOM-S05-B-BLOCKSPECTRA-01` (`L3` — Probe B Sprint 05 (BLOCK-SPECTRA))**: Non-Abelian Saturation Reduces to the M_2(C) Block: M_2 Matches S3/D4 (<= 0.0042), M_2+M_2 Is Additive, M_3 -> sqrt(3)
 - **`ANOM-S05-D-FIBERSPLIT-01` (`L3` — Probe D Sprint 05 Colab GPU (FIBER-SPLIT))**: C24 vs S4 Separation Under Identical 75% Data: Same Fiber Contraction, Higher-Order Function and Within-Layer Index Differ
+- **`ANOM-S06-B-BORDERSPECTRA-01` (`L2` — Probe B Sprint 06 (BORDER-SPECTRA))**: M_2 B^4 g_2 at B=8/12/16 = [3.9887, 3.9983, 4.0002]; M_3 exact I_7 restriction found = False
 - **Immediate Action**: Convene **ToT Round 2** on `results/sprint02/round1r_full_scorecard.json` (`4/6 CONFIRMED`) to decide L4 confirmation targets (larger fixed-pair holdout for `GEO-MORPH`; more seeds / finer checkpoints for `HEAD-SPECTRUM`).
 
 ---
@@ -140,3 +141,19 @@
 - **`FIBER-SPLIT` (Colab T4, train_frac 0.75, seeds 5301/5302, `ParsevalErr = 2.13e-16`)**: `R4-P04/P05/P06 = CONFIRMED` → **Round 4 total `5/6 CONFIRMED`** (`results/sprint05/round4_full_scorecard.json`).
   - **Region = te ≥ 0.95 & Layer-1 $Q_{\mathrm{fiber}} \le 0.20$ (after generalization established)**: C24 `P_ge2 0.077`, `H2 0.575`, `Q 0.048`; S4 (seed 5302, steps 8500/9000) `P_ge2 0.162`, `H2 0.217`, `Q 0.114` → differences `+0.085` (threshold 0.08) and `−0.358` (threshold 0.15).
   - **Reservations**: S4 stable generalization in 1 of 2 seeds (seed 5301 final te 0.799), only 2 region points, and seed 5302 collapsed at the next point (te 0.347 at step 9500). The $P_{\ge 2}$ margin is thin.
+
+---
+
+## 8. Sprint 06 (`Hidden Structure Spectroscopy`, Round 5: Probe B `BORDER-SPECTRA` + Probe D `COMMUTATOR-SPECTRUM`)
+- **Round 5 decision (`meta/tot_round5_blind_comparison.md`)**: B + D; HOLD C; ARCHIVE A.
+- **`BORDER-SPECTRA` (CPU, `complex128`, Adam + L-BFGS polish)**: $M_2$ $B^{-4}$ law:
+
+| Budget | $F_2(B)$ | $g_2(B) = F_2^2 - 1$ | $B^4 g_2(B)$ |
+| :---: | :---: | :---: | :---: |
+| `B=8` | `1.000486786` | `9.7381e-04` | `3.9887` |
+| `B=12` | `1.000096405` | `1.9282e-04` | `3.9983` |
+| `B=16` | `1.000030519` | `6.1039e-05` | `4.0002` |
+
+- **Predictions**: `R5-P01: CONFIRMED` | `R5-P02: NOT_TESTED` | `R5-P03: NOT_TESTED`.
+- **$M_3$ supplementary exact restriction ($I_7 \le M_3$)**: `exact_restriction_found=False`, `reported_error=None`, `reported_budget=None`.
+- **`COMMUTATOR-SPECTRUM` (Colab GPU, `R5-P04..P06` pending)**: `colab/colab_sprint06_d_commutator_spectrum.py` passed local `--dry-run` + synthetic orthogonal conservation check.

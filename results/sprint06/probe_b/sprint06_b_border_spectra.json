@@ -1,0 +1,147 @@
+{
+  "project": "Project SPECTRA",
+  "round": "Round 5",
+  "sprint": "Sprint 06",
+  "probe": "Probe B (BORDER-SPECTRA)",
+  "timestamp_utc": "2026-12-13T22:25:50+00:00",
+  "environment": {
+    "python": "3.11.9",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "pytorch": "2.15.0+cpu"
+  },
+  "m2_new_budgets": [
+    {
+      "budget": 8.0,
+      "error": 1.0004867858483792,
+      "g2": 0.0009738086572206317,
+      "B4_g2": 3.9887202599757074,
+      "best_init": "random_gaussian_6",
+      "effective_budget": 8.000000000000005,
+      "restart_errors": [
+        1.000636520335,
+        1.000548100202,
+        1.00048687282,
+        1.000566824679,
+        1.000487906265,
+        1.000487291427,
+        1.000486785848
+      ]
+    },
+    {
+      "budget": 12.0,
+      "error": 1.0000964050863013,
+      "g2": 0.0001928194665432592,
+      "B4_g2": 3.998304458241023,
+      "best_init": "warm_start_rescaled",
+      "effective_budget": 12.000000000000004,
+      "restart_errors": [
+        1.000096405086,
+        1.000096760186,
+        1.000096886839,
+        1.000097075577,
+        1.000115466502,
+        1.000157672312,
+        1.000122549246,
+        1.000159651579
+      ]
+    },
+    {
+      "budget": 16.0,
+      "error": 1.0000305189638286,
+      "g2": 6.103885906427742e-05,
+      "B4_g2": 4.000242667636485,
+      "best_init": "random_gaussian_1",
+      "effective_budget": 15.999999999999998,
+      "restart_errors": [
+        1.000031843867,
+        1.000030715547,
+        1.000030518964,
+        1.000067777719,
+        1.000046651137,
+        1.000034780629,
+        1.00003875568,
+        1.00008026035
+      ]
+    }
+  ],
+  "m2_sprint05_budgets": [
+    {
+      "budget": 1.0,
+      "error": 1.2885212804016561,
+      "g2": 0.6602870900479234,
+      "B4_g2": 0.6602870900479234,
+      "source": "sprint05"
+    },
+    {
+      "budget": 2.0,
+      "error": 1.0765990009446769,
+      "g2": 0.15906540883507625,
+      "B4_g2": 2.54504654136122,
+      "source": "sprint05"
+    },
+    {
+      "budget": 4.0,
+      "error": 1.0074449624330881,
+      "g2": 0.014945352331806383,
+      "B4_g2": 3.826010196942434,
+      "source": "sprint05"
+    },
+    {
+      "budget": 8.0,
+      "error": 1.0004867525954686,
+      "g2": 0.000973742119026344,
+      "B4_g2": 3.988447719531905,
+      "source": "sprint05"
+    }
+  ],
+  "m3_supplementary_exact_restriction": {
+    "searches": [
+      {
+        "seed": 7001,
+        "residual": 0.06433747271952217
+      },
+      {
+        "seed": 7066,
+        "residual": 0.12427127385938812
+      },
+      {
+        "seed": 7014,
+        "residual": 1.0
+      },
+      {
+        "seed": 7053,
+        "residual": 1.0
+      },
+      {
+        "seed": 7040,
+        "residual": 1.0000000000001394
+      },
+      {
+        "seed": 7027,
+        "residual": 1.0000000000227496
+      }
+    ],
+    "exact_restriction_found": false,
+    "best_residual": 0.06433747271952217
+  },
+  "prediction_checks": {
+    "R5-P01_M2_B4_g2_in_3p2_4p8_at_B12_B16": {
+      "outcome": "CONFIRMED",
+      "B4_g2": {
+        "12.0": 3.998304458241023,
+        "16.0": 4.000242667636485
+      }
+    },
+    "R5-P02_M3_below_1p60_via_explicit_7slot": {
+      "outcome": "NOT_TESTED",
+      "note": "No literature border-subrank-7 construction was implemented/verified; random/numerical search results are reported only as supplementary evidence and are NOT scored here."
+    },
+    "R5-P03_M3_7slot_reaches_sqrt2_plus_0p05": {
+      "outcome": "NOT_TESTED",
+      "note": "No literature border-subrank-7 construction was implemented/verified; random/numerical search results are reported only as supplementary evidence and are NOT scored here."
+    }
+  },
+  "figure_path": "results/sprint06/probe_b/border_scaling_spectrum.png",
+  "figure_renderer": "pure_python_png_scatter",
+  "runtime_sec": 174.29
+}
