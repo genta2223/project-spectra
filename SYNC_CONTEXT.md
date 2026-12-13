@@ -4,12 +4,12 @@
 > **Workspace**: `C:\Users\genta\project-spectra` $\leftrightarrow$ GitHub `https://github.com/genta2223/project-spectra` (`main`, Private) $\leftrightarrow$ `G:\マイドライブ\project-spectra`
 > **Independence & Freeze Invariant**: Completely independent from closed `project-atlas` (`66/100 CLOSED_LOCKED`) & `project-janus`. Paper/PDF authoring **STRICTLY FROZEN (`0` `.tex`/`.pdf` files)**. Number-theoretic conjectures (`abc`/Riemann) quarantined.
 > **Round 1-R Promotion Decision (`meta/tot_round1r_blind_comparison.md`)**: Gemini $\times$ ChatGPT converged unanimously — **Promote Probe C (`GEO-MORPH`, CPU) + Probe D (`HEAD-SPECTRUM`, Colab GPU)**; **HOLD Probe B**; **ARCHIVE Probe A**.
-> **Last Automated Sync (UTC)**: `2026-12-13T22:50:50+00:00`
+> **Last Automated Sync (UTC)**: `2026-12-13T23:00:40+00:00`
 
 ---
 
 ## 1. Audit Integrity & Scorecard Overview
-- **Audit Status**: **`AST assert == 0`** across `27` `.py` files (`PASS`), SHA-256 manifests (`manifests/sprint02_cpu.sha256` & `manifests/sprint01r_cpu.sha256`) **`104/104` (`100% PASS`)**, `21` logged L1–L3 anomalies (`anomalies/anomaly_registry.jsonl`), `0` `.tex`/`.pdf` files.
+- **Audit Status**: **`AST assert == 0`** across `28` `.py` files (`PASS`), SHA-256 manifests (`manifests/sprint02_cpu.sha256` & `manifests/sprint01r_cpu.sha256`) **`108/108` (`100% PASS`)**, `23` logged L1–L3 anomalies (`anomalies/anomaly_registry.jsonl`), `0` `.tex`/`.pdf` files.
 - **Round 0-R Scorecard (`results/sprint01r/round0r_full_scorecard.json`)**: **`CONFIRMED: 10` | `PARTIALLY_CONFIRMED: 2` | `FALSIFIED: 2`** (`14` predictions).
 - **Round 1-R Scorecard (`predictions/round1r_predictions.json`, `6` predictions)**:
   - **CPU `GEO-MORPH` (`R1R-P01..P03`, Complete)**: **`R1R-P01: FALSIFIED`** | **`R1R-P02: FALSIFIED`** | **`R1R-P03 (Jackpot): CONFIRMED`**.
@@ -77,6 +77,8 @@
 - **`ANOM-S06-B-BORDERSPECTRA-01` (`L3` — Probe B Sprint 06 (BORDER-SPECTRA))**: M_2 Residual Error-Squared Converges to 4/B^4: B^4(F_2(B)^2 - 1) = 3.9887 -> 3.9983 -> 4.0002 at B=8,12,16
 - **`ANOM-S06-D-COMMUTATOR-01` (`L2` — Probe D Sprint 06 Colab GPU (COMMUTATOR-SPECTRUM))**: S4 Exchange Spectroscopy: z_sym Surges to Join z_anti at Generalization (Falsifying P05)
 - **`ANOM-S07-B-DEGEN-01` (`L3` — Probe B Sprint 07 (DEGENERATION-COMPILER))**: Explicit Quadratic-Weight Constructions Verified: M_2 B^4(F^2-1)=4 (rel<1e-13), M_3 7-slot reaches 1.4440 at B=1024; LP gamma=3.0
+- **`ANOM-S07-B-DEGCOMPILER-01` (`L3` — Probe B Sprint 07 (DEGENERATION-COMPILER))**: Asset Confirmed: M_2 B^4(F^2-1)=4 (rel<=1.42e-14), M_3 7-slot reaches 1.444014 at B=1024, LP optimal gamma=3.0
+- **`ANOM-S07-D-IRREPPRISM-01` (`L1` — Probe D Sprint 07 Colab GPU (IRREP-PRISM))**: Retreat Trigger: Order-6 C6/S3 (24 train examples) Fail to Generalize (S3=0.167, C6=0.500/0.333)
 - **Immediate Action**: Convene **ToT Round 2** on `results/sprint02/round1r_full_scorecard.json` (`4/6 CONFIRMED`) to decide L4 confirmation targets (larger fixed-pair holdout for `GEO-MORPH`; more seeds / finer checkpoints for `HEAD-SPECTRUM`).
 
 ---
@@ -170,4 +172,4 @@
   - $M_2$ explicit: `B4*(F^2-1) = 4.000000000000` (`rel_err <= 1.42e-14`, `R6-P01: CONFIRMED`).
   - $M_3$ explicit 7-slot: reaches `1.444014` at $B=1024$ (`<= sqrt(2)+0.05`, `R6-P02: CONFIRMED`).
   - $M_3$ LP: `gamma = 3.0`, `alpha = 0.66666667` (quadratic weight is already LP-optimal on fixed 7-slot support; `R6-P03: FALSIFIED`).
-- **`IRREP-PRISM` (Colab GPU, `R6-P04..P06` pending)**: `colab/colab_sprint07_d_irrep_prism.py` passed local `--dry-run` with exact irrep energy conservation.
+- **`IRREP-PRISM` (Colab T4, C6/S3 `5305/5306`, `ConsErr = 1.22e-15`)**: `R6-P04 = FALSIFIED`, `R6-P05/P06 = NOT_TESTED` (C6 `te=0.500/0.333`, S3 `te=0.167/0.167`, all 4 runs ungeneralized at 24 train examples; group-op track placed on HOLD) → **Round 6 total `2 CONFIRMED / 2 FALSIFIED / 2 NOT_TESTED`** (`results/sprint07/round6_full_scorecard.json`).

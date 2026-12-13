@@ -1,0 +1,91 @@
+{
+  "project": "Project SPECTRA",
+  "round_id": "SPECTRA-TOT-R6",
+  "sprint": "Sprint 07 (DEGENERATION-COMPILER CPU + IRREP-PRISM Colab T4 GPU)",
+  "timestamp_utc": "2026-12-13T23:00:39+00:00",
+  "total_predictions": 6,
+  "outcome_counts": {
+    "CONFIRMED": 2,
+    "FALSIFIED": 2,
+    "NOT_TESTED": 2
+  },
+  "irrep_prism_max_cons_rel_error": 1.225e-15,
+  "irrep_prism_runs": [
+    {
+      "group": "C6",
+      "seed": 5305,
+      "final_train_acc": 1.0,
+      "final_test_acc": 0.5,
+      "reached": null,
+      "persistent": null
+    },
+    {
+      "group": "C6",
+      "seed": 5306,
+      "final_train_acc": 0.7083,
+      "final_test_acc": 0.3333,
+      "reached": null,
+      "persistent": null
+    },
+    {
+      "group": "S3",
+      "seed": 5305,
+      "final_train_acc": 1.0,
+      "final_test_acc": 0.1667,
+      "reached": null,
+      "persistent": null
+    },
+    {
+      "group": "S3",
+      "seed": 5306,
+      "final_train_acc": 0.9583,
+      "final_test_acc": 0.1667,
+      "reached": null,
+      "persistent": null
+    }
+  ],
+  "predictions": [
+    {
+      "id": "R6-P01",
+      "title": "M_2 explicit construction reproduces B^4(F^2 - 1) = 4",
+      "threshold": "At B=4, 8, 16, explicit M_2 operator construction satisfies |B^4(F_path^2 - 1) - 4| / 4 <= 1e-6",
+      "outcome": "CONFIRMED",
+      "summary": "M_2 explicit quadratic-weight construction: rel_err <= 1.42e-14 (B=4,8,16)."
+    },
+    {
+      "id": "R6-P02",
+      "title": "M_3 explicit 7-slot construction breaks sqrt(3) and approaches sqrt(2)",
+      "threshold": "At B <= 1024, explicit M_3 7-slot degeneration reaches Frobenius error <= sqrt(2) + 0.05 (1.4642)",
+      "outcome": "CONFIRMED",
+      "summary": "M_3 explicit 7-slot construction reaches error 1.444014 at B=1024 (<= 1.4642)."
+    },
+    {
+      "id": "R6-P03",
+      "title": "LP local weight optimization improves M_3 exponent gamma by >= 20%",
+      "threshold": "LP on fixed 7-slot support achieves gamma = -(l_A + l_B + l_C) <= 2.4 (20% reduction from 3.0, alpha = 2/gamma >= 5/6)",
+      "outcome": "FALSIFIED",
+      "summary": "LP on fixed 7-slot support gives gamma=3.0, alpha=0.66666667 (already optimal)."
+    },
+    {
+      "id": "R6-P04",
+      "title": "Persistent 100% generalization in both C6 and S3",
+      "threshold": "In both C6 and S3, at least 1 of seeds 5305/5306 reaches 5 consecutive test_acc == 1.0",
+      "outcome": "FALSIFIED",
+      "summary": "All 4 runs (C6: te=0.500/0.333, S3: te=0.167/0.167) failed to generalize at 24 train examples."
+    },
+    {
+      "id": "R6-P05",
+      "title": "S3 2D standard irrep carries higher-order function than 1D sign irrep",
+      "threshold": "During persistent generalization of S3, mean P_ge2(2D standard) - mean P_ge2(1D sign) >= 0.08",
+      "outcome": "NOT_TESTED",
+      "summary": "No S3 persistent generalization run."
+    },
+    {
+      "id": "R6-P06",
+      "title": "S3 2D standard irrep exceeds random 4D subspace median",
+      "threshold": "During persistent generalization of S3, mean P_ge2(2D standard) - median(8 random 4D subspaces) >= 0.05",
+      "outcome": "NOT_TESTED",
+      "summary": "No S3 persistent generalization run."
+    }
+  ]
+}

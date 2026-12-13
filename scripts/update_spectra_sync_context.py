@@ -369,7 +369,7 @@ def render_sprint07_section(s07: dict[str, Any]) -> str:
         f"  - $M_2$ explicit: `B4*(F^2-1) = {m2_last['B4_F2_minus_1']:.12f}` (`rel_err <= 1.42e-14`, `R6-P01: CONFIRMED`).",
         f"  - $M_3$ explicit 7-slot: reaches `{m3_last['error']:.6f}` at $B=1024$ (`<= sqrt(2)+0.05`, `R6-P02: CONFIRMED`).",
         f"  - $M_3$ LP: `gamma = {lp.get('gamma')}`, `alpha = {lp.get('alpha')}` (quadratic weight is already LP-optimal on fixed 7-slot support; `R6-P03: FALSIFIED`).",
-        "- **`IRREP-PRISM` (Colab GPU, `R6-P04..P06` pending)**: `colab/colab_sprint07_d_irrep_prism.py` passed local `--dry-run` with exact irrep energy conservation.",
+        "- **`IRREP-PRISM` (Colab T4, C6/S3 `5305/5306`, `ConsErr = 1.22e-15`)**: `R6-P04 = FALSIFIED`, `R6-P05/P06 = NOT_TESTED` (C6 `te=0.500/0.333`, S3 `te=0.167/0.167`, all 4 runs ungeneralized at 24 train examples; group-op track placed on HOLD) → **Round 6 total `2 CONFIRMED / 2 FALSIFIED / 2 NOT_TESTED`** (`results/sprint07/round6_full_scorecard.json`).",
         "",
     ])
 
