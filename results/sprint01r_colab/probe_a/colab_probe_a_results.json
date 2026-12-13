@@ -1,0 +1,314 @@
+{
+  "project": "Project SPECTRA",
+  "probe": "Probe A Colab (Adversarial Neural Spectrum)",
+  "dry_run": false,
+  "timestamp_utc": "2026-12-13T13:03:51+00:00",
+  "device": "cuda",
+  "dataset_total_tensors": 300,
+  "binary_orbits_total": 21,
+  "holdout_orbit_ids": [
+    11,
+    14,
+    16,
+    22
+  ],
+  "n_train_tensors": 241,
+  "n_holdout_tensors": 59,
+  "n_seeds_per_arm": 8,
+  "epochs_per_seed": 90,
+  "aggregate_metrics": {
+    "no_repulsion_holdout_QF_L1": 0.13078,
+    "no_repulsion_holdout_viol_rate": 0.7458,
+    "with_repulsion_holdout_QF_L1": 0.26976,
+    "with_repulsion_holdout_viol_rate": 0.822,
+    "with_repulsion_anchor_mae": 0.11675,
+    "R0R-P03_repulsion_survival_passed": false
+  },
+  "top_10_holdout_divergent_candidates": [
+    {
+      "id": "BIN_107",
+      "kind": "binary_255",
+      "orbit_id": 16,
+      "ranks": [
+        2,
+        2,
+        2
+      ],
+      "h_singleton_qf": 0.85049,
+      "h_neural_no_repulsion": 0.60627,
+      "h_neural_with_repulsion": 0.40386,
+      "seed_std": 0.04504,
+      "abs_gap_from_singleton_qf": 0.44663
+    },
+    {
+      "id": "BIN_109",
+      "kind": "binary_255",
+      "orbit_id": 16,
+      "ranks": [
+        2,
+        2,
+        2
+      ],
+      "h_singleton_qf": 0.85049,
+      "h_neural_no_repulsion": 0.60627,
+      "h_neural_with_repulsion": 0.40386,
+      "seed_std": 0.04504,
+      "abs_gap_from_singleton_qf": 0.44663
+    },
+    {
+      "id": "BIN_121",
+      "kind": "binary_255",
+      "orbit_id": 16,
+      "ranks": [
+        2,
+        2,
+        2
+      ],
+      "h_singleton_qf": 0.85049,
+      "h_neural_no_repulsion": 0.60627,
+      "h_neural_with_repulsion": 0.40386,
+      "seed_std": 0.04504,
+      "abs_gap_from_singleton_qf": 0.44663
+    },
+    {
+      "id": "BIN_151",
+      "kind": "binary_255",
+      "orbit_id": 16,
+      "ranks": [
+        2,
+        2,
+        2
+      ],
+      "h_singleton_qf": 0.85049,
+      "h_neural_no_repulsion": 0.60627,
+      "h_neural_with_repulsion": 0.40386,
+      "seed_std": 0.04504,
+      "abs_gap_from_singleton_qf": 0.44663
+    },
+    {
+      "id": "BIN_158",
+      "kind": "binary_255",
+      "orbit_id": 16,
+      "ranks": [
+        2,
+        2,
+        2
+      ],
+      "h_singleton_qf": 0.85049,
+      "h_neural_no_repulsion": 0.60627,
+      "h_neural_with_repulsion": 0.40386,
+      "seed_std": 0.04504,
+      "abs_gap_from_singleton_qf": 0.44663
+    },
+    {
+      "id": "BIN_182",
+      "kind": "binary_255",
+      "orbit_id": 16,
+      "ranks": [
+        2,
+        2,
+        2
+      ],
+      "h_singleton_qf": 0.85049,
+      "h_neural_no_repulsion": 0.60627,
+      "h_neural_with_repulsion": 0.40386,
+      "seed_std": 0.04504,
+      "abs_gap_from_singleton_qf": 0.44663
+    },
+    {
+      "id": "BIN_214",
+      "kind": "binary_255",
+      "orbit_id": 16,
+      "ranks": [
+        2,
+        2,
+        2
+      ],
+      "h_singleton_qf": 0.85049,
+      "h_neural_no_repulsion": 0.60627,
+      "h_neural_with_repulsion": 0.40386,
+      "seed_std": 0.04504,
+      "abs_gap_from_singleton_qf": 0.44663
+    },
+    {
+      "id": "BIN_233",
+      "kind": "binary_255",
+      "orbit_id": 16,
+      "ranks": [
+        2,
+        2,
+        2
+      ],
+      "h_singleton_qf": 0.85049,
+      "h_neural_no_repulsion": 0.60627,
+      "h_neural_with_repulsion": 0.40386,
+      "seed_std": 0.04504,
+      "abs_gap_from_singleton_qf": 0.44663
+    },
+    {
+      "id": "STR_W_GL2_13",
+      "kind": "W_GL2",
+      "orbit_id": 22,
+      "ranks": [
+        2,
+        2,
+        2
+      ],
+      "h_singleton_qf": 0.8422,
+      "h_neural_no_repulsion": 0.59353,
+      "h_neural_with_repulsion": 0.4399,
+      "seed_std": 0.03673,
+      "abs_gap_from_singleton_qf": 0.4023
+    },
+    {
+      "id": "STR_W_GL2_00",
+      "kind": "W_GL2",
+      "orbit_id": 22,
+      "ranks": [
+        2,
+        2,
+        2
+      ],
+      "h_singleton_qf": 0.77924,
+      "h_neural_no_repulsion": 0.54967,
+      "h_neural_with_repulsion": 0.37695,
+      "seed_std": 0.04093,
+      "abs_gap_from_singleton_qf": 0.40229
+    }
+  ],
+  "seed_summaries_no_repulsion": [
+    {
+      "seed": 1000,
+      "repulsion_weight": 0.0,
+      "anchor_mae": 0.11112,
+      "holdout_monotonicity_viol_rate_gt_0025": 0.7966,
+      "holdout_max_monotonicity_viol": 0.36588,
+      "holdout_L1_distance_from_singleton_QF": 0.14293
+    },
+    {
+      "seed": 1001,
+      "repulsion_weight": 0.0,
+      "anchor_mae": 0.10907,
+      "holdout_monotonicity_viol_rate_gt_0025": 0.7458,
+      "holdout_max_monotonicity_viol": 0.31129,
+      "holdout_L1_distance_from_singleton_QF": 0.12177
+    },
+    {
+      "seed": 1002,
+      "repulsion_weight": 0.0,
+      "anchor_mae": 0.10949,
+      "holdout_monotonicity_viol_rate_gt_0025": 0.7797,
+      "holdout_max_monotonicity_viol": 0.33525,
+      "holdout_L1_distance_from_singleton_QF": 0.09845
+    },
+    {
+      "seed": 1003,
+      "repulsion_weight": 0.0,
+      "anchor_mae": 0.11679,
+      "holdout_monotonicity_viol_rate_gt_0025": 0.8644,
+      "holdout_max_monotonicity_viol": 0.40216,
+      "holdout_L1_distance_from_singleton_QF": 0.15107
+    },
+    {
+      "seed": 1004,
+      "repulsion_weight": 0.0,
+      "anchor_mae": 0.11851,
+      "holdout_monotonicity_viol_rate_gt_0025": 0.7119,
+      "holdout_max_monotonicity_viol": 0.34781,
+      "holdout_L1_distance_from_singleton_QF": 0.16296
+    },
+    {
+      "seed": 1005,
+      "repulsion_weight": 0.0,
+      "anchor_mae": 0.11388,
+      "holdout_monotonicity_viol_rate_gt_0025": 0.6441,
+      "holdout_max_monotonicity_viol": 0.34714,
+      "holdout_L1_distance_from_singleton_QF": 0.14578
+    },
+    {
+      "seed": 1006,
+      "repulsion_weight": 0.0,
+      "anchor_mae": 0.10777,
+      "holdout_monotonicity_viol_rate_gt_0025": 0.7627,
+      "holdout_max_monotonicity_viol": 0.42857,
+      "holdout_L1_distance_from_singleton_QF": 0.14111
+    },
+    {
+      "seed": 1007,
+      "repulsion_weight": 0.0,
+      "anchor_mae": 0.10118,
+      "holdout_monotonicity_viol_rate_gt_0025": 0.661,
+      "holdout_max_monotonicity_viol": 0.3467,
+      "holdout_L1_distance_from_singleton_QF": 0.08217
+    }
+  ],
+  "seed_summaries_with_repulsion": [
+    {
+      "seed": 2000,
+      "repulsion_weight": 0.25,
+      "anchor_mae": 0.12065,
+      "holdout_monotonicity_viol_rate_gt_0025": 0.8305,
+      "holdout_max_monotonicity_viol": 0.54133,
+      "holdout_L1_distance_from_singleton_QF": 0.28425
+    },
+    {
+      "seed": 2001,
+      "repulsion_weight": 0.25,
+      "anchor_mae": 0.11569,
+      "holdout_monotonicity_viol_rate_gt_0025": 0.8644,
+      "holdout_max_monotonicity_viol": 0.52841,
+      "holdout_L1_distance_from_singleton_QF": 0.27825
+    },
+    {
+      "seed": 2002,
+      "repulsion_weight": 0.25,
+      "anchor_mae": 0.11758,
+      "holdout_monotonicity_viol_rate_gt_0025": 0.8644,
+      "holdout_max_monotonicity_viol": 0.3717,
+      "holdout_L1_distance_from_singleton_QF": 0.24437
+    },
+    {
+      "seed": 2003,
+      "repulsion_weight": 0.25,
+      "anchor_mae": 0.11643,
+      "holdout_monotonicity_viol_rate_gt_0025": 0.8814,
+      "holdout_max_monotonicity_viol": 0.47369,
+      "holdout_L1_distance_from_singleton_QF": 0.27077
+    },
+    {
+      "seed": 2004,
+      "repulsion_weight": 0.25,
+      "anchor_mae": 0.11423,
+      "holdout_monotonicity_viol_rate_gt_0025": 0.8136,
+      "holdout_max_monotonicity_viol": 0.51629,
+      "holdout_L1_distance_from_singleton_QF": 0.27456
+    },
+    {
+      "seed": 2005,
+      "repulsion_weight": 0.25,
+      "anchor_mae": 0.12127,
+      "holdout_monotonicity_viol_rate_gt_0025": 0.8305,
+      "holdout_max_monotonicity_viol": 0.41357,
+      "holdout_L1_distance_from_singleton_QF": 0.22922
+    },
+    {
+      "seed": 2006,
+      "repulsion_weight": 0.25,
+      "anchor_mae": 0.1216,
+      "holdout_monotonicity_viol_rate_gt_0025": 0.7797,
+      "holdout_max_monotonicity_viol": 0.43375,
+      "holdout_L1_distance_from_singleton_QF": 0.24436
+    },
+    {
+      "seed": 2007,
+      "repulsion_weight": 0.25,
+      "anchor_mae": 0.10653,
+      "holdout_monotonicity_viol_rate_gt_0025": 0.7119,
+      "holdout_max_monotonicity_viol": 0.40661,
+      "holdout_L1_distance_from_singleton_QF": 0.33233
+    }
+  ],
+  "figure_path": "/content/drive/MyDrive/project-spectra/results/sprint01r_colab/probe_a/probe_a_adversarial_spectrum_vs_qf.png",
+  "figure_renderer": "matplotlib",
+  "runtime_sec": 141.275
+}
