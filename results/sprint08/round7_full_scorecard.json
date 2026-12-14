@@ -1,0 +1,55 @@
+{
+  "project": "Project SPECTRA",
+  "round": "Round 7",
+  "sprint": "Sprint 08",
+  "timestamp_utc": "2026-12-14T10:42:53+00:00",
+  "summary": {
+    "constructive_verification_cpu": {
+      "passed": 3,
+      "total": 3
+    },
+    "empirical_prediction_gpu": {
+      "confirmed": 3,
+      "total": 3
+    }
+  },
+  "predictions": {
+    "R7-P01": {
+      "category": "constructive_verification",
+      "status": "PASS",
+      "pass": true,
+      "max_abs_diff_sq": 6.661338147750939e-16
+    },
+    "R7-P02": {
+      "category": "constructive_verification",
+      "status": "PASS",
+      "pass": true,
+      "max_search_diff": -7.43741090936112e-09
+    },
+    "R7-P03": {
+      "category": "constructive_verification",
+      "status": "PASS",
+      "pass": true,
+      "max_rel_err_from_minus48": 0.0003050578659945143
+    },
+    "R7-P04": {
+      "category": "empirical_prediction",
+      "status": "CONFIRMED",
+      "pass": true,
+      "f_sustained_count": 2,
+      "r_sustained_count": 2
+    },
+    "R7-P05": {
+      "category": "empirical_prediction",
+      "status": "CONFIRMED",
+      "pass": true,
+      "mean_diff": 0.37366368189404053
+    },
+    "R7-P06": {
+      "category": "empirical_prediction",
+      "status": "CONFIRMED",
+      "pass": true,
+      "mean_did": 0.38114472498922203
+    }
+  }
+}
