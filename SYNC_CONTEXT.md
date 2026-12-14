@@ -4,12 +4,12 @@
 > **Workspace**: `C:\Users\genta\project-spectra` $\leftrightarrow$ GitHub `https://github.com/genta2223/project-spectra` (`main`, Private) $\leftrightarrow$ `G:\マイドライブ\project-spectra`
 > **Independence & Freeze Invariant**: Completely independent from closed `project-atlas` (`66/100 CLOSED_LOCKED`) & `project-janus`. Paper/PDF authoring **STRICTLY FROZEN (`0` `.tex`/`.pdf` files)**. Number-theoretic conjectures (`abc`/Riemann) quarantined.
 > **Round 1-R Promotion Decision (`meta/tot_round1r_blind_comparison.md`)**: Gemini $\times$ ChatGPT converged unanimously — **Promote Probe C (`GEO-MORPH`, CPU) + Probe D (`HEAD-SPECTRUM`, Colab GPU)**; **HOLD Probe B**; **ARCHIVE Probe A**.
-> **Last Automated Sync (UTC)**: `2026-12-14T16:55:25+00:00`
+> **Last Automated Sync (UTC)**: `2026-12-14T17:11:14+00:00`
 
 ---
 
 ## 1. Audit Integrity & Scorecard Overview
-- **Audit Status**: **`AST assert == 0`** across `50` `.py` files (`PASS`), SHA-256 manifests (`manifests/sprint02_cpu.sha256` & `manifests/sprint01r_cpu.sha256`) **`217/217` (`100% PASS`)**, `42` logged L1–L3 anomalies (`anomalies/anomaly_registry.jsonl`), `0` `.tex`/`.pdf` files.
+- **Audit Status**: **`AST assert == 0`** across `52` `.py` files (`PASS`), SHA-256 manifests (`manifests/sprint02_cpu.sha256` & `manifests/sprint01r_cpu.sha256`) **`223/223` (`100% PASS`)**, `42` logged L1–L3 anomalies (`anomalies/anomaly_registry.jsonl`), `0` `.tex`/`.pdf` files.
 - **Round 0-R Scorecard (`results/sprint01r/round0r_full_scorecard.json`)**: **`CONFIRMED: 10` | `PARTIALLY_CONFIRMED: 2` | `FALSIFIED: 2`** (`14` predictions).
 - **Round 1-R Scorecard (`predictions/round1r_predictions.json`, `6` predictions)**:
   - **CPU `GEO-MORPH` (`R1R-P01..P03`, Complete)**: **`R1R-P01: FALSIFIED`** | **`R1R-P02: FALSIFIED`** | **`R1R-P03 (Jackpot): CONFIRMED`**.

@@ -1,0 +1,57 @@
+{
+  "project": "Project SPECTRA",
+  "round": "Round 18",
+  "sprint": "Sprint 19",
+  "reference_commit": "b1b6186",
+  "allowed_statuses": ["PASS", "CONFIRMED", "FALSIFIED", "NOT_TESTED", "INVALID"],
+  "predictions": [
+    {
+      "id": "R18-P01",
+      "probe": "Probe D",
+      "environment": "CPU",
+      "category": "calibration",
+      "statement": "Across all 10 archived Task_X states, 5-component reconstruction error <= 1e-10, additive Parseval identity E_add = 256*c_S^2 + 16*sum(g_S^2) + 16*sum(h_S^2) holds, and Sprint 18 A_strong_all NO-ADD results are exactly reproduced.",
+      "threshold": {"max_recon_err": 1e-10}
+    },
+    {
+      "id": "R18-P02",
+      "probe": "Probe D",
+      "environment": "CPU",
+      "category": "exploration",
+      "statement": "In BOTH seeds' A_strong_all states, task-relevant degree-1 bits (a_0, a_1, b_0) account for >= 50% of total k=2 (28-mask) additive residual energy (L_pair >= 0.50 on both 5319 and 5320).",
+      "threshold": {"min_l_pair_both_seeds": 0.50}
+    },
+    {
+      "id": "R18-P03",
+      "probe": "Probe D",
+      "environment": "CPU",
+      "category": "exploration",
+      "statement": "In at least 1 seed's A_strong_all state, removing only task-relevant degree-1 bits (NO-TASK-BITS) recovers >= 50% of the R_2 gain achieved by NO-ADD (G_task >= 0.50).",
+      "threshold": {"min_g_task": 0.50}
+    },
+    {
+      "id": "R18-P04",
+      "probe": "Probe D",
+      "environment": "GPU",
+      "category": "exploration",
+      "statement": "In at least 1 seed passing reference checks (A has >= 1 unstable point and D maintains te>=0.95, V_X>=0.80 across all 41 points with final A_mid>=0.90), B_norm_relief reduces instability fraction by >= 75% vs A_strong_all and achieves final A_mid >= 0.90.",
+      "threshold": {"min_rel_instab_reduction": 0.75, "min_a_mid": 0.90}
+    },
+    {
+      "id": "R18-P05",
+      "probe": "Probe D",
+      "environment": "GPU",
+      "category": "exploration",
+      "statement": "When both paired seeds (5319, 5320) pass reference checks, 2-seed mean instability of B_norm_relief is lower than C_content_relief by >= 0.025.",
+      "threshold": {"min_mean_ic_minus_ib": 0.025}
+    },
+    {
+      "id": "R18-P06",
+      "probe": "Probe D",
+      "environment": "GPU",
+      "category": "exploration",
+      "statement": "In at least 1 selective-relief branch (B or C only, excluding D), all 41 points maintain te >= 0.95 and V_X >= 0.80, AND original sufficient pair preservation rate is >= 80% (>= 19/23 pairs).",
+      "threshold": {"min_te": 0.95, "min_vx": 0.80, "min_pair_preservation": 0.80}
+    }
+  ]
+}
