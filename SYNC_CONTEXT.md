@@ -4,12 +4,12 @@
 > **Workspace**: `C:\Users\genta\project-spectra` $\leftrightarrow$ GitHub `https://github.com/genta2223/project-spectra` (`main`, Private) $\leftrightarrow$ `G:\マイドライブ\project-spectra`
 > **Independence & Freeze Invariant**: Completely independent from closed `project-atlas` (`66/100 CLOSED_LOCKED`) & `project-janus`. Paper/PDF authoring **STRICTLY FROZEN (`0` `.tex`/`.pdf` files)**. Number-theoretic conjectures (`abc`/Riemann) quarantined.
 > **Round 1-R Promotion Decision (`meta/tot_round1r_blind_comparison.md`)**: Gemini $\times$ ChatGPT converged unanimously — **Promote Probe C (`GEO-MORPH`, CPU) + Probe D (`HEAD-SPECTRUM`, Colab GPU)**; **HOLD Probe B**; **ARCHIVE Probe A**.
-> **Last Automated Sync (UTC)**: `2026-12-14T18:36:56+00:00`
+> **Last Automated Sync (UTC)**: `2026-12-14T18:52:45+00:00`
 
 ---
 
 ## 1. Audit Integrity & Scorecard Overview
-- **Audit Status**: **`AST assert == 0`** across `58` `.py` files (`PASS`), SHA-256 manifests (`manifests/sprint02_cpu.sha256` & `manifests/sprint01r_cpu.sha256`) **`255/255` (`100% PASS`)**, `48` logged L1–L3 anomalies (`anomalies/anomaly_registry.jsonl`), `0` `.tex`/`.pdf` files.
+- **Audit Status**: **`AST assert == 0`** across `58` `.py` files (`PASS`), SHA-256 manifests (`manifests/sprint02_cpu.sha256` & `manifests/sprint01r_cpu.sha256`) **`260/260` (`100% PASS`)**, `50` logged L1–L3 anomalies (`anomalies/anomaly_registry.jsonl`), `0` `.tex`/`.pdf` files.
 - **Round 0-R Scorecard (`results/sprint01r/round0r_full_scorecard.json`)**: **`CONFIRMED: 10` | `PARTIALLY_CONFIRMED: 2` | `FALSIFIED: 2`** (`14` predictions).
 - **Round 1-R Scorecard (`predictions/round1r_predictions.json`, `6` predictions)**:
   - **CPU `GEO-MORPH` (`R1R-P01..P03`, Complete)**: **`R1R-P01: FALSIFIED`** | **`R1R-P02: FALSIFIED`** | **`R1R-P03 (Jackpot): CONFIRMED`**.
@@ -104,6 +104,8 @@
 - **`ANOM-S20-D-ASYMMETRY-TRANSFER-SILENT-DEGRADATION-01` (`L3` — Probe D)**: New seeds 5321/5322 replicate C_backbone_relief advantage + reveal Silent Coalition Degradation & Step-1225 sync spike
 - **`ANOM-S21-D-READOUT-RECOVERABILITY-L1-BOUNDARY-01` (`L3` — Probe D)**: 100% linear readout recovery on 5321 A vs rigid L1-only 6-pair boundary on 5322
 - **`ANOM-S21-D-LAYER-EXCLUSIVE-MASK-SHOCK-01` (`L3` — Probe D)**: 2-mask averaging fails; layer-exclusive masks (15/240) trigger shocks & 5322 M2 late drop
+- **`ANOM-S22-D-REPRESENTATION-VS-ACCESSIBILITY-GAP-01` (`L3` — Probe D)**: Representation vs finite-sample accessibility gap on 5322 L1-only pairs + partial elasticity on 5322 M2
+- **`ANOM-S22-D-TRIGGER-AMPLIFICATION-TRADEOFF-01` (`L3` — Probe D)**: Layer-exclusive mask replacement eliminates 5321 instability via Trigger-Amplification but trades off R1/mask15
 - **Immediate Action**: Convene **ToT Round 2** on `results/sprint02/round1r_full_scorecard.json` (`4/6 CONFIRMED`) to decide L4 confirmation targets (larger fixed-pair holdout for `GEO-MORPH`; more seeds / finer checkpoints for `HEAD-SPECTRUM`).
 
 ---

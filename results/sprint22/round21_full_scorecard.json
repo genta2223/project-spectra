@@ -1,0 +1,94 @@
+{
+  "project": "Project SPECTRA",
+  "round": "Round 21",
+  "sprint": "Sprint 22",
+  "timestamp_utc": "2026-12-14T18:52:37+00:00",
+  "summary": {
+    "calibration": {
+      "passed": 1,
+      "total": 1,
+      "ids": [
+        "R21-P01"
+      ]
+    },
+    "exploration": {
+      "confirmed": 3,
+      "falsified": 2,
+      "not_tested": 0,
+      "total": 5,
+      "confirmed_ids": [
+        "R21-P03",
+        "R21-P05",
+        "R21-P06"
+      ],
+      "falsified_ids": [
+        "R21-P02",
+        "R21-P04"
+      ],
+      "not_tested_ids": []
+    }
+  },
+  "predictions": {
+    "R21-P01": {
+      "category": "calibration",
+      "status": "PASS",
+      "pass": true
+    },
+    "R21-P02": {
+      "category": "exploration",
+      "status": "FALSIFIED",
+      "pass": false,
+      "s5322_l1_q_le_010_count": 0,
+      "total_l1_conditions": 18
+    },
+    "R21-P03": {
+      "category": "exploration",
+      "status": "CONFIRMED",
+      "pass": true,
+      "s5322_l1_pair_specific_recovered_by_state": {
+        "seed_5322_A_strong_all": 0,
+        "seed_5322_C_backbone_relief": 1,
+        "seed_5322_D_weak_all": 0
+      }
+    },
+    "R21-P04": {
+      "category": "exploration",
+      "status": "FALSIFIED",
+      "pass": false,
+      "w1_lt95_A": 5,
+      "excl_count_in_w1": 3,
+      "median_excl_norm": 0.11050356179475784,
+      "median_other_k4_norm": 0.07734658569097519,
+      "norm_ratio": 1.428680539775286
+    },
+    "R21-P05": {
+      "category": "exploration",
+      "status": "CONFIRMED",
+      "pass": true
+    },
+    "R21-P06": {
+      "category": "exploration",
+      "status": "CONFIRMED",
+      "pass": true,
+      "matching_seeds": [
+        5322
+      ]
+    }
+  },
+  "guards": {
+    "pass": true,
+    "max_k0_v1_all256": 0.54296875,
+    "max_k0_cross_token_ratio": 8.749239372537846e-15
+  },
+  "step1000_diffs": {
+    "5321": 0.0,
+    "5322": 0.0
+  },
+  "cpu_calibration": {
+    "max_logit_recon_err": 3.893006331523452e-06,
+    "max_r2_diff_vs_raw": 0.0,
+    "max_svd_proj_ortho_err": 2.058710190169788e-15,
+    "lp_control_separable": "FEASIBLE",
+    "lp_control_xor": "INFEASIBLE"
+  }
+}
