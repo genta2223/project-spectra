@@ -1,0 +1,56 @@
+{
+  "project": "Project SPECTRA",
+  "round": "Round 12",
+  "sprint": "Sprint 13",
+  "reference_commit": "c3843fd",
+  "predictions": [
+    {
+      "id": "R12-P01",
+      "probe": "Probe D",
+      "environment": "CPU",
+      "category": "calibration",
+      "statement": "Across all lambda in {0.0, 0.10, 0.25, 0.50, 0.75, 0.90, 0.99}, RESPONSE-TWINS preserves the exact sufficient coalition family with k_min=1, N_min=10, R_1=0.5, R_2=1.0, D_hole=0.0.",
+      "threshold": {"k_min": 1, "N_min": 10, "R_1": 0.5, "R_2": 1.0, "D_hole": 0.0}
+    },
+    {
+      "id": "R12-P02",
+      "probe": "Probe D",
+      "environment": "CPU",
+      "category": "calibration",
+      "statement": "P_{>=2}(lambda=0.90) >= 0.80 (exact 0.8036) while P_{>=2}(lambda=0.0) == 0.0, and 8th-order Mobius reconstruction exactly recovers s_lambda for all lambda.",
+      "threshold": {"min_p_ge2_090": 0.80, "exact_p_ge2_000": 0.0, "max_mobius8_err": 1e-12}
+    },
+    {
+      "id": "R12-P03",
+      "probe": "Probe D",
+      "environment": "GPU",
+      "category": "exploration",
+      "statement": "At least 1 of 2 new seeds (5315, 5316) reaches sustained generalization under independent_binary subset training (5 consecutive test both-bits >= 0.95 and step 2000 >= 0.95) with full-256 A_mid >= 0.90 and n_core == 0.",
+      "threshold": {"min_a_mid_all256": 0.90, "target_n_core": 0}
+    },
+    {
+      "id": "R12-P04",
+      "probe": "Probe D",
+      "environment": "GPU",
+      "category": "exploration",
+      "statement": "In at least 1 evaluable new seed (5315, 5316), full-256 layer-2 (heads 4..7) single-head sufficiency rate exceeds layer-1 (heads 0..3) by at least 0.25.",
+      "threshold": {"min_l2_minus_l1_single": 0.25}
+    },
+    {
+      "id": "R12-P05",
+      "probe": "Probe D",
+      "environment": "GPU",
+      "category": "exploration",
+      "statement": "In at least 1 of 4 evaluable models (5313..5316), 1st-order Mobius reconstruction achieves sufficient-set Jaccard similarity J_1 >= 0.85 on held-out masks |S| >= 2 (full-256 evaluation).",
+      "threshold": {"min_j1_ge2": 0.85}
+    },
+    {
+      "id": "R12-P06",
+      "probe": "Probe D",
+      "environment": "GPU",
+      "category": "exploration",
+      "statement": "In at least 1 of 4 evaluable models, on common validation masks |S| >= 3, 2nd-order Mobius reconstruction improves sufficient-set Jaccard by >= +0.10 over 1st-order AND reduces mixed logit reconstruction error epsilon by >= 25%.",
+      "threshold": {"min_delta_j_ge3": 0.10, "min_rel_eps_reduction": 0.25}
+    }
+  ]
+}
