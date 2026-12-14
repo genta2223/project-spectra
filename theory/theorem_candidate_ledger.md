@@ -1,0 +1,59 @@
+# Project SPECTRA — Theorem Candidate Research Ledger (`theory/theorem_candidate_ledger.md`)
+
+> **Status**: Internal Research Ledger (NOT a paper draft; `.tex`/`.pdf` authoring remains strictly frozen).
+> **Evidence Classes**:
+> - `E` (`EMPIRICAL`): Empirical measurement across archived/new runs.
+> - `M` (`MATHEMATICAL`): Exact mathematical statement with explicit assumptions and proof status.
+> - `C` (`CERTIFIED INSTANCE`): Machine-checked certificate (`EXACT` rational or `NUMERICAL` residual-bounded) on a concrete archived model state.
+
+---
+
+## Registered Candidates
+
+### 1. `SPECTRA-D-S01` — Whitened Ridge–Truncated OLS Equivalence
+- **Class**: `M`
+- **Statement**: Let $X_c \in \mathbb{R}^{N \times d}$ be centered training features with thin SVD $X_c = U_r \Sigma_r V_r^\top$ on retained singular values $\sigma_i > \tau \sigma_1$, and define whitened coordinates $Z(x) = (x - \mu) V_r \operatorname{diag}(\sqrt{N}/\sigma_i)$. Then MSE-normalized Ridge regression on $Z$ with penalty $\lambda > 0$ (unpenalized intercept) satisfies $\hat{w}_z = \frac{1}{1+\lambda} \hat{w}_{\mathrm{OLS}, z}$, i.e., its decision boundary is identical to truncated OLS on $\operatorname{col}(U_r)$ and completely eliminates anisotropic singular-value shrinkage $f_i = \sigma_i^2 / (\sigma_i^2 + N\lambda)$.
+- **Explicit Assumptions**: $X_c$ centered on train split; retained singular values $\sigma_1 \ge \dots \ge \sigma_r > 0$; unpenalized intercept.
+- **Proof Status**: `PROVED` (elementary SVD algebra, verified empirically in Sprint 23 `R22-P01`, `max_white_cov_err = 1.78e-10`).
+- **Counterexamples**: None within assumptions (fails out-of-sample if noise dominates tiny singular values).
+- **Instance Certificates**: Sprint 23 `results/sprint23/probe_d/sprint23_d_spectral_accessibility_compiler.json`.
+- **Novelty Audit**: `NOT_AUDITED`
+
+### 2. `SPECTRA-D-T01` — Shared Readout Compatibility Certificate (Farkas Lemma)
+- **Class**: `M` (instance certificates: `C`)
+- **Statement**: Given a family of head masks $\mathcal{F}$ and augmented feature matrix $A_{\mathcal{F}} \in \mathbb{R}^{M \times 65}$ with rows $a_{(S,x)} = t_X(x) [H_S(x), 1]$, there exists a single shared linear readout $u \in \mathbb{R}^{65}$ satisfying $A_{\mathcal{F}} u \ge \mathbf{1}$ if and only if there is **no** probability vector $p \in \Delta^{M-1}$ ($p \ge 0, \mathbf{1}^\top p = 1$) such that $A_{\mathcal{F}}^\top p = \mathbf{0}$.
+- **Explicit Assumptions**: Finite input/mask set $M = |\mathcal{F}| \cdot 256$; common 65-dimensional augmented readout space.
+- **Proof Status**: `PROVED` (Farkas' Lemma / LP strong duality).
+- **Counterexamples**: None.
+- **Instance Certificates**: Sprint 24 (`results/sprint24/probe_d/shared_readout_certificates.json`): `SHARED_L1_FULL` is `FEASIBLE` on `5322 A/C/D` (falsifying `R23-P02`), whereas `SHARED_ALL` (all 29 masks) is `INFEASIBLE` on `5322 A` (`NUMERICAL`, residual `3.10e-10`) and `5322 C` (`NUMERICAL`, residual `7.82e-10`), and `FEASIBLE` on `5321 A`.
+- **Novelty Audit**: `NOT_AUDITED`
+
+### 3. `SPECTRA-D-T02` — Finite Coalition Incompatibility Witness (Helly / Carathéodory Bound)
+- **Class**: `M` (instance witnesses: `C`)
+- **Statement**: If $A_{\mathcal{F}} u \ge \mathbf{1}$ is infeasible in $\mathbb{R}^{65}$, then by Carathéodory's theorem on $\operatorname{conv}\{a_i\} \subset \mathbb{R}^{65}$ (equivalently Helly's theorem on open half-spaces), there exists an infeasible witness subset $W \subset \mathcal{F} \times \{0..255\}$ of size $|W| \le 66$ and $p_W \in \Delta^{|W|-1}$ with $A_W^\top p_W = \mathbf{0}$.
+- **Explicit Assumptions**: Ambient dimension $d+1 = 65$; infeasibility of $A_{\mathcal{F}} u \ge \mathbf{1}$.
+- **Proof Status**: `PROVED` (Carathéodory / Helly theorem in $\mathbb{R}^{65}$).
+- **Counterexamples**: None.
+- **Instance Witnesses**: Sprint 24 (`results/sprint24/probe_d/shared_readout_certificates.json`): Both `5322 A:SHARED_ALL` and `5322 C:SHARED_ALL` yielded sparse Carathéodory/Farkas witnesses of size **`|W| = 65 <= 66`** (`NUMERICAL`, residual `<= 7.82e-10`).
+- **Novelty Audit**: `NOT_AUDITED`
+
+### 4. `SPECTRA-D-T03` — Coalition Readout Margin–Convex Hull Duality
+- **Class**: `M` (instance measurements: `E` / `C`)
+- **Statement**: Define the normalized linear readout margin $\Gamma(A) = \max_{\|u\|_2 \le 1} \min_i a_i^\top u$. Whenever $A u > \mathbf{0}$ is feasible, strong conic duality yields
+  $$\Gamma(A) = \min_{p \in \Delta} \|A^\top p\|_2,$$
+  and for any coalition family $\mathcal{F}$, monotonicity over constraint sets implies $\Gamma(A_{\mathcal{F}}) \le \min_{S \in \mathcal{F}} \Gamma(A_S)$, with compatibility ratio $K_{\mathrm{compat}}(\mathcal{F}) = \Gamma(A_{\mathcal{F}}) / \min_{S \in \mathcal{F}} \Gamma(A_S) \in [0, 1]$ (and $\Gamma(A_{\mathcal{F}}) \le 0$ if infeasible).
+- **Explicit Assumptions**: Euclidean norm $\|u\|_2 \le 1$ on augmented 65D readout vector; finite constraint set.
+- **Proof Status**: `PROVED` (Sion's minimax / convex hull nearest-point duality).
+- **Counterexamples**: None.
+- **Instance Verification**: Sprint 24 (`results/sprint24/probe_d/sprint24_d_shared_readout_certificate.json`): Zero monotonicity violations (`0`), synthetic primal-dual gap `2.22e-16`; compatibility ratio $K_{\mathrm{compat}}(\mathrm{SHARED\_L1\_FULL})$ drops sharply from `0.939` (`5321 A`) to `0.107` (`5322 A`), `0.049` (`5322 C`), and `0.011` (`5322 D`), yet train192 shared max-margin Head rescues `6/6` (`5322 A, C`) and `4/6` (`5322 D`) on `test64` (falsifying `R23-P03`).
+- **Novelty Audit**: `NOT_AUDITED`
+
+### 5. `SPECTRA-D-M01` — Exact AdamW First-Moment Update Decomposition
+- **Class**: `M`
+- **Statement**: At any AdamW step $t \ge 1$ with first moment $m_t = \beta_1 m_{t-1} + (1-\beta_1) g_t$ and bias-corrected denominator $D_t = \sqrt{\hat{v}_t} + \epsilon$, the adaptive parameter step $u_t = -\eta \frac{\hat{m}_t}{D_t}$ decomposes identically into a history term and a current-gradient term:
+  $$u_t = u_t^{\mathrm{history}} + u_t^{\mathrm{current}}, \quad u_t^{\mathrm{history}} = -\eta \frac{\beta_1 m_{t-1}}{(1 - \beta_1^t) D_t}, \quad u_t^{\mathrm{current}} = -\eta \frac{(1 - \beta_1) g_t}{(1 - \beta_1^t) D_t}.$$
+- **Explicit Assumptions**: Standard PyTorch `AdamW` update rule without AMSGrad.
+- **Proof Status**: `PROVED` (exact algebraic identity; dynamical stability theorem: `NOT_ESTABLISHED`).
+- **Counterexamples**: None for the algebraic identity.
+- **Instance Verification**: `PENDING` (to be verified numerically in Sprint 24 `OPTIMIZER-MEMORY-FORK`).
+- **Novelty Audit**: `NOT_AUDITED`

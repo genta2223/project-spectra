@@ -1,0 +1,57 @@
+{
+  "project": "Project SPECTRA",
+  "round": "Round 23",
+  "sprint": "Sprint 24",
+  "reference_commit": "ee4e926",
+  "allowed_statuses": ["PASS", "CONFIRMED", "FALSIFIED", "NOT_TESTED", "INVALID"],
+  "predictions": [
+    {
+      "id": "R23-P01",
+      "probe": "Probe D",
+      "environment": "CPU",
+      "category": "calibration",
+      "statement": "Original logit recon err <= 1e-5, exact match with Sprint 22 18 individual LPs, synthetic shared feasible/infeasible controls pass, and primal-dual margin gap <= 1e-8 on synthetic controls.",
+      "threshold": {"max_recon_err": 1e-5, "max_pd_gap": 1e-8}
+    },
+    {
+      "id": "R23-P02",
+      "probe": "Probe D",
+      "environment": "CPU",
+      "category": "exploration",
+      "statement": "In at least one of 5322 C_backbone_relief or 5322 D_weak_all, the shared exact separation LP over L1-only 6 pairs [48,80,96,144,160,192] + full (7 masks x 256 inputs in original 65D augmented feature space) is INFEASIBLE (UNRESOLVED does not pass; both FEASIBLE is FALSIFIED).",
+      "threshold": {"target_status": "INFEASIBLE", "min_states": 1}
+    },
+    {
+      "id": "R23-P03",
+      "probe": "Probe D",
+      "environment": "CPU",
+      "category": "exploration",
+      "statement": "In BOTH 5322 C_backbone_relief and 5322 D_weak_all, a single shared max-margin Head fit strictly on train192 (L1-only 6 pairs + full, bit-1 only) CANNOT simultaneously maintain full test64 >= 0.95 AND recover >= 4/6 L1-only pairs to test64 >= 0.95 (>= 61/64).",
+      "threshold": {"min_l1_recovered_falsify": 4, "min_full_te64": 0.95}
+    },
+    {
+      "id": "R23-P04",
+      "probe": "Probe D",
+      "environment": "GPU",
+      "category": "exploration",
+      "statement": "On seed 5321 Step 1225 same-parameter counterfactual (after capped Step 1224 mask=15, uncapped mask=252: MEMORY-KEPT vs MEMORY-SCALED), scaling exp_avg reduces BOTH ||u_1225|| and E_add increase by >= 50% (NOT_TESTED if control shock does not reproduce).",
+      "threshold": {"min_rel_reduction": 0.50}
+    },
+    {
+      "id": "R23-P05",
+      "probe": "Probe D",
+      "environment": "GPU",
+      "category": "exploration",
+      "statement": "On seed 5321, B_moment_consistent_cap achieves zero te < 0.95 points in w1 (1175..1275), standard 41-pt I_instability == 0.0, AND capped step count <= 25% of C_global_cap (N_cap_B <= 0.25 * N_cap_C).",
+      "threshold": {"max_w1_lt95": 0, "max_i": 0.0, "max_cap_ratio": 0.25}
+    },
+    {
+      "id": "R23-P06",
+      "probe": "Probe D",
+      "environment": "GPU",
+      "category": "exploration",
+      "statement": "On seed 5321, B_moment_consistent_cap simultaneously achieves N_bad_all == 0 across all 1,001 steps (1000..2000), final A_mid >= 0.95, R_1 >= 0.25 (>= 2/8), pair_pres >= 0.90 (>= 21/23), and mask_15 FSNR >= 18.25.",
+      "threshold": {"max_n_bad_all": 0, "min_a_mid": 0.95, "min_r1": 0.25, "min_pair_pres": 0.90, "min_m15_fsnr": 18.25}
+    }
+  ]
+}
