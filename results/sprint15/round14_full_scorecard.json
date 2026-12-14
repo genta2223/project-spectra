@@ -1,0 +1,71 @@
+{
+  "project": "Project SPECTRA",
+  "round": "Round 14",
+  "sprint": "Sprint 15",
+  "timestamp_utc": "2026-12-14T15:25:29+00:00",
+  "summary": {
+    "calibration": {
+      "passed": 1,
+      "total": 1,
+      "ids": [
+        "R14-P01"
+      ]
+    },
+    "exploration": {
+      "confirmed": 3,
+      "falsified": 2,
+      "not_tested": 0,
+      "total": 5,
+      "confirmed_ids": [
+        "R14-P04",
+        "R14-P05",
+        "R14-P06"
+      ],
+      "falsified_ids": [
+        "R14-P02",
+        "R14-P03"
+      ]
+    }
+  },
+  "predictions": {
+    "R14-P01": {
+      "category": "calibration",
+      "status": "PASS",
+      "pass": true,
+      "all256_rel_err": 1.3662383387148703e-16
+    },
+    "R14-P02": {
+      "category": "exploration",
+      "status": "FALSIFIED",
+      "pass": false,
+      "matching_models": []
+    },
+    "R14-P03": {
+      "category": "exploration",
+      "status": "FALSIFIED",
+      "pass": false,
+      "matching_models": []
+    },
+    "R14-P04": {
+      "category": "exploration",
+      "status": "CONFIRMED",
+      "pass": true,
+      "V_b_control": 0.1663229818984261
+    },
+    "R14-P05": {
+      "category": "exploration",
+      "status": "CONFIRMED",
+      "pass": true,
+      "V_b_relief": 1.492102257183861,
+      "te_relief": 1.0
+    },
+    "R14-P06": {
+      "category": "exploration",
+      "status": "CONFIRMED",
+      "pass": true,
+      "A_mid_control": 0.0,
+      "A_mid_relief": 1.0,
+      "delta_A_mid": 1.0
+    }
+  }
+}
