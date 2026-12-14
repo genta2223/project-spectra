@@ -1,0 +1,57 @@
+{
+  "project": "Project SPECTRA",
+  "round": "Round 20",
+  "sprint": "Sprint 21",
+  "reference_commit": "d1f1314",
+  "allowed_statuses": ["PASS", "CONFIRMED", "FALSIFIED", "NOT_TESTED", "INVALID"],
+  "predictions": [
+    {
+      "id": "R20-P01",
+      "probe": "Probe D",
+      "environment": "CPU",
+      "category": "calibration",
+      "statement": "Across all 6 archived states (5321, 5322 x A, C, D), original Head + pre_head_features.npz reconstructs logits within max abs err <= 1e-5 and reproduces archived R2 exactly.",
+      "threshold": {"max_logit_recon_err": 1e-5, "max_r2_diff": 1e-12}
+    },
+    {
+      "id": "R20-P02",
+      "probe": "Probe D",
+      "environment": "CPU",
+      "category": "exploration",
+      "statement": "On 5321 A_strong_all, LOO readout refit (ridge_lambda=1e-3, train192 only, full weight 0.5 + mean of 27 other pairs weight 0.5) achieves R2_LOO_refit >= 21/28 (0.75) on all 256 inputs (>= +6/28 over original 15/28).",
+      "threshold": {"min_r2_loo_refit": 0.75, "min_suff_pairs": 21}
+    },
+    {
+      "id": "R20-P03",
+      "probe": "Probe D",
+      "environment": "CPU",
+      "category": "exploration",
+      "statement": "On 5321 A_strong_all, a single fixed linear Head fit on pre-fixed 14 even-indexed pairs (by ascending pair mask ID) + full (train192 only) increases sufficient pair count on the held-out 14 odd-indexed pairs (test64) by >= 3 over original Head while maintaining full-head test64 both-bit accuracy >= 0.95.",
+      "threshold": {"min_odd_test64_gain": 3, "min_full_test64_both_acc": 0.95}
+    },
+    {
+      "id": "R20-P04",
+      "probe": "Probe D",
+      "environment": "GPU",
+      "category": "exploration",
+      "statement": "On seed 5321, BOTH M1_single and M2_sham exhibit at least 1 measurement point with test_both_acc < 0.95 inside the pre-fixed dense window Step 1175..1275.",
+      "threshold": {"window": [1175, 1275], "max_te_lt": 0.95}
+    },
+    {
+      "id": "R20-P05",
+      "probe": "Probe D",
+      "environment": "GPU",
+      "category": "exploration",
+      "statement": "Conditional on R20-P04, seed 5321 M2_independent maintains test_both_acc >= 0.95 at ALL 101 points of Step 1175..1275 AND achieves I_instability == 0.0 on the standard 25-step 41-point grid (NOT_TESTED if R20-P04 falsified).",
+      "threshold": {"min_dense_te": 0.95, "max_i_instability": 0.0}
+    },
+    {
+      "id": "R20-P06",
+      "probe": "Probe D",
+      "environment": "GPU",
+      "category": "exploration",
+      "statement": "Independent of R20-P04, seed 5321 M2_independent simultaneously achieves final pair_pres >= 0.95 (>= 22/23), final R2 >= 0.90 (>= 26/28), and A_mid >= 0.95.",
+      "threshold": {"min_pair_pres": 0.95, "min_r2": 0.90, "min_a_mid": 0.95}
+    }
+  ]
+}
