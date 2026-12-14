@@ -4,12 +4,12 @@
 > **Workspace**: `C:\Users\genta\project-spectra` $\leftrightarrow$ GitHub `https://github.com/genta2223/project-spectra` (`main`, Private) $\leftrightarrow$ `G:\マイドライブ\project-spectra`
 > **Independence & Freeze Invariant**: Completely independent from closed `project-atlas` (`66/100 CLOSED_LOCKED`) & `project-janus`. Paper/PDF authoring **STRICTLY FROZEN (`0` `.tex`/`.pdf` files)**. Number-theoretic conjectures (`abc`/Riemann) quarantined.
 > **Round 1-R Promotion Decision (`meta/tot_round1r_blind_comparison.md`)**: Gemini $\times$ ChatGPT converged unanimously — **Promote Probe C (`GEO-MORPH`, CPU) + Probe D (`HEAD-SPECTRUM`, Colab GPU)**; **HOLD Probe B**; **ARCHIVE Probe A**.
-> **Last Automated Sync (UTC)**: `2026-12-14T17:39:38+00:00`
+> **Last Automated Sync (UTC)**: `2026-12-14T18:11:41+00:00`
 
 ---
 
 ## 1. Audit Integrity & Scorecard Overview
-- **Audit Status**: **`AST assert == 0`** across `54` `.py` files (`PASS`), SHA-256 manifests (`manifests/sprint02_cpu.sha256` & `manifests/sprint01r_cpu.sha256`) **`233/233` (`100% PASS`)**, `44` logged L1–L3 anomalies (`anomalies/anomaly_registry.jsonl`), `0` `.tex`/`.pdf` files.
+- **Audit Status**: **`AST assert == 0`** across `54` `.py` files (`PASS`), SHA-256 manifests (`manifests/sprint02_cpu.sha256` & `manifests/sprint01r_cpu.sha256`) **`240/240` (`100% PASS`)**, `46` logged L1–L3 anomalies (`anomalies/anomaly_registry.jsonl`), `0` `.tex`/`.pdf` files.
 - **Round 0-R Scorecard (`results/sprint01r/round0r_full_scorecard.json`)**: **`CONFIRMED: 10` | `PARTIALLY_CONFIRMED: 2` | `FALSIFIED: 2`** (`14` predictions).
 - **Round 1-R Scorecard (`predictions/round1r_predictions.json`, `6` predictions)**:
   - **CPU `GEO-MORPH` (`R1R-P01..P03`, Complete)**: **`R1R-P01: FALSIFIED`** | **`R1R-P02: FALSIFIED`** | **`R1R-P03 (Jackpot): CONFIRMED`**.
@@ -100,6 +100,8 @@
 - **`ANOM-S18-D-BACKBONE-LOCALIZED-STABILITY-01` (`L3` — Probe D)**: SELECTIVE-DECAY-FORK opposite-direction jackpot: C_backbone_relief (bb=0.1, head=1.0) achieves 0/82 instability & beats D_weak_all in R2 and FSNR
 - **`ANOM-S19-D-SEED-SPECIFIC-LOW-DIM-LEAKAGE-01` (`L3` — Probe D)**: Seed-specific low-dimensional additive leakage modes (a0a1 / DC) dominate post-collapse suffocation
 - **`ANOM-S19-D-COOPERATIVE-NORM-CONTENT-STABILITY-01` (`L3` — Probe D)**: Cooperative Normalization-Content dynamics govern Backbone functional stability
+- **`ANOM-S20-D-SHARED-RESIDUAL-SUBSPACE-01` (`L3` — Probe D)**: Shared low-dimensional LOO residual subspace (r_eff 1.26-1.53) governs pair suffocation
+- **`ANOM-S20-D-ASYMMETRY-TRANSFER-SILENT-DEGRADATION-01` (`L3` — Probe D)**: New seeds 5321/5322 replicate C_backbone_relief advantage + reveal Silent Coalition Degradation & Step-1225 sync spike
 - **Immediate Action**: Convene **ToT Round 2** on `results/sprint02/round1r_full_scorecard.json` (`4/6 CONFIRMED`) to decide L4 confirmation targets (larger fixed-pair holdout for `GEO-MORPH`; more seeds / finer checkpoints for `HEAD-SPECTRUM`).
 
 ---

@@ -1,0 +1,107 @@
+{
+  "project": "Project SPECTRA",
+  "round": "Round 19",
+  "sprint": "Sprint 20",
+  "timestamp_utc": "2026-12-14T18:11:32+00:00",
+  "summary": {
+    "calibration": {
+      "passed": 1,
+      "total": 1,
+      "ids": [
+        "R19-P01"
+      ]
+    },
+    "exploration": {
+      "confirmed": 3,
+      "falsified": 1,
+      "not_tested": 1,
+      "total": 5,
+      "confirmed_ids": [
+        "R19-P02",
+        "R19-P03",
+        "R19-P04"
+      ],
+      "falsified_ids": [
+        "R19-P06"
+      ],
+      "not_tested_ids": [
+        "R19-P05"
+      ]
+    }
+  },
+  "predictions": {
+    "R19-P01": {
+      "category": "calibration",
+      "status": "PASS",
+      "pass": true
+    },
+    "R19-P02": {
+      "category": "exploration",
+      "status": "CONFIRMED",
+      "pass": true,
+      "D_2_LOO_by_seed": {
+        "5319": 0.9426580706764297,
+        "5320": 0.980375438012353
+      }
+    },
+    "R19-P03": {
+      "category": "exploration",
+      "status": "CONFIRMED",
+      "pass": true,
+      "G_2_by_seed": {
+        "5319": 0.88,
+        "5320": 0.9599999999999999
+      },
+      "matching_seeds": [
+        "5319",
+        "5320"
+      ]
+    },
+    "R19-P04": {
+      "category": "exploration",
+      "status": "CONFIRMED",
+      "pass": true,
+      "matching_seeds": [
+        5322
+      ],
+      "formed_seeds": [
+        5321,
+        5322
+      ]
+    },
+    "R19-P05": {
+      "category": "exploration",
+      "status": "NOT_TESTED",
+      "pass": false,
+      "fsnr_c_over_d": {
+        "5321": 1.415722048530968,
+        "5322": 1.081484117936531
+      },
+      "cd_both_stable": {
+        "5321": false,
+        "5322": false
+      }
+    },
+    "R19-P06": {
+      "category": "exploration",
+      "status": "FALSIFIED",
+      "pass": false,
+      "matching_seeds": []
+    }
+  },
+  "guards": {
+    "pass": true,
+    "max_k0_v1_all256": 0.5625,
+    "max_k0_cross_token_ratio": 6.328212692277445e-15,
+    "max_feature_logit_recon_err": 3.893006331523452e-06,
+    "max_fork_clone_diff": 0.0
+  },
+  "cpu_calibration": {
+    "basis_ortho_err": 0.0,
+    "max_recon_err": 0.0,
+    "max_energy_rel_err": 1.2713915447936885e-15,
+    "max_loo_sym_err": 0.0,
+    "max_loo_idem_err": 1.9984014443252818e-15,
+    "max_noadd_r2_diff_vs_archived": 0.0
+  }
+}
