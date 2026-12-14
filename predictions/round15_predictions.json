@@ -1,0 +1,57 @@
+{
+  "project": "Project SPECTRA",
+  "round": "Round 15",
+  "sprint": "Sprint 16",
+  "reference_commit": "dd27f64",
+  "allowed_statuses": ["PASS", "CONFIRMED", "FALSIFIED", "NOT_TESTED", "INVALID"],
+  "predictions": [
+    {
+      "id": "R15-P01",
+      "probe": "Probe D",
+      "environment": "CPU",
+      "category": "calibration",
+      "statement": "Across all 6 archived Sprint 15 states, 3-component orthogonal decomposition z_S = a_S + b(S)*T_mix + e_S and full-component transplant reconstruction error are <= 1e-10, and positive uniform logit scaling leaves sufficient coalitions invariant.",
+      "threshold": {"max_recon_err": 1e-10, "scaling_invariant": true}
+    },
+    {
+      "id": "R15-P02",
+      "probe": "Probe D",
+      "environment": "CPU",
+      "category": "exploration",
+      "statement": "Transplanting ONLY target mixing amplitude b(S) from seed_5317_step1000 into seed_5317_control rescues full-256 A_mid from 0.0 to >= 0.50.",
+      "threshold": {"min_rescued_a_mid": 0.50}
+    },
+    {
+      "id": "R15-P03",
+      "probe": "Probe D",
+      "environment": "CPU",
+      "category": "exploration",
+      "statement": "In the 3-component transplant game (v(U) = A_mid(z^(U))) on seed 5317 (recipient=control, donor=step1000), exact Shapley attribution phi_b exceeds both phi_a and phi_e.",
+      "threshold": {"phi_b_strictly_largest": true}
+    },
+    {
+      "id": "R15-P04",
+      "probe": "Probe D",
+      "environment": "GPU",
+      "category": "exploration",
+      "statement": "In seed 5317 Branch A (lr=0.0015, wd=1.0), at least one 25-step measurement point exhibits V_b <= 0.50 amplitude collapse (no exclusion by final accuracy).",
+      "threshold": {"max_min_vb": 0.50}
+    },
+    {
+      "id": "R15-P05",
+      "probe": "Probe D",
+      "environment": "GPU",
+      "category": "exploration",
+      "statement": "Conditional on R15-P04 holding, seed 5317 Branch C (lr=0.00075, wd=2.0, same alpha*lambda as A) reduces instability fraction I_instability by >= 50% relative to Branch A AND achieves final step-2000 full-256 A_mid >= 0.90 (NOT_TESTED if R15-P04 fails).",
+      "threshold": {"min_rel_instability_reduction": 0.50, "min_a_mid": 0.90}
+    },
+    {
+      "id": "R15-P06",
+      "probe": "Probe D",
+      "environment": "GPU",
+      "category": "exploration",
+      "statement": "All 4 weak-decay runs (Branch B 0.0015/0.1 and Branch D 0.00075/0.2 across seeds 5317 & 5318) maintain test both-bits acc >= 0.95 and V_b >= 0.80 at all 41 measurement points AND achieve final step-2000 full-256 A_mid >= 0.90.",
+      "threshold": {"min_te": 0.95, "min_vb": 0.80, "min_a_mid": 0.90}
+    }
+  ]
+}
