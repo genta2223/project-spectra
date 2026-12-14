@@ -1,0 +1,94 @@
+{
+  "project": "Project SPECTRA",
+  "round": "Round 13",
+  "sprint": "Sprint 14",
+  "timestamp_utc": "2026-12-14T14:58:29+00:00",
+  "strict_scoring_note": "seed 5317 coalition_training reached sustained generalization early (step 500/1000, C_mean=0.907, b_full=5.92) but collapsed at step 2000 (te=0.9219 < 0.95, b_full=0.984, A_mid=0.0). Under pre-registered 2-seed paired criteria, R13-P04 and R13-P06 are strictly graded NOT_TESTED (with seed 5318 single-seed deltas noted).",
+  "summary": {
+    "calibration": {
+      "passed": 1,
+      "total": 1,
+      "ids": [
+        "R13-P01"
+      ]
+    },
+    "exploration": {
+      "confirmed": 3,
+      "falsified": 0,
+      "not_tested": 2,
+      "total": 5,
+      "confirmed_ids": [
+        "R13-P02",
+        "R13-P03",
+        "R13-P05"
+      ],
+      "not_tested_ids": [
+        "R13-P04",
+        "R13-P06"
+      ]
+    }
+  },
+  "predictions": {
+    "R13-P01": {
+      "category": "calibration",
+      "status": "PASS",
+      "pass": true,
+      "all256_rel_err": 1.7105401740421846e-16
+    },
+    "R13-P02": {
+      "category": "exploration",
+      "status": "CONFIRMED",
+      "pass": true,
+      "seed_5314_reduction": 0.9762701574727403,
+      "seed_5316_reduction": 0.9210977452857485
+    },
+    "R13-P03": {
+      "category": "exploration",
+      "status": "CONFIRMED",
+      "pass": true,
+      "matching_seeds": [
+        5313,
+        5314,
+        5315,
+        5316
+      ]
+    },
+    "R13-P04": {
+      "category": "exploration",
+      "status": "NOT_TESTED",
+      "eligible_paired_seeds": [
+        5318
+      ],
+      "required_paired_seeds": [
+        5317,
+        5318
+      ],
+      "seed_5318_delta_A_mid": 0.6309523809523809
+    },
+    "R13-P05": {
+      "category": "exploration",
+      "status": "CONFIRMED",
+      "pass": true,
+      "matching_seeds": [
+        {
+          "seed": 5318,
+          "base_C_mean": 0.7725305151302994,
+          "coal_C_mean": 0.8993457138138721,
+          "delta": 0.12681519868357272
+        }
+      ]
+    },
+    "R13-P06": {
+      "category": "exploration",
+      "status": "NOT_TESTED",
+      "eligible_paired_seeds": [
+        5318
+      ],
+      "required_paired_seeds": [
+        5317,
+        5318
+      ],
+      "seed_5318_delta_N_eff": 4.271001455631492
+    }
+  }
+}
