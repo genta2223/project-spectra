@@ -1,0 +1,56 @@
+{
+  "project": "Project SPECTRA",
+  "round": "Round 10",
+  "sprint": "Sprint 11",
+  "reference_commit": "47a0a4c",
+  "predictions": [
+    {
+      "id": "R10-P01",
+      "probe": "Probe D",
+      "environment": "CPU",
+      "category": "calibration",
+      "statement": "Exhaustive enumeration yields exactly 7,579 non-constant 5-variable monotone Boolean functions and 208 S_5 non-isomorphic representatives.",
+      "threshold": {"monotone_total": 7579, "representatives": 208}
+    },
+    {
+      "id": "R10-P02",
+      "probe": "Probe D",
+      "environment": "CPU",
+      "category": "exploration",
+      "statement": "Among 5-variable monotone representatives, there exist non-isomorphic spectral twins with identical 6-degree integer Walsh signature Sigma_5(f) AND identical essential variable count, yet distinct minimal sufficient coalition profiles.",
+      "threshold": {"min_pairs": 1}
+    },
+    {
+      "id": "R10-P03",
+      "probe": "Probe D",
+      "environment": "CPU",
+      "category": "exploration",
+      "statement": "Among 5-variable monotone spectral twins with identical 6-degree integer Walsh signature, there exist non-isomorphic twins with distinct uniform retention reliability R_k for at least one k in {1..4}.",
+      "threshold": {"min_pairs": 1}
+    },
+    {
+      "id": "R10-P04",
+      "probe": "Probe D",
+      "environment": "GPU",
+      "category": "exploration",
+      "statement": "At the primary comparison checkpoint (step 2000, both conditions sustained and te >= 0.95), coalition training improves mid-retention reliability A_mid = (R_4 + R_5 + R_6)/3 by at least +0.15 averaged across paired seeds (5313, 5314).",
+      "threshold": {"min_mean_delta_a_mid": 0.15}
+    },
+    {
+      "id": "R10-P05",
+      "probe": "Probe D",
+      "environment": "GPU",
+      "category": "exploration",
+      "statement": "Among paired seeds where baseline exhibits non-monotone hole rate D_hole >= 0.10, coalition training reduces D_hole by at least 50% (NOT_TESTED if no baseline seed has D_hole >= 0.10).",
+      "threshold": {"baseline_min_d_hole": 0.10, "min_rel_reduction": 0.50}
+    },
+    {
+      "id": "R10-P06",
+      "probe": "Probe D",
+      "environment": "GPU",
+      "category": "exploration",
+      "statement": "In at least one paired seed at step 2000, test-64 u1 P_{>=2}^{head} changes by <= 0.03 while common core head count n_core = |K_{0.95}| decreases by >= 1 OR max_{k in 1..7} |Delta R_k| >= 0.25.",
+      "threshold": {"max_p_ge2_diff": 0.03, "min_core_drop": 1, "min_rk_diff": 0.25}
+    }
+  ]
+}
