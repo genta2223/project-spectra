@@ -1,0 +1,265 @@
+{
+  "project": "Project SPECTRA",
+  "round": "Round 9",
+  "sprint": "Sprint 10",
+  "probe": "Probe D (COALITION-TWINS)",
+  "timestamp_utc": "2026-12-14T12:05:10+00:00",
+  "environment": {
+    "python": "3.11.9",
+    "platform": "Windows-10-10.0.26300-SP0"
+  },
+  "counts": {
+    "monotone_nonconst_total": 166,
+    "non_isomorphic_representatives": 28,
+    "unique_signatures": 27,
+    "spectral_twin_groups": 1
+  },
+  "circuit_a_calibration": {
+    "tt_int": 59624,
+    "formula": "m1m2 | m1m3 | m2m3",
+    "signature": [
+      64,
+      48,
+      0,
+      16,
+      0
+    ],
+    "essential_vars": 3,
+    "min_coalitions": [
+      [
+        1,
+        2
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        2,
+        3
+      ]
+    ],
+    "num_min_coalitions": 3,
+    "size_profile": [
+      0,
+      3,
+      0,
+      0
+    ],
+    "hits_by_k": [
+      0,
+      0,
+      3,
+      4,
+      1
+    ],
+    "R_k": [
+      0.0,
+      0.0,
+      0.5,
+      1.0,
+      1.0
+    ]
+  },
+  "circuit_b_calibration": {
+    "tt_int": 60072,
+    "formula": "m1m2 | m1m3 | m1m4 | m2m3m4",
+    "signature": [
+      64,
+      48,
+      0,
+      16,
+      0
+    ],
+    "essential_vars": 4,
+    "min_coalitions": [
+      [
+        1,
+        2
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        1,
+        4
+      ],
+      [
+        2,
+        3,
+        4
+      ]
+    ],
+    "num_min_coalitions": 4,
+    "size_profile": [
+      0,
+      3,
+      1,
+      0
+    ],
+    "hits_by_k": [
+      0,
+      0,
+      3,
+      4,
+      1
+    ],
+    "R_k": [
+      0.0,
+      0.0,
+      0.5,
+      1.0,
+      1.0
+    ]
+  },
+  "twin_groups": [
+    {
+      "signature": [
+        64,
+        48,
+        0,
+        16,
+        0
+      ],
+      "group_size": 2,
+      "members": [
+        {
+          "tt_int": 59624,
+          "formula": "m1m2 | m1m3 | m2m3",
+          "signature": [
+            64,
+            48,
+            0,
+            16,
+            0
+          ],
+          "essential_vars": 3,
+          "min_coalitions": [
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              2,
+              3
+            ]
+          ],
+          "num_min_coalitions": 3,
+          "size_profile": [
+            0,
+            3,
+            0,
+            0
+          ],
+          "hits_by_k": [
+            0,
+            0,
+            3,
+            4,
+            1
+          ],
+          "R_k": [
+            0.0,
+            0.0,
+            0.5,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "tt_int": 60072,
+          "formula": "m1m2 | m1m3 | m1m4 | m2m3m4",
+          "signature": [
+            64,
+            48,
+            0,
+            16,
+            0
+          ],
+          "essential_vars": 4,
+          "min_coalitions": [
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              2,
+              3,
+              4
+            ]
+          ],
+          "num_min_coalitions": 4,
+          "size_profile": [
+            0,
+            3,
+            1,
+            0
+          ],
+          "hits_by_k": [
+            0,
+            0,
+            3,
+            4,
+            1
+          ],
+          "R_k": [
+            0.0,
+            0.0,
+            0.5,
+            1.0,
+            1.0
+          ]
+        }
+      ],
+      "same_essential_diff_profile_pairs": [],
+      "diff_Rk_pairs": []
+    }
+  ],
+  "predictions": {
+    "R9-P01": {
+      "category": "calibration",
+      "pass": true,
+      "sig_A": [
+        64,
+        48,
+        0,
+        16,
+        0
+      ],
+      "sig_B": [
+        64,
+        48,
+        0,
+        16,
+        0
+      ],
+      "min_coalitions_A": 3,
+      "min_coalitions_B": 4
+    },
+    "R9-P02": {
+      "category": "exploration",
+      "pass": false,
+      "matching_pairs_count": 0,
+      "matching_pairs": []
+    },
+    "R9-P03": {
+      "category": "exploration",
+      "pass": false,
+      "matching_pairs_count": 0,
+      "matching_pairs": []
+    }
+  }
+}

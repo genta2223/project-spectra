@@ -1,0 +1,56 @@
+{
+  "project": "Project SPECTRA",
+  "round": "Round 9",
+  "sprint": "Sprint 10",
+  "reference_commit": "015bd00",
+  "predictions": [
+    {
+      "id": "R9-P01",
+      "probe": "Probe D",
+      "environment": "CPU",
+      "category": "calibration",
+      "statement": "Circuit A (m1*m2 | m1*m3 | m2*m3) and Circuit B (m1*m2 | m1*m3 | m1*m4 | m2*m3*m4) share exact unnormalized integer Walsh energy signature (64, 48, 0, 16, 0) while having 3 vs 4 minimal functional coalitions.",
+      "threshold": {"exact_signature": [64, 48, 0, 16, 0], "min_coalitions": [3, 4]}
+    },
+    {
+      "id": "R9-P02",
+      "probe": "Probe D",
+      "environment": "CPU",
+      "category": "exploration",
+      "statement": "Among non-isomorphic 4-variable monotone Boolean functions (f(0)=0, f(1)=1), there exist spectral twins with identical 5-degree integer energy signature AND identical number of essential variables, yet distinct minimal-coalition size profiles.",
+      "threshold": {"min_twins_count": 1}
+    },
+    {
+      "id": "R9-P03",
+      "probe": "Probe D",
+      "environment": "CPU",
+      "category": "exploration",
+      "statement": "Among spectral twins with identical 5-degree integer energy signature, there exist twins with distinct retention reliability R_k(f) for at least one k in {1, 2, 3}.",
+      "threshold": {"min_twins_count": 1}
+    },
+    {
+      "id": "R9-P04",
+      "probe": "Probe D",
+      "environment": "GPU",
+      "category": "calibration",
+      "statement": "At all-heads-ablated (m=0) on high-accuracy Task R models, cross-token mixed Walsh energy (bits from both a and b) is <= 1e-10 of total non-constant input logit energy.",
+      "threshold": {"max_cross_token_ratio": 1e-10}
+    },
+    {
+      "id": "R9-P05",
+      "probe": "Probe D",
+      "environment": "GPU",
+      "category": "exploration",
+      "statement": "Among sustained high-accuracy Task R models, there exists a pair whose test-64 u1 P_{>=2}^{head} differs by <= 0.03 while k_min differs by >= 2 OR N_min differs by a factor >= 2.0.",
+      "threshold": {"max_p_ge2_diff": 0.03, "min_k_diff": 2, "min_n_ratio": 2.0}
+    },
+    {
+      "id": "R9-P06",
+      "probe": "Probe D",
+      "environment": "GPU",
+      "category": "exploration",
+      "statement": "Among sustained high-accuracy Task R model pairs with test-64 u1 P_{>=2}^{head} diff <= 0.03, at least one retention count k in {1..7} has sufficient-set reliability R_k differing by >= 0.25.",
+      "threshold": {"max_p_ge2_diff": 0.03, "min_rk_diff": 0.25}
+    }
+  ]
+}
