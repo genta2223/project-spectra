@@ -1,0 +1,57 @@
+{
+  "project": "Project SPECTRA",
+  "round": "Round 16",
+  "sprint": "Sprint 17",
+  "reference_commit": "d302519",
+  "allowed_statuses": ["PASS", "CONFIRMED", "FALSIFIED", "NOT_TESTED", "INVALID"],
+  "predictions": [
+    {
+      "id": "R16-P01",
+      "probe": "Probe D",
+      "environment": "CPU",
+      "category": "calibration",
+      "statement": "Across all unique archived Sprint 15/16 states, 4-component orthogonal decomposition z_S = b_a*t_add + r_a + b_m*T_mix + r_m has reconstruction error <= 1e-10, U/V region accuracies recover overall accuracy exactly, and all 8 Sprint 16 transplant conditions are reproduced.",
+      "threshold": {"max_recon_err": 1e-10}
+    },
+    {
+      "id": "R16-P02",
+      "probe": "Probe D",
+      "environment": "CPU",
+      "category": "exploration",
+      "statement": "In condition B (transplanting only mixing amplitude b_m from seed_5317_step1000 into seed_5317_control), >= 80% of remaining full-head bit-1 misclassifications lie in the non-routing region U (b_0 == b_1).",
+      "threshold": {"min_u_error_share": 0.80}
+    },
+    {
+      "id": "R16-P03",
+      "probe": "Probe D",
+      "environment": "CPU",
+      "category": "exploration",
+      "statement": "Transplanting ONLY target additive amplitude b_a*t_add from seed_5317_step1000 into seed_5317_control rescues full-256 A_mid to >= 0.35.",
+      "threshold": {"min_ba_only_a_mid": 0.35}
+    },
+    {
+      "id": "R16-P04",
+      "probe": "Probe D",
+      "environment": "GPU",
+      "category": "exploration",
+      "statement": "On Task_X (y_0=a_0, y_1=a_1 XOR b_0), at least 1 of 2 new seeds [5319, 5320] reaches sustained generalization by step 1000 (5 consecutive 100-step test both-bits >= 0.95 and step 1000 >= 0.95) with full-256 A_mid >= 0.90 and b_X > 0.",
+      "threshold": {"min_a_mid_1000": 0.90}
+    },
+    {
+      "id": "R16-P05",
+      "probe": "Probe D",
+      "environment": "GPU",
+      "category": "exploration",
+      "statement": "In at least 1 seed satisfying R16-P04, the strong-decay fork (wd=1.0) exhibits at least one unstable point (V_X < 0.50 or test both-bits < 0.95) over steps 1000..2000 (NOT_TESTED if R16-P04 fails).",
+      "threshold": {"min_unstable_points": 1}
+    },
+    {
+      "id": "R16-P06",
+      "probe": "Probe D",
+      "environment": "GPU",
+      "category": "exploration",
+      "statement": "In at least 1 seed satisfying R16-P05, the paired weak-decay fork (wd=0.1) maintains V_X >= 0.80 and test both-bits >= 0.95 across all 41 measurement points and achieves final step-2000 full-256 A_mid >= 0.90 (NOT_TESTED if R16-P05 fails).",
+      "threshold": {"min_vx": 0.80, "min_te": 0.95, "min_a_mid_2000": 0.90}
+    }
+  ]
+}
