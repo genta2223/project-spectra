@@ -1,0 +1,87 @@
+{
+  "project": "Project SPECTRA",
+  "round": "Round 11",
+  "sprint": "Sprint 12",
+  "timestamp_utc": "2026-12-14T13:41:06+00:00",
+  "summary": {
+    "calibration": {
+      "passed": 3,
+      "total": 3,
+      "ids": [
+        "R11-P01",
+        "R11-P02",
+        "R11-P03"
+      ]
+    },
+    "exploration": {
+      "confirmed": 3,
+      "falsified": 0,
+      "total": 3,
+      "ids": [
+        "R11-P04",
+        "R11-P05",
+        "R11-P06"
+      ]
+    }
+  },
+  "predictions": {
+    "R11-P01": {
+      "category": "calibration",
+      "status": "PASS",
+      "pass": true,
+      "additive_scalar_realizable": 146,
+      "joint_4class_realizable": 256,
+      "lp_exact_match": true,
+      "joint_max_cross_e": 0.0
+    },
+    "R11-P02": {
+      "category": "calibration",
+      "status": "PASS",
+      "pass": true,
+      "task_r_max_acc": 0.875
+    },
+    "R11-P03": {
+      "category": "calibration",
+      "pass": true,
+      "status": "PASS",
+      "max_all256_v1_empty": 0.8046875,
+      "max_cross_token_ratio": 7.34237311079648e-15
+    },
+    "R11-P04": {
+      "category": "exploration",
+      "pass": true,
+      "status": "CONFIRMED",
+      "matching_seeds": [
+        5313,
+        5314
+      ]
+    },
+    "R11-P05": {
+      "category": "exploration",
+      "pass": true,
+      "status": "CONFIRMED",
+      "matching_seeds": [
+        5314
+      ]
+    },
+    "R11-P06": {
+      "category": "exploration",
+      "pass": true,
+      "status": "CONFIRMED",
+      "paired_diffs": [
+        {
+          "seed": 5313,
+          "joint_v1_empty": 0.98046875,
+          "indep_v1_empty": 0.75,
+          "diff": 0.23046875
+        },
+        {
+          "seed": 5314,
+          "joint_v1_empty": 0.75,
+          "indep_v1_empty": 0.8046875,
+          "diff": -0.0546875
+        }
+      ]
+    }
+  }
+}
