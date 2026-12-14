@@ -107,14 +107,15 @@ def decompose_skeleton_hole(v1_by_mask: np.ndarray, thresh: float = SUFFICIENT_T
         if not suff[s]:
             continue
         is_minimal = True
-        t = (s - 1) & s
-        while True:
-            if suff[t]:
-                is_minimal = False
-                break
-            if t == 0:
-                break
-            t = (t - 1) & s
+        if s > 0:
+            t = (s - 1) & s
+            while True:
+                if suff[t]:
+                    is_minimal = False
+                    break
+                if t == 0:
+                    break
+                t = (t - 1) & s
         if is_minimal:
             min_masks.append(s)
             min_sets.append([h for h in range(8) if (s >> h) & 1])
@@ -179,16 +180,44 @@ def decompose_skeleton_hole(v1_by_mask: np.ndarray, thresh: float = SUFFICIENT_T
 
 
 def self_test_skeleton_hole() -> None:
-    """Verify Skeleton-Hole decomposition on a synthetic non-monotone v1 vector."""
+    """Verify Skeleton-Hole decomposition across all boundary & random non-monotone cases."""
+    # Case 1: Minimal set {0, 1}, upward closure has 64 sets; punch 1 hole at {0, 1, 2}
     v = np.zeros(256, dtype=np.float64)
-    # Minimal set {0, 1}, upward closure has 2^6 = 64 sets; punch 1 hole at {0, 1, 2}
     for s in range(256):
         if (s & 3) == 3:
             v[s] = 0.99
-    v[7] = 0.50  # hole
+    v[7] = 0.50
     res = decompose_skeleton_hole(v, thresh=0.95)
     if res["up_M_size"] != 64 or res["H_size"] != 1 or res["F_size"] != 63 or res["K_core"] != [0, 1]:
-        raise RuntimeError(f"Skeleton-Hole self-test failed: {res}")
+        raise RuntimeError(f"Skeleton-Hole self-test Case 1 failed: {res}")
+
+    # Case 2: Empty F (no mask sufficient)
+    res_empty = decompose_skeleton_hole(np.zeros(256, dtype=np.float64), thresh=0.95)
+    if res_empty["N_min"] != 0 or res_empty["up_M_size"] != 0 or res_empty["F_size"] != 0 or res_empty["H_size"] != 0:
+        raise RuntimeError(f"Skeleton-Hole self-test Case 2 (empty F) failed: {res_empty}")
+
+    # Case 3: m=0 (empty head set) is in F, with holes at other masks
+    v_m0 = np.zeros(256, dtype=np.float64)
+    v_m0[0] = 0.99
+    v_m0[255] = 0.99
+    res_m0 = decompose_skeleton_hole(v_m0, thresh=0.95)
+    if res_m0["N_min"] != 1 or res_m0["minimal_coalitions"] != [[]] or res_m0["up_M_size"] != 256 or res_m0["H_size"] != 254:
+        raise RuntimeError(f"Skeleton-Hole self-test Case 3 (m=0 in F) failed: {res_m0}")
+
+    # Case 4: Only m=255 (full set) is in F
+    v_m255 = np.zeros(256, dtype=np.float64)
+    v_m255[255] = 0.99
+    res_m255 = decompose_skeleton_hole(v_m255, thresh=0.95)
+    if res_m255["N_min"] != 1 or res_m255["k_min"] != 8 or res_m255["up_M_size"] != 1 or res_m255["H_size"] != 0:
+        raise RuntimeError(f"Skeleton-Hole self-test Case 4 (only m=255) failed: {res_m255}")
+
+    # Case 5: 20 random non-monotone 256-bit families
+    rng = np.random.default_rng(110011)
+    for _ in range(20):
+        v_rand = rng.uniform(0.0, 1.0, size=256)
+        r_rand = decompose_skeleton_hole(v_rand, thresh=0.95)
+        if r_rand["identity_max_err"] > 1e-12:
+            raise RuntimeError(f"Skeleton-Hole self-test Case 5 (random) failed: {r_rand['identity_max_err']}")
 
 
 def build_task_r_dataset() -> tuple[torch.Tensor, torch.Tensor, torch.Tensor, torch.Tensor]:
