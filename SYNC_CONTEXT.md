@@ -4,12 +4,12 @@
 > **Workspace**: `C:\Users\genta\project-spectra` $\leftrightarrow$ GitHub `https://github.com/genta2223/project-spectra` (`main`, Private) $\leftrightarrow$ `G:\マイドライブ\project-spectra`
 > **Independence & Freeze Invariant**: Completely independent from closed `project-atlas` (`66/100 CLOSED_LOCKED`) & `project-janus`. Paper/PDF authoring **STRICTLY FROZEN (`0` `.tex`/`.pdf` files)**. Number-theoretic conjectures (`abc`/Riemann) quarantined.
 > **Round 1-R Promotion Decision (`meta/tot_round1r_blind_comparison.md`)**: Gemini $\times$ ChatGPT converged unanimously — **Promote Probe C (`GEO-MORPH`, CPU) + Probe D (`HEAD-SPECTRUM`, Colab GPU)**; **HOLD Probe B**; **ARCHIVE Probe A**.
-> **Last Automated Sync (UTC)**: `2026-12-14T12:06:40+00:00`
+> **Last Automated Sync (UTC)**: `2026-12-14T12:13:52+00:00`
 
 ---
 
 ## 1. Audit Integrity & Scorecard Overview
-- **Audit Status**: **`AST assert == 0`** across `34` `.py` files (`PASS`), SHA-256 manifests (`manifests/sprint02_cpu.sha256` & `manifests/sprint01r_cpu.sha256`) **`133/133` (`100% PASS`)**, `27` logged L1–L3 anomalies (`anomalies/anomaly_registry.jsonl`), `0` `.tex`/`.pdf` files.
+- **Audit Status**: **`AST assert == 0`** across `34` `.py` files (`PASS`), SHA-256 manifests (`manifests/sprint02_cpu.sha256` & `manifests/sprint01r_cpu.sha256`) **`136/136` (`100% PASS`)**, `29` logged L1–L3 anomalies (`anomalies/anomaly_registry.jsonl`), `0` `.tex`/`.pdf` files.
 - **Round 0-R Scorecard (`results/sprint01r/round0r_full_scorecard.json`)**: **`CONFIRMED: 10` | `PARTIALLY_CONFIRMED: 2` | `FALSIFIED: 2`** (`14` predictions).
 - **Round 1-R Scorecard (`predictions/round1r_predictions.json`, `6` predictions)**:
   - **CPU `GEO-MORPH` (`R1R-P01..P03`, Complete)**: **`R1R-P01: FALSIFIED`** | **`R1R-P02: FALSIFIED`** | **`R1R-P03 (Jackpot): CONFIRMED`**.
@@ -83,6 +83,8 @@
 - **`ANOM-S08-D-ROUTINGPRISM-01` (`L3` — Probe D)**: ROUTING-PRISM selective high-order Walsh energy on conditional bit u1 (R7-P04..P06 CONFIRMED)
 - **`ANOM-S08-D-AXIS-SWAP-01` (`L2` — Probe D)**: Sprint 08 GPU axis-swap readout: R7-P04 VALID_CONFIRMED; R7-P05/P06 INVALID_MEASUREMENT_AXIS
 - **`ANOM-S09-D-DUALPRISM-01` (`L3` — Probe D)**: DUAL-PRISM proves function-degree (p=2) vs head-intervention-degree (q=0,1) decoupling (R8-P06 CONFIRMED; P04,P05 FALSIFIED)
+- **`ANOM-S10-D-COALITION-TWINS-01` (`L2` — Probe D)**: Exhaustive 4-var monotone classification: Circuit A/B is the unique spectral twin (Sigma=(64,48,0,16,0)) with identical R_k
+- **`ANOM-S10-D-COALITION-ATLAS-01` (`L3` — Probe D)**: COALITION-ATLAS: near-identical P_>=2^head models diverge dramatically in M_0.95 & R_k (R9-P04..P06 all PASS/CONFIRMED)
 - **Immediate Action**: Convene **ToT Round 2** on `results/sprint02/round1r_full_scorecard.json` (`4/6 CONFIRMED`) to decide L4 confirmation targets (larger fixed-pair holdout for `GEO-MORPH`; more seeds / finer checkpoints for `HEAD-SPECTRUM`).
 
 ---

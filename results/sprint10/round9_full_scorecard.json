@@ -1,0 +1,143 @@
+{
+  "project": "Project SPECTRA",
+  "round": "Round 9",
+  "sprint": "Sprint 10",
+  "timestamp_utc": "2026-12-14T12:13:41+00:00",
+  "summary": {
+    "calibration": {
+      "passed": 2,
+      "total": 2,
+      "ids": [
+        "R9-P01",
+        "R9-P04"
+      ]
+    },
+    "exploration": {
+      "confirmed": 2,
+      "falsified": 2,
+      "total": 4,
+      "confirmed_ids": [
+        "R9-P05",
+        "R9-P06"
+      ],
+      "falsified_ids": [
+        "R9-P02",
+        "R9-P03"
+      ]
+    }
+  },
+  "predictions": {
+    "R9-P01": {
+      "category": "calibration",
+      "status": "PASS",
+      "pass": true,
+      "sig_A": [
+        64,
+        48,
+        0,
+        16,
+        0
+      ],
+      "sig_B": [
+        64,
+        48,
+        0,
+        16,
+        0
+      ],
+      "min_coalitions_A": 3,
+      "min_coalitions_B": 4
+    },
+    "R9-P02": {
+      "category": "exploration",
+      "status": "FALSIFIED",
+      "pass": false,
+      "matching_pairs_count": 0,
+      "matching_pairs": []
+    },
+    "R9-P03": {
+      "category": "exploration",
+      "status": "FALSIFIED",
+      "pass": false,
+      "matching_pairs_count": 0,
+      "matching_pairs": []
+    },
+    "R9-P04": {
+      "category": "calibration",
+      "status": "PASS",
+      "pass": true,
+      "max_cross_token_energy_ratio": 2.0523809139590605e-13
+    },
+    "R9-P05": {
+      "category": "exploration",
+      "status": "CONFIRMED",
+      "pass": true,
+      "matching_pairs": [
+        {
+          "seeds": [
+            5309,
+            5310
+          ],
+          "P_ge2_diff": 0.00868483695639155,
+          "k_min": [
+            2,
+            4
+          ],
+          "N_min": [
+            3,
+            13
+          ],
+          "N_ratio": 4.333333333333333
+        },
+        {
+          "seeds": [
+            5309,
+            5311
+          ],
+          "P_ge2_diff": 0.02299787601091545,
+          "k_min": [
+            2,
+            3
+          ],
+          "N_min": [
+            3,
+            1
+          ],
+          "N_ratio": 3.0
+        },
+        {
+          "seeds": [
+            5310,
+            5311
+          ],
+          "P_ge2_diff": 0.014313039054523899,
+          "k_min": [
+            4,
+            3
+          ],
+          "N_min": [
+            13,
+            1
+          ],
+          "N_ratio": 13.0
+        }
+      ]
+    },
+    "R9-P06": {
+      "category": "exploration",
+      "status": "CONFIRMED",
+      "pass": true,
+      "matching_pairs": [
+        {
+          "seeds": [
+            5310,
+            5311
+          ],
+          "P_ge2_diff": 0.014313039054523899,
+          "max_Rk_diff": 0.25,
+          "best_k": 7
+        }
+      ]
+    }
+  }
+}
