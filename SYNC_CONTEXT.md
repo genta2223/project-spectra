@@ -4,12 +4,12 @@
 > **Workspace**: `C:\Users\genta\project-spectra` $\leftrightarrow$ GitHub `https://github.com/genta2223/project-spectra` (`main`, Private) $\leftrightarrow$ `G:\マイドライブ\project-spectra`
 > **Independence & Freeze Invariant**: Completely independent from closed `project-atlas` (`66/100 CLOSED_LOCKED`) & `project-janus`. Paper/PDF authoring **STRICTLY FROZEN (`0` `.tex`/`.pdf` files)**. Number-theoretic conjectures (`abc`/Riemann) quarantined.
 > **Round 1-R Promotion Decision (`meta/tot_round1r_blind_comparison.md`)**: Gemini $\times$ ChatGPT converged unanimously — **Promote Probe C (`GEO-MORPH`, CPU) + Probe D (`HEAD-SPECTRUM`, Colab GPU)**; **HOLD Probe B**; **ARCHIVE Probe A**.
-> **Last Automated Sync (UTC)**: `2026-12-14T16:47:06+00:00`
+> **Last Automated Sync (UTC)**: `2026-12-14T16:55:25+00:00`
 
 ---
 
 ## 1. Audit Integrity & Scorecard Overview
-- **Audit Status**: **`AST assert == 0`** across `50` `.py` files (`PASS`), SHA-256 manifests (`manifests/sprint02_cpu.sha256` & `manifests/sprint01r_cpu.sha256`) **`213/213` (`100% PASS`)**, `40` logged L1–L3 anomalies (`anomalies/anomaly_registry.jsonl`), `0` `.tex`/`.pdf` files.
+- **Audit Status**: **`AST assert == 0`** across `50` `.py` files (`PASS`), SHA-256 manifests (`manifests/sprint02_cpu.sha256` & `manifests/sprint01r_cpu.sha256`) **`217/217` (`100% PASS`)**, `42` logged L1–L3 anomalies (`anomalies/anomaly_registry.jsonl`), `0` `.tex`/`.pdf` files.
 - **Round 0-R Scorecard (`results/sprint01r/round0r_full_scorecard.json`)**: **`CONFIRMED: 10` | `PARTIALLY_CONFIRMED: 2` | `FALSIFIED: 2`** (`14` predictions).
 - **Round 1-R Scorecard (`predictions/round1r_predictions.json`, `6` predictions)**:
   - **CPU `GEO-MORPH` (`R1R-P01..P03`, Complete)**: **`R1R-P01: FALSIFIED`** | **`R1R-P02: FALSIFIED`** | **`R1R-P03 (Jackpot): CONFIRMED`**.
@@ -96,6 +96,8 @@
 - **`ANOM-S16-D-DIRECT-DECAY-DOMINANCE-01` (`L3` — Probe D)**: DECAY-STEP-PRISM settles direct-decay dominance: alpha*lambda=0.00150 (A,C) repeatedly collapses even at half-lr, while 0.00015 (B,D) has 0/164 unstable points
 - **`ANOM-S17-D-ADDITIVE-RESIDUAL-DRIFT-01` (`L3` — Probe D)**: MARGIN-BUDGET-COMPILER: 100% of B-condition errors lie in region U (R16-P02); unwanted additive residual r_a (phi_ra=+0.3737) is largest collapse driver
 - **`ANOM-S17-D-CROSS-TASK-STABILITY-TRANSFER-01` (`L3` — Probe D)**: PURE-MIX-STABILITY (Task_X): direct-decay collapse & wd=0.1 rescue transfer cleanly to pure XOR (R16-P04..P06 all CONFIRMED; chi_head separates across 1.0)
+- **`ANOM-S18-D-COALITION-SCAR-ADDITIVE-SUFFOCATION-01` (`L3` — Probe D)**: RESIDUAL-PRISM sweep: zeroing unwanted additive residual a_S (NO-ADD) restores lost pairs by 100.0% (5319) and 87.0% (5320) with 0 beneficial-residual cases
+- **`ANOM-S18-D-BACKBONE-LOCALIZED-STABILITY-01` (`L3` — Probe D)**: SELECTIVE-DECAY-FORK opposite-direction jackpot: C_backbone_relief (bb=0.1, head=1.0) achieves 0/82 instability & beats D_weak_all in R2 and FSNR
 - **Immediate Action**: Convene **ToT Round 2** on `results/sprint02/round1r_full_scorecard.json` (`4/6 CONFIRMED`) to decide L4 confirmation targets (larger fixed-pair holdout for `GEO-MORPH`; more seeds / finer checkpoints for `HEAD-SPECTRUM`).
 
 ---

@@ -1,0 +1,90 @@
+{
+  "project": "Project SPECTRA",
+  "round": "Round 17",
+  "sprint": "Sprint 18",
+  "timestamp_utc": "2026-12-14T16:55:13+00:00",
+  "summary": {
+    "calibration": {
+      "passed": 1,
+      "total": 1,
+      "ids": [
+        "R17-P01"
+      ]
+    },
+    "exploration": {
+      "confirmed": 3,
+      "falsified": 2,
+      "not_tested": 0,
+      "total": 5,
+      "confirmed_ids": [
+        "R17-P02",
+        "R17-P03",
+        "R17-P06"
+      ],
+      "falsified_ids": [
+        "R17-P04",
+        "R17-P05"
+      ]
+    }
+  },
+  "predictions": {
+    "R17-P01": {
+      "category": "calibration",
+      "status": "PASS",
+      "pass": true
+    },
+    "R17-P02": {
+      "category": "exploration",
+      "status": "CONFIRMED",
+      "pass": true,
+      "matching_seeds": [
+        5319,
+        5320
+      ]
+    },
+    "R17-P03": {
+      "category": "exploration",
+      "status": "CONFIRMED",
+      "pass": true,
+      "matching_seeds": [
+        5319,
+        5320
+      ]
+    },
+    "R17-P04": {
+      "category": "exploration",
+      "status": "FALSIFIED",
+      "pass": false,
+      "matching_seeds": []
+    },
+    "R17-P05": {
+      "category": "exploration",
+      "status": "FALSIFIED",
+      "pass": false,
+      "per_seed_IC_minus_IB": [
+        -0.0975609756097561,
+        -0.04878048780487805
+      ],
+      "mean_diff": -0.07317073170731708
+    },
+    "R17-P06": {
+      "category": "exploration",
+      "status": "CONFIRMED",
+      "pass": true,
+      "matching_branches": [
+        {
+          "seed": 5319,
+          "branch": "C_backbone_relief",
+          "R2_1000": 0.8214285714285714,
+          "R2_2000": 0.7857142857142857
+        },
+        {
+          "seed": 5320,
+          "branch": "C_backbone_relief",
+          "R2_1000": 0.8214285714285714,
+          "R2_2000": 0.9285714285714286
+        }
+      ]
+    }
+  }
+}
