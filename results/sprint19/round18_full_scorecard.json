@@ -1,0 +1,92 @@
+{
+  "project": "Project SPECTRA",
+  "round": "Round 18",
+  "sprint": "Sprint 19",
+  "timestamp_utc": "2026-12-14T17:19:43+00:00",
+  "summary": {
+    "calibration": {
+      "passed": 1,
+      "total": 1,
+      "ids": [
+        "R18-P01"
+      ]
+    },
+    "exploration": {
+      "confirmed": 1,
+      "falsified": 4,
+      "not_tested": 0,
+      "total": 5,
+      "confirmed_ids": [
+        "R18-P04"
+      ],
+      "falsified_ids": [
+        "R18-P02",
+        "R18-P03",
+        "R18-P05",
+        "R18-P06"
+      ],
+      "not_tested_ids": []
+    }
+  },
+  "predictions": {
+    "R18-P01": {
+      "category": "calibration",
+      "status": "PASS",
+      "pass": true
+    },
+    "R18-P02": {
+      "category": "exploration",
+      "status": "FALSIFIED",
+      "pass": false,
+      "L_pair_by_seed": {
+        "5319": 0.2042859264683519,
+        "5320": 0.064442527098454
+      }
+    },
+    "R18-P03": {
+      "category": "exploration",
+      "status": "FALSIFIED",
+      "pass": false,
+      "G_task_by_seed": {
+        "5319": 0.19999999999999996,
+        "5320": 0.07999999999999999
+      },
+      "matching_seeds": []
+    },
+    "R18-P04": {
+      "category": "exploration",
+      "status": "CONFIRMED",
+      "pass": true,
+      "matching_seeds": [
+        5319
+      ],
+      "valid_seed_count": 2
+    },
+    "R18-P05": {
+      "category": "exploration",
+      "status": "FALSIFIED",
+      "pass": false,
+      "mean_I_C_minus_I_B": 0.012195121951219523,
+      "valid_seed_count": 2
+    },
+    "R18-P06": {
+      "category": "exploration",
+      "status": "FALSIFIED",
+      "pass": false,
+      "matching_runs": [],
+      "valid_seed_count": 2
+    }
+  },
+  "guards": {
+    "pass": true,
+    "max_k0_v1_all256": 0.53515625,
+    "max_k0_cross_token_ratio": 6.869021701845656e-15
+  },
+  "cpu_calibration": {
+    "states_checked": 10,
+    "max_recon_err": 0.0,
+    "max_add_parseval_rel_err": 6.816516254193456e-16,
+    "max_fwht_parseval_rel_err": 4.1263043599817966e-16,
+    "max_s18_noadd_rk_diff": 0.0
+  }
+}
