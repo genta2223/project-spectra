@@ -1,0 +1,42 @@
+{
+  "project": "Project SPECTRA",
+  "round": "Round 11",
+  "sprint": "Sprint 12",
+  "probe": "Probe D (DECODER-COMPILER)",
+  "timestamp_utc": "2026-12-14T13:12:40+00:00",
+  "environment": {
+    "python": "3.11.9",
+    "platform": "Windows-10-10.0.26300-SP0"
+  },
+  "additive_scalar": {
+    "total_functions": 256,
+    "realizable_count": 146,
+    "inclusion_vs_lp_exact_match": true,
+    "max_accuracy_distribution": {
+      "0.750": 6,
+      "0.875": 104,
+      "1.000": 146
+    },
+    "task_r_tt_int": 202,
+    "task_r_max_acc": 0.875
+  },
+  "joint_four_class": {
+    "realizable_count": 256,
+    "max_cross_token_walsh_energy": 0.0
+  },
+  "predictions": {
+    "R11-P01": {
+      "category": "calibration",
+      "pass": true,
+      "additive_scalar_realizable": 146,
+      "joint_4class_realizable": 256,
+      "lp_exact_match": true,
+      "joint_max_cross_e": 0.0
+    },
+    "R11-P02": {
+      "category": "calibration",
+      "pass": true,
+      "task_r_max_acc": 0.875
+    }
+  }
+}

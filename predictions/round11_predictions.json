@@ -1,0 +1,56 @@
+{
+  "project": "Project SPECTRA",
+  "round": "Round 11",
+  "sprint": "Sprint 12",
+  "reference_commit": "a8ca471",
+  "predictions": [
+    {
+      "id": "R11-P01",
+      "probe": "Probe D",
+      "environment": "CPU",
+      "category": "calibration",
+      "statement": "Among all 256 binary functions on effective 3 bits (a_0, b_0, b_1), exactly 146 are realizable by additive scalar decoding and 256 by joint 4-class decoding (with y_0 = a_0 fixed).",
+      "threshold": {"additive_scalar_realizable": 146, "joint_4class_realizable": 256}
+    },
+    {
+      "id": "R11-P02",
+      "probe": "Probe D",
+      "environment": "CPU",
+      "category": "calibration",
+      "statement": "Under additive scalar decoding, the maximum accuracy of Task R (y_1 = select(a_0, b_0, b_1)) over all 8 effective states is exactly 0.875 (7/8).",
+      "threshold": {"task_r_max_acc": 0.875}
+    },
+    {
+      "id": "R11-P03",
+      "probe": "Probe D",
+      "environment": "GPU",
+      "category": "calibration",
+      "statement": "At all-heads-ablated (k=0) on independent_binary models, full-256 bit-1 accuracy v_1(empty) <= 0.875 and cross-token mixed logit Walsh energy ratio <= 1e-10.",
+      "threshold": {"max_v1_empty": 0.875, "max_cross_token_ratio": 1e-10}
+    },
+    {
+      "id": "R11-P04",
+      "probe": "Probe D",
+      "environment": "GPU",
+      "category": "exploration",
+      "statement": "Under independent_binary subset coalition training, at least 1 seed achieves sustained generalization (5 consecutive te >= 0.95 and step 2000 both-bits acc >= 0.95) with step-2000 test-64 A_mid >= 0.90.",
+      "threshold": {"min_a_mid": 0.90}
+    },
+    {
+      "id": "R11-P05",
+      "probe": "Probe D",
+      "environment": "GPU",
+      "category": "exploration",
+      "statement": "Among high-accuracy independent_binary models at step 2000, at least 1 seed reaches R_2 >= 0.75 and common core head count n_core == 0.",
+      "threshold": {"min_r2": 0.75, "target_n_core": 0}
+    },
+    {
+      "id": "R11-P06",
+      "probe": "Probe D",
+      "environment": "GPU",
+      "category": "exploration",
+      "statement": "Among paired high-accuracy seeds, at least 1 seed has joint_four_class full-256 v_1(empty) exceeding independent_binary v_1(empty) by >= 0.10.",
+      "threshold": {"min_v1_empty_diff": 0.10}
+    }
+  ]
+}
