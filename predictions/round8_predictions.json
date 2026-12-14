@@ -1,0 +1,56 @@
+{
+  "project": "Project SPECTRA",
+  "round": "Round 8",
+  "sprint": "Sprint 09",
+  "reference_commit": "daf6c75",
+  "predictions": [
+    {
+      "id": "R8-P01",
+      "probe": "Probe D",
+      "environment": "CPU",
+      "category": "calibration",
+      "statement": "Double Walsh spectrum of synthetic circuits I-IV matches theoretical non-zero degrees, and high-order mask fraction P_{>=2}^{head} matches [0, 1/3, 1/3, 1/3] within absolute error 1e-10.",
+      "threshold": {"abs_error_max": 1e-10, "targets": [0.0, 0.3333333333333333, 0.3333333333333333, 0.3333333333333333]}
+    },
+    {
+      "id": "R8-P02",
+      "probe": "Probe D",
+      "environment": "CPU",
+      "category": "calibration",
+      "statement": "Circuit II (synergistic product) and Circuit III (redundant product) have identical non-constant mask Walsh energy spectra, while their degree-2 Walsh coefficient and double-ablation interaction J_12 have opposite signs.",
+      "threshold": {"spectrum_abs_diff_max": 1e-10, "opposite_signs": true}
+    },
+    {
+      "id": "R8-P03",
+      "probe": "Probe D",
+      "environment": "GPU",
+      "category": "exploration",
+      "statement": "At least 1 of 2 new seeds (5309, 5310) achieves sustained generalization (5 consecutive test acc >= 0.95) on both Task F and Task R.",
+      "threshold": {"min_sustained_paired_seeds": 1, "consecutive_evals": 5, "test_acc_min": 0.95}
+    },
+    {
+      "id": "R8-P04",
+      "probe": "Probe D",
+      "environment": "GPU",
+      "category": "exploration",
+      "statement": "Under proper head-mask spectroscopy on the 64 test inputs, paired sustained seeds show P_{>=2}^{head}(R) - P_{>=2}^{head}(F) >= 0.10 on contrast u1.",
+      "threshold": {"min_diff": 0.10}
+    },
+    {
+      "id": "R8-P05",
+      "probe": "Probe D",
+      "environment": "GPU",
+      "category": "exploration",
+      "statement": "In full 256x256 double spectroscopy of Task R contrast u1, high-order mask fraction of input degree-2 component C_2 exceeds input degree-1 component C_1 by at least 0.10.",
+      "threshold": {"min_diff": 0.10}
+    },
+    {
+      "id": "R8-P06",
+      "probe": "Probe D",
+      "environment": "GPU",
+      "category": "exploration",
+      "statement": "In at least 1 sustained seed of Task R contrast u1, degree-1 head energy accounts for at least 50% of non-constant head energy on the input degree-2 component (E_{2,1} / sum_{q>=1} E_{2,q} >= 0.50).",
+      "threshold": {"min_deg1_head_share": 0.50}
+    }
+  ]
+}

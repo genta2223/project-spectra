@@ -1,0 +1,34 @@
+{
+  "project": "Project SPECTRA",
+  "round": "Round 7 (Re-interpretation at Round 8)",
+  "sprint": "Sprint 08",
+  "source_commit": "daf6c75",
+  "note": "Original results/sprint08/round7_full_scorecard.json is preserved unaltered. This readout records the axis-swap discovery in colab_sprint08_d_routing_prism.py (L307).",
+  "scientific_readout": {
+    "R7-P01": {"status": "VALID_PASS", "category": "constructive_verification", "probe": "Probe B"},
+    "R7-P02": {"status": "VALID_PASS", "category": "constructive_verification", "probe": "Probe B"},
+    "R7-P03": {"status": "VALID_PASS", "category": "constructive_verification", "probe": "Probe B"},
+    "R7-P04": {
+      "status": "VALID_CONFIRMED",
+      "category": "empirical_prediction",
+      "probe": "Probe D",
+      "reason": "Sustained generalization (5 consecutive test acc >= 0.95) on both Task F and Task R does not depend on the Walsh axis."
+    },
+    "R7-P05": {
+      "status": "INVALID_MEASUREMENT_AXIS",
+      "category": "empirical_prediction",
+      "probe": "Probe D",
+      "reason": "Measured Walsh spectrum was computed over the 256 input states rather than the 256 head masks; head-mask intervention hypothesis remains untested."
+    },
+    "R7-P06": {
+      "status": "INVALID_MEASUREMENT_AXIS",
+      "category": "empirical_prediction",
+      "probe": "Probe D",
+      "reason": "Measured DiD reflected input-bit nonlinearity rather than head-mask mechanism nonlinearity; head-mask DiD remains untested."
+    }
+  },
+  "metric_relabeling": {
+    "old_H_2": "P2_INPUT (degree-2 fraction over 256 input states, not within/cross-layer head ratio)",
+    "old_Q_fiber": "MASK_LOSS_VARIANCE (variance of cross-entropy loss across 256 head masks, not hidden-state within-class variance ratio)"
+  }
+}
