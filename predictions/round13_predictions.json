@@ -1,0 +1,56 @@
+{
+  "project": "Project SPECTRA",
+  "round": "Round 13",
+  "sprint": "Sprint 14",
+  "reference_commit": "8fa7d8f",
+  "predictions": [
+    {
+      "id": "R13-P01",
+      "probe": "Probe D",
+      "environment": "CPU",
+      "category": "calibration",
+      "statement": "On a synthetic positive multiplicative saturation model, fitting eta from 37 masks (|S| <= 2) recovers all 256 mask amplitudes within relative error 1e-10.",
+      "threshold": {"max_rel_err": 1e-10}
+    },
+    {
+      "id": "R13-P02",
+      "probe": "Probe D",
+      "environment": "CPU",
+      "category": "exploration",
+      "statement": "On both archived seed 5314 and seed 5316, the multiplicative saturation model reduces projected amplitude relative error epsilon_b on the 219 held-out masks (|S| >= 3) by >= 50% compared to the simple additive model.",
+      "threshold": {"target_seeds": [5314, 5316], "min_rel_reduction": 0.50}
+    },
+    {
+      "id": "R13-P03",
+      "probe": "Probe D",
+      "environment": "CPU",
+      "category": "exploration",
+      "statement": "Across at least 3 of 4 archived models (5313..5316), off-target residual mixing energy fraction D_direction on the 219 held-out masks (|S| >= 3) is <= 0.15.",
+      "threshold": {"min_models": 3, "max_d_direction": 0.15}
+    },
+    {
+      "id": "R13-P04",
+      "probe": "Probe D",
+      "environment": "GPU",
+      "category": "exploration",
+      "statement": "Under independent_binary at step 2000 (both conditions sustained and step 2000 test both-bits >= 0.95), coalition training improves full-256 A_mid by >= +0.20 averaged across paired new seeds (5317, 5318).",
+      "threshold": {"min_mean_delta_a_mid": 0.20}
+    },
+    {
+      "id": "R13-P05",
+      "probe": "Probe D",
+      "environment": "GPU",
+      "category": "exploration",
+      "statement": "Among paired seeds where all 8 heads satisfy valid norm (>= 1e-3 ||M_full||) in both conditions, at least 1 seed shows C_mean increase >= +0.10 under coalition training.",
+      "threshold": {"min_delta_c_mean": 0.10}
+    },
+    {
+      "id": "R13-P06",
+      "probe": "Probe D",
+      "environment": "GPU",
+      "category": "exploration",
+      "statement": "Averaged across paired new seeds (5317, 5318), coalition training increases effective amplitude count N_eff = (sum |b_i|)^2 / sum b_i^2 by >= +1.0.",
+      "threshold": {"min_mean_delta_n_eff": 1.0}
+    }
+  ]
+}
