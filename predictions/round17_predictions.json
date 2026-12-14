@@ -1,0 +1,57 @@
+{
+  "project": "Project SPECTRA",
+  "round": "Round 17",
+  "sprint": "Sprint 18",
+  "reference_commit": "3685e85",
+  "allowed_statuses": ["PASS", "CONFIRMED", "FALSIFIED", "NOT_TESTED", "INVALID"],
+  "predictions": [
+    {
+      "id": "R17-P01",
+      "probe": "Probe D",
+      "environment": "CPU",
+      "category": "calibration",
+      "statement": "Across all 6 archived Task_X states, 3-component reconstruction error <= 1e-10, residual scaling leaves b_S invariant, ORIGINAL R_k matches Sprint 17 JSON exactly, and FSNR is invariant under positive uniform scaling.",
+      "threshold": {"max_recon_err": 1e-10}
+    },
+    {
+      "id": "R17-P02",
+      "probe": "Probe D",
+      "environment": "CPU",
+      "category": "exploration",
+      "statement": "In at least 1 strong_decay seed (5319 or 5320), NO-ADD (u=0, v=1) improves full-256 R_2 by >= +0.25 over ORIGINAL.",
+      "threshold": {"min_delta_r2": 0.25}
+    },
+    {
+      "id": "R17-P03",
+      "probe": "Probe D",
+      "environment": "CPU",
+      "category": "exploration",
+      "statement": "In at least 1 strong_decay seed (5319 or 5320), NO-ADD recovers >= 50% of lost sufficient pairs L = P_F \\ P_C (NOT_TESTED if |L| == 0).",
+      "threshold": {"min_recovery_rate": 0.50}
+    },
+    {
+      "id": "R17-P04",
+      "probe": "Probe D",
+      "environment": "GPU",
+      "category": "exploration",
+      "statement": "In at least 1 seed where reference branches hold (A has >= 1 unstable point and D maintains V_X>=0.80, te>=0.95 across all 41 points with final A_mid>=0.90), B_head_relief reduces instability fraction by >= 75% vs A_strong_all and achieves final A_mid >= 0.90.",
+      "threshold": {"min_rel_instab_reduction": 0.75, "min_a_mid": 0.90}
+    },
+    {
+      "id": "R17-P05",
+      "probe": "Probe D",
+      "environment": "GPU",
+      "category": "exploration",
+      "statement": "When both paired seeds (5319, 5320) satisfy reference branch checks, 2-seed mean instability of B_head_relief is lower than C_backbone_relief by >= 0.025.",
+      "threshold": {"min_mean_ic_minus_ib": 0.025}
+    },
+    {
+      "id": "R17-P06",
+      "probe": "Probe D",
+      "environment": "GPU",
+      "category": "exploration",
+      "statement": "In at least 1 selective-relief branch (B or C only, excluding D), all 41 points maintain te >= 0.95 and V_X >= 0.80, AND final R_2(2000) >= R_2(1000) - 0.10.",
+      "threshold": {"min_te": 0.95, "min_vx": 0.80, "max_r2_drop": 0.10}
+    }
+  ]
+}
