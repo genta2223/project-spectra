@@ -1,0 +1,57 @@
+{
+  "project": "Project SPECTRA",
+  "round": "Round 19",
+  "sprint": "Sprint 20",
+  "reference_commit": "56f8e5b",
+  "allowed_statuses": ["PASS", "CONFIRMED", "FALSIFIED", "NOT_TESTED", "INVALID"],
+  "predictions": [
+    {
+      "id": "R19-P01",
+      "probe": "Probe D",
+      "environment": "CPU",
+      "category": "calibration",
+      "statement": "Across all analyzed states, 31D orthonormal additive Walsh decomposition, LOO projection matrix symmetry/idempotence, and inverse transform errors are <= 1e-10, and primary 2 states (Sprint 18 5319/5320 A_strong_all) NO-ADD results match archived JSON exactly.",
+      "threshold": {"max_err": 1e-10}
+    },
+    {
+      "id": "R19-P02",
+      "probe": "Probe D",
+      "environment": "CPU",
+      "category": "exploration",
+      "statement": "In BOTH primary states (Sprint 18 5319 and 5320 A_strong_all), Leave-One-Pair-Out rank-2 projection explains >= 80% of held-out pair additive residual energy (D_2^LOO >= 0.80 on both; full 28-pair SVD not permitted as substitute).",
+      "threshold": {"min_d2_loo_both_seeds": 0.80}
+    },
+    {
+      "id": "R19-P03",
+      "probe": "Probe D",
+      "environment": "CPU",
+      "category": "exploration",
+      "statement": "In at least 1 primary state, LOO-RANK2 removal recovers >= 60% of the R_2 gain achieved by NO-ADD (G_2 >= 0.60).",
+      "threshold": {"min_g2": 0.60}
+    },
+    {
+      "id": "R19-P04",
+      "probe": "Probe D",
+      "environment": "GPU",
+      "category": "exploration",
+      "statement": "Among new seeds (5321, 5322) meeting pre-fork formation criteria (5 consecutive 100-step te >= 0.95, step 1000 te >= 0.95, A_mid >= 0.90, b_X > 1e-6), at least 1 seed exhibits >= 1 unstable point in A_strong_all while C_backbone_relief achieves zero instability (I_C = 0) and final A_mid >= 0.90.",
+      "threshold": {"min_a_unstable": 1, "max_ic": 0.0, "min_a_mid": 0.90}
+    },
+    {
+      "id": "R19-P05",
+      "probe": "Probe D",
+      "environment": "GPU",
+      "category": "exploration",
+      "statement": "When BOTH new seeds (5321, 5322) maintain te >= 0.95 and V_X >= 0.80 across all 41 points in both C_backbone_relief and D_weak_all, BOTH seeds achieve final FSNR_C / FSNR_D >= 1.10 (otherwise NOT_TESTED).",
+      "threshold": {"min_fsnr_ratio_both_seeds": 1.10}
+    },
+    {
+      "id": "R19-P06",
+      "probe": "Probe D",
+      "environment": "GPU",
+      "category": "exploration",
+      "statement": "In at least 1 new seed (5321, 5322), C_backbone_relief maintains te >= 0.95 and V_X >= 0.80 across all 41 points, with original sufficient pair preservation P_pres_C >= 0.80 AND P_pres_C >= P_pres_D.",
+      "threshold": {"min_te": 0.95, "min_vx": 0.80, "min_p_pres_c": 0.80}
+    }
+  ]
+}
