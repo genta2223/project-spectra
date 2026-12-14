@@ -63,7 +63,7 @@
 - **Statement**: Define the minimum readout norm budget $B_*(A) = \min \{\|u\|_2 : A u \ge \mathbf{1}\}$. Whenever $A u \ge \mathbf{1}$ is feasible, $B_*(A) = 1 / \Gamma(A)$, and for any coalition family $\mathcal{F}$,
   $$\frac{B_*(A_{\mathcal{F}})}{\max_{S \in \mathcal{F}} B_*(A_S)} = \frac{1}{K_{\mathrm{compat}}^{\mathrm{matched}}(\mathcal{F})}, \quad K_{\mathrm{compat}}^{\mathrm{matched}}(\mathcal{F}) = \frac{\Gamma(A_{\mathcal{F}})}{\min_{S \in \mathcal{F}} \Gamma(A_S)}.$$
 - **Explicit Assumptions**: Feasibility of $A_{\mathcal{F}} u \ge \mathbf{1}$ in common 65D augmented readout space; denominator includes all masks in $\mathcal{F}$ (including `full` when `full` $\in \mathcal{F}$).
-- **Proof Status**: `DERIVED` (`full_mask_denominator_audit: PENDING` in Sprint 25).
+- **Proof Status**: `DERIVED` (`full_mask_denominator_audit: VERIFIED` in Sprint 25: $\Gamma_{\mathrm{full}} = 2.80..5.80 \gg \min_{S \in \mathrm{L1}} \Gamma_S$, yielding $T_{\mathrm{compat}} = 1.07\times$ [`5321 A`] / $9.32\times$ [`5322 A`] / $20.33\times$ [`5322 C`] / $92.52\times$ [`5322 D`]).
 - **Novelty Audit**: `NOT_AUDITED` (`publication: FROZEN`)
 
 ### 7. `SPECTRA-D-M06` — One-Step Optimizer Memory Response Identity
@@ -88,7 +88,7 @@
 - **Novelty Audit**: `NOT_AUDITED` (`publication: FROZEN`)
 
 ### 10. `SPECTRA-D-C01` — Shared Readout Incompatibility of Archived Feature Matrices
-- **Class**: `E / NUMERICAL_CERTIFICATE` (`C` promotion candidate: `PENDING` in Sprint 25)
-- **Statement**: On archived Sprint 20 feature matrices `seed_5322_A_strong_all` and `seed_5322_C_backbone_relief`, no single 65D linear readout strictly separates all 29 masks (`SHARED_ALL`, 28 pairs + full) across all 256 inputs.
-- **Current Evidence**: Sprint 24 `NUMERICAL` Farkas witnesses (`|W| = 65 <= 66`, residuals `3.10e-10` / `7.82e-10`). Exact rational promotion (`EXACT` zero-residual verification) pending Sprint 25 `EXACT-COALITION-WITNESS`.
+- **Class**: **`C` (`CERTIFIED INSTANCE`)** — promoted in Sprint 25 (`R24-P02: CONFIRMED`)!
+- **Statement**: On archived Sprint 20 feature matrix `seed_5322_C_backbone_relief`, no single 65D linear readout strictly separates all 29 masks (`SHARED_ALL`, 28 pairs + full) across all 256 inputs.
+- **Exact Certificate (`results/sprint25/probe_d/exact_coalition_certificates.json`)**: **`EXACT` zero-residual rational Farkas certificate** (`|W| = 66 <= 66`, `21` distinct masks, $p_i \ge 0$, $\sum p_i = 1$, $A_W^\top p = \mathbf{0}$ identically in `fractions.Fraction` on exact IEEE dyadic rationals from stored `float32` features; residual `0.0`). On `seed_5322_A_strong_all`, certificate remains `NUMERICAL` (`|W| = 65`, `22` masks, residual `3.10e-10`). Localized incompatible subfamilies reduce to `8` masks (`5322 C`: `L0=0, L1=4, cross=3, full=True`) and `9` masks (`5322 A`: `L0=1, L1=4, cross=3, full=True`).
 - **Novelty Audit**: `NOT_AUDITED` (`publication: FROZEN`)

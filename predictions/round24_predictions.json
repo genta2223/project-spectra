@@ -1,0 +1,57 @@
+{
+  "project": "Project SPECTRA",
+  "round": "Round 24",
+  "sprint": "Sprint 25",
+  "reference_commit": "9364edb",
+  "allowed_statuses": ["PASS", "CONFIRMED", "FALSIFIED", "NOT_TESTED", "INVALID"],
+  "predictions": [
+    {
+      "id": "R24-P01",
+      "probe": "Probe D",
+      "environment": "CPU",
+      "category": "calibration",
+      "statement": "Original logit recon err <= 1e-5, feature & certificate SHA-256 hashes match, synthetic exact separable control passes, synthetic exact incompatible control yields EXACT zero-residual rational certificate, and synthetic separation control (strictly infeasible yet >=95% separable) passes.",
+      "threshold": {"max_recon_err": 1e-5}
+    },
+    {
+      "id": "R24-P02",
+      "probe": "Probe D",
+      "environment": "CPU",
+      "category": "exploration",
+      "statement": "For at least one of 5322 A_strong_all or 5322 C_backbone_relief, an EXACT rational Farkas certificate (|W| <= 66, p >= 0, sum(p) == 1, A_W^T p == 0 verified in exact rational arithmetic with zero residual) is obtained for SHARED_ALL (all 29 masks).",
+      "threshold": {"max_support": 66, "exact_zero_residual": true}
+    },
+    {
+      "id": "R24-P03",
+      "probe": "Probe D",
+      "environment": "CPU",
+      "category": "exploration",
+      "statement": "In at least one of 5322 A_strong_all or 5322 C_backbone_relief, a single soft-margin Head fit strictly on train192 + all 29 masks (||u||_2 <= 1, squared-hinge mu=1e-3, full weight 1/2 + each pair 1/56, bit-0 fixed) simultaneously achieves full test64 >= 0.95 AND >= 26/28 pairs sufficient on test64 (>= 61/64).",
+      "threshold": {"mu": 1e-3, "min_full_te64": 0.95, "min_suff_pairs_te64": 26}
+    },
+    {
+      "id": "R24-P04",
+      "probe": "Probe D",
+      "environment": "GPU",
+      "category": "exploration",
+      "statement": "In at least one new independent seed [5323, 5324], at the first eligible event in A_exclusive_cap (exclusive mask 15/240 capped followed immediately by non-exclusive mask), same-param counterfactual MEMORY_SCALED reduces BOTH next adaptive update norm and E_add increase (>0 control) by >= 50% (NOT_TESTED if no eligible event).",
+      "threshold": {"min_rel_reduction": 0.50}
+    },
+    {
+      "id": "R24-P05",
+      "probe": "Probe D",
+      "environment": "GPU",
+      "category": "exploration",
+      "statement": "In at least one new seed [5323, 5324], A_exclusive_cap exhibits N_bad_all > 0 while B_moment_consistent_cap achieves N_bad_all == 0 AND N_cap_B <= 0.25 * N_cap_C (N_cap_C > 0; NOT_TESTED if all evaluable A runs have N_bad_all == 0).",
+      "threshold": {"max_bad_b": 0, "max_cap_ratio": 0.25}
+    },
+    {
+      "id": "R24-P06",
+      "probe": "Probe D",
+      "environment": "GPU",
+      "category": "exploration",
+      "statement": "In at least one new seed [5323, 5324], B_moment_consistent_cap simultaneously achieves N_bad_all == 0, final A_mid >= 0.95, final pair_pres >= 0.90, min_{t in 12 atlas steps} P_pres(t) >= 0.80, AND final R_1 >= R_1@1000.",
+      "threshold": {"max_bad_b": 0, "min_a_mid": 0.95, "min_final_pres": 0.90, "min_atlas_pres": 0.80}
+    }
+  ]
+}
