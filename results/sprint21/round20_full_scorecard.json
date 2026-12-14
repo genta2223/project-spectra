@@ -1,0 +1,94 @@
+{
+  "project": "Project SPECTRA",
+  "round": "Round 20",
+  "sprint": "Sprint 21",
+  "timestamp_utc": "2026-12-14T18:32:49+00:00",
+  "summary": {
+    "calibration": {
+      "passed": 1,
+      "total": 1,
+      "ids": [
+        "R20-P01"
+      ]
+    },
+    "exploration": {
+      "confirmed": 3,
+      "falsified": 2,
+      "not_tested": 0,
+      "total": 5,
+      "confirmed_ids": [
+        "R20-P02",
+        "R20-P03",
+        "R20-P04"
+      ],
+      "falsified_ids": [
+        "R20-P05",
+        "R20-P06"
+      ],
+      "not_tested_ids": []
+    }
+  },
+  "predictions": {
+    "R20-P01": {
+      "category": "calibration",
+      "status": "PASS",
+      "pass": true
+    },
+    "R20-P02": {
+      "category": "exploration",
+      "status": "CONFIRMED",
+      "pass": true,
+      "seed_5321_A_orig_R2": 0.5357142857142857,
+      "seed_5321_A_loo_R2": 1.0,
+      "seed_5321_A_loo_suff_pairs": 28
+    },
+    "R20-P03": {
+      "category": "exploration",
+      "status": "CONFIRMED",
+      "pass": true,
+      "seed_5321_A_orig_odd14_test64": 9,
+      "seed_5321_A_single_odd14_test64": 14,
+      "odd14_test64_gain": 5,
+      "single_head_full_test64_both_acc": 1.0
+    },
+    "R20-P04": {
+      "category": "exploration",
+      "status": "CONFIRMED",
+      "pass": true
+    },
+    "R20-P05": {
+      "category": "exploration",
+      "status": "FALSIFIED",
+      "pass": false
+    },
+    "R20-P06": {
+      "category": "exploration",
+      "status": "FALSIFIED",
+      "pass": false
+    }
+  },
+  "guards": {
+    "pass": true,
+    "max_k0_v1_all256": 0.50390625,
+    "max_k0_cross_token_ratio": 7.171892132833318e-15
+  },
+  "m1_vs_m2_sham_agreement": {
+    "5321": {
+      "series_25_max_diff": 0.0,
+      "dense_series_max_diff": 0.0,
+      "final_rk_max_diff": 0.0,
+      "raw_logits_max_diff": 0.0
+    },
+    "5322": {
+      "series_25_max_diff": 0.0,
+      "dense_series_max_diff": 0.0,
+      "final_rk_max_diff": 0.0,
+      "raw_logits_max_diff": 0.0
+    }
+  },
+  "cpu_calibration": {
+    "states_checked": 6,
+    "max_logit_recon_err": 3.893006331523452e-06,
+    "max_r2_diff_vs_raw": 0.0
+  }
+}
