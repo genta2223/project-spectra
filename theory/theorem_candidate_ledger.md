@@ -55,5 +55,40 @@
 - **Explicit Assumptions**: Standard PyTorch `AdamW` update rule without AMSGrad.
 - **Proof Status**: `PROVED` (exact algebraic identity; dynamical stability theorem: `NOT_ESTABLISHED`).
 - **Counterexamples**: None for the algebraic identity.
-- **Instance Verification**: `PENDING` (to be verified numerically in Sprint 24 `OPTIMIZER-MEMORY-FORK`).
+- **Instance Verification**: Sprint 24 (`results/sprint24_colab/probe_d/colab_sprint24_d_results.json`): Verified numerically across dense windows and Step 1225 counterfactual (`max_adamw_decomp_err = 2.46e-07` in float32).
 - **Novelty Audit**: `NOT_AUDITED`
+
+### 6. `SPECTRA-D-M05` — Coalition Compatibility Tax Identity
+- **Class**: `M`
+- **Statement**: Define the minimum readout norm budget $B_*(A) = \min \{\|u\|_2 : A u \ge \mathbf{1}\}$. Whenever $A u \ge \mathbf{1}$ is feasible, $B_*(A) = 1 / \Gamma(A)$, and for any coalition family $\mathcal{F}$,
+  $$\frac{B_*(A_{\mathcal{F}})}{\max_{S \in \mathcal{F}} B_*(A_S)} = \frac{1}{K_{\mathrm{compat}}^{\mathrm{matched}}(\mathcal{F})}, \quad K_{\mathrm{compat}}^{\mathrm{matched}}(\mathcal{F}) = \frac{\Gamma(A_{\mathcal{F}})}{\min_{S \in \mathcal{F}} \Gamma(A_S)}.$$
+- **Explicit Assumptions**: Feasibility of $A_{\mathcal{F}} u \ge \mathbf{1}$ in common 65D augmented readout space; denominator includes all masks in $\mathcal{F}$ (including `full` when `full` $\in \mathcal{F}$).
+- **Proof Status**: `DERIVED` (`full_mask_denominator_audit: PENDING` in Sprint 25).
+- **Novelty Audit**: `NOT_AUDITED` (`publication: FROZEN`)
+
+### 7. `SPECTRA-D-M06` — One-Step Optimizer Memory Response Identity
+- **Class**: `M`
+- **Statement**: From a fixed parameter/second-moment state with AdamW history step $h = u_t^{\mathrm{history}}$ and current-gradient step $c = u_t^{\mathrm{current}}$, scaling the incoming first moment $m_{t-1} \mapsto s m_{t-1}$ ($s \in [0, 1]$) without altering $g_t$ or $v_t$ yields $u_{\mathrm{kept}} = h + c$, $u_{\mathrm{scaled}} = s h + c$, and exact difference
+  $$u_{\mathrm{kept}} - u_{\mathrm{scaled}} = (1 - s) h.$$
+- **Explicit Assumptions**: Fixed parameters, $g_t$, $v_t$, and step $t$ across counterfactual branches.
+- **Proof Status**: `DERIVED` (verified on `5321@1225`: predicted `0.04434` vs observed `0.0443`).
+- **Novelty Audit**: `NOT_AUDITED` (`publication: FROZEN`)
+
+### 8. `SPECTRA-D-M07` — Certificate Hitting Bound
+- **Class**: `M`
+- **Statement**: If $\{W_j\}_{j=1}^m$ is a collection of infeasible Farkas witness subsets for $A u \ge \mathbf{1}$, then any linear readout $u \in \mathbb{R}^{65}$ must violate the strict positive-margin constraint $a_i^\top u > 0$ on at least one constraint in every $W_j$; in particular, the minimum number of violated constraints is bounded below by the hitting number $\tau(\{W_j\})$ (and $\ge m$ if witnesses are pairwise disjoint).
+- **Explicit Assumptions**: Each $W_j$ admits a valid Farkas certificate $p_j \in \Delta^{|W_j|-1}$ with $A_{W_j}^\top p_j = \mathbf{0}$.
+- **Proof Status**: `DERIVED`.
+- **Novelty Audit**: `NOT_AUDITED` (`publication: FROZEN`)
+
+### 9. `SPECTRA-D-E06` — Stability–Preservation Separation
+- **Class**: `E` (`COUNTEREXAMPLE_ASSET`)
+- **Statement**: Achieving zero test-accuracy instability across all 1,001 post-fork steps ($N_{\mathrm{bad,all}} = 0$) does NOT guarantee monotone preservation of pairwise head coalitions.
+- **Witness Instance**: Sprint 24 `seed 5321 B_moment_consistent_cap` maintained `te >= 0.95` at all 1,001 steps (`N_bad_all = 0`, `I = 0.0`, only 2 caps) yet exhibited a transient pair drop (`R_2@1250 = 3/28`) and settled at `pair_pres = 20/23` (`0.8696 < 0.90`).
+- **Novelty Audit**: `NOT_AUDITED` (`publication: FROZEN`)
+
+### 10. `SPECTRA-D-C01` — Shared Readout Incompatibility of Archived Feature Matrices
+- **Class**: `E / NUMERICAL_CERTIFICATE` (`C` promotion candidate: `PENDING` in Sprint 25)
+- **Statement**: On archived Sprint 20 feature matrices `seed_5322_A_strong_all` and `seed_5322_C_backbone_relief`, no single 65D linear readout strictly separates all 29 masks (`SHARED_ALL`, 28 pairs + full) across all 256 inputs.
+- **Current Evidence**: Sprint 24 `NUMERICAL` Farkas witnesses (`|W| = 65 <= 66`, residuals `3.10e-10` / `7.82e-10`). Exact rational promotion (`EXACT` zero-residual verification) pending Sprint 25 `EXACT-COALITION-WITNESS`.
+- **Novelty Audit**: `NOT_AUDITED` (`publication: FROZEN`)

@@ -1,0 +1,99 @@
+{
+  "project": "Project SPECTRA",
+  "round": "Round 23",
+  "sprint": "Sprint 24",
+  "timestamp_utc": "2026-12-14T19:46:38+00:00",
+  "summary": {
+    "calibration": {
+      "passed": 1,
+      "total": 1,
+      "ids": [
+        "R23-P01"
+      ]
+    },
+    "exploration": {
+      "confirmed": 2,
+      "falsified": 3,
+      "not_tested": 0,
+      "total": 5,
+      "confirmed_ids": [
+        "R23-P04",
+        "R23-P05"
+      ],
+      "falsified_ids": [
+        "R23-P02",
+        "R23-P03",
+        "R23-P06"
+      ],
+      "not_tested_ids": []
+    }
+  },
+  "predictions": {
+    "R23-P01": {
+      "category": "calibration",
+      "status": "PASS",
+      "pass": true
+    },
+    "R23-P02": {
+      "category": "exploration",
+      "status": "FALSIFIED",
+      "pass": false,
+      "shared_l1_full_lp": {
+        "seed_5322_C_backbone_relief": "FEASIBLE",
+        "seed_5322_D_weak_all": "FEASIBLE"
+      }
+    },
+    "R23-P03": {
+      "category": "exploration",
+      "status": "FALSIFIED",
+      "pass": false,
+      "max_margin_rescued": {
+        "seed_5322_C_backbone_relief": true,
+        "seed_5322_D_weak_all": true
+      }
+    },
+    "R23-P04": {
+      "category": "exploration",
+      "status": "CONFIRMED",
+      "pass": true,
+      "u_norm_reduction": 0.7597581432580828,
+      "eadd_inc_reduction": 0.9252253297524868
+    },
+    "R23-P05": {
+      "category": "exploration",
+      "status": "CONFIRMED",
+      "pass": true
+    },
+    "R23-P06": {
+      "category": "exploration",
+      "status": "FALSIFIED",
+      "pass": false
+    }
+  },
+  "guards": {
+    "pass": true,
+    "max_k0_v1_all256": 0.63671875,
+    "max_k0_cross_token_ratio": 7.162947329326564e-15,
+    "max_cap_violation": 3.881245748404982e-09,
+    "max_adamw_decomp_err": 2.4633482098579407e-07
+  },
+  "step1000_diffs": {
+    "5321": 0.0,
+    "5322": 0.0
+  },
+  "cpu_calibration": {
+    "max_recon_err": 2.4939763001441406e-06,
+    "s22_lp_mismatches": 0,
+    "monotonicity_violations": 0,
+    "synthetic_shared_controls": {
+      "pass": true,
+      "feasible_lp": "FEASIBLE",
+      "feasible_gamma": 0.4472135954999579,
+      "feasible_pd_gap": 2.220446049250313e-16,
+      "infeasible_lp": "INFEASIBLE",
+      "infeasible_dual_norm": 0.0,
+      "infeasible_cert_status": "EXACT",
+      "infeasible_cert_res": 0.0
+    }
+  }
+}
