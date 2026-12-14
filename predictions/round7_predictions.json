@@ -1,0 +1,56 @@
+{
+  "project": "Project SPECTRA",
+  "round": "Round 7",
+  "sprint": "Sprint 08",
+  "reference_commit": "6ef3ec5",
+  "predictions": [
+    {
+      "id": "R7-P01",
+      "probe": "Probe B",
+      "environment": "CPU",
+      "category": "constructive_verification",
+      "statement": "For all B in {2, 4, 8, 12, 16}, measured squared Frobenius error of explicit 3-matrix amplitude-relaxed construction matches 1 + 3*(1-r)^2 + 4*r^6/B^4 within absolute error 1e-10.",
+      "threshold": {"abs_error_max": 1e-10, "budgets": [2, 4, 8, 12, 16]}
+    },
+    {
+      "id": "R7-P02",
+      "probe": "Probe B",
+      "environment": "CPU",
+      "category": "constructive_verification",
+      "statement": "For all B in {2, 4, 8, 12, 16}, amplitude-relaxed error is <= Sprint 05/06 numerical search error or within absolute error 1e-8.",
+      "threshold": {"abs_error_tol": 1e-8, "budgets": [2, 4, 8, 12, 16]}
+    },
+    {
+      "id": "R7-P03",
+      "probe": "Probe B",
+      "environment": "CPU",
+      "category": "constructive_verification",
+      "statement": "In multiprecision evaluation at B in {16, 32}, B^8 * [F_relaxed^2 - 1 - 4/B^4] is within 1% relative error of -48.",
+      "threshold": {"rel_error_max": 0.01, "target": -48.0, "budgets": [16, 32]}
+    },
+    {
+      "id": "R7-P04",
+      "probe": "Probe D",
+      "environment": "GPU",
+      "category": "empirical_prediction",
+      "statement": "For both Task F and Task R, at least 1 of 2 seeds (5307, 5308) reaches sustained generalization (5 consecutive test accuracy >= 0.95).",
+      "threshold": {"min_sustained_seeds": 1, "consecutive_evals": 5, "test_acc_min": 0.95}
+    },
+    {
+      "id": "R7-P05",
+      "probe": "Probe D",
+      "environment": "GPU",
+      "category": "empirical_prediction",
+      "statement": "Across paired seeds where both Task F and Task R achieve sustained generalization, mean P_{>=2}^{R,1} exceeds mean P_{>=2}^{F,1} by at least 0.10.",
+      "threshold": {"min_diff": 0.10}
+    },
+    {
+      "id": "R7-P06",
+      "probe": "Probe D",
+      "environment": "GPU",
+      "category": "empirical_prediction",
+      "statement": "Across paired sustained seeds, mean DiD (P_{>=2}^{R,1} - P_{>=2}^{R,0}) - (P_{>=2}^{F,1} - P_{>=2}^{F,0}) is at least 0.10.",
+      "threshold": {"min_did": 0.10}
+    }
+  ]
+}
