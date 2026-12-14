@@ -1,0 +1,57 @@
+{
+  "project": "Project SPECTRA",
+  "round": "Round 22",
+  "sprint": "Sprint 23",
+  "reference_commit": "2e083e5",
+  "allowed_statuses": ["PASS", "CONFIRMED", "FALSIFIED", "NOT_TESTED", "INVALID"],
+  "predictions": [
+    {
+      "id": "R22-P01",
+      "probe": "Probe D",
+      "environment": "CPU",
+      "category": "calibration",
+      "statement": "Across primary 6 states (Sprint 20 5321, 5322 x A, C, D), original logit recon err <= 1e-5, Sprint 22 individual Ridge match, whitening train covariance identity err <= 1e-8, and synthetic spectral-barrier control (target compressed by 1e-4: RAW-RIDGE fails, WHITENED-RIDGE recovers) all pass.",
+      "threshold": {"max_recon_err": 1e-5, "max_white_cov_err": 1e-8}
+    },
+    {
+      "id": "R22-P02",
+      "probe": "Probe D",
+      "environment": "CPU",
+      "category": "exploration",
+      "statement": "Across the 18 L1-only conditions of seed 5322 ([48,80,96,144,160,192] x A, C, D), at least 12 conditions have relative Ridge shrinkage squared error L_ridge >= 0.50 computed strictly on train192 under primary SVD threshold 1e-6.",
+      "threshold": {"primary_svd_rtol": 1e-6, "min_l_ridge": 0.50, "min_count": 12}
+    },
+    {
+      "id": "R22-P03",
+      "probe": "Probe D",
+      "environment": "CPU",
+      "category": "exploration",
+      "statement": "In at least 1 state of seed 5322 (A/C/D), pair-specific WHITENED-RIDGE (whitening & lambda=1e-3 fit strictly on train192, primary SVD threshold 1e-6) recovers >= 4 of the 6 L1-only pairs to test64 accuracy >= 0.95 (>= 61/64); no rescue via auxiliary thresholds or alternative lambda.",
+      "threshold": {"primary_svd_rtol": 1e-6, "min_recovered": 4, "min_test64_acc": 0.95}
+    },
+    {
+      "id": "R22-P04",
+      "probe": "Probe D",
+      "environment": "GPU",
+      "category": "exploration",
+      "statement": "On seed 5321 Step 1224 local counterfactual (same mask=15: ORIGINAL vs CAPPED tau=0.05), BOTH g13 drop magnitude and E_add increase magnitude are reduced by >= 50% (NOT_TESTED if local shock does not reproduce).",
+      "threshold": {"tau": 0.05, "min_rel_reduction": 0.50}
+    },
+    {
+      "id": "R22-P05",
+      "probe": "Probe D",
+      "environment": "GPU",
+      "category": "exploration",
+      "statement": "On seed 5321, at least one of B_exclusive_cap or C_global_cap achieves zero te < 0.95 points in w1 (Step 1175..1275) AND standard 41-point I_instability == 0.0.",
+      "threshold": {"max_w1_lt95": 0, "max_i": 0.0}
+    },
+    {
+      "id": "R22-P06",
+      "probe": "Probe D",
+      "environment": "GPU",
+      "category": "exploration",
+      "statement": "On seed 5321, a single branch (B_exclusive_cap or C_global_cap) simultaneously achieves I_instability == 0.0, w1 & w2 te < 0.95 count == 0, A_mid >= 0.95, pair_pres >= 0.90 (>= 21/23), R_1 >= 0.25 (>= 2/8), and mask_15 FSNR >= 18.25 (5322 logged as auxiliary only, no rescue).",
+      "threshold": {"max_i": 0.0, "min_a_mid": 0.95, "min_pair_pres": 0.90, "min_r1": 0.25, "min_m15_fsnr": 18.25}
+    }
+  ]
+}
