@@ -4,12 +4,12 @@
 > **Workspace**: `C:\Users\genta\project-spectra` $\leftrightarrow$ GitHub `https://github.com/genta2223/project-spectra` (`main`, Private) $\leftrightarrow$ `G:\マイドライブ\project-spectra`
 > **Independence & Freeze Invariant**: Completely independent from closed `project-atlas` (`66/100 CLOSED_LOCKED`) & `project-janus`. Paper/PDF authoring **STRICTLY FROZEN (`0` `.tex`/`.pdf` files)**. Number-theoretic conjectures (`abc`/Riemann) quarantined.
 > **Round 1-R Promotion Decision (`meta/tot_round1r_blind_comparison.md`)**: Gemini $\times$ ChatGPT converged unanimously — **Promote Probe C (`GEO-MORPH`, CPU) + Probe D (`HEAD-SPECTRUM`, Colab GPU)**; **HOLD Probe B**; **ARCHIVE Probe A**.
-> **Last Automated Sync (UTC)**: `2026-12-14T15:40:24+00:00`
+> **Last Automated Sync (UTC)**: `2026-12-14T15:54:51+00:00`
 
 ---
 
 ## 1. Audit Integrity & Scorecard Overview
-- **Audit Status**: **`AST assert == 0`** across `46` `.py` files (`PASS`), SHA-256 manifests (`manifests/sprint02_cpu.sha256` & `manifests/sprint01r_cpu.sha256`) **`191/191` (`100% PASS`)**, `36` logged L1–L3 anomalies (`anomalies/anomaly_registry.jsonl`), `0` `.tex`/`.pdf` files.
+- **Audit Status**: **`AST assert == 0`** across `46` `.py` files (`PASS`), SHA-256 manifests (`manifests/sprint02_cpu.sha256` & `manifests/sprint01r_cpu.sha256`) **`196/196` (`100% PASS`)**, `38` logged L1–L3 anomalies (`anomalies/anomaly_registry.jsonl`), `0` `.tex`/`.pdf` files.
 - **Round 0-R Scorecard (`results/sprint01r/round0r_full_scorecard.json`)**: **`CONFIRMED: 10` | `PARTIALLY_CONFIRMED: 2` | `FALSIFIED: 2`** (`14` predictions).
 - **Round 1-R Scorecard (`predictions/round1r_predictions.json`, `6` predictions)**:
   - **CPU `GEO-MORPH` (`R1R-P01..P03`, Complete)**: **`R1R-P01: FALSIFIED`** | **`R1R-P02: FALSIFIED`** | **`R1R-P03 (Jackpot): CONFIRMED`**.
@@ -92,6 +92,8 @@
 - **`ANOM-S14-D-SATURATION-01` (`L3` — Probe D)**: SATURATION-COMPILER: rank-1 mixing (SVD 98.1%-99.6%) & 1-param multiplicative saturation cuts held-out error by 92%-98%
 - **`ANOM-S14-D-HOMOGENEITY-COLLAPSE-01` (`L3` — Probe D)**: HOMOGENEITY-CONTROL: subset training causally aligns heads from step 500 (R13-P05 CONFIRMED); seed 5317 late amplitude collapse -> R13-P04/P06 NOT_TESTED
 - **`ANOM-S15-D-SLINGSHOT-FORK-01` (`L3` — Probe D)**: STABILITY-FORK 3/3 hit: wd=1.0 drives recurrent slingshot collapse; wd=0.1 fork eliminates all spikes (A_mid=1.00, V_b=1.49)
+- **`ANOM-S16-D-ADDITIVE-COLLAPSE-01` (`L3` — Probe D)**: MARGIN-TRANSPLANT opposite-direction jackpot: additive baseline a_S (Shapley phi_a=+0.7258), not mixing amplitude b, is primary cause of collapse
+- **`ANOM-S16-D-DIRECT-DECAY-DOMINANCE-01` (`L3` — Probe D)**: DECAY-STEP-PRISM settles direct-decay dominance: alpha*lambda=0.00150 (A,C) repeatedly collapses even at half-lr, while 0.00015 (B,D) has 0/164 unstable points
 - **Immediate Action**: Convene **ToT Round 2** on `results/sprint02/round1r_full_scorecard.json` (`4/6 CONFIRMED`) to decide L4 confirmation targets (larger fixed-pair holdout for `GEO-MORPH`; more seeds / finer checkpoints for `HEAD-SPECTRUM`).
 
 ---

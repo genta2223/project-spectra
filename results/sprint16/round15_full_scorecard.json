@@ -1,0 +1,78 @@
+{
+  "project": "Project SPECTRA",
+  "round": "Round 15",
+  "sprint": "Sprint 16",
+  "timestamp_utc": "2026-12-14T15:54:41+00:00",
+  "summary": {
+    "calibration": {
+      "passed": 1,
+      "total": 1,
+      "ids": [
+        "R15-P01"
+      ]
+    },
+    "exploration": {
+      "confirmed": 2,
+      "falsified": 3,
+      "not_tested": 0,
+      "total": 5,
+      "confirmed_ids": [
+        "R15-P04",
+        "R15-P06"
+      ],
+      "falsified_ids": [
+        "R15-P02",
+        "R15-P03",
+        "R15-P05"
+      ]
+    }
+  },
+  "predictions": {
+    "R15-P01": {
+      "category": "calibration",
+      "status": "PASS",
+      "pass": true,
+      "max_recon_err": 0.0
+    },
+    "R15-P02": {
+      "category": "exploration",
+      "status": "FALSIFIED",
+      "pass": false,
+      "C_A_mid": 0.0,
+      "B_A_mid": 0.1238095238095238
+    },
+    "R15-P03": {
+      "category": "exploration",
+      "status": "FALSIFIED",
+      "pass": false,
+      "phi_a": 0.7257936507936508,
+      "phi_b": 0.22162698412698412,
+      "phi_e": 0.0525793650793651,
+      "total_gain": 1.0,
+      "sum_check_abs_err": 0.0
+    },
+    "R15-P04": {
+      "category": "exploration",
+      "status": "CONFIRMED",
+      "pass": true,
+      "A_min_V_b": 0.060339560818182474,
+      "A_I_instability": 0.0975609756097561
+    },
+    "R15-P05": {
+      "category": "exploration",
+      "status": "FALSIFIED",
+      "pass": false,
+      "C_I_instability": 0.12195121951219512,
+      "rel_instab_reduction": -0.25,
+      "C_A_mid": 0.9952380952380953
+    },
+    "R15-P06": {
+      "category": "exploration",
+      "status": "CONFIRMED",
+      "pass": true,
+      "weak_min_te": 1.0,
+      "weak_min_Vb": 1.0,
+      "weak_min_A_mid": 1.0
+    }
+  }
+}
