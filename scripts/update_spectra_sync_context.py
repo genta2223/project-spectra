@@ -529,7 +529,8 @@ def render_sync_context(
 
     md = f"""# Project SPECTRA — Cross-AI Synchronization Context (`SYNC_CONTEXT.md`)
 
-> **Doctrine (`Round 1-R Geometry Playground`, `50% Attack × 50% Defense`)**: ***"Observe first. Explain next. Certify when ready."***
+> **Research Phase**: **`THEOREM-GUIDED DISCOVERY`** (Evidence classes: `E: EMPIRICAL` / `M: MATHEMATICAL` / `C: CERTIFIED INSTANCE`; paper/TeX/PDF **STRICTLY FROZEN**)
+> **Doctrine (`50% Attack × 50% Defense`)**: ***"Observe first. Explain next. Certify when ready."***
 > **Workspace**: `C:\\Users\\genta\\project-spectra` $\\leftrightarrow$ GitHub `https://github.com/genta2223/project-spectra` (`main`, Private) $\\leftrightarrow$ `G:\\マイドライブ\\project-spectra`
 > **Independence & Freeze Invariant**: Completely independent from closed `project-atlas` (`66/100 CLOSED_LOCKED`) & `project-janus`. Paper/PDF authoring **STRICTLY FROZEN (`0` `.tex`/`.pdf` files)**. Number-theoretic conjectures (`abc`/Riemann) quarantined.
 > **Round 1-R Promotion Decision (`meta/tot_round1r_blind_comparison.md`)**: Gemini $\\times$ ChatGPT converged unanimously — **Promote Probe C (`GEO-MORPH`, CPU) + Probe D (`HEAD-SPECTRUM`, Colab GPU)**; **HOLD Probe B**; **ARCHIVE Probe A**.
@@ -648,6 +649,14 @@ def main() -> int:
     s07_path = REPO_ROOT / "results" / "sprint07" / "probe_b" / "sprint07_b_degeneration_compiler.json"
     if s07_path.exists():
         sync_md = sync_md.rstrip("\n") + "\n\n" + render_sprint07_section(json.loads(s07_path.read_text(encoding="utf-8")))
+    s23_path = REPO_ROOT / "results" / "sprint23" / "round22_full_scorecard.json"
+    if s23_path.exists():
+        sync_md = sync_md.rstrip("\n") + "\n\n" + (
+            "## 10. Research Phase Transition (`THEOREM-GUIDED DISCOVERY`) & Sprint 23 Summary\n"
+            "- **Phase**: Transitioned from `PURE DISCOVERY` to **`THEOREM-GUIDED DISCOVERY`** (`E: EMPIRICAL` / `M: MATHEMATICAL` / `C: CERTIFIED INSTANCE`; `theory/theorem_candidate_ledger.md`; `.tex`/`.pdf` strictly frozen).\n"
+            "- **Round 22 Scorecard (`results/sprint23/round22_full_scorecard.json`)**: Calibration `1/1 PASS` (`R22-P01`), Exploration `4/5 CONFIRMED` (`R22-P02..P05`), `1/5 FALSIFIED` (`R22-P06`).\n"
+            "- **Key Findings**: (1) Triple separation on `5322 C/D` L1 pairs (pair whitening `6/6=1.000` vs common whitened `0/6`); (2) Step 1224 `tau=0.05` cap cut `E_add` explosion `98.72%` & `g13` drop `93.69%`; (3) **Optimizer Memory Aftershock** in `5321 B` Step 1225 (`0.1845` low-loss jump) & `5322 B` Step 1214 (`0.1220`); (4) `C_global_cap` achieved `w1=0, I=0, m15_FSNR=35.92` but `R1=0.0, P=0.8261`.\n"
+        )
     sync_path.write_text(sync_md, encoding="utf-8", newline="\n")
 
     generate_sha256_manifest(REPO_ROOT, manifest_s01r)

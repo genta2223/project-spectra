@@ -1,15 +1,16 @@
 # Project SPECTRA — Cross-AI Synchronization Context (`SYNC_CONTEXT.md`)
 
-> **Doctrine (`Round 1-R Geometry Playground`, `50% Attack × 50% Defense`)**: ***"Observe first. Explain next. Certify when ready."***
+> **Research Phase**: **`THEOREM-GUIDED DISCOVERY`** (Evidence classes: `E: EMPIRICAL` / `M: MATHEMATICAL` / `C: CERTIFIED INSTANCE`; paper/TeX/PDF **STRICTLY FROZEN**)
+> **Doctrine (`50% Attack × 50% Defense`)**: ***"Observe first. Explain next. Certify when ready."***
 > **Workspace**: `C:\Users\genta\project-spectra` $\leftrightarrow$ GitHub `https://github.com/genta2223/project-spectra` (`main`, Private) $\leftrightarrow$ `G:\マイドライブ\project-spectra`
 > **Independence & Freeze Invariant**: Completely independent from closed `project-atlas` (`66/100 CLOSED_LOCKED`) & `project-janus`. Paper/PDF authoring **STRICTLY FROZEN (`0` `.tex`/`.pdf` files)**. Number-theoretic conjectures (`abc`/Riemann) quarantined.
 > **Round 1-R Promotion Decision (`meta/tot_round1r_blind_comparison.md`)**: Gemini $\times$ ChatGPT converged unanimously — **Promote Probe C (`GEO-MORPH`, CPU) + Probe D (`HEAD-SPECTRUM`, Colab GPU)**; **HOLD Probe B**; **ARCHIVE Probe A**.
-> **Last Automated Sync (UTC)**: `2026-12-14T18:56:30+00:00`
+> **Last Automated Sync (UTC)**: `2026-12-14T19:20:27+00:00`
 
 ---
 
 ## 1. Audit Integrity & Scorecard Overview
-- **Audit Status**: **`AST assert == 0`** across `60` `.py` files (`PASS`), SHA-256 manifests (`manifests/sprint02_cpu.sha256` & `manifests/sprint01r_cpu.sha256`) **`265/265` (`100% PASS`)**, `50` logged L1–L3 anomalies (`anomalies/anomaly_registry.jsonl`), `0` `.tex`/`.pdf` files.
+- **Audit Status**: **`AST assert == 0`** across `60` `.py` files (`PASS`), SHA-256 manifests (`manifests/sprint02_cpu.sha256` & `manifests/sprint01r_cpu.sha256`) **`270/270` (`100% PASS`)**, `52` logged L1–L3 anomalies (`anomalies/anomaly_registry.jsonl`), `0` `.tex`/`.pdf` files.
 - **Round 0-R Scorecard (`results/sprint01r/round0r_full_scorecard.json`)**: **`CONFIRMED: 10` | `PARTIALLY_CONFIRMED: 2` | `FALSIFIED: 2`** (`14` predictions).
 - **Round 1-R Scorecard (`predictions/round1r_predictions.json`, `6` predictions)**:
   - **CPU `GEO-MORPH` (`R1R-P01..P03`, Complete)**: **`R1R-P01: FALSIFIED`** | **`R1R-P02: FALSIFIED`** | **`R1R-P03 (Jackpot): CONFIRMED`**.
@@ -106,6 +107,8 @@
 - **`ANOM-S21-D-LAYER-EXCLUSIVE-MASK-SHOCK-01` (`L3` — Probe D)**: 2-mask averaging fails; layer-exclusive masks (15/240) trigger shocks & 5322 M2 late drop
 - **`ANOM-S22-D-REPRESENTATION-VS-ACCESSIBILITY-GAP-01` (`L3` — Probe D)**: Representation vs finite-sample accessibility gap on 5322 L1-only pairs + partial elasticity on 5322 M2
 - **`ANOM-S22-D-TRIGGER-AMPLIFICATION-TRADEOFF-01` (`L3` — Probe D)**: Layer-exclusive mask replacement eliminates 5321 instability via Trigger-Amplification but trades off R1/mask15
+- **`ANOM-S23-D-TRIPLE-SEPARATION-SPECTRAL-ACCESSIBILITY-01` (`L3` — Probe D)**: Triple separation: pair whitening recovers 5322 C/D L1 6/6=1.000 while common whitened head stays 0/6
+- **`ANOM-S23-D-OPTIMIZER-MEMORY-AFTERSHOCK-01` (`L3` — Probe D)**: Optimizer Memory Aftershock: tau=0.05 cap cuts Step 1224 E_add 98.7% but uncapped exp_avg erupts at Step 1225
 - **Immediate Action**: Convene **ToT Round 2** on `results/sprint02/round1r_full_scorecard.json` (`4/6 CONFIRMED`) to decide L4 confirmation targets (larger fixed-pair holdout for `GEO-MORPH`; more seeds / finer checkpoints for `HEAD-SPECTRUM`).
 
 ---
@@ -200,3 +203,8 @@
   - $M_3$ explicit 7-slot: reaches `1.444014` at $B=1024$ (`<= sqrt(2)+0.05`, `R6-P02: CONFIRMED`).
   - $M_3$ LP: `gamma = 3.0`, `alpha = 0.66666667` (quadratic weight is already LP-optimal on fixed 7-slot support; `R6-P03: FALSIFIED`).
 - **`IRREP-PRISM` (Colab T4, C6/S3 `5305/5306`, `ConsErr = 1.22e-15`)**: `R6-P04 = FALSIFIED`, `R6-P05/P06 = NOT_TESTED` (C6 `te=0.500/0.333`, S3 `te=0.167/0.167`, all 4 runs ungeneralized at 24 train examples; group-op track placed on HOLD) → **Round 6 total `2 CONFIRMED / 2 FALSIFIED / 2 NOT_TESTED`** (`results/sprint07/round6_full_scorecard.json`).
+
+## 10. Research Phase Transition (`THEOREM-GUIDED DISCOVERY`) & Sprint 23 Summary
+- **Phase**: Transitioned from `PURE DISCOVERY` to **`THEOREM-GUIDED DISCOVERY`** (`E: EMPIRICAL` / `M: MATHEMATICAL` / `C: CERTIFIED INSTANCE`; `theory/theorem_candidate_ledger.md`; `.tex`/`.pdf` strictly frozen).
+- **Round 22 Scorecard (`results/sprint23/round22_full_scorecard.json`)**: Calibration `1/1 PASS` (`R22-P01`), Exploration `4/5 CONFIRMED` (`R22-P02..P05`), `1/5 FALSIFIED` (`R22-P06`).
+- **Key Findings**: (1) Triple separation on `5322 C/D` L1 pairs (pair whitening `6/6=1.000` vs common whitened `0/6`); (2) Step 1224 `tau=0.05` cap cut `E_add` explosion `98.72%` & `g13` drop `93.69%`; (3) **Optimizer Memory Aftershock** in `5321 B` Step 1225 (`0.1845` low-loss jump) & `5322 B` Step 1214 (`0.1220`); (4) `C_global_cap` achieved `w1=0, I=0, m15_FSNR=35.92` but `R1=0.0, P=0.8261`.

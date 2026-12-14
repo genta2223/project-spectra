@@ -1,0 +1,99 @@
+{
+  "project": "Project SPECTRA",
+  "round": "Round 22",
+  "sprint": "Sprint 23",
+  "timestamp_utc": "2026-12-14T19:20:01+00:00",
+  "summary": {
+    "calibration": {
+      "passed": 1,
+      "total": 1,
+      "ids": [
+        "R22-P01"
+      ]
+    },
+    "exploration": {
+      "confirmed": 4,
+      "falsified": 1,
+      "not_tested": 0,
+      "total": 5,
+      "confirmed_ids": [
+        "R22-P02",
+        "R22-P03",
+        "R22-P04",
+        "R22-P05"
+      ],
+      "falsified_ids": [
+        "R22-P06"
+      ],
+      "not_tested_ids": []
+    }
+  },
+  "predictions": {
+    "R22-P01": {
+      "category": "calibration",
+      "status": "PASS",
+      "pass": true
+    },
+    "R22-P02": {
+      "category": "exploration",
+      "status": "CONFIRMED",
+      "pass": true,
+      "count_L_ridge_ge_050": 16,
+      "total": 18
+    },
+    "R22-P03": {
+      "category": "exploration",
+      "status": "CONFIRMED",
+      "pass": true,
+      "whitened_ge95_by_state": {
+        "seed_5322_A_strong_all": 2,
+        "seed_5322_C_backbone_relief": 6,
+        "seed_5322_D_weak_all": 6
+      }
+    },
+    "R22-P04": {
+      "category": "exploration",
+      "status": "CONFIRMED",
+      "pass": true,
+      "g13_drop_reduction": 0.9368695085419851,
+      "eadd_inc_reduction": 0.9871674199173023
+    },
+    "R22-P05": {
+      "category": "exploration",
+      "status": "CONFIRMED",
+      "pass": true,
+      "matching_branches": [
+        "C_global_cap"
+      ]
+    },
+    "R22-P06": {
+      "category": "exploration",
+      "status": "FALSIFIED",
+      "pass": false,
+      "matching_branches": []
+    }
+  },
+  "guards": {
+    "pass": true,
+    "max_k0_v1_all256": 0.63671875,
+    "max_k0_cross_token_ratio": 7.162947329326564e-15,
+    "max_cap_violation": 3.1439866612914535e-09
+  },
+  "step1000_diffs": {
+    "5321": 0.0,
+    "5322": 0.0
+  },
+  "cpu_calibration": {
+    "max_recon_err": 3.893006331523452e-06,
+    "max_s22_ridge_diff": 0.0,
+    "max_whitening_cov_err": 1.776828082814911e-10,
+    "max_pullback_pred_err": 8.294476216974545e-12,
+    "synthetic_spectral_barrier_control": {
+      "pass": true,
+      "raw_test64": 0.5625,
+      "whitened_test64": 1.0,
+      "L_ridge": 0.934513390598557,
+      "whitening_cov_err": 6.10160070616909e-15
+    }
+  }
+}
