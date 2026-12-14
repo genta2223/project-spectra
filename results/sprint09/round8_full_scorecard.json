@@ -1,0 +1,74 @@
+{
+  "project": "Project SPECTRA",
+  "round": "Round 8",
+  "sprint": "Sprint 09",
+  "timestamp_utc": "2026-12-14T11:06:08+00:00",
+  "summary": {
+    "calibration_cpu": {
+      "passed": 2,
+      "total": 2
+    },
+    "exploration_gpu": {
+      "confirmed": 2,
+      "falsified": 2,
+      "total": 4
+    }
+  },
+  "predictions": {
+    "R8-P01": {
+      "category": "calibration",
+      "status": "PASS",
+      "pass": true,
+      "max_abs_err_P_ge2": 0.0,
+      "degrees_exact_match": true
+    },
+    "R8-P02": {
+      "category": "calibration",
+      "status": "PASS",
+      "pass": true,
+      "nonconst_spectrum_max_diff": 0.0,
+      "c2_w_pair_coeff": 64.0,
+      "c3_w_pair_coeff": -64.0,
+      "c2_J_12": 1.0,
+      "c3_J_12": -1.0
+    },
+    "R8-P03": {
+      "category": "exploration",
+      "status": "CONFIRMED",
+      "pass": true,
+      "paired_sustained_seeds": [
+        5309,
+        5310
+      ]
+    },
+    "R8-P04": {
+      "category": "exploration",
+      "status": "FALSIFIED",
+      "pass": false,
+      "per_seed_diff": [
+        0.07481256268195566,
+        -0.01449357899054203
+      ],
+      "mean_diff": 0.030159491845706814
+    },
+    "R8-P05": {
+      "category": "exploration",
+      "status": "FALSIFIED",
+      "pass": false,
+      "per_seed_c2_minus_c1": [
+        0.014219046107467714,
+        0.015221530462434185
+      ],
+      "mean_diff": 0.01472028828495095
+    },
+    "R8-P06": {
+      "category": "exploration",
+      "status": "CONFIRMED",
+      "pass": true,
+      "per_seed_deg1_head_share_p2": [
+        0.8641564684485326,
+        0.8299915343038022
+      ]
+    }
+  }
+}
