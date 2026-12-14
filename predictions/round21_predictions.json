@@ -1,0 +1,57 @@
+{
+  "project": "Project SPECTRA",
+  "round": "Round 21",
+  "sprint": "Sprint 22",
+  "reference_commit": "37bf400",
+  "allowed_statuses": ["PASS", "CONFIRMED", "FALSIFIED", "NOT_TESTED", "INVALID"],
+  "predictions": [
+    {
+      "id": "R21-P01",
+      "probe": "Probe D",
+      "environment": "CPU",
+      "category": "calibration",
+      "statement": "Across all 6 archived states (5321, 5322 x A, C, D), original Head logit reconstruction error <= 1e-5, archived R2 matches exactly, SVD projection checks pass, and synthetic LP controls return FEASIBLE (linearly separable) and INFEASIBLE (XOR).",
+      "threshold": {"max_logit_recon_err": 1e-5, "max_r2_diff": 1e-12}
+    },
+    {
+      "id": "R21-P02",
+      "probe": "Probe D",
+      "environment": "CPU",
+      "category": "exploration",
+      "statement": "Across the 18 L1-only pair conditions of seed 5322 (6 L1-only pairs [48,80,96,144,160,192] x 3 states A/C/D), at least 12 conditions have Q_decode <= 0.10 under the primary SVD relative singular-value threshold 1e-6 (auxiliary thresholds 1e-5/1e-7 cannot rescue).",
+      "threshold": {"primary_svd_rtol": 1e-6, "max_q_decode": 0.10, "min_count": 12}
+    },
+    {
+      "id": "R21-P03",
+      "probe": "Probe D",
+      "environment": "CPU",
+      "category": "exploration",
+      "statement": "In NONE of seed 5322 A/C/D can pair-specific Ridge Head refit (train192, ridge_lambda=1e-3) recover >= 2 of the 6 failed L1-only pairs to test64 accuracy >= 0.95 (recovered count <= 1 in every state).",
+      "threshold": {"max_recovered_per_state": 1, "min_test64_acc": 0.95}
+    },
+    {
+      "id": "R21-P04",
+      "probe": "Probe D",
+      "environment": "GPU",
+      "category": "exploration",
+      "statement": "On seed 5321 A_original, test_both_acc < 0.95 reproduces inside Step 1175..1275, AND median Backbone update norm on layer-exclusive mask (15, 240) updates in that window is >= 3.0x median Backbone update norm on other k=4 mask updates (norm comparison NOT_TESTED if < 3 exclusive occurrences).",
+      "threshold": {"min_norm_ratio": 3.0, "min_exclusive_count": 3}
+    },
+    {
+      "id": "R21-P05",
+      "probe": "Probe D",
+      "environment": "GPU",
+      "category": "exploration",
+      "statement": "On seed 5321 B_exclusive_replace, the count of te < 0.95 points in Step 1175..1275 drops by >= 80% vs A_original AND is strictly smaller than in C_matched_replace.",
+      "threshold": {"min_rel_reduction": 0.80}
+    },
+    {
+      "id": "R21-P06",
+      "probe": "Probe D",
+      "environment": "GPU",
+      "category": "exploration",
+      "statement": "In at least 1 seed (5321 or 5322), B_exclusive_replace simultaneously achieves standard I_instability == 0.0, final A_mid >= 0.95, pair_pres >= 0.90 (5321: >=21/23, 5322: >=20/22), AND pair_pres >= C_matched_replace on the same seed.",
+      "threshold": {"max_i": 0.0, "min_a_mid": 0.95, "min_pair_pres": 0.90}
+    }
+  ]
+}
