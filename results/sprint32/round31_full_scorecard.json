@@ -6,50 +6,66 @@
   "phase": "THEOREM_GUIDED_DISCOVERY",
   "sources": {
     "cpu": "results/sprint32/probe_d/sprint32_d_frozen_cancellation_geometry_compiler.json",
-    "gpu": "PENDING"
+    "gpu": "results/sprint32_colab/probe_d/colab_sprint32_d_results.json"
+  },
+  "gpu_guards": {
+    "pass": false,
+    "replay_bit_exact_ok": true,
+    "adamw_recon_rel_err": 3.93e-08,
+    "max_full_logit_err": 1.51e-05,
+    "full_logit_err_threshold": 1.0e-05,
+    "full_cls_exact": "7/7",
+    "exceeding_steps": {"2960": 1.10e-05, "2968": 1.51e-05},
+    "strict_policy": "No post-hoc tolerance relaxation; GPU exploration predictions downgraded to NOT_TESTED"
+  },
+  "summary_counts": {
+    "calibration": {"total": 1, "PASS": 0, "FAIL": 1},
+    "exploration": {"total": 5, "CONFIRMED": 1, "FALSIFIED": 1, "NOT_TESTED": 3}
   },
   "predictions": {
     "R31-P01": {
       "category": "calibration",
-      "cpu_status": "CONFIRMED",
-      "gpu_status": "PENDING",
-      "status": "PENDING"
+      "cpu_status": "PASS",
+      "gpu_status": "FAIL",
+      "status": "FAIL",
+      "detail": "CPU all guards PASS; GPU max_full_logit_err=1.51e-05 > 1.00e-05 (Step 2960: 1.10e-05, Step 2968: 1.51e-05), while bit_exact=True, adamw_err=3.93e-08, full_cls_exact=7/7"
     },
     "R31-P02": {
       "category": "exploration",
       "environment": "CPU",
       "status": "CONFIRMED",
-      "passing_pairs": [
-        "h1_h3",
-        "h0_h7",
-        "h1_h7",
-        "h2_h7",
-        "h3_h7",
-        "h5_h7"
-      ],
-      "count": 6
+      "passing_pairs": ["h1_h3", "h0_h7", "h1_h7", "h2_h7", "h3_h7", "h5_h7"],
+      "count": 6,
+      "detail": "All 6/6 fixed pairs achieved 256/256 (1536/1536 total) under frozen PARALLEL_ONLY J_{||,0}=-alpha_0*a_0"
     },
     "R31-P03": {
       "category": "exploration",
       "environment": "CPU",
       "status": "FALSIFIED",
       "passing_pairs": [],
-      "count": 0
+      "count": 0,
+      "detail": "0/6 pairs rescued by ORTHOGONAL_ONLY (1374/1536 total)"
     },
     "R31-P04": {
       "category": "exploration",
       "environment": "GPU",
-      "status": "PENDING"
+      "status": "NOT_TESTED",
+      "conditional_observation": "WOULD_CONFIRM",
+      "conditional_values": {"Lambda_G_2960": 0.9704, "Lambda_H_2961": 1.0000}
     },
     "R31-P05": {
       "category": "exploration",
       "environment": "GPU",
-      "status": "PENDING"
+      "status": "NOT_TESTED",
+      "conditional_observation": "WOULD_CONFIRM",
+      "conditional_values": {"passing_heads": ["h1", "h2", "h3"], "count": 3}
     },
     "R31-P06": {
       "category": "exploration",
       "environment": "GPU",
-      "status": "PENDING"
+      "status": "NOT_TESTED",
+      "conditional_observation": "WOULD_FALSIFY",
+      "conditional_values": {"passing_heads": ["h1", "h2"], "Lambda_r": {"h1": 0.816, "h2": 0.792, "h3": 0.701}}
     }
   }
 }

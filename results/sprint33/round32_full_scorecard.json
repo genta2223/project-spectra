@@ -1,0 +1,54 @@
+{
+  "project": "Project SPECTRA",
+  "round": "Round 32",
+  "sprint": "Sprint 33",
+  "theme": "Shared Tail Cancellation and Prospective Impulse-Memory Transfer",
+  "phase": "THEOREM_GUIDED_DISCOVERY",
+  "sources": {
+    "cpu": "results/sprint33/probe_d/sprint33_d_shared_tail_cancellation_compiler.json",
+    "gpu": "PENDING"
+  },
+  "predictions": {
+    "R32-P01": {
+      "category": "calibration",
+      "cpu_status": "PASS",
+      "gpu_status": "PENDING",
+      "status": "PENDING"
+    },
+    "R32-P02": {
+      "category": "exploration",
+      "environment": "CPU",
+      "status": "CONFIRMED",
+      "passing_pairs": [
+        "h0_h7",
+        "h1_h7",
+        "h2_h7",
+        "h3_h7",
+        "h5_h7"
+      ],
+      "count": 5
+    },
+    "R32-P03": {
+      "category": "exploration",
+      "environment": "CPU",
+      "status": "FALSIFIED",
+      "passing_pairs": [],
+      "count": 0
+    },
+    "R32-P04": {
+      "category": "exploration",
+      "environment": "GPU",
+      "status": "PENDING"
+    },
+    "R32-P05": {
+      "category": "exploration",
+      "environment": "GPU",
+      "status": "PENDING"
+    },
+    "R32-P06": {
+      "category": "exploration",
+      "environment": "GPU",
+      "status": "PENDING"
+    }
+  }
+}

@@ -339,5 +339,32 @@
 ### 52. `SPECTRA-D-M30` — One-Step AdamW History vs Current-Gradient Shapley Attribution
 - **Class**: `M`
 - **Statement**: Holding direct weight decay $d$ and head update fixed, evaluating Backbone counterfactuals `BASE` ($\theta+d$), `HISTORY_ONLY` ($\theta+d+u_H$), `CURRENT_ONLY` ($\theta+d+u_G$), and `FULL` ($\theta+d+u_H+u_G$) yields exact 2-factor Shapley attributions $\phi_H, \phi_G$ ($\Delta = \phi_H + \phi_G$) and interaction $I_{HG} = (\mathrm{FULL}-\mathrm{BASE}) - (\mathrm{HIST}-\mathrm{BASE}) - (\mathrm{CURR}-\mathrm{BASE})$, with aggregated negative damage shares $\Lambda_H = D_H / (D_H + D_G)$ and $\Lambda_G = 1 - \Lambda_H$.
-- **Proof Status**: `DERIVED` (`empirical_application: PENDING` in Sprint 32 GPU).
+- **Proof Status**: `DERIVED` (`known_5330_K_collapse: CLOSED`; prospective application on fresh seeds `[5331, 5332]` in Sprint 33).
+- **Novelty Audit**: `NOT_AUDITED` (`publication: FROZEN`)
+
+### 53. `SPECTRA-D-C09` (Candidate) & `SPECTRA-D-C10` (Candidate) — Frozen Parallel Rescue & Orthogonal Damage
+- **Class**: `C` (Candidate finite instances; Sprint 32 `results/sprint32/probe_d/exact_frozen_cancellation_certificates.json`)
+- **Statement**:
+  - (`C09`) On `5330 W` fixed 6 pairs, frozen Step-2000 1D parallel cancellation $J_{\parallel,0} = -\alpha_0 a_0$ alone achieves **`256/256` on all `6/6` pairs (`1,536/1,536` total; `R31-P02 CONFIRMED`)** in exact rational arithmetic (explicitly noted as an oracle construction over archived finite inputs).
+  - (`C10`) Adding the orthogonal component $J_{\perp,0}$ to `PARALLEL_ONLY` causes exactly `15` strict-margin damages across the 6 pairs (`h1_h3: 256 -> 248`, `h5_h7: 256 -> 249`), while `ORTHOGONAL_ONLY` rescues `0/6` (`1,374/1,536`; `R31-P03 FALSIFIED`).
+- **Novelty Audit**: `NOT_AUDITED` (`publication: FROZEN`)
+
+### 54. `SPECTRA-D-M31..M36` (Candidates) — Frozen Tail Margins, Signed Functional Accounting, First-Moment Origin, & LOO Shared Cancellation
+- **Class**: `M`
+- **Statement**:
+  - (`M31`) **Frozen Cancellation Tail Condition**: Under $m_P = A_1 + J_{\parallel,0} = 1 + a_1 - \alpha_0 a_0$, an additive-failing input $x \in E_A$ ($a_1(x) \le -1$) is rescued iff $\alpha_0 a_0(x) < a_1(x) + 1$.
+  - (`M32`) **Rescue & Non-Damage Margins**: $\mu_{\mathrm{rescue}} = \min_{x \in E_A} m_P(x)$ and $\mu_{\mathrm{safe}} = \min_{x \notin E_A} m_P(x)$ quantify strict rescue and non-damage margins alongside $\rho_P^{95}, \rho_P^{100}$.
+  - (`M33`) **Orthogonal Tail Interference**: $m_F(x) = m_P(x) + J_{\perp,0}(x) \le 0$ on $x$ with $m_P(x) > 0$ occurs iff $J_{\perp,0}(x) \le -m_P(x)$ (15 instances on `h1_h3, h5_h7`).
+  - (`M34`) **Signed Functional Accounting**: Decomposing head-wise $\phi_H, \phi_G$ into damage $D_H, D_G$, improvement $I_H, I_G$, and net polarity $P_H = I_H - D_H$, $P_G = I_G - D_G$.
+  - (`M35`) **First-Moment Origin Decomposition**: At Aftershock step $s+1$, the history step decomposes exactly into the preceding impulse gradient contribution and older momentum: $u_H(s+1) = u^{(s)}(s+1) + u^{(\mathrm{older})}(s+1)$ via $m_s = (1-\beta_1) g_s + \beta_1 m_{s-1}$.
+  - (`M36`) **Leave-One-Pair-Out (LOO) Shared Cancellation**: For $p \ni h_7$, $v_{H,-p} = \frac{1}{6}\sum_{q \ni h_7, q \neq p} c_q$ with Step-2000-only projection $\lambda_p(v) = -\langle a_{p,0}, v \rangle / \|v\|_2^2$ tests whether parallel cancellation is shared across head $h_7$ without target-pair leakage.
+- **Proof Status**: `DERIVED` (`empirical_application: PENDING` in Sprint 33).
+- **Novelty Audit**: `NOT_AUDITED` (`publication: FROZEN`)
+
+### 55. `SPECTRA-D-E36..E38` (Candidates) — Conditional Memory-Residual Attribution & Shared Cancellation Hypothesis (`known_5330_K_collapse: CLOSED`)
+- **Class**: `E` (`known_5330_K_collapse: CLOSED` — no further reruns on `5330 K`)
+- **Statement**:
+  - (`E36`, `CONDITIONAL`) In Sprint 32 `5330 K` (calibration failed at `max_full_logit_err = 1.51e-5 > 1.00e-5`, so `R31-P04..P06` are officially `NOT_TESTED`), conditional observations showed $\Lambda_G(2960) = 0.9704$ and $\Lambda_H(2961) = 1.0000$ (`WOULD_CONFIRM`).
+  - (`E37`, `CONDITIONAL / CALIBRATION FAILED`) Conditionally at Step 2961, `3/3` failing heads (`h1, h2, h3`) reproduced solo failure under `HISTORY_ONLY` (`WOULD_CONFIRM`), while residual share $\Lambda_r$ was `[0.816, 0.792, 0.701]` (`2/3 >= 0.75`, `WOULD_FALSIFY`).
+  - (`E38`, `HYPOTHESIS`) Shared head-level cancellation across `h7`-containing pairs is tested prospectively in Sprint 33 CPU (`M36`), while Trigger–Aftershock transfer is tested on unused fresh seeds `[5331, 5332]` in Sprint 33 GPU.
 - **Novelty Audit**: `NOT_AUDITED` (`publication: FROZEN`)

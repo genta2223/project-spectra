@@ -1,0 +1,307 @@
+{
+  "project": "Project SPECTRA",
+  "sprint": "Sprint 33",
+  "source_raw_logits_sha256": "16eedda432794f22fc2e5716f9469df820db9bc547c96100632322ee7b5324a6",
+  "fixed_5_h7_pairs": {
+    "h0_h7": {
+      "heads": [
+        0,
+        7
+      ],
+      "ref_head": 7,
+      "is_fixed_5_h7": true,
+      "lambda_H_float": 1.4024135834474631,
+      "lambda_N_float": 1.2186115733857146,
+      "shared_approx_err_linf_float": 0.19050108032503663,
+      "ADD": {
+        "N_strict": 224,
+        "rescue_count": 0,
+        "damage_count": 0,
+        "norm_rho_95_float": -0.26143986520520024
+      },
+      "OWN_PARALLEL": {
+        "N_strict": 256,
+        "rescue_count": 32,
+        "damage_count": 0,
+        "norm_rho_95_float": 0.13106987893456906
+      },
+      "SHARED_HEAD": {
+        "N_strict": 256,
+        "rescue_count": 32,
+        "damage_count": 0,
+        "norm_rho_95_float": 0.29398614607996826
+      },
+      "NONSHARED_HEAD": {
+        "N_strict": 256,
+        "rescue_count": 32,
+        "damage_count": 0,
+        "norm_rho_95_float": 0.1435499514165419
+      },
+      "FULL_FROZEN": {
+        "N_strict": 256,
+        "rescue_count": 32,
+        "damage_count": 0,
+        "norm_rho_95_float": 0.06187986121257385
+      },
+      "CURRENT": {
+        "N_strict": 256,
+        "rescue_count": 32,
+        "damage_count": 0,
+        "norm_rho_95_float": 0.5247482275862849
+      },
+      "N_H_minus_N_N": 0,
+      "meets_R32_P02": true,
+      "meets_R32_P03": false
+    },
+    "h1_h7": {
+      "heads": [
+        1,
+        7
+      ],
+      "ref_head": 7,
+      "is_fixed_5_h7": true,
+      "lambda_H_float": 1.3416074437402052,
+      "lambda_N_float": 1.1537889484165569,
+      "shared_approx_err_linf_float": 0.14989708347243655,
+      "ADD": {
+        "N_strict": 243,
+        "rescue_count": 0,
+        "damage_count": 0,
+        "norm_rho_95_float": -0.0059905763232789245
+      },
+      "OWN_PARALLEL": {
+        "N_strict": 256,
+        "rescue_count": 13,
+        "damage_count": 0,
+        "norm_rho_95_float": 0.3590451764467461
+      },
+      "SHARED_HEAD": {
+        "N_strict": 256,
+        "rescue_count": 13,
+        "damage_count": 0,
+        "norm_rho_95_float": 0.39202508717562107
+      },
+      "NONSHARED_HEAD": {
+        "N_strict": 256,
+        "rescue_count": 13,
+        "damage_count": 0,
+        "norm_rho_95_float": 0.33616651630150757
+      },
+      "FULL_FROZEN": {
+        "N_strict": 256,
+        "rescue_count": 13,
+        "damage_count": 0,
+        "norm_rho_95_float": 0.31997999101377866
+      },
+      "CURRENT": {
+        "N_strict": 256,
+        "rescue_count": 13,
+        "damage_count": 0,
+        "norm_rho_95_float": 0.7120282446670537
+      },
+      "N_H_minus_N_N": 0,
+      "meets_R32_P02": true,
+      "meets_R32_P03": false
+    },
+    "h2_h7": {
+      "heads": [
+        2,
+        7
+      ],
+      "ref_head": 7,
+      "is_fixed_5_h7": true,
+      "lambda_H_float": 1.3741408259214138,
+      "lambda_N_float": 1.1864529575973604,
+      "shared_approx_err_linf_float": 0.19052599217929703,
+      "ADD": {
+        "N_strict": 227,
+        "rescue_count": 0,
+        "damage_count": 0,
+        "norm_rho_95_float": -0.13937380172195654
+      },
+      "OWN_PARALLEL": {
+        "N_strict": 256,
+        "rescue_count": 29,
+        "damage_count": 0,
+        "norm_rho_95_float": 0.24449248825811423
+      },
+      "SHARED_HEAD": {
+        "N_strict": 256,
+        "rescue_count": 29,
+        "damage_count": 0,
+        "norm_rho_95_float": 0.3829195570434879
+      },
+      "NONSHARED_HEAD": {
+        "N_strict": 256,
+        "rescue_count": 29,
+        "damage_count": 0,
+        "norm_rho_95_float": 0.2473203532951174
+      },
+      "FULL_FROZEN": {
+        "N_strict": 256,
+        "rescue_count": 29,
+        "damage_count": 0,
+        "norm_rho_95_float": 0.18838403827370453
+      },
+      "CURRENT": {
+        "N_strict": 256,
+        "rescue_count": 29,
+        "damage_count": 0,
+        "norm_rho_95_float": 0.6821604637332911
+      },
+      "N_H_minus_N_N": 0,
+      "meets_R32_P02": true,
+      "meets_R32_P03": false
+    },
+    "h3_h7": {
+      "heads": [
+        3,
+        7
+      ],
+      "ref_head": 7,
+      "is_fixed_5_h7": true,
+      "lambda_H_float": 1.4108367411180425,
+      "lambda_N_float": 1.2210116832854963,
+      "shared_approx_err_linf_float": 0.18843106802340798,
+      "ADD": {
+        "N_strict": 239,
+        "rescue_count": 0,
+        "damage_count": 0,
+        "norm_rho_95_float": -0.017811899480508524
+      },
+      "OWN_PARALLEL": {
+        "N_strict": 256,
+        "rescue_count": 17,
+        "damage_count": 0,
+        "norm_rho_95_float": 0.38168197430616424
+      },
+      "SHARED_HEAD": {
+        "N_strict": 256,
+        "rescue_count": 17,
+        "damage_count": 0,
+        "norm_rho_95_float": 0.5154623936097432
+      },
+      "NONSHARED_HEAD": {
+        "N_strict": 256,
+        "rescue_count": 17,
+        "damage_count": 0,
+        "norm_rho_95_float": 0.3727515737225947
+      },
+      "FULL_FROZEN": {
+        "N_strict": 256,
+        "rescue_count": 17,
+        "damage_count": 0,
+        "norm_rho_95_float": 0.31473597622742544
+      },
+      "CURRENT": {
+        "N_strict": 256,
+        "rescue_count": 17,
+        "damage_count": 0,
+        "norm_rho_95_float": 0.6896072022030476
+      },
+      "N_H_minus_N_N": 0,
+      "meets_R32_P02": true,
+      "meets_R32_P03": false
+    },
+    "h5_h7": {
+      "heads": [
+        5,
+        7
+      ],
+      "ref_head": 7,
+      "is_fixed_5_h7": true,
+      "lambda_H_float": 1.2843374492263502,
+      "lambda_N_float": 1.1179439225123282,
+      "shared_approx_err_linf_float": 0.27879340963365595,
+      "ADD": {
+        "N_strict": 229,
+        "rescue_count": 0,
+        "damage_count": 0,
+        "norm_rho_95_float": -0.14652036365006912
+      },
+      "OWN_PARALLEL": {
+        "N_strict": 256,
+        "rescue_count": 27,
+        "damage_count": 0,
+        "norm_rho_95_float": 0.22393767573876275
+      },
+      "SHARED_HEAD": {
+        "N_strict": 253,
+        "rescue_count": 27,
+        "damage_count": 3,
+        "norm_rho_95_float": 0.11553450290277976
+      },
+      "NONSHARED_HEAD": {
+        "N_strict": 248,
+        "rescue_count": 27,
+        "damage_count": 8,
+        "norm_rho_95_float": 0.07583644827697604
+      },
+      "FULL_FROZEN": {
+        "N_strict": 249,
+        "rescue_count": 27,
+        "damage_count": 7,
+        "norm_rho_95_float": 0.04555239560951716
+      },
+      "CURRENT": {
+        "N_strict": 256,
+        "rescue_count": 27,
+        "damage_count": 0,
+        "norm_rho_95_float": 0.41924011887779133
+      },
+      "N_H_minus_N_N": 5,
+      "meets_R32_P02": true,
+      "meets_R32_P03": false
+    }
+  },
+  "h1_h3_control": {
+    "heads": [
+      1,
+      3
+    ],
+    "ref_head": 1,
+    "is_fixed_5_h7": false,
+    "lambda_H_float": 1.0932953218037034,
+    "lambda_N_float": 1.1650855763452503,
+    "shared_approx_err_linf_float": 0.13780844516796073,
+    "ADD": {
+      "N_strict": 240,
+      "rescue_count": 0,
+      "damage_count": 0,
+      "norm_rho_95_float": -0.05397262010558778
+    },
+    "OWN_PARALLEL": {
+      "N_strict": 256,
+      "rescue_count": 16,
+      "damage_count": 0,
+      "norm_rho_95_float": 0.23449257687229053
+    },
+    "SHARED_HEAD": {
+      "N_strict": 249,
+      "rescue_count": 9,
+      "damage_count": 0,
+      "norm_rho_95_float": 0.1734019957819294
+    },
+    "NONSHARED_HEAD": {
+      "N_strict": 248,
+      "rescue_count": 8,
+      "damage_count": 0,
+      "norm_rho_95_float": 0.18182551878379855
+    },
+    "FULL_FROZEN": {
+      "N_strict": 248,
+      "rescue_count": 8,
+      "damage_count": 0,
+      "norm_rho_95_float": 0.06511668740918407
+    },
+    "CURRENT": {
+      "N_strict": 248,
+      "rescue_count": 8,
+      "damage_count": 0,
+      "norm_rho_95_float": 0.0605228336274929
+    },
+    "N_H_minus_N_N": 1,
+    "meets_R32_P02": true,
+    "meets_R32_P03": false
+  }
+}

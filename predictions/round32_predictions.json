@@ -1,0 +1,57 @@
+{
+  "project": "Project SPECTRA",
+  "round": "Round 32",
+  "sprint": "Sprint 33",
+  "allowed_statuses": ["CONFIRMED", "FALSIFIED", "NOT_TESTED"],
+  "note": "If overall R32-P01 fails due to GPU calibration, independent CPU exploration verdicts (R32-P02, R32-P03) remain valid whenever CPU guards pass.",
+  "predictions": [
+    {
+      "id": "R32-P01",
+      "probe": "Probe D",
+      "environment": "CPU+GPU",
+      "category": "calibration",
+      "statement": "CPU exact verifications (Sprint 32 repro, M31..M33/M36 identities, least-squares optimality, target-pair exclusion, synthetic controls) and GPU mandatory guards (fresh unused seeds [5331, 5332], Step 1010 fixed calibration & all eligible events Native FULL exact match, Analytic FULL max logit err <= 1e-5, AdamW recon rel err <= 1e-6, FULL cls exact, M28..M30/M34..M35 identities, RNG/state invariance, total_actual_caps==0, AST assert==0) all pass.",
+      "threshold": {"max_analytic_full_logit_err": 1e-5, "max_adamw_recon_rel_err": 1e-6}
+    },
+    {
+      "id": "R32-P02",
+      "probe": "Probe D",
+      "environment": "CPU",
+      "category": "exploration",
+      "statement": "Among the fixed 5 h7-containing pairs on 5330 W (h0_h7, h1_h7, h2_h7, h3_h7, h5_h7), at least 3/5 achieve strict positive-margin bit-1 count N_H(p) >= 244/256 under Leave-One-Pair-Out SHARED_HEAD (A_1 + c_{p,H}) in exact rational arithmetic.",
+      "threshold": {"min_shared_head_rescue_pairs": 3, "fixed_5_h7_pairs": ["h0_h7", "h1_h7", "h2_h7", "h3_h7", "h5_h7"]}
+    },
+    {
+      "id": "R32-P03",
+      "probe": "Probe D",
+      "environment": "CPU",
+      "category": "exploration",
+      "statement": "Among the same fixed 5 h7-containing pairs on 5330 W, at least 3/5 satisfy N_H(p) - N_N(p) >= 8 (SHARED_HEAD beats NONSHARED_HEAD by at least 8 strict-positive inputs).",
+      "threshold": {"min_advantage_pairs": 3, "min_input_gain": 8}
+    },
+    {
+      "id": "R32-P04",
+      "probe": "Probe D",
+      "environment": "GPU",
+      "category": "exploration",
+      "statement": "During Continuation (Step 1001..2000) of unused fresh seeds [5331, 5332], at least 1 eligible Trigger-Aftershock consecutive pair (s, s+1) occurs under the outcome-independent pre-fixed rule (s: singleton & ||u_s||>0.05 & M_G(s)>=0.80; s+1: original k in {4,6} & ||u_{s+1}||>0.05 & M_H(s+1)>=0.80).",
+      "threshold": {"min_eligible_pairs": 1, "fresh_seeds": [5331, 5332]}
+    },
+    {
+      "id": "R32-P05",
+      "probe": "Probe D",
+      "environment": "GPU",
+      "category": "exploration",
+      "statement": "For at least 1 of the first eligible (s, s+1) pairs, Lambda_G(s) >= 0.80 at impulse step s AND Lambda_H(s+1) >= 0.80 at Aftershock step s+1 (all 8 heads positive amplitude and positive damage denominator at both steps).",
+      "threshold": {"min_lambda_G_s": 0.8, "min_lambda_H_s1": 0.8}
+    },
+    {
+      "id": "R32-P06",
+      "probe": "Probe D",
+      "environment": "GPU",
+      "category": "exploration",
+      "statement": "At least 1 eligible Aftershock step s+1 has >= 1 head simultaneously satisfying acc_pre >= 0.95, acc_BASE >= 0.95, acc_HISTORY < 0.95, acc_CURRENT >= 0.95, and acc_FULL < 0.95.",
+      "threshold": {"min_solo_history_fail_heads": 1}
+    }
+  ]
+}
