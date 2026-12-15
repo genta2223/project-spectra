@@ -1,0 +1,57 @@
+{
+  "project": "Project SPECTRA",
+  "round": "Round 28",
+  "sprint": "Sprint 29",
+  "reference_commit": "8b9d436",
+  "allowed_statuses": ["PASS", "CONFIRMED", "FALSIFIED", "NOT_TESTED", "INVALID"],
+  "predictions": [
+    {
+      "id": "R28-P01",
+      "probe": "Probe D",
+      "environment": "CPU",
+      "category": "calibration",
+      "statement": "Exact reproduction of Sprint 28 5329/5330 pair diagnostics (R_2, RI, ADD, M11_crit), M15..M17 decomposition & balance identity, M16 exact order-statistic q_(244) equivalence with strict positive-margin counts, and synthetic SR-monotonicity / bit-0 constraint / zero-margin controls all pass (10/10).",
+      "threshold": {"all_10_controls_pass": true}
+    },
+    {
+      "id": "R28-P02",
+      "probe": "Probe D",
+      "environment": "CPU",
+      "category": "exploration",
+      "statement": "On 5330 C_uniform_singleton final state, full both-bit 1st-order additive proxy z_S^ADD = sum_{h in S} z_{h} - (|S|-1) z_0 (System B) achieves acc_both_256 >= 0.95 on ALL 255/255 non-empty masks (any single failure -> FALSIFIED; strict positive-margin criterion also logged).",
+      "threshold": {"required_sufficient_nonempty_masks": 255}
+    },
+    {
+      "id": "R28-P03",
+      "probe": "Probe D",
+      "environment": "CPU",
+      "category": "exploration",
+      "statement": "On 5330 C_uniform_singleton higher-order masks (k >= 3, 219 masks): (1) >= 90% (>= 198/219) exhibit target-amplitude compression D_S = b_S^ADD - b_S > 0, AND (2) >= 1 of those 219 masks simultaneously satisfies ORIG sufficient, ADD sufficient, RI insufficient, D_S > 0, and C_S > 0 (System A: bit-0 fixed, bit-1 swapped).",
+      "threshold": {"min_compressed_kge3": 198, "min_coexisting_orig_add_not_ri": 1}
+    },
+    {
+      "id": "R28-P04",
+      "probe": "Probe D",
+      "environment": "GPU",
+      "category": "exploration",
+      "statement": "On at least 1 eligible seed in [5328, 5330], W_withdraw_coverage (singleton coverage withdrawn from Step 2001..3000) retains all-8 singleton perfect classification (min_h acc_256({h}) == 1.0) AND all-255 non-empty mask 95% sufficiency (F_all(3000) == 1.0) at Step 3000.",
+      "threshold": {"min_singleton_acc256": 1.0, "min_f_all_3000": 1.0}
+    },
+    {
+      "id": "R28-P05",
+      "probe": "Probe D",
+      "environment": "GPU",
+      "category": "exploration",
+      "statement": "On at least 1 eligible seed in [5328, 5330], K_keep_coverage preserves all 8 sufficient singletons at Step 3000 (|S_{1,K}(3000)| == 8), exceeds W_withdraw_coverage by >= 2 sufficient singletons (|S_{1,K}(3000)| - |S_{1,W}(3000)| >= 2), and achieves P_{2,K}(3000) == 1.0.",
+      "threshold": {"min_k_singletons": 8, "min_gain_k_over_w": 2, "min_p2_k": 1.0}
+    },
+    {
+      "id": "R28-P06",
+      "probe": "Probe D",
+      "environment": "GPU",
+      "category": "exploration",
+      "statement": "On 5330 W_withdraw_coverage at Step 3000, real pairs retain 28/28 sufficiency (R_2^ORIG == 1.0), full both-bit ADD pairs retain 28/28 sufficiency (R_2^{ADD,both} == 1.0), AND at least 1 pair exhibits D_ij > 0, C_ij > 0, and acc_ij^RI < 0.95 simultaneously.",
+      "threshold": {"min_r2_orig": 1.0, "min_r2_add_both": 1.0, "min_compressed_comp_ri_fail_pairs": 1}
+    }
+  ]
+}

@@ -1,0 +1,1390 @@
+{
+  "project": "Project SPECTRA",
+  "round": "Round 28",
+  "sprint": "Sprint 29",
+  "probe": "Probe D (SIGNAL-COMPRESSION-COMPILER)",
+  "timestamp_utc": "2026-12-15T14:09:28.321383+00:00",
+  "elapsed_sec": 3.532641700003296,
+  "environment": {
+    "python": "3.11.9",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "numpy": "2.4.6"
+  },
+  "calibration_controls_10": {
+    "1_hash_and_all256_axis_ok": true,
+    "2_sprint28_pair_repro_ok": true,
+    "3_m11_m14_identity_ok": true,
+    "4_m15_recon_ok": true,
+    "5_m16_order_stat_equiv_ok": true,
+    "6_m17_balance_identity_ok": true,
+    "7_synthetic_sr_monotonicity_ok": true,
+    "8_synthetic_bit0_constraint_ok": true,
+    "9_synthetic_zero_margin_ok": true,
+    "10_explicit_no_assert_ok": true
+  },
+  "identity_max_errors": {
+    "max_m11_err": 9.094947017729282e-13,
+    "max_m14_err": 0.0,
+    "max_m15_err": 0.0,
+    "m16_mismatches": 0,
+    "max_m17_err": 0.0
+  },
+  "primary_states": {
+    "seed_5329_A_original": {
+      "identities": {
+        "max_m11_err": 6.821210263296962e-13,
+        "max_m14_err": 0.0,
+        "max_m15_err": 0.0,
+        "m16_mismatches": 0,
+        "max_m17_err": 0.0
+      },
+      "pair_summary": {
+        "ORIG": 28,
+        "RI": 23,
+        "ADD": 25,
+        "SR": 28,
+        "RI_norm": 25,
+        "ADD_both_std": 25,
+        "ADD_both_strict": 25,
+        "m11_critical_count": 5
+      },
+      "all255_sysA_totals": {
+        "total": 255,
+        "ORIG": 249,
+        "RI": 109,
+        "ADD": 246,
+        "SR": 249,
+        "RI_norm": 246,
+        "D_pos": 245,
+        "C_pos": 247,
+        "H_pos": 246,
+        "coexist_orig_add_not_ri": 137
+      },
+      "all255_sysB_totals": {
+        "total": 255,
+        "ADD_both_std": 246,
+        "ADD_both_strict": 246,
+        "ADD_bit1_std": 246
+      },
+      "by_k_sysA": {
+        "1": {
+          "total": 8,
+          "ORIG": 2,
+          "RI": 2,
+          "ADD": 2,
+          "SR": 2,
+          "RI_norm": 2,
+          "D_pos": 0,
+          "C_pos": 0,
+          "H_pos": 0,
+          "coexist_orig_add_not_ri": 0
+        },
+        "2": {
+          "total": 28,
+          "ORIG": 28,
+          "RI": 23,
+          "ADD": 25,
+          "SR": 28,
+          "RI_norm": 25,
+          "D_pos": 26,
+          "C_pos": 28,
+          "H_pos": 27,
+          "coexist_orig_add_not_ri": 2
+        },
+        "3": {
+          "total": 56,
+          "ORIG": 56,
+          "RI": 53,
+          "ADD": 56,
+          "SR": 56,
+          "RI_norm": 56,
+          "D_pos": 56,
+          "C_pos": 56,
+          "H_pos": 56,
+          "coexist_orig_add_not_ri": 3
+        },
+        "4": {
+          "total": 70,
+          "ORIG": 70,
+          "RI": 31,
+          "ADD": 70,
+          "SR": 70,
+          "RI_norm": 70,
+          "D_pos": 70,
+          "C_pos": 70,
+          "H_pos": 70,
+          "coexist_orig_add_not_ri": 39
+        },
+        "5": {
+          "total": 56,
+          "ORIG": 56,
+          "RI": 0,
+          "ADD": 56,
+          "SR": 56,
+          "RI_norm": 56,
+          "D_pos": 56,
+          "C_pos": 56,
+          "H_pos": 56,
+          "coexist_orig_add_not_ri": 56
+        },
+        "6": {
+          "total": 28,
+          "ORIG": 28,
+          "RI": 0,
+          "ADD": 28,
+          "SR": 28,
+          "RI_norm": 28,
+          "D_pos": 28,
+          "C_pos": 28,
+          "H_pos": 28,
+          "coexist_orig_add_not_ri": 28
+        },
+        "7": {
+          "total": 8,
+          "ORIG": 8,
+          "RI": 0,
+          "ADD": 8,
+          "SR": 8,
+          "RI_norm": 8,
+          "D_pos": 8,
+          "C_pos": 8,
+          "H_pos": 8,
+          "coexist_orig_add_not_ri": 8
+        },
+        "8": {
+          "total": 1,
+          "ORIG": 1,
+          "RI": 0,
+          "ADD": 1,
+          "SR": 1,
+          "RI_norm": 1,
+          "D_pos": 1,
+          "C_pos": 1,
+          "H_pos": 1,
+          "coexist_orig_add_not_ri": 1
+        }
+      },
+      "by_k_sysB": {
+        "1": {
+          "total": 8,
+          "ADD_both_std": 2,
+          "ADD_both_strict": 2,
+          "ADD_bit1_std": 2
+        },
+        "2": {
+          "total": 28,
+          "ADD_both_std": 25,
+          "ADD_both_strict": 25,
+          "ADD_bit1_std": 25
+        },
+        "3": {
+          "total": 56,
+          "ADD_both_std": 56,
+          "ADD_both_strict": 56,
+          "ADD_bit1_std": 56
+        },
+        "4": {
+          "total": 70,
+          "ADD_both_std": 70,
+          "ADD_both_strict": 70,
+          "ADD_bit1_std": 70
+        },
+        "5": {
+          "total": 56,
+          "ADD_both_std": 56,
+          "ADD_both_strict": 56,
+          "ADD_bit1_std": 56
+        },
+        "6": {
+          "total": 28,
+          "ADD_both_std": 28,
+          "ADD_both_strict": 28,
+          "ADD_bit1_std": 28
+        },
+        "7": {
+          "total": 8,
+          "ADD_both_std": 8,
+          "ADD_both_strict": 8,
+          "ADD_bit1_std": 8
+        },
+        "8": {
+          "total": 1,
+          "ADD_both_std": 1,
+          "ADD_both_strict": 1,
+          "ADD_bit1_std": 1
+        }
+      },
+      "kge3_summary": {
+        "total": 219,
+        "D_pos_count": 219,
+        "D_pos_rate": 1.0,
+        "coexist_orig_add_not_ri_count": 135,
+        "coexist_sample_masks": [
+          11,
+          13,
+          14,
+          15,
+          23,
+          27,
+          29,
+          30,
+          31,
+          39,
+          43,
+          45
+        ]
+      }
+    },
+    "seed_5329_C_uniform_singleton": {
+      "identities": {
+        "max_m11_err": 4.547473508864641e-13,
+        "max_m14_err": 0.0,
+        "max_m15_err": 0.0,
+        "m16_mismatches": 0,
+        "max_m17_err": 0.0
+      },
+      "pair_summary": {
+        "ORIG": 28,
+        "RI": 19,
+        "ADD": 28,
+        "SR": 28,
+        "RI_norm": 28,
+        "ADD_both_std": 26,
+        "ADD_both_strict": 26,
+        "m11_critical_count": 9
+      },
+      "all255_sysA_totals": {
+        "total": 255,
+        "ORIG": 250,
+        "RI": 38,
+        "ADD": 250,
+        "SR": 250,
+        "RI_norm": 250,
+        "D_pos": 247,
+        "C_pos": 247,
+        "H_pos": 247,
+        "coexist_orig_add_not_ri": 212
+      },
+      "all255_sysB_totals": {
+        "total": 255,
+        "ADD_both_std": 224,
+        "ADD_both_strict": 224,
+        "ADD_bit1_std": 250
+      },
+      "by_k_sysA": {
+        "1": {
+          "total": 8,
+          "ORIG": 3,
+          "RI": 3,
+          "ADD": 3,
+          "SR": 3,
+          "RI_norm": 3,
+          "D_pos": 0,
+          "C_pos": 0,
+          "H_pos": 0,
+          "coexist_orig_add_not_ri": 0
+        },
+        "2": {
+          "total": 28,
+          "ORIG": 28,
+          "RI": 19,
+          "ADD": 28,
+          "SR": 28,
+          "RI_norm": 28,
+          "D_pos": 28,
+          "C_pos": 28,
+          "H_pos": 28,
+          "coexist_orig_add_not_ri": 9
+        },
+        "3": {
+          "total": 56,
+          "ORIG": 56,
+          "RI": 16,
+          "ADD": 56,
+          "SR": 56,
+          "RI_norm": 56,
+          "D_pos": 56,
+          "C_pos": 56,
+          "H_pos": 56,
+          "coexist_orig_add_not_ri": 40
+        },
+        "4": {
+          "total": 70,
+          "ORIG": 70,
+          "RI": 0,
+          "ADD": 70,
+          "SR": 70,
+          "RI_norm": 70,
+          "D_pos": 70,
+          "C_pos": 70,
+          "H_pos": 70,
+          "coexist_orig_add_not_ri": 70
+        },
+        "5": {
+          "total": 56,
+          "ORIG": 56,
+          "RI": 0,
+          "ADD": 56,
+          "SR": 56,
+          "RI_norm": 56,
+          "D_pos": 56,
+          "C_pos": 56,
+          "H_pos": 56,
+          "coexist_orig_add_not_ri": 56
+        },
+        "6": {
+          "total": 28,
+          "ORIG": 28,
+          "RI": 0,
+          "ADD": 28,
+          "SR": 28,
+          "RI_norm": 28,
+          "D_pos": 28,
+          "C_pos": 28,
+          "H_pos": 28,
+          "coexist_orig_add_not_ri": 28
+        },
+        "7": {
+          "total": 8,
+          "ORIG": 8,
+          "RI": 0,
+          "ADD": 8,
+          "SR": 8,
+          "RI_norm": 8,
+          "D_pos": 8,
+          "C_pos": 8,
+          "H_pos": 8,
+          "coexist_orig_add_not_ri": 8
+        },
+        "8": {
+          "total": 1,
+          "ORIG": 1,
+          "RI": 0,
+          "ADD": 1,
+          "SR": 1,
+          "RI_norm": 1,
+          "D_pos": 1,
+          "C_pos": 1,
+          "H_pos": 1,
+          "coexist_orig_add_not_ri": 1
+        }
+      },
+      "by_k_sysB": {
+        "1": {
+          "total": 8,
+          "ADD_both_std": 3,
+          "ADD_both_strict": 3,
+          "ADD_bit1_std": 3
+        },
+        "2": {
+          "total": 28,
+          "ADD_both_std": 26,
+          "ADD_both_strict": 26,
+          "ADD_bit1_std": 28
+        },
+        "3": {
+          "total": 56,
+          "ADD_both_std": 51,
+          "ADD_both_strict": 51,
+          "ADD_bit1_std": 56
+        },
+        "4": {
+          "total": 70,
+          "ADD_both_std": 62,
+          "ADD_both_strict": 62,
+          "ADD_bit1_std": 70
+        },
+        "5": {
+          "total": 56,
+          "ADD_both_std": 48,
+          "ADD_both_strict": 48,
+          "ADD_bit1_std": 56
+        },
+        "6": {
+          "total": 28,
+          "ADD_both_std": 25,
+          "ADD_both_strict": 25,
+          "ADD_bit1_std": 28
+        },
+        "7": {
+          "total": 8,
+          "ADD_both_std": 8,
+          "ADD_both_strict": 8,
+          "ADD_bit1_std": 8
+        },
+        "8": {
+          "total": 1,
+          "ADD_both_std": 1,
+          "ADD_both_strict": 1,
+          "ADD_bit1_std": 1
+        }
+      },
+      "kge3_summary": {
+        "total": 219,
+        "D_pos_count": 219,
+        "D_pos_rate": 1.0,
+        "coexist_orig_add_not_ri_count": 203,
+        "coexist_sample_masks": [
+          7,
+          11,
+          13,
+          14,
+          15,
+          19,
+          21,
+          22,
+          23,
+          25,
+          26,
+          27
+        ]
+      }
+    },
+    "seed_5330_A_original": {
+      "identities": {
+        "max_m11_err": 6.821210263296962e-13,
+        "max_m14_err": 0.0,
+        "max_m15_err": 0.0,
+        "m16_mismatches": 0,
+        "max_m17_err": 0.0
+      },
+      "pair_summary": {
+        "ORIG": 26,
+        "RI": 17,
+        "ADD": 20,
+        "SR": 26,
+        "RI_norm": 20,
+        "ADD_both_std": 20,
+        "ADD_both_strict": 20,
+        "m11_critical_count": 9
+      },
+      "all255_sysA_totals": {
+        "total": 255,
+        "ORIG": 248,
+        "RI": 127,
+        "ADD": 242,
+        "SR": 248,
+        "RI_norm": 242,
+        "D_pos": 247,
+        "C_pos": 247,
+        "H_pos": 241,
+        "coexist_orig_add_not_ri": 115
+      },
+      "all255_sysB_totals": {
+        "total": 255,
+        "ADD_both_std": 210,
+        "ADD_both_strict": 210,
+        "ADD_bit1_std": 242
+      },
+      "by_k_sysA": {
+        "1": {
+          "total": 8,
+          "ORIG": 3,
+          "RI": 3,
+          "ADD": 3,
+          "SR": 3,
+          "RI_norm": 3,
+          "D_pos": 0,
+          "C_pos": 0,
+          "H_pos": 0,
+          "coexist_orig_add_not_ri": 0
+        },
+        "2": {
+          "total": 28,
+          "ORIG": 26,
+          "RI": 17,
+          "ADD": 20,
+          "SR": 26,
+          "RI_norm": 20,
+          "D_pos": 28,
+          "C_pos": 28,
+          "H_pos": 22,
+          "coexist_orig_add_not_ri": 3
+        },
+        "3": {
+          "total": 56,
+          "ORIG": 56,
+          "RI": 47,
+          "ADD": 56,
+          "SR": 56,
+          "RI_norm": 56,
+          "D_pos": 56,
+          "C_pos": 56,
+          "H_pos": 56,
+          "coexist_orig_add_not_ri": 9
+        },
+        "4": {
+          "total": 70,
+          "ORIG": 70,
+          "RI": 56,
+          "ADD": 70,
+          "SR": 70,
+          "RI_norm": 70,
+          "D_pos": 70,
+          "C_pos": 70,
+          "H_pos": 70,
+          "coexist_orig_add_not_ri": 14
+        },
+        "5": {
+          "total": 56,
+          "ORIG": 56,
+          "RI": 4,
+          "ADD": 56,
+          "SR": 56,
+          "RI_norm": 56,
+          "D_pos": 56,
+          "C_pos": 56,
+          "H_pos": 56,
+          "coexist_orig_add_not_ri": 52
+        },
+        "6": {
+          "total": 28,
+          "ORIG": 28,
+          "RI": 0,
+          "ADD": 28,
+          "SR": 28,
+          "RI_norm": 28,
+          "D_pos": 28,
+          "C_pos": 28,
+          "H_pos": 28,
+          "coexist_orig_add_not_ri": 28
+        },
+        "7": {
+          "total": 8,
+          "ORIG": 8,
+          "RI": 0,
+          "ADD": 8,
+          "SR": 8,
+          "RI_norm": 8,
+          "D_pos": 8,
+          "C_pos": 8,
+          "H_pos": 8,
+          "coexist_orig_add_not_ri": 8
+        },
+        "8": {
+          "total": 1,
+          "ORIG": 1,
+          "RI": 0,
+          "ADD": 1,
+          "SR": 1,
+          "RI_norm": 1,
+          "D_pos": 1,
+          "C_pos": 1,
+          "H_pos": 1,
+          "coexist_orig_add_not_ri": 1
+        }
+      },
+      "by_k_sysB": {
+        "1": {
+          "total": 8,
+          "ADD_both_std": 3,
+          "ADD_both_strict": 3,
+          "ADD_bit1_std": 3
+        },
+        "2": {
+          "total": 28,
+          "ADD_both_std": 20,
+          "ADD_both_strict": 20,
+          "ADD_bit1_std": 20
+        },
+        "3": {
+          "total": 56,
+          "ADD_both_std": 56,
+          "ADD_both_strict": 56,
+          "ADD_bit1_std": 56
+        },
+        "4": {
+          "total": 70,
+          "ADD_both_std": 68,
+          "ADD_both_strict": 68,
+          "ADD_bit1_std": 70
+        },
+        "5": {
+          "total": 56,
+          "ADD_both_std": 46,
+          "ADD_both_strict": 46,
+          "ADD_bit1_std": 56
+        },
+        "6": {
+          "total": 28,
+          "ADD_both_std": 15,
+          "ADD_both_strict": 15,
+          "ADD_bit1_std": 28
+        },
+        "7": {
+          "total": 8,
+          "ADD_both_std": 2,
+          "ADD_both_strict": 2,
+          "ADD_bit1_std": 8
+        },
+        "8": {
+          "total": 1,
+          "ADD_both_std": 0,
+          "ADD_both_strict": 0,
+          "ADD_bit1_std": 1
+        }
+      },
+      "kge3_summary": {
+        "total": 219,
+        "D_pos_count": 219,
+        "D_pos_rate": 1.0,
+        "coexist_orig_add_not_ri_count": 112,
+        "coexist_sample_masks": [
+          15,
+          23,
+          30,
+          31,
+          47,
+          55,
+          59,
+          62,
+          63,
+          71,
+          78,
+          79
+        ]
+      }
+    },
+    "seed_5330_C_uniform_singleton": {
+      "identities": {
+        "max_m11_err": 9.094947017729282e-13,
+        "max_m14_err": 0.0,
+        "max_m15_err": 0.0,
+        "m16_mismatches": 0,
+        "max_m17_err": 0.0
+      },
+      "pair_summary": {
+        "ORIG": 28,
+        "RI": 22,
+        "ADD": 28,
+        "SR": 28,
+        "RI_norm": 28,
+        "ADD_both_std": 28,
+        "ADD_both_strict": 28,
+        "m11_critical_count": 6
+      },
+      "all255_sysA_totals": {
+        "total": 255,
+        "ORIG": 255,
+        "RI": 30,
+        "ADD": 255,
+        "SR": 255,
+        "RI_norm": 255,
+        "D_pos": 247,
+        "C_pos": 247,
+        "H_pos": 247,
+        "coexist_orig_add_not_ri": 225
+      },
+      "all255_sysB_totals": {
+        "total": 255,
+        "ADD_both_std": 221,
+        "ADD_both_strict": 221,
+        "ADD_bit1_std": 255
+      },
+      "by_k_sysA": {
+        "1": {
+          "total": 8,
+          "ORIG": 8,
+          "RI": 8,
+          "ADD": 8,
+          "SR": 8,
+          "RI_norm": 8,
+          "D_pos": 0,
+          "C_pos": 0,
+          "H_pos": 0,
+          "coexist_orig_add_not_ri": 0
+        },
+        "2": {
+          "total": 28,
+          "ORIG": 28,
+          "RI": 22,
+          "ADD": 28,
+          "SR": 28,
+          "RI_norm": 28,
+          "D_pos": 28,
+          "C_pos": 28,
+          "H_pos": 28,
+          "coexist_orig_add_not_ri": 6
+        },
+        "3": {
+          "total": 56,
+          "ORIG": 56,
+          "RI": 0,
+          "ADD": 56,
+          "SR": 56,
+          "RI_norm": 56,
+          "D_pos": 56,
+          "C_pos": 56,
+          "H_pos": 56,
+          "coexist_orig_add_not_ri": 56
+        },
+        "4": {
+          "total": 70,
+          "ORIG": 70,
+          "RI": 0,
+          "ADD": 70,
+          "SR": 70,
+          "RI_norm": 70,
+          "D_pos": 70,
+          "C_pos": 70,
+          "H_pos": 70,
+          "coexist_orig_add_not_ri": 70
+        },
+        "5": {
+          "total": 56,
+          "ORIG": 56,
+          "RI": 0,
+          "ADD": 56,
+          "SR": 56,
+          "RI_norm": 56,
+          "D_pos": 56,
+          "C_pos": 56,
+          "H_pos": 56,
+          "coexist_orig_add_not_ri": 56
+        },
+        "6": {
+          "total": 28,
+          "ORIG": 28,
+          "RI": 0,
+          "ADD": 28,
+          "SR": 28,
+          "RI_norm": 28,
+          "D_pos": 28,
+          "C_pos": 28,
+          "H_pos": 28,
+          "coexist_orig_add_not_ri": 28
+        },
+        "7": {
+          "total": 8,
+          "ORIG": 8,
+          "RI": 0,
+          "ADD": 8,
+          "SR": 8,
+          "RI_norm": 8,
+          "D_pos": 8,
+          "C_pos": 8,
+          "H_pos": 8,
+          "coexist_orig_add_not_ri": 8
+        },
+        "8": {
+          "total": 1,
+          "ORIG": 1,
+          "RI": 0,
+          "ADD": 1,
+          "SR": 1,
+          "RI_norm": 1,
+          "D_pos": 1,
+          "C_pos": 1,
+          "H_pos": 1,
+          "coexist_orig_add_not_ri": 1
+        }
+      },
+      "by_k_sysB": {
+        "1": {
+          "total": 8,
+          "ADD_both_std": 8,
+          "ADD_both_strict": 8,
+          "ADD_bit1_std": 8
+        },
+        "2": {
+          "total": 28,
+          "ADD_both_std": 28,
+          "ADD_both_strict": 28,
+          "ADD_bit1_std": 28
+        },
+        "3": {
+          "total": 56,
+          "ADD_both_std": 55,
+          "ADD_both_strict": 55,
+          "ADD_bit1_std": 56
+        },
+        "4": {
+          "total": 70,
+          "ADD_both_std": 66,
+          "ADD_both_strict": 66,
+          "ADD_bit1_std": 70
+        },
+        "5": {
+          "total": 56,
+          "ADD_both_std": 47,
+          "ADD_both_strict": 47,
+          "ADD_bit1_std": 56
+        },
+        "6": {
+          "total": 28,
+          "ADD_both_std": 16,
+          "ADD_both_strict": 16,
+          "ADD_bit1_std": 28
+        },
+        "7": {
+          "total": 8,
+          "ADD_both_std": 1,
+          "ADD_both_strict": 1,
+          "ADD_bit1_std": 8
+        },
+        "8": {
+          "total": 1,
+          "ADD_both_std": 0,
+          "ADD_both_strict": 0,
+          "ADD_bit1_std": 1
+        }
+      },
+      "kge3_summary": {
+        "total": 219,
+        "D_pos_count": 219,
+        "D_pos_rate": 1.0,
+        "coexist_orig_add_not_ri_count": 219,
+        "coexist_sample_masks": [
+          7,
+          11,
+          13,
+          14,
+          15,
+          19,
+          21,
+          22,
+          23,
+          25,
+          26,
+          27
+        ]
+      }
+    }
+  },
+  "auxiliary_sprint27_states": {
+    "seed_5325_C_matched_singleton": {
+      "identities": {
+        "max_m11_err": 6.821210263296962e-13,
+        "max_m14_err": 0.0,
+        "max_m15_err": 0.0,
+        "m16_mismatches": 0,
+        "max_m17_err": 0.0
+      },
+      "pair_summary": {
+        "ORIG": 28,
+        "RI": 28,
+        "ADD": 28,
+        "SR": 28,
+        "RI_norm": 28,
+        "ADD_both_std": 28,
+        "ADD_both_strict": 28,
+        "m11_critical_count": 0
+      },
+      "all255_sysA_totals": {
+        "total": 255,
+        "ORIG": 255,
+        "RI": 41,
+        "ADD": 255,
+        "SR": 255,
+        "RI_norm": 255,
+        "D_pos": 247,
+        "C_pos": 247,
+        "H_pos": 247,
+        "coexist_orig_add_not_ri": 214
+      },
+      "all255_sysB_totals": {
+        "total": 255,
+        "ADD_both_std": 255,
+        "ADD_both_strict": 255,
+        "ADD_bit1_std": 255
+      },
+      "by_k_sysA": {
+        "1": {
+          "total": 8,
+          "ORIG": 8,
+          "RI": 8,
+          "ADD": 8,
+          "SR": 8,
+          "RI_norm": 8,
+          "D_pos": 0,
+          "C_pos": 0,
+          "H_pos": 0,
+          "coexist_orig_add_not_ri": 0
+        },
+        "2": {
+          "total": 28,
+          "ORIG": 28,
+          "RI": 28,
+          "ADD": 28,
+          "SR": 28,
+          "RI_norm": 28,
+          "D_pos": 28,
+          "C_pos": 28,
+          "H_pos": 28,
+          "coexist_orig_add_not_ri": 0
+        },
+        "3": {
+          "total": 56,
+          "ORIG": 56,
+          "RI": 5,
+          "ADD": 56,
+          "SR": 56,
+          "RI_norm": 56,
+          "D_pos": 56,
+          "C_pos": 56,
+          "H_pos": 56,
+          "coexist_orig_add_not_ri": 51
+        },
+        "4": {
+          "total": 70,
+          "ORIG": 70,
+          "RI": 0,
+          "ADD": 70,
+          "SR": 70,
+          "RI_norm": 70,
+          "D_pos": 70,
+          "C_pos": 70,
+          "H_pos": 70,
+          "coexist_orig_add_not_ri": 70
+        },
+        "5": {
+          "total": 56,
+          "ORIG": 56,
+          "RI": 0,
+          "ADD": 56,
+          "SR": 56,
+          "RI_norm": 56,
+          "D_pos": 56,
+          "C_pos": 56,
+          "H_pos": 56,
+          "coexist_orig_add_not_ri": 56
+        },
+        "6": {
+          "total": 28,
+          "ORIG": 28,
+          "RI": 0,
+          "ADD": 28,
+          "SR": 28,
+          "RI_norm": 28,
+          "D_pos": 28,
+          "C_pos": 28,
+          "H_pos": 28,
+          "coexist_orig_add_not_ri": 28
+        },
+        "7": {
+          "total": 8,
+          "ORIG": 8,
+          "RI": 0,
+          "ADD": 8,
+          "SR": 8,
+          "RI_norm": 8,
+          "D_pos": 8,
+          "C_pos": 8,
+          "H_pos": 8,
+          "coexist_orig_add_not_ri": 8
+        },
+        "8": {
+          "total": 1,
+          "ORIG": 1,
+          "RI": 0,
+          "ADD": 1,
+          "SR": 1,
+          "RI_norm": 1,
+          "D_pos": 1,
+          "C_pos": 1,
+          "H_pos": 1,
+          "coexist_orig_add_not_ri": 1
+        }
+      },
+      "by_k_sysB": {
+        "1": {
+          "total": 8,
+          "ADD_both_std": 8,
+          "ADD_both_strict": 8,
+          "ADD_bit1_std": 8
+        },
+        "2": {
+          "total": 28,
+          "ADD_both_std": 28,
+          "ADD_both_strict": 28,
+          "ADD_bit1_std": 28
+        },
+        "3": {
+          "total": 56,
+          "ADD_both_std": 56,
+          "ADD_both_strict": 56,
+          "ADD_bit1_std": 56
+        },
+        "4": {
+          "total": 70,
+          "ADD_both_std": 70,
+          "ADD_both_strict": 70,
+          "ADD_bit1_std": 70
+        },
+        "5": {
+          "total": 56,
+          "ADD_both_std": 56,
+          "ADD_both_strict": 56,
+          "ADD_bit1_std": 56
+        },
+        "6": {
+          "total": 28,
+          "ADD_both_std": 28,
+          "ADD_both_strict": 28,
+          "ADD_bit1_std": 28
+        },
+        "7": {
+          "total": 8,
+          "ADD_both_std": 8,
+          "ADD_both_strict": 8,
+          "ADD_bit1_std": 8
+        },
+        "8": {
+          "total": 1,
+          "ADD_both_std": 1,
+          "ADD_both_strict": 1,
+          "ADD_bit1_std": 1
+        }
+      },
+      "kge3_summary": {
+        "total": 219,
+        "D_pos_count": 219,
+        "D_pos_rate": 1.0,
+        "coexist_orig_add_not_ri_count": 214,
+        "coexist_sample_masks": [
+          7,
+          11,
+          13,
+          14,
+          15,
+          19,
+          21,
+          22,
+          23,
+          25,
+          26,
+          27
+        ]
+      }
+    },
+    "seed_5328_C_matched_singleton": {
+      "identities": {
+        "max_m11_err": 4.547473508864641e-13,
+        "max_m14_err": 0.0,
+        "max_m15_err": 0.0,
+        "m16_mismatches": 0,
+        "max_m17_err": 0.0
+      },
+      "pair_summary": {
+        "ORIG": 28,
+        "RI": 28,
+        "ADD": 28,
+        "SR": 28,
+        "RI_norm": 28,
+        "ADD_both_std": 28,
+        "ADD_both_strict": 28,
+        "m11_critical_count": 0
+      },
+      "all255_sysA_totals": {
+        "total": 255,
+        "ORIG": 255,
+        "RI": 95,
+        "ADD": 255,
+        "SR": 255,
+        "RI_norm": 255,
+        "D_pos": 247,
+        "C_pos": 247,
+        "H_pos": 247,
+        "coexist_orig_add_not_ri": 160
+      },
+      "all255_sysB_totals": {
+        "total": 255,
+        "ADD_both_std": 253,
+        "ADD_both_strict": 253,
+        "ADD_bit1_std": 255
+      },
+      "by_k_sysA": {
+        "1": {
+          "total": 8,
+          "ORIG": 8,
+          "RI": 8,
+          "ADD": 8,
+          "SR": 8,
+          "RI_norm": 8,
+          "D_pos": 0,
+          "C_pos": 0,
+          "H_pos": 0,
+          "coexist_orig_add_not_ri": 0
+        },
+        "2": {
+          "total": 28,
+          "ORIG": 28,
+          "RI": 28,
+          "ADD": 28,
+          "SR": 28,
+          "RI_norm": 28,
+          "D_pos": 28,
+          "C_pos": 28,
+          "H_pos": 28,
+          "coexist_orig_add_not_ri": 0
+        },
+        "3": {
+          "total": 56,
+          "ORIG": 56,
+          "RI": 56,
+          "ADD": 56,
+          "SR": 56,
+          "RI_norm": 56,
+          "D_pos": 56,
+          "C_pos": 56,
+          "H_pos": 56,
+          "coexist_orig_add_not_ri": 0
+        },
+        "4": {
+          "total": 70,
+          "ORIG": 70,
+          "RI": 3,
+          "ADD": 70,
+          "SR": 70,
+          "RI_norm": 70,
+          "D_pos": 70,
+          "C_pos": 70,
+          "H_pos": 70,
+          "coexist_orig_add_not_ri": 67
+        },
+        "5": {
+          "total": 56,
+          "ORIG": 56,
+          "RI": 0,
+          "ADD": 56,
+          "SR": 56,
+          "RI_norm": 56,
+          "D_pos": 56,
+          "C_pos": 56,
+          "H_pos": 56,
+          "coexist_orig_add_not_ri": 56
+        },
+        "6": {
+          "total": 28,
+          "ORIG": 28,
+          "RI": 0,
+          "ADD": 28,
+          "SR": 28,
+          "RI_norm": 28,
+          "D_pos": 28,
+          "C_pos": 28,
+          "H_pos": 28,
+          "coexist_orig_add_not_ri": 28
+        },
+        "7": {
+          "total": 8,
+          "ORIG": 8,
+          "RI": 0,
+          "ADD": 8,
+          "SR": 8,
+          "RI_norm": 8,
+          "D_pos": 8,
+          "C_pos": 8,
+          "H_pos": 8,
+          "coexist_orig_add_not_ri": 8
+        },
+        "8": {
+          "total": 1,
+          "ORIG": 1,
+          "RI": 0,
+          "ADD": 1,
+          "SR": 1,
+          "RI_norm": 1,
+          "D_pos": 1,
+          "C_pos": 1,
+          "H_pos": 1,
+          "coexist_orig_add_not_ri": 1
+        }
+      },
+      "by_k_sysB": {
+        "1": {
+          "total": 8,
+          "ADD_both_std": 8,
+          "ADD_both_strict": 8,
+          "ADD_bit1_std": 8
+        },
+        "2": {
+          "total": 28,
+          "ADD_both_std": 28,
+          "ADD_both_strict": 28,
+          "ADD_bit1_std": 28
+        },
+        "3": {
+          "total": 56,
+          "ADD_both_std": 56,
+          "ADD_both_strict": 56,
+          "ADD_bit1_std": 56
+        },
+        "4": {
+          "total": 70,
+          "ADD_both_std": 70,
+          "ADD_both_strict": 70,
+          "ADD_bit1_std": 70
+        },
+        "5": {
+          "total": 56,
+          "ADD_both_std": 56,
+          "ADD_both_strict": 56,
+          "ADD_bit1_std": 56
+        },
+        "6": {
+          "total": 28,
+          "ADD_both_std": 28,
+          "ADD_both_strict": 28,
+          "ADD_bit1_std": 28
+        },
+        "7": {
+          "total": 8,
+          "ADD_both_std": 7,
+          "ADD_both_strict": 7,
+          "ADD_bit1_std": 8
+        },
+        "8": {
+          "total": 1,
+          "ADD_both_std": 0,
+          "ADD_both_strict": 0,
+          "ADD_bit1_std": 1
+        }
+      },
+      "kge3_summary": {
+        "total": 219,
+        "D_pos_count": 219,
+        "D_pos_rate": 1.0,
+        "coexist_orig_add_not_ri_count": 160,
+        "coexist_sample_masks": [
+          15,
+          23,
+          27,
+          29,
+          30,
+          31,
+          39,
+          43,
+          45,
+          46,
+          47,
+          51
+        ]
+      }
+    }
+  },
+  "exact_rational_summary": {
+    "critical_15_chain_pass": 15,
+    "critical_15_total": 15,
+    "seed_5329_C_chain_pass": 9,
+    "seed_5330_C_chain_pass": 6,
+    "seed_5330_C_all255_exact_sysB_strict": {
+      "exact_dyadic_shift": 29,
+      "sufficient_count": 221,
+      "total": 255,
+      "min_strict_ok_out_of_256": 199,
+      "failed_masks": [
+        112,
+        113,
+        115,
+        116,
+        117,
+        119,
+        120,
+        121,
+        125,
+        127,
+        213,
+        215,
+        217,
+        219,
+        221,
+        223,
+        237,
+        239,
+        240,
+        241,
+        242,
+        243,
+        244,
+        245,
+        246,
+        247,
+        248,
+        249,
+        250,
+        251,
+        252,
+        253,
+        254,
+        255
+      ]
+    }
+  },
+  "auxiliary_sprint28_autonomy_geometry": {
+    "seed_5329": {
+      "A_original": {
+        "SHARED_SINGLE_FULL": {
+          "lp_status": "FEASIBLE",
+          "Gamma_linf": 0.08957080358319026,
+          "Gamma_l2": 0.10074490634313363
+        },
+        "SHARED_ALL": {
+          "lp_status": "FEASIBLE",
+          "Gamma_linf": 2.560555744071167,
+          "Gamma_l2": 0.6845404287323058
+        }
+      },
+      "C_uniform_singleton": {
+        "SHARED_SINGLE_FULL": {
+          "lp_status": "FEASIBLE",
+          "Gamma_linf": 0.80426587153951,
+          "Gamma_l2": 0.22044063037143755
+        },
+        "SHARED_ALL": {
+          "lp_status": "FEASIBLE",
+          "Gamma_linf": 4.932469555072517,
+          "Gamma_l2": 1.1880493978310536
+        }
+      }
+    },
+    "seed_5330": {
+      "A_original": {
+        "SHARED_SINGLE_FULL": {
+          "lp_status": "FEASIBLE",
+          "Gamma_linf": 0.16411856058581814,
+          "Gamma_l2": 0.11537888051642872
+        },
+        "SHARED_ALL": {
+          "lp_status": "FEASIBLE",
+          "Gamma_linf": 0.5684768915469015,
+          "Gamma_l2": 0.19439809753989298
+        }
+      },
+      "C_uniform_singleton": {
+        "SHARED_SINGLE_FULL": {
+          "lp_status": "FEASIBLE",
+          "Gamma_linf": 13.018045163433367,
+          "Gamma_l2": 3.4576383188623305
+        },
+        "SHARED_ALL": {
+          "lp_status": "FEASIBLE",
+          "Gamma_linf": 13.487047754565253,
+          "Gamma_l2": 3.3627129271443215
+        }
+      }
+    }
+  },
+  "predictions": {
+    "R28-P01": {
+      "category": "calibration",
+      "status": "PASS",
+      "pass": true
+    },
+    "R28-P02": {
+      "category": "exploration",
+      "status": "FALSIFIED",
+      "pass": false,
+      "sysB_ADD_both_std_count": 221,
+      "sysB_ADD_both_strict_exact_count": 221
+    },
+    "R28-P03": {
+      "category": "exploration",
+      "status": "CONFIRMED",
+      "pass": true,
+      "kge3_D_pos_count": 219,
+      "kge3_D_pos_rate": 1.0,
+      "kge3_coexist_count": 219
+    }
+  }
+}
