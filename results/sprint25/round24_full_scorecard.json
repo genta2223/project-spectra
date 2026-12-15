@@ -1,0 +1,112 @@
+{
+  "project": "Project SPECTRA",
+  "round": "Round 24",
+  "sprint": "Sprint 25",
+  "timestamp_utc": "2026-12-15T10:12:09+00:00",
+  "summary": {
+    "calibration": {
+      "passed": 1,
+      "total": 1,
+      "ids": [
+        "R24-P01"
+      ]
+    },
+    "exploration": {
+      "confirmed": 2,
+      "falsified": 1,
+      "not_tested": 2,
+      "total": 5,
+      "confirmed_ids": [
+        "R24-P02",
+        "R24-P06"
+      ],
+      "falsified_ids": [
+        "R24-P03"
+      ],
+      "not_tested_ids": [
+        "R24-P04",
+        "R24-P05"
+      ]
+    }
+  },
+  "predictions": {
+    "R24-P01": {
+      "category": "calibration",
+      "status": "PASS",
+      "pass": true
+    },
+    "R24-P02": {
+      "category": "exploration",
+      "status": "CONFIRMED",
+      "pass": true,
+      "cert_statuses": {
+        "seed_5322_A_strong_all": "NUMERICAL",
+        "seed_5322_C_backbone_relief": "EXACT"
+      }
+    },
+    "R24-P03": {
+      "category": "exploration",
+      "status": "FALSIFIED",
+      "pass": false,
+      "matching_states": []
+    },
+    "R24-P04": {
+      "category": "exploration",
+      "status": "NOT_TESTED",
+      "pass": false,
+      "matching_seeds": []
+    },
+    "R24-P05": {
+      "category": "exploration",
+      "status": "NOT_TESTED",
+      "pass": false,
+      "matching_seeds": []
+    },
+    "R24-P06": {
+      "category": "exploration",
+      "status": "CONFIRMED",
+      "pass": true,
+      "matching_seeds": [
+        5323
+      ],
+      "intervention_attribution": "NOT_ESTABLISHED",
+      "note": "Passed with capped_steps_count=0 on seed 5323 (intervention-free stable trajectory)."
+    }
+  },
+  "guards": {
+    "pass": true,
+    "max_k0_v1_all256": 0.51953125,
+    "max_k0_cross_token_ratio": 7.361413574197343e-15,
+    "max_cap_violation": 0.0,
+    "max_m06_identity_err": 0.0
+  },
+  "protocol_audit": {
+    "compared_scripts": [
+      "colab/colab_sprint20_d_asymmetry_transfer.py",
+      "colab/colab_sprint25_d_moment_consistency_transfer.py"
+    ],
+    "step0_to_1000_protocol_match": true,
+    "checks": {
+      "build_task_x_dataset_identical": false,
+      "set_all_seeds_identical": true,
+      "constants_identical": true,
+      "optimizer_init_identical": true,
+      "loss_weights_0p5_0p5_identical": true,
+      "mask_sampling_k4_k6_identical": true,
+      "build_task_x_dataset_bit_identical": true
+    },
+    "notes": "Zero unintended functional differences in Step 0->1000 pre-training protocol: identical Task_X stratified 192/64 split (rng=202608), identical model init (d=64, 2L, 4H, pos_emb*0.02), identical seeding (seed+10000 for mask_rng), identical k in {4,6} sampling, identical 0.5/0.5 BCE loss, and identical AdamW(lr=0.0015, wd=1.0, default betas/eps). Only minor syntactic refactoring in RoutingBlock/BinaryRoutingTransformer (no forward_features helper in S25)."
+  },
+  "cpu_calibration": {
+    "max_recon_err": 2.4939763001441406e-06,
+    "hash_mismatches": 0,
+    "synthetic_controls": {
+      "pass": true,
+      "exact_sep_lp": "FEASIBLE",
+      "exact_inf_lp": "INFEASIBLE",
+      "exact_inf_cert_status": "EXACT",
+      "separation_ctrl_lp": "INFEASIBLE",
+      "separation_ctrl_acc": 0.99
+    }
+  }
+}
