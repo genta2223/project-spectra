@@ -102,7 +102,7 @@
 ### 12. `SPECTRA-D-E07` / `SPECTRA-D-C02` — 8-Mask Localized Exact Incompatibility Certificate
 - **Class**: **`C` (`CERTIFIED INSTANCE`)** — promoted in Sprint 26 (`R25-P02: CONFIRMED`)!
 - **Statement**: On the pre-fixed reduced 8-mask subfamily `[65, 68, 96, 130, 144, 160, 192, 255]` (`L0=0, L1=4, cross=3, full=True`) of `5322 C_backbone_relief`, no single 65D linear readout strictly separates all 2,048 constraints.
-- **Exact Certificate (`results/sprint26/probe_d/error_budget_certificates.json`)**: **`EXACT` zero-residual rational Farkas certificate** (`|W| = 66 <= 66`, residual `0.0`, `independent_verification: PASS`; `inclusion_minimality: PENDING`, `perturbation_robustness_radius: PENDING`). On `5322 A`, localized 9-mask subfamily remains `NUMERICAL`. Error-budget construction search: `HOLD` (`5322 C: 1 <= E_* <= 24`, `5322 A: 0 <= E_* <= 15`, 95% sufficiency `OPEN`).
+- **Exact Certificate (`results/sprint26/probe_d/error_budget_certificates.json`, `results/sprint27/probe_d/{exact_deletion_witnesses.json, robust_incompatibility_certificate.json}`)**: **`EXACT` zero-residual rational Farkas certificate** (`|W| = 66 <= 66`, residual `0.0`, `independent_verification: PASS`; **`inclusion_minimality: CERTIFIED`** in Sprint 27 `R26-P02: CONFIRMED` — all 8/8 single-mask deletions are `EXACT_FEASIBLE` in `fractions.Fraction` over 1,792 constraints with `min_exact_margin = 4.00e-05..5.88e-04`; **`perturbation_robustness_radius: CERTIFIED_EXACT_SUB_FP32`** — `R26-P03: FALSIFIED`: full `rank = 66` and all 66 weights strictly positive `min_p = 1.41e-04`, yet `max_B_row_l1 = 1.86e+08` yields exact radius `r_inf = 1.616e-12 < eps_ref = 2^-24 * M = 5.048e-07`, `ratio = 3.20e-06`). On `5322 A`, localized 9-mask subfamily remains `NUMERICAL`. Error-budget construction search: `HOLD` (`5322 C: 1 <= E_* <= 24`, `5322 A: 0 <= E_* <= 15`, 95% sufficiency `OPEN`).
 - **Novelty Audit**: `NOT_AUDITED` (`publication: FROZEN`)
 
 ### 13. `SPECTRA-D-E08` — Intervention-Free Stable Trajectories
@@ -118,13 +118,13 @@
 ### 15. `SPECTRA-D-M09` — Minimal Obstruction Criterion (MUS)
 - **Class**: `M`
 - **Statement**: An incompatible coalition family $\mathcal{F}$ is inclusion-minimal (MUS) iff $\mathcal{F}$ admits a valid Farkas incompatibility certificate AND every proper deletion $\mathcal{F} \setminus \{S\}$ ($S \in \mathcal{F}$) admits a strictly positive-margin separating readout $u_S$ verified over all constraints in $\mathcal{F} \setminus \{S\}$.
-- **Proof Status**: `DERIVED` (`empirical_application: PENDING` in Sprint 27).
+- **Proof Status**: `DERIVED` (`empirical_application: VERIFIED` in Sprint 27 `R26-P02: CONFIRMED` — `C02` certified as an 8-mask MUS with 8/8 `EXACT_FEASIBLE` deletions).
 - **Novelty Audit**: `NOT_AUDITED` (`publication: FROZEN`)
 
 ### 16. `SPECTRA-D-M10` — Robust Coalition Incompatibility Radius
 - **Class**: `M`
 - **Statement**: Given an affinely independent 66-constraint Farkas simplex $D = \begin{bmatrix} A_W^\top \\ \mathbf{1}^\top \end{bmatrix} \in \mathbb{Q}^{66 \times 66}$ with strictly positive certificate $p > 0$ and $D^{-1} = [B \mid p]$, any entrywise perturbation $\|\Delta A_W\|_\infty < r_\infty = \min_i \frac{p_i}{\|B_{i,:}\|_1}$ preserves incompatibility (simplex interior containment of the origin).
-- **Proof Status**: `DERIVED` (`empirical_application: PENDING` in Sprint 27).
+- **Proof Status**: `DERIVED` (`empirical_application: VERIFIED_SUB_FP32` in Sprint 27 `R26-P03: FALSIFIED` — exact `rank=66`, all `p_i > 0`, `r_inf = 1.616e-12 < 2^-24 * M = 5.048e-07` due to `max_B_row_l1 = 1.86e+08`).
 - **Novelty Audit**: `NOT_AUDITED` (`publication: FROZEN`)
 
 ### 17. `SPECTRA-D-M11` — Coalition Residual Compensation Identity

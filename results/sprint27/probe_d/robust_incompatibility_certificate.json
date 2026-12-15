@@ -1,0 +1,30 @@
+{
+  "project": "Project SPECTRA",
+  "sprint": "Sprint 27",
+  "state": "seed_5322_C_backbone_relief",
+  "fixed_F8": [
+    65,
+    68,
+    96,
+    130,
+    144,
+    160,
+    192,
+    255
+  ],
+  "radius_certificate": {
+    "applicable": true,
+    "exact_rank": 66,
+    "all_p_strictly_positive": true,
+    "min_p_float": 0.00014132966374720804,
+    "max_B_row_l1_float": 185997731.14166278,
+    "r_inf_float": 1.6156254276392173e-12,
+    "r_inf_over_eps_ref_float": 3.2005436528043925e-06,
+    "M_float": 8.469091415405273,
+    "eps_ref_float": 5.047971853855415e-07,
+    "r_inf_gt_eps_ref": false,
+    "r_inf_exact_num_bits": 1439,
+    "r_inf_exact_den_bits": 1478,
+    "elapsed_sec": 1.27796199999284
+  }
+}

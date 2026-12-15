@@ -1,0 +1,57 @@
+{
+  "project": "Project SPECTRA",
+  "round": "Round 26",
+  "sprint": "Sprint 27",
+  "reference_commit": "a63df98",
+  "allowed_statuses": ["PASS", "CONFIRMED", "FALSIFIED", "NOT_TESTED", "INVALID"],
+  "predictions": [
+    {
+      "id": "R26-P01",
+      "probe": "Probe D",
+      "environment": "CPU",
+      "category": "calibration",
+      "statement": "C01/C02 exact re-verification (hash & tamper rejection), logit recon err <= 1e-5, synthetic minimal/non-minimal obstruction controls, and analytic r_inf verification on a known simplex all pass.",
+      "threshold": {"max_recon_err": 1e-5}
+    },
+    {
+      "id": "R26-P02",
+      "probe": "Probe D",
+      "environment": "CPU",
+      "category": "exploration",
+      "statement": "For all 8 single-mask deletions of C02's fixed 8-mask family [65,68,96,130,144,160,192,255], EXACT rational-verified positive-margin separating readouts (EXACT_FEASIBLE: a_i^T u > 0 over all 1,792 constraints) are obtained, certifying inclusion-minimal incompatibility (MUS).",
+      "threshold": {"required_exact_feasible_deletions": 8}
+    },
+    {
+      "id": "R26-P03",
+      "probe": "Probe D",
+      "environment": "CPU",
+      "category": "exploration",
+      "statement": "For C02's fixed 66-constraint witness (no support swap): (1) exact rank of 66x66 matrix D is 66, (2) all 66 weights p_i > 0 strictly, and (3) exact simplex interior radius r_inf = min_i p_i / ||B_{i,:}||_1 strictly exceeds eps_ref = 2^(-24) * M.",
+      "threshold": {"required_rank": 66, "strictly_positive_all": true, "ref_scale_bits": -24}
+    },
+    {
+      "id": "R26-P04",
+      "probe": "Probe D",
+      "environment": "GPU",
+      "category": "exploration",
+      "statement": "On seed 5325 A_original final state (known trajectory reproduced), among the 13 distinct sufficient pairs containing eroded h3 or h6, at least 1 exhibits positive residual compensation C_ij = ||r_tilde_ij||^2 - ||r_ij||^2 > 0 AND loses sufficiency (acc < 0.95) under amplitude-fixed residual-interaction ablation z_ij = b_ij * t_X + r_tilde_ij.",
+      "threshold": {"min_compensating_critical_pairs": 1}
+    },
+    {
+      "id": "R26-P05",
+      "probe": "Probe D",
+      "environment": "GPU",
+      "category": "exploration",
+      "statement": "On seed 5325, B_preserve_singleton preserves >= 2 more initial singletons (all-256 definition) than A_original AND >= 1 more than C_matched_singleton (|S_F & S_B| >= |S_F & S_C| + 1).",
+      "threshold": {"min_gain_vs_a": 2, "min_gain_vs_c": 1}
+    },
+    {
+      "id": "R26-P06",
+      "probe": "Probe D",
+      "environment": "GPU",
+      "category": "exploration",
+      "statement": "On seed 5325, B_preserve_singleton simultaneously achieves N_bad_all == 0 (all 1,001 steps), N_shock == 0, final P_1 == 1.0 (5/5), R_2 >= 27/28, final P_2 == 1.0 (24/24), and A_mid >= 0.95.",
+      "threshold": {"max_bad_all": 0, "max_shock": 0, "min_p1": 1.0, "min_r2": 0.9642857, "min_p2": 1.0, "min_a_mid": 0.95}
+    }
+  ]
+}

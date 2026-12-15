@@ -1,0 +1,171 @@
+{
+  "project": "Project SPECTRA",
+  "round": "Round 26",
+  "sprint": "Sprint 27",
+  "probe": "Probe D (MINIMAL-COALITION-OBSTRUCTION)",
+  "timestamp_utc": "2026-12-15T11:25:30+00:00",
+  "elapsed_sec": 7.667609700001776,
+  "environment": {
+    "python": "3.11.9",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "numpy": "2.4.6"
+  },
+  "stage1_reverification": {
+    "C01": {
+      "passed": true,
+      "hash_ok": true,
+      "support_size": 66,
+      "strictly_positive_count": 66,
+      "all_strictly_positive": true,
+      "distinct_masks_covered": [
+        3,
+        5,
+        9,
+        10,
+        12,
+        20,
+        33,
+        34,
+        40,
+        48,
+        65,
+        68,
+        72,
+        80,
+        96,
+        129,
+        130,
+        144,
+        160,
+        192,
+        255
+      ],
+      "nonzero_residual_coords": 0
+    },
+    "C02": {
+      "passed": true,
+      "hash_ok": true,
+      "support_size": 66,
+      "strictly_positive_count": 66,
+      "all_strictly_positive": true,
+      "distinct_masks_covered": [
+        65,
+        68,
+        96,
+        130,
+        144,
+        160,
+        192,
+        255
+      ],
+      "nonzero_residual_coords": 0
+    },
+    "tamper_rejected": true,
+    "recon_err": 1.956908235456467e-06
+  },
+  "stage2_mus_deletions": {
+    "exact_feasible_count": 8,
+    "total_deletions": 8,
+    "summary": {
+      "drop_65": {
+        "status": "EXACT_FEASIBLE",
+        "min_exact_margin_float": 7.018159790373969e-05
+      },
+      "drop_68": {
+        "status": "EXACT_FEASIBLE",
+        "min_exact_margin_float": 0.00019391541764524477
+      },
+      "drop_96": {
+        "status": "EXACT_FEASIBLE",
+        "min_exact_margin_float": 0.00020778772914846718
+      },
+      "drop_130": {
+        "status": "EXACT_FEASIBLE",
+        "min_exact_margin_float": 4.0027960649115474e-05
+      },
+      "drop_144": {
+        "status": "EXACT_FEASIBLE",
+        "min_exact_margin_float": 0.00047850902374938875
+      },
+      "drop_160": {
+        "status": "EXACT_FEASIBLE",
+        "min_exact_margin_float": 0.0005878721714186283
+      },
+      "drop_192": {
+        "status": "EXACT_FEASIBLE",
+        "min_exact_margin_float": 0.0005144712198827737
+      },
+      "drop_255": {
+        "status": "EXACT_FEASIBLE",
+        "min_exact_margin_float": 0.00025951295196149926
+      }
+    }
+  },
+  "stage3_robust_radius": {
+    "applicable": true,
+    "exact_rank": 66,
+    "all_p_strictly_positive": true,
+    "min_p_float": 0.00014132966374720804,
+    "max_B_row_l1_float": 185997731.14166278,
+    "r_inf_float": 1.6156254276392173e-12,
+    "r_inf_over_eps_ref_float": 3.2005436528043925e-06,
+    "M_float": 8.469091415405273,
+    "eps_ref_float": 5.047971853855415e-07,
+    "r_inf_gt_eps_ref": false,
+    "r_inf_exact_num_bits": 1439,
+    "r_inf_exact_den_bits": 1478,
+    "elapsed_sec": 1.27796199999284
+  },
+  "auxiliary_sprint26_seeds_geometry": {
+    "seed_5325": {
+      "SHARED_L1_FULL_lp": "FEASIBLE",
+      "SHARED_ALL_lp": "FEASIBLE",
+      "T_compat_L1_FULL_linf": 1.2125300052673598
+    },
+    "seed_5326": {
+      "SHARED_L1_FULL_lp": "FEASIBLE",
+      "SHARED_ALL_lp": "FEASIBLE",
+      "T_compat_L1_FULL_linf": 1.2458898815679216
+    },
+    "seed_5327": {
+      "SHARED_L1_FULL_lp": "FEASIBLE",
+      "SHARED_ALL_lp": "FEASIBLE",
+      "T_compat_L1_FULL_linf": 1.0258700937304883
+    },
+    "seed_5328": {
+      "SHARED_L1_FULL_lp": "FEASIBLE",
+      "SHARED_ALL_lp": "FEASIBLE",
+      "T_compat_L1_FULL_linf": 1.0102620172189394
+    }
+  },
+  "calibration": {
+    "recon_err": 1.956908235456467e-06,
+    "synthetic_controls": {
+      "pass": true,
+      "analytic_simplex_r_inf": 0.3333333333333333,
+      "analytic_ok": true,
+      "minimal_ctrl_ok": true,
+      "nonminimal_ctrl_ok": true
+    }
+  },
+  "predictions": {
+    "R26-P01": {
+      "category": "calibration",
+      "status": "PASS",
+      "pass": true
+    },
+    "R26-P02": {
+      "category": "exploration",
+      "status": "CONFIRMED",
+      "pass": true,
+      "exact_feasible_count": 8
+    },
+    "R26-P03": {
+      "category": "exploration",
+      "status": "FALSIFIED",
+      "pass": false,
+      "r_inf_float": 1.6156254276392173e-12,
+      "eps_ref_float": 5.047971853855415e-07
+    }
+  }
+}
