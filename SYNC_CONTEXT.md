@@ -5,12 +5,12 @@
 > **Workspace**: `C:\Users\genta\project-spectra` $\leftrightarrow$ GitHub `https://github.com/genta2223/project-spectra` (`main`, Private) $\leftrightarrow$ `G:\マイドライブ\project-spectra`
 > **Independence & Freeze Invariant**: Completely independent from closed `project-atlas` (`66/100 CLOSED_LOCKED`) & `project-janus`. Paper/PDF authoring **STRICTLY FROZEN (`0` `.tex`/`.pdf` files)**. Number-theoretic conjectures (`abc`/Riemann) quarantined.
 > **Round 1-R Promotion Decision (`meta/tot_round1r_blind_comparison.md`)**: Gemini $\times$ ChatGPT converged unanimously — **Promote Probe C (`GEO-MORPH`, CPU) + Probe D (`HEAD-SPECTRUM`, Colab GPU)**; **HOLD Probe B**; **ARCHIVE Probe A**.
-> **Last Automated Sync (UTC)**: `2026-12-15T11:28:24+00:00`
+> **Last Automated Sync (UTC)**: `2026-12-15T12:57:35+00:00`
 
 ---
 
 ## 1. Audit Integrity & Scorecard Overview
-- **Audit Status**: **`AST assert == 0`** across `68` `.py` files (`PASS`), SHA-256 manifests (`manifests/sprint02_cpu.sha256` & `manifests/sprint01r_cpu.sha256`) **`314/314` (`100% PASS`)**, `58` logged L1–L3 anomalies (`anomalies/anomaly_registry.jsonl`), `0` `.tex`/`.pdf` files.
+- **Audit Status**: **`AST assert == 0`** across `68` `.py` files (`PASS`), SHA-256 manifests (`manifests/sprint02_cpu.sha256` & `manifests/sprint01r_cpu.sha256`) **`319/319` (`100% PASS`)**, `60` logged L1–L3 anomalies (`anomalies/anomaly_registry.jsonl`), `0` `.tex`/`.pdf` files.
 - **Round 0-R Scorecard (`results/sprint01r/round0r_full_scorecard.json`)**: **`CONFIRMED: 10` | `PARTIALLY_CONFIRMED: 2` | `FALSIFIED: 2`** (`14` predictions).
 - **Round 1-R Scorecard (`predictions/round1r_predictions.json`, `6` predictions)**:
   - **CPU `GEO-MORPH` (`R1R-P01..P03`, Complete)**: **`R1R-P01: FALSIFIED`** | **`R1R-P02: FALSIFIED`** | **`R1R-P03 (Jackpot): CONFIRMED`**.
@@ -115,6 +115,8 @@
 - **`ANOM-S25-D-INTERVENTION-FREE-STABILITY-CROSS-ORDER-SEP-01` (`L3` — Probe D)**: New seeds 5323/5324 exhibit intervention-free stability (cap=0) + Cross-Order Robustness Separation on 5324
 - **`ANOM-S26-D-INDEPENDENT-AUDIT-AND-8MASK-EXACT-CERT-01` (`L3` — Probe D)**: Independent rational audit PASS on C01 + second C-tier EXACT certificate (C02) on 8-mask subfamily
 - **`ANOM-S26-D-FORMATION-RESERVE-4OF4-AND-SINGLETON-DRIFT-01` (`L3` — Probe D)**: Formation Reserve rule predicts 4/4 new seeds (5325..5328) + shock-free singleton erosion on 5325 & head swap on 5328
+- **`ANOM-S27-D-MUS-C02-01` (`L3` — Probe D)**: C02 Certified 8-Mask MUS and Sub-FP32 Witness Simplex Radius
+- **`ANOM-S27-D-UNIFORM-AUTONOMY-01` (`L3` — Probe D)**: Uniform 10% Singleton Coverage Achieves Full Functional Autonomy Despite Large Updates
 - **Immediate Action**: Convene **ToT Round 2** on `results/sprint02/round1r_full_scorecard.json` (`4/6 CONFIRMED`) to decide L4 confirmation targets (larger fixed-pair holdout for `GEO-MORPH`; more seeds / finer checkpoints for `HEAD-SPECTRUM`).
 
 ---

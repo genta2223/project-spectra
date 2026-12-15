@@ -100,9 +100,9 @@
 - **Novelty Audit**: `NOT_AUDITED` (`publication: FROZEN`)
 
 ### 12. `SPECTRA-D-E07` / `SPECTRA-D-C02` — 8-Mask Localized Exact Incompatibility Certificate
-- **Class**: **`C` (`CERTIFIED INSTANCE`)** — promoted in Sprint 26 (`R25-P02: CONFIRMED`)!
-- **Statement**: On the pre-fixed reduced 8-mask subfamily `[65, 68, 96, 130, 144, 160, 192, 255]` (`L0=0, L1=4, cross=3, full=True`) of `5322 C_backbone_relief`, no single 65D linear readout strictly separates all 2,048 constraints.
-- **Exact Certificate (`results/sprint26/probe_d/error_budget_certificates.json`, `results/sprint27/probe_d/{exact_deletion_witnesses.json, robust_incompatibility_certificate.json}`)**: **`EXACT` zero-residual rational Farkas certificate** (`|W| = 66 <= 66`, residual `0.0`, `independent_verification: PASS`; **`inclusion_minimality: CERTIFIED`** in Sprint 27 `R26-P02: CONFIRMED` — all 8/8 single-mask deletions are `EXACT_FEASIBLE` in `fractions.Fraction` over 1,792 constraints with `min_exact_margin = 4.00e-05..5.88e-04`; **`perturbation_robustness_radius: CERTIFIED_EXACT_SUB_FP32`** — `R26-P03: FALSIFIED`: full `rank = 66` and all 66 weights strictly positive `min_p = 1.41e-04`, yet `max_B_row_l1 = 1.86e+08` yields exact radius `r_inf = 1.616e-12 < eps_ref = 2^-24 * M = 5.048e-07`, `ratio = 3.20e-06`). On `5322 A`, localized 9-mask subfamily remains `NUMERICAL`. Error-budget construction search: `HOLD` (`5322 C: 1 <= E_* <= 24`, `5322 A: 0 <= E_* <= 15`, 95% sufficiency `OPEN`).
+- **Class**: **`C` (`CERTIFIED_STRUCTURAL_ASSET`)** — promoted in Sprint 27 (`R26-P02: CONFIRMED`)!
+- **Statement**: On the pre-fixed reduced 8-mask subfamily $\mathcal{F}_8 = [65, 68, 96, 130, 144, 160, 192, 255]$ (`L0=0, L1=4, cross=3, full=True`) of `5322 C_backbone_relief`, no single 65D linear readout strictly separates all 2,048 constraints, whereas every proper 7-mask deletion admits a strictly positive-margin separating readout.
+- **Exact Certificate (`results/sprint26/probe_d/error_budget_certificates.json`, `results/sprint27/probe_d/{exact_deletion_witnesses.json, robust_incompatibility_certificate.json}`)**: **`EXACT` zero-residual rational Farkas certificate** (`|W| = 66 <= 66`, residual `0.0`, `independent_verification: PASS`; **`inclusion_minimality: CERTIFIED (8/8 EXACT_FEASIBLE)`** over 1,792 constraints with `min_exact_margin = 4.00e-05..5.88e-04`; **`induced_compatibility_complex: BOUNDARY_OF_7_SIMPLEX (H_6)`**; **`witness_simplex_robustness: r_0 = 1.616e-12 (scope: EXISTING_66_VERTEX_WITNESS_SIMPLEX, ratio = 3.20e-6)`**; **`full_constraint_hull: lower_bound=1.616e-12, upper_bound=PENDING`**). On `5322 A`, localized 9-mask subfamily remains `NUMERICAL`. Error-budget construction search: `HOLD` (`5322 C: 1 <= E_* <= 24`, `5322 A: 0 <= E_* <= 15`, 95% sufficiency `OPEN`).
 - **Novelty Audit**: `NOT_AUDITED` (`publication: FROZEN`)
 
 ### 13. `SPECTRA-D-E08` — Intervention-Free Stable Trajectories
@@ -152,4 +152,37 @@
 ### 21. `SPECTRA-D-E13` — Sprint 20 vs Sprint 25 Static Protocol Equivalence (`AUDIT PASS`)
 - **Class**: `E` (`AUDIT PASS`)
 - **Statement**: Static and bit-level audit verified zero functional differences in Step 0→1000 pre-training protocol between Sprint 20 and Sprint 25 (all 5 dataset arrays bit-identical).
+- **Novelty Audit**: `NOT_AUDITED` (`publication: FROZEN`)
+
+### 22. `SPECTRA-D-M12` — Coalition Compatibility Complex
+- **Class**: `M`
+- **Statement**: Given a coalition family $\mathcal{F}$, define the abstract simplicial complex $\mathcal{K}(\mathcal{F}) = \{ \mathcal{G} \subseteq \mathcal{F} : \mathcal{G} \text{ admits a shared linear readout} \}$. Whenever $\mathcal{F}$ is an inclusion-minimal incompatible family (MUS) of size $m$, the induced complex is the boundary of an $(m-1)$-simplex $\mathcal{K}|_{\mathcal{F}} = \partial\Delta^{m-1} \simeq S^{m-2}$ with non-trivial homology $H_{m-2}(\mathcal{K}|_{\mathcal{F}}) \cong \mathbb{Z}$.
+- **Proof Status**: `DERIVED` (`C02` applied in Sprint 27: $\mathcal{K}|_{\mathcal{F}_8} = \partial\Delta^7 \simeq S^6$, $H_6 \cong \mathbb{Z}$).
+- **Novelty Audit**: `NOT_AUDITED` (`publication: FROZEN`)
+
+### 23. `SPECTRA-D-M13` — Full-Hull Robustness Duality
+- **Class**: `M`
+- **Statement**: For a finite constraint set $A \subset \mathbb{R}^{d}$ with convex hull $K = \operatorname{conv}(A)$, the exact $\ell_\infty$ incompatibility perturbation radius satisfies $r_*(K) = \min_{\|v\|_1 = 1} h_K(v)$ where $h_K(v) = \max_{a \in A} a^\top v$. Consequently, any dual direction $v \neq 0$ gives an exact upper bound $r_*(K) \le h_K(v) / \|v\|_1$, while exact convex-hull membership of the $2d$ cross-polytope vertices $\pm d \cdot r_L e_j \in K$ certifies the exact lower bound $r_*(K) \ge r_L$.
+- **Proof Status**: `DERIVED` (`empirical_application: PENDING` in Sprint 28).
+- **Novelty Audit**: `NOT_AUDITED` (`publication: FROZEN`)
+
+### 24. `SPECTRA-D-M14` — Additive Margin Budget
+- **Class**: `M`
+- **Statement**: Defining the exact additive pair proxy $z_{ij}^{\mathrm{ADD}} = z_i + z_j - z_\varnothing$ and per-input signed margin $m_S(x) = t_X(x) z_S(x)$, the additive proxy satisfies the exact pointwise margin budget identity $m_{ij}^{\mathrm{ADD}}(x) = m_i(x) + m_j(x) - m_\varnothing(x)$, and differs from the true pair margin by $m_{ij}(x) - m_{ij}^{\mathrm{ADD}}(x) = t_X(x) K_{ij}(x)$.
+- **Proof Status**: `DERIVED`.
+- **Novelty Audit**: `NOT_AUDITED` (`publication: FROZEN`)
+
+### 25. `SPECTRA-D-E14` — Amplitude-Fixed Non-Additive Residual Compensation
+- **Class**: `E`
+- **Statement**: On Sprint 27 `seed 5325 A_original` (exact Sprint 26 reproduction, `max_abs_diff=0.0`), all 13/13 sufficient pairs containing eroded singletons `h3` or `h6` exhibit strictly positive residual compensation $C_{ij} > 0$, of which `2/13` (`h1_h3`, `h1_h6`) lose 95% sufficiency under amplitude-fixed residual-interaction ablation (`all28 = 6/28`, `R26-P04: CONFIRMED`).
+- **Novelty Audit**: `NOT_AUDITED` (`publication: FROZEN`)
+
+### 26. `SPECTRA-D-E15` — Uniform Singleton Coverage and Functional Autonomy
+- **Class**: `E` (`fresh_seed_transfer: PENDING`)
+- **Statement**: Fixed 10% uniform cyclic single-head coverage (`C_matched_singleton`, `100/1000` steps) achieved simultaneous complete single-head autonomy and pairwise stability on both Sprint 27 seeds (`5325, 5328`): `R_1 = 1.0 (8/8 all256 = 1.0)`, `R_2 = 1.0 (28/28)`, `P_1 = 1.0`, `P_2 = 1.0`, `A_mid = 1.0`, `N_bad_all = 0`, and `M11` critical pairs `0/28`. Selective singleton preservation `B_preserve_singleton` is recorded as `CONDITIONAL_SUCCESS / HOLD`.
+- **Novelty Audit**: `NOT_AUDITED` (`publication: FROZEN`)
+
+### 27. `SPECTRA-D-E16` — Coexistence of Large Updates and High Robustness (`COUNTEREXAMPLE_ASSET`)
+- **Class**: `E` (`COUNTEREXAMPLE_ASSET`)
+- **Statement**: Frequent post-fork updates exceeding the shadow threshold $\tau = 0.05$ do NOT imply test instability or coalition degradation: Sprint 27 `C_matched_singleton` logged `N_shock = 185 (5325)` and `306 (5328)` yet achieved `N_bad_all = 0` across all 1,001 steps and the highest robustness metrics (`R_1 = R_2 = P_1 = P_2 = A_mid = 1.0`).
 - **Novelty Audit**: `NOT_AUDITED` (`publication: FROZEN`)
