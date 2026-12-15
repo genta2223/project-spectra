@@ -1,0 +1,57 @@
+{
+  "project": "Project SPECTRA",
+  "round": "Round 29",
+  "sprint": "Sprint 30",
+  "reference_commit": "3c7d20a",
+  "allowed_statuses": ["PASS", "CONFIRMED", "FALSIFIED", "NOT_TESTED", "INVALID"],
+  "predictions": [
+    {
+      "id": "R29-P01",
+      "probe": "Probe D",
+      "environment": "CPU",
+      "category": "calibration",
+      "statement": "Sprint 29 classification reproduction, M18 (z_RI-norm = kappa * z_ADD, 0 sign mismatches for kappa > 0), M19 normalized reserve identity, M20/M21 closed-form vs 255-mask enumeration exact match, and zero-denominator / negative-scale / zero-margin synthetic controls all pass (9/9).",
+      "threshold": {"all_9_controls_pass": true}
+    },
+    {
+      "id": "R29-P02",
+      "probe": "Probe D",
+      "environment": "CPU",
+      "category": "exploration",
+      "statement": "Among the 34 both-bit ADD-insufficient masks on 5330 C Step 2000, at least 26/34 have strict majority (|T_S| > 0.5 * |E_S|) of bit-0 ADD misclassified inputs classified as PURE_ADDITIVE_EXTRAPOLATION_FAILURE (m_0 > 0, all singleton m_{h} > 0, m_ORIG > 0, m_ADD <= 0) in exact dyadic rational arithmetic.",
+      "threshold": {"min_majority_pure_extrap_masks": 26, "total_failing_masks": 34}
+    },
+    {
+      "id": "R29-P03",
+      "probe": "Probe D",
+      "environment": "CPU",
+      "category": "exploration",
+      "statement": "Among the 6 ORIG-sufficient, both-bit ADD-insufficient pairs on 5330 W Step 3000, at least 3/6 satisfy bit-1 alone acc_ORIG >= 0.95, acc_ADD < 0.95, b_ORIG > 0, b_ADD > 0, AND exact rational norm_rho_95^ORIG > norm_rho_95^ADD.",
+      "threshold": {"min_scale_invariant_nonadditive_pairs": 3, "total_target_pairs": 6}
+    },
+    {
+      "id": "R29-P04",
+      "probe": "Probe D",
+      "environment": "GPU",
+      "category": "exploration",
+      "statement": "In 5330 W Step 2000->3000 dense 10-step replay, among the 6 singletons that lose 95% sufficiency, at least 4/6 exhibit HALF_RESERVE_EROSION (norm_rho_95(t) <= 0.5 * norm_rho_95(2000) while still >= 95% sufficient) at least 10 steps before first 95% loss (t_erosion <= t_loss - 10).",
+      "threshold": {"min_early_warned_heads": 4, "total_eroded_heads": 6, "min_lead_steps": 10}
+    },
+    {
+      "id": "R29-P05",
+      "probe": "Probe D",
+      "environment": "GPU",
+      "category": "exploration",
+      "statement": "In 5328 W Step 2000->3000 replay, reproducing R_1(3000) == 1.0 (all 8 singletons >= 95% sufficient), at least 2 heads satisfy 0 < norm_rho_95(3000) <= 0.5 * norm_rho_95(2000).",
+      "threshold": {"min_silently_eroding_heads_5328W": 2}
+    },
+    {
+      "id": "R29-P06",
+      "probe": "Probe D",
+      "environment": "GPU",
+      "category": "exploration",
+      "statement": "In 5330 K Step 2900->3000 dense 10-step replay, at least 10 steps before the first 10-step observation t_c with R_1(t_c) <= 0.5 (<= 4/8), there exists an observation 2900 <= t <= t_c - 10 where the 8-head median normalized reserve M_1(t) <= 0.5 * M_1(2000).",
+      "threshold": {"min_lead_steps": 10, "median_drop_factor": 0.5}
+    }
+  ]
+}
