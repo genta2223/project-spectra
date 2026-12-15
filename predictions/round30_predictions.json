@@ -1,0 +1,56 @@
+{
+  "project": "Project SPECTRA",
+  "round": "Round 30",
+  "sprint": "Sprint 31",
+  "allowed_statuses": ["CONFIRMED", "FALSIFIED", "NOT_TESTED"],
+  "predictions": [
+    {
+      "id": "R30-P01",
+      "probe": "Probe D",
+      "environment": "CPU+GPU",
+      "category": "calibration",
+      "statement": "CPU guards (M22..M24 identities, existing 6-pair sign separation repro, component restoration identity, positive-scalar invariance, synthetic & zero-margin controls) and GPU guards (5330 K bit-exact replay final_logit_max_abs_diff==0.0, RNG/Model/Optimizer eval invariance, M25 Lipschitz upper bound tol=1e-10, synthetic order-statistic control, total_actual_caps==0, AST assert==0) all pass.",
+      "threshold": {"all_cpu_and_gpu_guards_pass": true}
+    },
+    {
+      "id": "R30-P02",
+      "probe": "Probe D",
+      "environment": "CPU",
+      "category": "exploration",
+      "statement": "Among the fixed 6 pairs on 5330 W@3000 (h1_h3, h0_h7, h1_h7, h2_h7, h3_h7, h5_h7), at least 3/6 satisfy strict positive-margin bit-1 counts N_ADD_3000 < 244, N_CURRENT >= 244, AND N_FROZEN < 244 in exact dyadic rational arithmetic (necessity of temporally changed compensation).",
+      "threshold": {"min_temporal_rescue_pairs": 3, "fixed_6_pairs": ["h1_h3", "h0_h7", "h1_h7", "h2_h7", "h3_h7", "h5_h7"]}
+    },
+    {
+      "id": "R30-P03",
+      "probe": "Probe D",
+      "environment": "CPU",
+      "category": "exploration",
+      "statement": "Among the same fixed 6 pairs on 5330 W@3000, at least 1/6 satisfies N_ADD_3000 < 244 AND N_FROZEN >= 244 in exact dyadic rational arithmetic (manifestation of initial latent compensation).",
+      "threshold": {"min_latent_rescue_pairs": 1, "fixed_6_pairs": ["h1_h3", "h0_h7", "h1_h7", "h2_h7", "h3_h7", "h5_h7"]}
+    },
+    {
+      "id": "R30-P04",
+      "probe": "Probe D",
+      "environment": "GPU",
+      "category": "exploration",
+      "statement": "In 5330 K 1-step window [2900, 3000], for first majority singleton collapse t_c^(1) = min{t in [2901, 3000] : n_1(t) <= 4}, the negative-variation concentration of median reserve over the preceding 10-update window [t_c^(1)-9, t_c^(1)] satisfies C_10 = V_max^- / V_10^- >= 0.50.",
+      "threshold": {"min_concentration_c10": 0.5}
+    },
+    {
+      "id": "R30-P05",
+      "probe": "Probe D",
+      "environment": "GPU",
+      "category": "exploration",
+      "statement": "At the maximum 1-step negative-variation step t_* (first tie) from R30-P04, adaptive update norm ||u_{t_*}||_2 > 0.05 AND newly eroded singletons at that exact step L_{t_*}^head >= 2.",
+      "threshold": {"min_u_norm": 0.05, "min_newly_lost_heads": 2}
+    },
+    {
+      "id": "R30-P06",
+      "probe": "Probe D",
+      "environment": "GPU",
+      "category": "exploration",
+      "statement": "Among the 8 heads that are >=95% sufficient at Step 2900 in 5330 K and experience a first loss t_loss in [2901, 3000], at least 4 heads satisfy rho_h(2900) - rho_h(t) >= 0.25 * rho_h(2000) while still >=95% sufficient at some step t in [t_loss - 5, t_loss - 1].",
+      "threshold": {"min_precursor_heads": 4, "drop_fraction_of_2000": 0.25, "lead_window": [1, 5]}
+    }
+  ]
+}

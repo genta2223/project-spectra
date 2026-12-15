@@ -1,0 +1,33 @@
+{
+  "project": "Project SPECTRA",
+  "round": "Round 29",
+  "sprint": "Sprint 30",
+  "theme": "Scale-Invariant Functional Geometry and Autonomy Erosion",
+  "phase": "THEOREM_GUIDED_DISCOVERY",
+  "sources": {
+    "cpu": "results/sprint30/probe_d/sprint30_d_scale_invariant_coalition_compiler.json",
+    "gpu": "results/sprint30_colab/probe_d/colab_sprint30_d_results.json"
+  },
+  "gpu_guards": {
+    "pass": true,
+    "all_replays_validated": true,
+    "max_replay_logit_abs_diff": 0.0,
+    "rng_eval_invariant": true,
+    "max_m19_err": 4.440892098500626e-16,
+    "max_k0_v1": 0.5546875,
+    "max_k0_cross_token_ratio": 5.0480016079008905e-15,
+    "total_actual_caps": 0
+  },
+  "summary_counts": {
+    "calibration": {"total": 1, "PASS": 1, "FAIL": 0},
+    "exploration": {"total": 5, "CONFIRMED": 3, "FALSIFIED": 2, "NOT_TESTED": 0, "INVALID": 0}
+  },
+  "predictions": {
+    "R29-P01": {"environment": "CPU", "category": "calibration", "status": "PASS", "detail": "All 9/9 calibration & M18..M21 controls passed"},
+    "R29-P02": {"environment": "CPU", "category": "exploration", "status": "CONFIRMED", "detail": "34/34 failing System B masks on 5330@2000 exhibit strict majority PURE_ADDITIVE_EXTRAPOLATION_FAILURE in exact dyadic arithmetic"},
+    "R29-P03": {"environment": "CPU", "category": "exploration", "status": "CONFIRMED", "detail": "6/6 ORIG-sufficient, both-bit ADD-insufficient pairs on 5330 W@3000 satisfy bit-1 scale-invariant non-additivity (exact rational norm_rho_95^ORIG > norm_rho_95^ADD)"},
+    "R29-P04": {"environment": "GPU", "category": "exploration", "status": "CONFIRMED", "detail": "6/6 eroded heads on 5330 W (h0,h1,h2,h3,h5,h7) showed HALF_RESERVE_EROSION 80..300 steps before first 95% loss (caveat: 2 non-losing heads h4,h6 also triggered; specificity unestablished)"},
+    "R29-P05": {"environment": "GPU", "category": "exploration", "status": "FALSIFIED", "detail": "5328 W reproduced R_1=1.0, but only 1 head (h5, eroded at step 2800) had 0 < norm_rho_95(3000) <= 0.5*norm_rho_95(2000) (< 2)"},
+    "R29-P06": {"environment": "GPU", "category": "exploration", "status": "FALSIFIED", "detail": "5330 K collapsed abruptly at t_c=2970 with 0 precursor steps at 10-step resolution (h0..h3 lost 95% together without M_1(t)<=0.5*M_1(2000) by step 2960)"}
+  }
+}

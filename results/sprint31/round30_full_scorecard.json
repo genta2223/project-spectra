@@ -1,0 +1,55 @@
+{
+  "project": "Project SPECTRA",
+  "round": "Round 30",
+  "sprint": "Sprint 31",
+  "theme": "Temporal Interaction Rescue and One-Step Collapse Localization",
+  "phase": "THEOREM_GUIDED_DISCOVERY",
+  "sources": {
+    "cpu": "results/sprint31/probe_d/sprint31_d_temporal_interaction_rescue_compiler.json",
+    "gpu": "PENDING"
+  },
+  "predictions": {
+    "R30-P01": {
+      "category": "calibration",
+      "cpu_status": "CONFIRMED",
+      "gpu_status": "PENDING",
+      "status": "PENDING"
+    },
+    "R30-P02": {
+      "category": "exploration",
+      "environment": "CPU",
+      "status": "FALSIFIED",
+      "passing_pairs": [],
+      "count": 0
+    },
+    "R30-P03": {
+      "category": "exploration",
+      "environment": "CPU",
+      "status": "CONFIRMED",
+      "passing_pairs": [
+        "h1_h3",
+        "h0_h7",
+        "h1_h7",
+        "h2_h7",
+        "h3_h7",
+        "h5_h7"
+      ],
+      "count": 6
+    },
+    "R30-P04": {
+      "category": "exploration",
+      "environment": "GPU",
+      "status": "PENDING"
+    },
+    "R30-P05": {
+      "category": "exploration",
+      "environment": "GPU",
+      "status": "PENDING"
+    },
+    "R30-P06": {
+      "category": "exploration",
+      "environment": "GPU",
+      "status": "PENDING"
+    }
+  }
+}

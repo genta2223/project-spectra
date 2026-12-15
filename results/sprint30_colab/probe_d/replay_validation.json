@@ -1,0 +1,26 @@
+{
+  "seed_5328": {
+    "K_keep_coverage": {
+      "final_logit_max_abs_diff": 0.0,
+      "exact_metrics_match": true,
+      "validated": true
+    },
+    "W_withdraw_coverage": {
+      "final_logit_max_abs_diff": 0.0,
+      "exact_metrics_match": true,
+      "validated": true
+    }
+  },
+  "seed_5330": {
+    "K_keep_coverage": {
+      "final_logit_max_abs_diff": 0.0,
+      "exact_metrics_match": true,
+      "validated": true
+    },
+    "W_withdraw_coverage": {
+      "final_logit_max_abs_diff": 0.0,
+      "exact_metrics_match": true,
+      "validated": true
+    }
+  }
+}

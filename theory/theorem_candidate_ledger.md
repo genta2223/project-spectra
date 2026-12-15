@@ -268,3 +268,35 @@
 - **Class**: `E` (`E26: COUNTEREXAMPLE_ASSET`)
 - **Statement**: (`E25`) Under `5330 W_withdraw_coverage`, zero shocks/bad steps (`N_shock=0, N_bad_all=0`, `FSNR: 786 -> 1248`) masked severe silent autonomy erosion (`R_1: 8/8 -> 2/8`, `ADD_255: 221 -> 107`). (`E26`) Under `5330 K_keep_coverage`, `8/8` autonomy held through Step 2900 before collapsing (`N_shock=39, bad=2, R_1=2/8, R_2=16/28, F_all=212/255, FSNR=9.0`). (`E27`) Real-model sufficiency and 1st-order `ADD` sufficiency diverged in opposite directions between `5330 K` (`F_all=212, ADD=234`) and `5330 W` (`F_all=247, ADD=107`). Note: `5328 W` retained `8/8` 95%-sufficient singletons (`min_s = 0.9922`, `F_all=255/255`, `ADD_both=255/255`) over Step 2000→3000 with caveat of growing `h5` residual.
 - **Novelty Audit**: `NOT_AUDITED` (`publication: FROZEN`)
+
+### 42. `SPECTRA-D-M22` — Pure Additive Extrapolation Mean-Margin Criterion
+- **Class**: `M`
+- **Statement**: For a $k$-head coalition $S$ with $m_\varnothing(x) > 0$, the 1st-order additive margin $m_S^{\mathrm{ADD}}(x) = \sum_{h \in S} m_{\{h\}}(x) - (k-1) m_\varnothing(x) \le 0$ holds if and only if the mean singleton margin $\overline{m}_S(x) = \frac{1}{k}\sum_{h \in S} m_{\{h\}}(x)$ satisfies $\frac{\overline{m}_S(x)}{m_\varnothing(x)} \le 1 - \frac{1}{k}$.
+- **Proof Status**: `DERIVED` (`empirical_application: PENDING` in Sprint 31 CPU).
+- **Novelty Audit**: `NOT_AUDITED` (`publication: FROZEN`)
+
+### 43. `SPECTRA-D-M23` — Normalized Temporal Interaction Decomposition
+- **Class**: `M`
+- **Statement**: For any pair $S$ and step $t$ with $b_{\mathrm{ADD},t}, b_{\mathrm{ORIG},t} > 0$, define normalized margins $A_t(x) = t_X(x) z_{\mathrm{ADD},t}(x) / b_{\mathrm{ADD},t}$, $O_t(x) = t_X(x) z_{\mathrm{ORIG},t}(x) / b_{\mathrm{ORIG},t}$, and normalized interaction $J_t(x) = O_t(x) - A_t(x)$. Temporal cross-transplantation (`BASE` $A_{t_0}+J_{t_0}$, `CURRENT` $A_{t_1}+J_{t_1}$, `FROZEN_INTERACTION` $A_{t_1}+J_{t_0}$, `TRANSPLANTED_INTERACTION` $A_{t_0}+J_{t_1}$) separates initial latent compensation from temporally acquired compensation.
+- **Proof Status**: `DERIVED` (`empirical_application: PENDING` in Sprint 31 CPU).
+- **Novelty Audit**: `NOT_AUDITED` (`publication: FROZEN`)
+
+### 44. `SPECTRA-D-M24` — Exact Compensation-Change Functional Accounting Identity
+- **Class**: `M`
+- **Statement**: Comparing `CURRENT` ($m_{11} = A_{t_1} + J_{t_1}$) against `FROZEN_INTERACTION` ($m_{10} = A_{t_1} + J_{t_0}$) under strict positive-margin counts $N_{11}, N_{10}$ with additional rescue set $G_\Delta^+ = \{x : m_{10}(x) \le 0 < m_{11}(x)\}$ and additional damage set $G_\Delta^- = \{x : m_{10}(x) > 0 \ge m_{11}(x)\}$, the exact accounting identity holds: $N_{11} - N_{10} = |G_\Delta^+| - |G_\Delta^-|$.
+- **Proof Status**: `DERIVED` (`empirical_application: PENDING` in Sprint 31 CPU).
+- **Novelty Audit**: `NOT_AUDITED` (`publication: FROZEN`)
+
+### 45. `SPECTRA-D-M25` — Order-Statistic Lipschitz Stability Bound for Normalized Margin Reserve
+- **Class**: `M`
+- **Statement**: For a head $h$ with normalized residual $e_h(t) = r_h(t)/b_h(t)$ ($b_h > 0$) and step-wise $\ell_\infty$ change $L_h(t) = \|e_h(t) - e_h(t-1)\|_\infty$, the 1-step change in scale-invariant margin reserve satisfies $|\widehat\rho_{95,h}(t) - \widehat\rho_{95,h}(t-1)| \le L_h(t)$ (1-Lipschitz property of order statistics in $\ell_\infty$).
+- **Proof Status**: `DERIVED` (`empirical_application: PENDING` in Sprint 31 GPU).
+- **Novelty Audit**: `NOT_AUDITED` (`publication: FROZEN`)
+
+### 46. `SPECTRA-D-E28`, `SPECTRA-D-E29`, & `SPECTRA-D-E30` — Sprint 30 Official Findings (`R29-P01..P06`)
+- **Class**: `E` (`R29-P01: PASS`, `R29-P02/P03/P04: CONFIRMED`, `R29-P05/P06: FALSIFIED`; all 4 GPU replays `final_logit_max_abs_diff = 0.0`)
+- **Statement**:
+  - (`E28`) Exact dyadic verification confirmed `34/34` failing System B masks on `5330@2000` have strict majority `PURE_ADDITIVE_EXTRAPOLATION_FAILURE` (`R29-P02`), and `6/6` `ORIG`-sufficient / `ADD_B`-insufficient pairs on `5330 W@3000` exhibit strict scale-invariant non-additivity $\widehat\rho_{95}^{\mathrm{ORIG}} > \widehat\rho_{95}^{\mathrm{ADD}}$ (`R29-P03`). `5328 W@3000` achieved `255/255` exact strict `ADD_B` (`|G*_ADD(both)| = 253 >= 244`).
+  - (`E29`) On `5330 W`, `6/6` eroded heads exhibited `HALF_RESERVE_EROSION` 80–300 steps before first 95% loss (`R29-P04 CONFIRMED`), **with explicit caveat that specificity of the 50% rule is NOT established** (`2` non-losing heads `h4, h6` on `5330 W` and `1` head `h5` on `5328 W` also crossed 50% without losing 95% by Step 3000; `R29-P05 FALSIFIED`).
+  - (`E30`) On `5330 K`, collapse at `t_c = 2970` occurred abruptly between 10-step samples without a 50% median reserve precursor by Step 2960 (`R29-P06 FALSIFIED`), motivating 1-step localization in Sprint 31.
+- **Novelty Audit**: `NOT_AUDITED` (`publication: FROZEN`)
