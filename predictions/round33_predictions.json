@@ -1,0 +1,57 @@
+{
+  "project": "Project SPECTRA",
+  "round": "Round 33",
+  "sprint": "Sprint 34",
+  "allowed_statuses": ["CONFIRMED", "FALSIFIED", "NOT_TESTED"],
+  "note": "CPU and GPU calibration guards are recorded independently.",
+  "predictions": [
+    {
+      "id": "R33-P01",
+      "probe": "Probe D",
+      "environment": "CPU+GPU",
+      "category": "calibration",
+      "statement": "CPU (M37 all 7,168 entries exact match, Sprint 33 repro, fixed projection & Walsh/Parseval checks, synthetic controls) and GPU (5331/5332 Step-2000 exact state verification, Step 2010/2011 fixed calibration & all eligible events Native FULL == 0.0, Analytic FULL <= 1e-5, adamw_recon <= 1e-6, m35_recon <= 1e-6, full_cls_exact == True, M39/M40 identities, RNG/state invariance, caps == 0, AST assert == 0) all pass.",
+      "threshold": {"max_analytic_full_logit_err": 1e-5, "max_adamw_recon_rel_err": 1e-6, "max_m35_recon_rel_err": 1e-6}
+    },
+    {
+      "id": "R33-P02",
+      "probe": "Probe D",
+      "environment": "CPU",
+      "category": "exploration",
+      "statement": "On 5330 W@2000 all-28-pair cancellation matrix C_0, BASE_ONLY direction v_base = r_tilde_0 achieves exact rational Frobenius energy explanation ratio E(v_base) = ||P_{v_base} C_0||_F^2 / ||C_0||_F^2 >= 0.90 (9/10).",
+      "threshold": {"min_energy_explained": 0.9}
+    },
+    {
+      "id": "R33-P03",
+      "probe": "Probe D",
+      "environment": "CPU",
+      "category": "exploration",
+      "statement": "Among the fixed 6 pairs on 5330 W (h1_h3, h0_h7, h1_h7, h2_h7, h3_h7, h5_h7), at least 4/6 achieve strict positive-margin bit-1 count N_base(p) >= 244/256 under BASE_ONLY transplantation (A_{p,3000} + lambda_p(v_base) * v_base) in exact rational arithmetic.",
+      "threshold": {"min_base_only_rescue_pairs": 4, "fixed_6_pairs": ["h1_h3", "h0_h7", "h1_h7", "h2_h7", "h3_h7", "h5_h7"]}
+    },
+    {
+      "id": "R33-P04",
+      "probe": "Probe D",
+      "environment": "GPU",
+      "category": "exploration",
+      "statement": "During Step 2001..3000 continuation (branch K) of seeds [5331, 5332], at least 1 eligible Trigger-Aftershock consecutive pair (s, s+1) occurs under the pre-fixed outcome-independent rule.",
+      "threshold": {"min_eligible_pairs": 1}
+    },
+    {
+      "id": "R33-P05",
+      "probe": "Probe D",
+      "environment": "GPU",
+      "category": "exploration",
+      "statement": "Among the eligible Aftershock events (up to first 2 per seed), at least 1 satisfies M39 impulse-origin damage share Lambda_I = D_I / (D_I + D_O) >= 0.80 AND net impulse polarity P_I < 0 (all 8 heads positive amplitude and positive denominator).",
+      "threshold": {"min_lambda_I": 0.8, "require_P_I_negative": true}
+    },
+    {
+      "id": "R33-P06",
+      "probe": "Probe D",
+      "environment": "GPU",
+      "category": "exploration",
+      "statement": "Across eligible Aftershock events, for the BUFFERED group (pre-update strictly >=95% sufficient AND norm_rho_95^pre >= 0.40): (1) >=1 head belongs to BUFFERED, (2) >=1 BUFFERED head suffers real-update drop d_h = rho_pre - rho_post >= 0.20, AND (3) 100% of BUFFERED observations remain strictly >=95% sufficient post-update.",
+      "threshold": {"buffered_pre_min": 0.4, "min_drop_d_h": 0.2, "required_survival_rate": 1.0}
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "project": "Project SPECTRA",
+  "sprint": "Sprint 34",
+  "source_raw_logits_sha256": "16eedda432794f22fc2e5716f9469df820db9bc547c96100632322ee7b5324a6",
+  "m37_factorization_checked_entries": 7168,
+  "m37_mismatches": 0,
+  "c0_numerical_rank": 8,
+  "c0_rank_bound_le_8_ok": true,
+  "exact_energy_explained": {
+    "BASE_ONLY": {
+      "float": 0.9297625773600969,
+      "ge_9_over_10": true,
+      "num_bits": 7695,
+      "den_bits": 7696
+    },
+    "SINGLE_MEAN": {
+      "float": 0.007427523968299976,
+      "ge_9_over_10": false,
+      "num_bits": 7665,
+      "den_bits": 7672
+    },
+    "INCIDENCE_MEAN": {
+      "float": 0.9656648340960555,
+      "ge_9_over_10": true,
+      "num_bits": 7696,
+      "den_bits": 7696
+    },
+    "GLOBAL_SHARED": {
+      "float": 0.9660256010706945,
+      "ge_9_over_10": true,
+      "num_bits": 11172,
+      "den_bits": 11172
+    }
+  }
+}

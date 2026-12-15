@@ -368,3 +368,23 @@
   - (`E37`, `CONDITIONAL / CALIBRATION FAILED`) Conditionally at Step 2961, `3/3` failing heads (`h1, h2, h3`) reproduced solo failure under `HISTORY_ONLY` (`WOULD_CONFIRM`), while residual share $\Lambda_r$ was `[0.816, 0.792, 0.701]` (`2/3 >= 0.75`, `WOULD_FALSIFY`).
   - (`E38`, `HYPOTHESIS`) Shared head-level cancellation across `h7`-containing pairs is tested prospectively in Sprint 33 CPU (`M36`), while Trigger–Aftershock transfer is tested on unused fresh seeds `[5331, 5332]` in Sprint 33 GPU.
 - **Novelty Audit**: `NOT_AUDITED` (`publication: FROZEN`)
+
+### 56. `SPECTRA-D-C11` (Candidate) & `SPECTRA-D-E39..E42` — Sprint 33 Official Findings (`R32-P01..P06`)
+- **Class**: `C` (`C11`) / `E` (`E39..E42`) — `R32-P01: PASS` (`native=0.0, analytic=3.04e-6`), `R32-P02/P04/P05: CONFIRMED`, `R32-P03/P06: FALSIFIED`
+- **Statement**:
+  - (`C11`) On `5330 W` fixed 5 `h7` pairs, both LOO `SHARED_HEAD` (`256, 256, 256, 256, 253`) and `NONSHARED_HEAD` (`256, 256, 256, 256, 248`) achieve strict `5/5` exact rational rescue (`R32-P02 CONFIRMED`, `R32-P03 FALSIFIED`).
+  - (`E39`) All 28 pairs' initial parallel cancellation matrix $C_0 \in \mathbb{R}^{256 \times 28}$ is approximately rank-1 (`top1_energy_share = 96.6%`, `effective_rank = 1.21`, disjoint-pair cosine `= 0.951`).
+  - (`E40`) Calibrated prospective Trigger–Aftershock transfer succeeded `2/2` on fresh seeds `5331@(1120,1121)` (`LG=0.971, LH=0.999`) and `5332@(1130,1131)` (`LG=0.966, LH=0.998`; `R32-P04/P05 CONFIRMED`).
+  - (`E41`) Delayed Functional Polarity Reversal (DFPR): the singleton impulse gradient switches from current-gradient damage at $s$ to history-carried damage at $s+1$.
+  - (`E42`, `HYPOTHESIS`) Pre-update margin reserve buffering absorbed history damage at Steps `1121/1131` (`0` solo history failures, `R32-P06 FALSIFIED`); tested in Sprint 34 GPU.
+- **Novelty Audit**: `NOT_AUDITED` (`publication: FROZEN`)
+
+### 57. `SPECTRA-D-M37..M40` (Candidates) — Incidence Factorization, Common-Baseline Origin, Impulse-Origin Attribution, & Reserve-Damage Boundary
+- **Class**: `M`
+- **Statement**:
+  - (`M37`) **Cancellation Matrix Incidence Factorization & Rank Bound**: Writing $\widetilde r_\varnothing = r_\varnothing / b_\varnothing$ (or signed base residual $t_X \odot z_\varnothing$), singletons $R \in \mathbb{Q}^{256 \times 8}$, and edge-incidence matrix $B \in \{0,1\}^{8 \times 28}$ ($\mathbf{1}_8^\top B = 2\mathbf{1}_{28}^\top$), the additive residual matrix factorizes exactly as $C_0 = (\widetilde r_\varnothing \mathbf{1}_{28}^\top - R B)\operatorname{diag}(s) = (\frac{1}{2}\widetilde r_\varnothing \mathbf{1}_8^\top - R) B \operatorname{diag}(s)$, giving exact rank bound $\operatorname{rank}(C_0) \le 8$ (or $\le 9$ with separate constant-shift term).
+  - (`M38`) **Common-Baseline Origin Decomposition**: Three fixed Step-2000 origin directions `BASE_ONLY` ($v_{\mathrm{base}} = \widetilde r_\varnothing$), `SINGLE_MEAN` ($v_{\mathrm{single}} = -\frac{1}{8}\sum_h \widetilde r_h$), and `INCIDENCE_MEAN` ($v_{\mathrm{pair}} = \widetilde r_\varnothing - \frac{1}{4}\sum_h \widetilde r_h$) separate shared empty-mask baseline cancellation from singleton-mean cancellation.
+  - (`M39`) **Impulse-Origin Functional Attribution**: Holding $d, u_G$, denominator, and head update fixed at Aftershock $s+1$, decomposing $u_H = u_I + u_O$ (`BASE_ORIGIN`, `IMPULSE_ONLY`, `OLDER_ONLY`, `FULL_ORIGIN`) yields exact 2-factor Shapley attributions $\phi_I, \phi_O$ and impulse-origin damage share $\Lambda_I = D_I / (D_I + D_O)$.
+  - (`M40`) **Reserve–Damage Boundary Crossing Condition**: Under 1-step margin drop $d_h = \rho_h^{\mathrm{pre}} - \rho_h^{\mathrm{post}}$, a sufficient head ($\rho_h^{\mathrm{pre}} > 0$) crosses the 95% failure boundary iff $d_h \ge \rho_h^{\mathrm{pre}}$ (equivalently $\mathcal{B}_h = \rho_h^{\mathrm{pre}} - d_h \le 0$).
+- **Proof Status**: `DERIVED` (`empirical_application: PENDING` in Sprint 34).
+- **Novelty Audit**: `NOT_AUDITED` (`publication: FROZEN`)

@@ -1,0 +1,39 @@
+{
+  "guards": {
+    "fresh_unused_seeds_ok": true,
+    "native_full_exact_ok": true,
+    "analytic_full_logit_err_ok": true,
+    "adamw_recon_rel_err_ok": true,
+    "full_cls_exact_ok": true,
+    "m28_m35_identities_ok": true,
+    "rng_and_state_invariance_ok": true,
+    "total_actual_caps_zero_ok": true,
+    "no_assert_explicit_ok": true,
+    "pass": true,
+    "max_native_full_logit_err": 0.0,
+    "max_analytic_full_logit_err": 3.039836883544922e-06,
+    "max_adamw_recon_rel_err": 6.797906176929865e-08,
+    "max_m28_err": 3.552713678800501e-15,
+    "max_m29_err": 0.0,
+    "max_m30_err": 1.1102230246251565e-16,
+    "max_m35_err": 7.015831403027895e-08
+  },
+  "per_seed_calib_1010": {
+    "seed_5331": {
+      "calib_step": 1010,
+      "native_full_logit_err": 0.0,
+      "analytic_full_logit_err": 1.9073486328125e-06,
+      "adamw_recon_rel_err": 6.639362711135356e-08,
+      "full_cls_exact": true,
+      "rng_inv": true
+    },
+    "seed_5332": {
+      "calib_step": 1010,
+      "native_full_logit_err": 0.0,
+      "analytic_full_logit_err": 3.039836883544922e-06,
+      "adamw_recon_rel_err": 6.797906176929865e-08,
+      "full_cls_exact": true,
+      "rng_inv": true
+    }
+  }
+}
