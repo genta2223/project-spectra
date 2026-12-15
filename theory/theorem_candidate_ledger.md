@@ -300,3 +300,44 @@
   - (`E29`) On `5330 W`, `6/6` eroded heads exhibited `HALF_RESERVE_EROSION` 80–300 steps before first 95% loss (`R29-P04 CONFIRMED`), **with explicit caveat that specificity of the 50% rule is NOT established** (`2` non-losing heads `h4, h6` on `5330 W` and `1` head `h5` on `5328 W` also crossed 50% without losing 95% by Step 3000; `R29-P05 FALSIFIED`).
   - (`E30`) On `5330 K`, collapse at `t_c = 2970` occurred abruptly between 10-step samples without a 50% median reserve precursor by Step 2960 (`R29-P06 FALSIFIED`), motivating 1-step localization in Sprint 31.
 - **Novelty Audit**: `NOT_AUDITED` (`publication: FROZEN`)
+
+### 47. `SPECTRA-D-C08` (Candidate) & `SPECTRA-D-E31..E35` — Sprint 31 Official Findings (`R30-P01..P06`)
+- **Class**: `C` (`C08`) / `E` (`E31..E35`) — `R30-P01: PASS`, `R30-P03/P06: CONFIRMED`, `R30-P02/P04/P05: FALSIFIED`
+- **Statement**:
+  - (`C08` / `E31`) On `5330 W`, frozen Step-2000 normalized interaction $J_{2000}$ alone rescues **all `6/6`** fixed pairs (`h1_h3, h0_h7, h1_h7, h2_h7, h3_h7, h5_h7`) in exact dyadic rational arithmetic (`FROZ10 = 248..256 >= 244`, `G- = 0`, `Gd- = 0`, `corr(A,J) = -0.744..-0.979`; `R30-P03 CONFIRMED`, `R30-P02 FALSIFIED 0/6`; `5/6` have `FROZ10 == CURR11`, `h5_h7` `249 -> 256`).
+  - (`E32`) `M22` mean-margin criterion verified on `8,704/8,704` (`0` mismatches) mask-input pairs on `5330@2000`.
+  - (`E33`) Bit-exact 1-step replay of `5330 K` (`final_logit_max_abs_diff = 0.0`, `max_m25_viol = 5.55e-17`) localized majority collapse to `t_c1 = 2962` (`C_10 = 0.4478 < 0.50`, `R30-P04 FALSIFIED`), with a two-step cascade: `L=3` (`h1, h2, h3`) at Step `2961` followed by `L=1` (`h0`) at Step `2962` (`u=0.0881`, `R30-P05 FALSIFIED`).
+  - (`E34`) Within 1–5 steps before first loss, `5/8` heads (`h0, h4, h5, h6, h7`) exhibited a $\ge 0.25\,\widehat\rho_{95}(2000)$ precursor drop while still $\ge 95\%$ sufficient (`R30-P06 CONFIRMED`).
+  - (`E35`) On collapsing heads `h0..h3`, `E_add` spiked `> 3x` at Step `2961` strictly before `b_X` dropped `< 0.75x` at Step `2962..2963`.
+- **Novelty Audit**: `NOT_AUDITED` (`publication: FROZEN`)
+
+### 48. `SPECTRA-D-M26` — Frozen Orthogonal Cancellation Decomposition
+- **Class**: `M`
+- **Statement**: Writing $a_0 = A_0 - \mathbf{1}$ and $J_0 = O_0 - A_0$ at $t_0$ ($\|a_0\|_2 > 0$), define $\alpha_0 = -\langle a_0, J_0 \rangle / \|a_0\|_2^2$, parallel cancellation $J_{\parallel,0} = -\alpha_0 a_0$, and orthogonal component $J_{\perp,0} = J_0 - J_{\parallel,0}$. Then $J_0 = J_{\parallel,0} + J_{\perp,0}$, $\langle a_0, J_{\perp,0} \rangle = 0$, and $\|O_0 - \mathbf{1}\|_2^2 = (1 - \alpha_0)^2 \|a_0\|_2^2 + \|J_{\perp,0}\|_2^2$.
+- **Proof Status**: `DERIVED` (`empirical_application: PENDING` in Sprint 32 CPU).
+- **Novelty Audit**: `NOT_AUDITED` (`publication: FROZEN`)
+
+### 49. `SPECTRA-D-M27` — Frozen Component Transplantation & Rescue Interaction
+- **Class**: `M`
+- **Statement**: Applying frozen $J_{\parallel,0}$ and $J_{\perp,0}$ to $A_1$ defines 5 strict positive-margin counts $N_A, N_P, N_Q, N_F, N_C$ (`ADD`, `PARALLEL_ONLY`, `ORTHOGONAL_ONLY`, `FULL_FROZEN`, `CURRENT`) and component synergy $I_{\mathrm{rescue}} = N_F - N_P - N_Q + N_A$.
+- **Proof Status**: `DERIVED` (`empirical_application: PENDING` in Sprint 32 CPU).
+- **Novelty Audit**: `NOT_AUDITED` (`publication: FROZEN`)
+
+### 50. `SPECTRA-D-M28` — Symmetric Normalized Residual Drift Decomposition
+- **Class**: `M`
+- **Statement**: For $b_0, b_1 > 0$ and $e_t = r_t / b_t$, the 1-step normalized residual change decomposes symmetrically into residual-driven and amplitude-driven drifts:
+  $$\Delta e = e_1 - e_0 = \underbrace{\frac{1}{2}\left(\frac{1}{b_0} + \frac{1}{b_1}\right)\Delta r}_{\Delta e_{\mathrm{res}}} + \underbrace{\frac{r_0 + r_1}{2}\left(\frac{1}{b_1} - \frac{1}{b_0}\right)}_{\Delta e_{\mathrm{amp}}}.$$
+- **Proof Status**: `DERIVED` (`empirical_application: PENDING` in Sprint 32 GPU).
+- **Novelty Audit**: `NOT_AUDITED` (`publication: FROZEN`)
+
+### 51. `SPECTRA-D-M29` — Two-Factor Shapley Margin Attribution (Amplitude vs Residual)
+- **Class**: `M`
+- **Statement**: For $F(b, r) = 1 - q_{(244)}(r / b)$, the exact 2-factor Shapley attribution of $\Delta F = F(b_1, r_1) - F(b_0, r_0) = \phi_b + \phi_r$ is $\phi_b = \frac{1}{2}[(F(b_1, r_0) - F(b_0, r_0)) + (F(b_1, r_1) - F(b_0, r_1))]$ and $\phi_r = \frac{1}{2}[(F(b_0, r_1) - F(b_0, r_0)) + (F(b_1, r_1) - F(b_1, r_0))]$, with residual damage share $\Lambda_r = [-\phi_r]_+ / ([-\phi_r]_+ + [-\phi_b]_+)$.
+- **Proof Status**: `DERIVED` (`empirical_application: PENDING` in Sprint 32 GPU).
+- **Novelty Audit**: `NOT_AUDITED` (`publication: FROZEN`)
+
+### 52. `SPECTRA-D-M30` — One-Step AdamW History vs Current-Gradient Shapley Attribution
+- **Class**: `M`
+- **Statement**: Holding direct weight decay $d$ and head update fixed, evaluating Backbone counterfactuals `BASE` ($\theta+d$), `HISTORY_ONLY` ($\theta+d+u_H$), `CURRENT_ONLY` ($\theta+d+u_G$), and `FULL` ($\theta+d+u_H+u_G$) yields exact 2-factor Shapley attributions $\phi_H, \phi_G$ ($\Delta = \phi_H + \phi_G$) and interaction $I_{HG} = (\mathrm{FULL}-\mathrm{BASE}) - (\mathrm{HIST}-\mathrm{BASE}) - (\mathrm{CURR}-\mathrm{BASE})$, with aggregated negative damage shares $\Lambda_H = D_H / (D_H + D_G)$ and $\Lambda_G = 1 - \Lambda_H$.
+- **Proof Status**: `DERIVED` (`empirical_application: PENDING` in Sprint 32 GPU).
+- **Novelty Audit**: `NOT_AUDITED` (`publication: FROZEN`)

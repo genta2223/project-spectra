@@ -1,0 +1,3147 @@
+{
+  "project": "Project SPECTRA",
+  "round": "Round 31",
+  "sprint": "Sprint 32",
+  "probe": "Probe D (FROZEN-CANCELLATION-GEOMETRY-COMPILER)",
+  "timestamp_utc": "2026-12-15T16:27:26.220253+00:00",
+  "elapsed_sec": 1.2188758999982383,
+  "environment": {
+    "python": "3.11.9",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "numpy": "2.4.6"
+  },
+  "cpu_guards": {
+    "sprint31_6pair_repro_ok": true,
+    "m26_decomp_ok": true,
+    "m26_ortho_ok": true,
+    "m26_energy_ok": true,
+    "m27_restore_ok": true,
+    "positive_scalar_invariance_ok": true,
+    "synthetic_parallel_ok": true,
+    "synthetic_orthogonal_ok": true,
+    "zero_denom_and_margin_ok": true,
+    "no_assert_explicit_ok": true
+  },
+  "cpu_guards_all_pass": true,
+  "fixed_6_summary": {
+    "h1_h3": {
+      "heads": [
+        1,
+        3
+      ],
+      "mask": 10,
+      "applicable": true,
+      "is_fixed_6": true,
+      "alpha_0_float": 0.9445361728061414,
+      "Pi_0_parallel_energy_share": 0.888286290905741,
+      "J_par0_energy_float": 37.006450885808235,
+      "J_perp0_energy_float": 4.654048960558425,
+      "I_rescue_synergy": -8,
+      "input_rescue_5types": {
+        "both_solo_rescue": 0,
+        "parallel_only_rescue": 8,
+        "orthogonal_only_rescue": 0,
+        "combined_only_rescue": 0,
+        "solo_rescue_combined_fail": 8,
+        "neither_rescued": 0
+      },
+      "aux_geometry": {
+        "alpha_final": 0.5126450016130326,
+        "cos_a0_a1": 0.6424176814070011,
+        "cos_a1_J0": -0.4637749196741729,
+        "delta_O_over_delta_A_norm": 0.6598849806950988,
+        "delta_J_norm": 5.042429298924166
+      },
+      "meets_R31_P02": true,
+      "meets_R31_P03": false
+    },
+    "h0_h7": {
+      "heads": [
+        0,
+        7
+      ],
+      "mask": 129,
+      "applicable": true,
+      "is_fixed_6": true,
+      "alpha_0_float": 0.7151263809637919,
+      "Pi_0_parallel_energy_share": 0.9062131629951156,
+      "J_par0_energy_float": 25.36432291711342,
+      "J_perp0_energy_float": 2.6250331779603515,
+      "I_rescue_synergy": 0,
+      "input_rescue_5types": {
+        "both_solo_rescue": 0,
+        "parallel_only_rescue": 32,
+        "orthogonal_only_rescue": 0,
+        "combined_only_rescue": 0,
+        "solo_rescue_combined_fail": 0,
+        "neither_rescued": 0
+      },
+      "aux_geometry": {
+        "alpha_final": 0.7088677214951974,
+        "cos_a0_a1": 0.604532751273954,
+        "cos_a1_J0": -0.5597325435267331,
+        "delta_O_over_delta_A_norm": 0.2895675873188371,
+        "delta_J_norm": 5.647815176888057
+      },
+      "meets_R31_P02": true,
+      "meets_R31_P03": false
+    },
+    "h1_h7": {
+      "heads": [
+        1,
+        7
+      ],
+      "mask": 130,
+      "applicable": true,
+      "is_fixed_6": true,
+      "alpha_0_float": 0.7966150699984746,
+      "Pi_0_parallel_energy_share": 0.8945754046213562,
+      "J_par0_energy_float": 28.431602107854445,
+      "J_perp0_energy_float": 3.3506288376616427,
+      "I_rescue_synergy": 11,
+      "input_rescue_5types": {
+        "both_solo_rescue": 0,
+        "parallel_only_rescue": 13,
+        "orthogonal_only_rescue": 0,
+        "combined_only_rescue": 0,
+        "solo_rescue_combined_fail": 0,
+        "neither_rescued": 0
+      },
+      "aux_geometry": {
+        "alpha_final": 0.7490990171553055,
+        "cos_a0_a1": 0.5324948661973969,
+        "cos_a1_J0": -0.5245785838551095,
+        "delta_O_over_delta_A_norm": 0.32768348482886944,
+        "delta_J_norm": 5.213238256867826
+      },
+      "meets_R31_P02": true,
+      "meets_R31_P03": false
+    },
+    "h2_h7": {
+      "heads": [
+        2,
+        7
+      ],
+      "mask": 132,
+      "applicable": true,
+      "is_fixed_6": true,
+      "alpha_0_float": 0.7505911088845705,
+      "Pi_0_parallel_energy_share": 0.89479832418441,
+      "J_par0_energy_float": 26.74984037065995,
+      "J_perp0_energy_float": 3.144985812705861,
+      "I_rescue_synergy": 3,
+      "input_rescue_5types": {
+        "both_solo_rescue": 0,
+        "parallel_only_rescue": 29,
+        "orthogonal_only_rescue": 0,
+        "combined_only_rescue": 0,
+        "solo_rescue_combined_fail": 0,
+        "neither_rescued": 0
+      },
+      "aux_geometry": {
+        "alpha_final": 0.7566381135705039,
+        "cos_a0_a1": 0.5788699719522226,
+        "cos_a1_J0": -0.5548735865998917,
+        "delta_O_over_delta_A_norm": 0.3232854994126316,
+        "delta_J_norm": 5.328169316934666
+      },
+      "meets_R31_P02": true,
+      "meets_R31_P03": false
+    },
+    "h3_h7": {
+      "heads": [
+        3,
+        7
+      ],
+      "mask": 136,
+      "applicable": true,
+      "is_fixed_6": true,
+      "alpha_0_float": 0.7818538567082541,
+      "Pi_0_parallel_energy_share": 0.9342765914732907,
+      "J_par0_energy_float": 30.11537073419494,
+      "J_perp0_energy_float": 2.118521251373323,
+      "I_rescue_synergy": 9,
+      "input_rescue_5types": {
+        "both_solo_rescue": 0,
+        "parallel_only_rescue": 17,
+        "orthogonal_only_rescue": 0,
+        "combined_only_rescue": 0,
+        "solo_rescue_combined_fail": 0,
+        "neither_rescued": 0
+      },
+      "aux_geometry": {
+        "alpha_final": 0.8188952378433049,
+        "cos_a0_a1": 0.7020544819455999,
+        "cos_a1_J0": -0.6587578209666255,
+        "delta_O_over_delta_A_norm": 0.30166650536033796,
+        "delta_J_norm": 4.999960933137943
+      },
+      "meets_R31_P02": true,
+      "meets_R31_P03": false
+    },
+    "h5_h7": {
+      "heads": [
+        5,
+        7
+      ],
+      "mask": 160,
+      "applicable": true,
+      "is_fixed_6": true,
+      "alpha_0_float": 0.7088458480535869,
+      "Pi_0_parallel_energy_share": 0.7649114820407615,
+      "J_par0_energy_float": 22.667324138962044,
+      "J_perp0_energy_float": 6.966593864839245,
+      "I_rescue_synergy": -2,
+      "input_rescue_5types": {
+        "both_solo_rescue": 0,
+        "parallel_only_rescue": 27,
+        "orthogonal_only_rescue": 0,
+        "combined_only_rescue": 0,
+        "solo_rescue_combined_fail": 0,
+        "neither_rescued": 0
+      },
+      "aux_geometry": {
+        "alpha_final": 0.6048822281283104,
+        "cos_a0_a1": 0.4206521157094166,
+        "cos_a1_J0": -0.07861431212192294,
+        "delta_O_over_delta_A_norm": 0.32756677898648695,
+        "delta_J_norm": 8.246158478651601
+      },
+      "meets_R31_P02": true,
+      "meets_R31_P03": false
+    }
+  },
+  "all_28_pairs": {
+    "h0_h1": {
+      "heads": [
+        0,
+        1
+      ],
+      "mask": 3,
+      "applicable": true,
+      "is_fixed_6": false,
+      "alpha_0_float": 1.0044332884691636,
+      "Pi_0_parallel_energy_share": 0.9560041270776095,
+      "J_par0_energy_float": 40.93092610345751,
+      "J_perp0_energy_float": 1.8836653236511447,
+      "ADD": {
+        "N_strict": 256,
+        "acc_bit1": 1.0,
+        "norm_rho_95_float": 0.5302291449330743,
+        "rescue_count": 0,
+        "damage_count": 0,
+        "rescue_ids": [],
+        "damage_ids": []
+      },
+      "PARALLEL_ONLY": {
+        "N_strict": 256,
+        "acc_bit1": 1.0,
+        "norm_rho_95_float": 0.4418938323447215,
+        "rescue_count": 0,
+        "damage_count": 0,
+        "rescue_ids": [],
+        "damage_ids": []
+      },
+      "ORTHOGONAL_ONLY": {
+        "N_strict": 256,
+        "acc_bit1": 1.0,
+        "norm_rho_95_float": 0.45745271946151433,
+        "rescue_count": 0,
+        "damage_count": 0,
+        "rescue_ids": [],
+        "damage_ids": []
+      },
+      "FULL_FROZEN": {
+        "N_strict": 256,
+        "acc_bit1": 1.0,
+        "norm_rho_95_float": 0.36628798675756574,
+        "rescue_count": 0,
+        "damage_count": 0,
+        "rescue_ids": [],
+        "damage_ids": []
+      },
+      "CURRENT": {
+        "N_strict": 256,
+        "acc_bit1": 1.0,
+        "norm_rho_95_float": 0.6937222932780803,
+        "rescue_count": 0,
+        "damage_count": 0,
+        "rescue_ids": [],
+        "damage_ids": []
+      },
+      "I_rescue_synergy": 0,
+      "input_rescue_5types": {
+        "both_solo_rescue": 0,
+        "parallel_only_rescue": 0,
+        "orthogonal_only_rescue": 0,
+        "combined_only_rescue": 0,
+        "solo_rescue_combined_fail": 0,
+        "neither_rescued": 0
+      },
+      "aux_geometry": {
+        "alpha_final": 0.8655373863141167,
+        "cos_a0_a1": 0.6947248942927515,
+        "cos_a1_J0": -0.6297397807854678,
+        "delta_O_over_delta_A_norm": 0.3665650558845888,
+        "delta_J_norm": 4.817276530547225
+      },
+      "meets_R31_P02": false,
+      "meets_R31_P03": false
+    },
+    "h0_h2": {
+      "heads": [
+        0,
+        2
+      ],
+      "mask": 5,
+      "applicable": true,
+      "is_fixed_6": false,
+      "alpha_0_float": 0.9631579243325898,
+      "Pi_0_parallel_energy_share": 0.9717274753650269,
+      "J_par0_energy_float": 40.02469586487158,
+      "J_perp0_energy_float": 1.1645232110184058,
+      "ADD": {
+        "N_strict": 256,
+        "acc_bit1": 1.0,
+        "norm_rho_95_float": 0.3660283208150957,
+        "rescue_count": 0,
+        "damage_count": 0,
+        "rescue_ids": [],
+        "damage_ids": []
+      },
+      "PARALLEL_ONLY": {
+        "N_strict": 256,
+        "acc_bit1": 1.0,
+        "norm_rho_95_float": 0.30216296614862814,
+        "rescue_count": 0,
+        "damage_count": 0,
+        "rescue_ids": [],
+        "damage_ids": []
+      },
+      "ORTHOGONAL_ONLY": {
+        "N_strict": 256,
+        "acc_bit1": 1.0,
+        "norm_rho_95_float": 0.3807250123926827,
+        "rescue_count": 0,
+        "damage_count": 0,
+        "rescue_ids": [],
+        "damage_ids": []
+      },
+      "FULL_FROZEN": {
+        "N_strict": 256,
+        "acc_bit1": 1.0,
+        "norm_rho_95_float": 0.33585160054198665,
+        "rescue_count": 0,
+        "damage_count": 0,
+        "rescue_ids": [],
+        "damage_ids": []
+      },
+      "CURRENT": {
+        "N_strict": 256,
+        "acc_bit1": 1.0,
+        "norm_rho_95_float": 0.7318700334163181,
+        "rescue_count": 0,
+        "damage_count": 0,
+        "rescue_ids": [],
+        "damage_ids": []
+      },
+      "I_rescue_synergy": 0,
+      "input_rescue_5types": {
+        "both_solo_rescue": 0,
+        "parallel_only_rescue": 0,
+        "orthogonal_only_rescue": 0,
+        "combined_only_rescue": 0,
+        "solo_rescue_combined_fail": 0,
+        "neither_rescued": 0
+      },
+      "aux_geometry": {
+        "alpha_final": 0.8164749504023452,
+        "cos_a0_a1": 0.7005674208168673,
+        "cos_a1_J0": -0.6708834421243909,
+        "delta_O_over_delta_A_norm": 0.43254505672690563,
+        "delta_J_norm": 5.235169981276196
+      },
+      "meets_R31_P02": false,
+      "meets_R31_P03": false
+    },
+    "h0_h3": {
+      "heads": [
+        0,
+        3
+      ],
+      "mask": 9,
+      "applicable": true,
+      "is_fixed_6": false,
+      "alpha_0_float": 0.8758754520641481,
+      "Pi_0_parallel_energy_share": 0.908643800015658,
+      "J_par0_energy_float": 35.37946936002126,
+      "J_perp0_energy_float": 3.5570967172596197,
+      "ADD": {
+        "N_strict": 252,
+        "acc_bit1": 0.984375,
+        "norm_rho_95_float": 0.1371959845375878,
+        "rescue_count": 0,
+        "damage_count": 0,
+        "rescue_ids": [],
+        "damage_ids": []
+      },
+      "PARALLEL_ONLY": {
+        "N_strict": 254,
+        "acc_bit1": 0.9921875,
+        "norm_rho_95_float": 0.2903787927088207,
+        "rescue_count": 2,
+        "damage_count": 0,
+        "rescue_ids": [
+          119,
+          247
+        ],
+        "damage_ids": []
+      },
+      "ORTHOGONAL_ONLY": {
+        "N_strict": 256,
+        "acc_bit1": 1.0,
+        "norm_rho_95_float": 0.16813734133647815,
+        "rescue_count": 4,
+        "damage_count": 0,
+        "rescue_ids": [
+          115,
+          119,
+          243,
+          247
+        ],
+        "damage_ids": []
+      },
+      "FULL_FROZEN": {
+        "N_strict": 256,
+        "acc_bit1": 1.0,
+        "norm_rho_95_float": 0.17435429276310163,
+        "rescue_count": 4,
+        "damage_count": 0,
+        "rescue_ids": [
+          115,
+          119,
+          243,
+          247
+        ],
+        "damage_ids": []
+      },
+      "CURRENT": {
+        "N_strict": 256,
+        "acc_bit1": 1.0,
+        "norm_rho_95_float": 0.5452498737049618,
+        "rescue_count": 4,
+        "damage_count": 0,
+        "rescue_ids": [
+          115,
+          119,
+          243,
+          247
+        ],
+        "damage_ids": []
+      },
+      "I_rescue_synergy": -2,
+      "input_rescue_5types": {
+        "both_solo_rescue": 2,
+        "parallel_only_rescue": 0,
+        "orthogonal_only_rescue": 2,
+        "combined_only_rescue": 0,
+        "solo_rescue_combined_fail": 0,
+        "neither_rescued": 0
+      },
+      "aux_geometry": {
+        "alpha_final": 0.6576194357848052,
+        "cos_a0_a1": 0.697056214861895,
+        "cos_a1_J0": -0.6128142424903383,
+        "delta_O_over_delta_A_norm": 0.5061769022811505,
+        "delta_J_norm": 5.589679296582167
+      },
+      "meets_R31_P02": false,
+      "meets_R31_P03": false
+    },
+    "h0_h4": {
+      "heads": [
+        0,
+        4
+      ],
+      "mask": 17,
+      "applicable": true,
+      "is_fixed_6": false,
+      "alpha_0_float": 1.1143333193158587,
+      "Pi_0_parallel_energy_share": 0.9798316980423867,
+      "J_par0_energy_float": 41.712986474165625,
+      "J_perp0_energy_float": 0.8585965410647672,
+      "ADD": {
+        "N_strict": 256,
+        "acc_bit1": 1.0,
+        "norm_rho_95_float": 0.2801699737671725,
+        "rescue_count": 0,
+        "damage_count": 0,
+        "rescue_ids": [],
+        "damage_ids": []
+      },
+      "PARALLEL_ONLY": {
+        "N_strict": 256,
+        "acc_bit1": 1.0,
+        "norm_rho_95_float": 0.6334060893796217,
+        "rescue_count": 0,
+        "damage_count": 0,
+        "rescue_ids": [],
+        "damage_ids": []
+      },
+      "ORTHOGONAL_ONLY": {
+        "N_strict": 256,
+        "acc_bit1": 1.0,
+        "norm_rho_95_float": 0.20092705816402961,
+        "rescue_count": 0,
+        "damage_count": 0,
+        "rescue_ids": [],
+        "damage_ids": []
+      },
+      "FULL_FROZEN": {
+        "N_strict": 256,
+        "acc_bit1": 1.0,
+        "norm_rho_95_float": 0.5631621975747555,
+        "rescue_count": 0,
+        "damage_count": 0,
+        "rescue_ids": [],
+        "damage_ids": []
+      },
+      "CURRENT": {
+        "N_strict": 256,
+        "acc_bit1": 1.0,
+        "norm_rho_95_float": 0.8303880829709461,
+        "rescue_count": 0,
+        "damage_count": 0,
+        "rescue_ids": [],
+        "damage_ids": []
+      },
+      "I_rescue_synergy": 0,
+      "input_rescue_5types": {
+        "both_solo_rescue": 0,
+        "parallel_only_rescue": 0,
+        "orthogonal_only_rescue": 0,
+        "combined_only_rescue": 0,
+        "solo_rescue_combined_fail": 0,
+        "neither_rescued": 0
+      },
+      "aux_geometry": {
+        "alpha_final": 0.8840317527028348,
+        "cos_a0_a1": 0.6593924799118184,
+        "cos_a1_J0": -0.6086968630852224,
+        "delta_O_over_delta_A_norm": 0.3739924529228735,
+        "delta_J_norm": 5.414584454591279
+      },
+      "meets_R31_P02": false,
+      "meets_R31_P03": false
+    },
+    "h0_h5": {
+      "heads": [
+        0,
+        5
+      ],
+      "mask": 33,
+      "applicable": true,
+      "is_fixed_6": false,
+      "alpha_0_float": 0.796871610720905,
+      "Pi_0_parallel_energy_share": 0.8810332072729163,
+      "J_par0_energy_float": 25.09434157583473,
+      "J_perp0_energy_float": 3.388513972266411,
+      "ADD": {
+        "N_strict": 256,
+        "acc_bit1": 1.0,
+        "norm_rho_95_float": 0.3242980122046326,
+        "rescue_count": 0,
+        "damage_count": 0,
+        "rescue_ids": [],
+        "damage_ids": []
+      },
+      "PARALLEL_ONLY": {
+        "N_strict": 256,
+        "acc_bit1": 1.0,
+        "norm_rho_95_float": 0.10491061910498625,
+        "rescue_count": 0,
+        "damage_count": 0,
+        "rescue_ids": [],
+        "damage_ids": []
+      },
+      "ORTHOGONAL_ONLY": {
+        "N_strict": 256,
+        "acc_bit1": 1.0,
+        "norm_rho_95_float": 0.1911586379151697,
+        "rescue_count": 0,
+        "damage_count": 0,
+        "rescue_ids": [],
+        "damage_ids": []
+      },
+      "FULL_FROZEN": {
+        "N_strict": 239,
+        "acc_bit1": 0.93359375,
+        "norm_rho_95_float": -0.029957408905213267,
+        "rescue_count": 0,
+        "damage_count": 17,
+        "rescue_ids": [],
+        "damage_ids": [
+          31,
+          85,
+          91,
+          93,
+          95,
+          145,
+          149,
+          153,
+          155,
+          157,
+          159,
+          209,
+          213,
+          217,
+          219,
+          221,
+          223
+        ]
+      },
+      "CURRENT": {
+        "N_strict": 256,
+        "acc_bit1": 1.0,
+        "norm_rho_95_float": 0.7671578833152408,
+        "rescue_count": 0,
+        "damage_count": 0,
+        "rescue_ids": [],
+        "damage_ids": []
+      },
+      "I_rescue_synergy": -17,
+      "input_rescue_5types": {
+        "both_solo_rescue": 0,
+        "parallel_only_rescue": 0,
+        "orthogonal_only_rescue": 0,
+        "combined_only_rescue": 0,
+        "solo_rescue_combined_fail": 0,
+        "neither_rescued": 0
+      },
+      "aux_geometry": {
+        "alpha_final": 0.6853768195204031,
+        "cos_a0_a1": 0.4195898010578433,
+        "cos_a1_J0": -0.22705311779759488,
+        "delta_O_over_delta_A_norm": 0.25075899434369536,
+        "delta_J_norm": 6.177538494752181
+      },
+      "meets_R31_P02": false,
+      "meets_R31_P03": false
+    },
+    "h0_h6": {
+      "heads": [
+        0,
+        6
+      ],
+      "mask": 65,
+      "applicable": true,
+      "is_fixed_6": false,
+      "alpha_0_float": 0.9538769493161037,
+      "Pi_0_parallel_energy_share": 0.906162349750953,
+      "J_par0_energy_float": 29.856470328567077,
+      "J_perp0_energy_float": 3.0917870524339595,
+      "ADD": {
+        "N_strict": 256,
+        "acc_bit1": 1.0,
+        "norm_rho_95_float": 0.6498589506431498,
+        "rescue_count": 0,
+        "damage_count": 0,
+        "rescue_ids": [],
+        "damage_ids": []
+      },
+      "PARALLEL_ONLY": {
+        "N_strict": 256,
+        "acc_bit1": 1.0,
+        "norm_rho_95_float": 0.5152377098698773,
+        "rescue_count": 0,
+        "damage_count": 0,
+        "rescue_ids": [],
+        "damage_ids": []
+      },
+      "ORTHOGONAL_ONLY": {
+        "N_strict": 256,
+        "acc_bit1": 1.0,
+        "norm_rho_95_float": 0.534849144874809,
+        "rescue_count": 0,
+        "damage_count": 0,
+        "rescue_ids": [],
+        "damage_ids": []
+      },
+      "FULL_FROZEN": {
+        "N_strict": 256,
+        "acc_bit1": 1.0,
+        "norm_rho_95_float": 0.40258671824736414,
+        "rescue_count": 0,
+        "damage_count": 0,
+        "rescue_ids": [],
+        "damage_ids": []
+      },
+      "CURRENT": {
+        "N_strict": 256,
+        "acc_bit1": 1.0,
+        "norm_rho_95_float": 0.7969714099579744,
+        "rescue_count": 0,
+        "damage_count": 0,
+        "rescue_ids": [],
+        "damage_ids": []
+      },
+      "I_rescue_synergy": 0,
+      "input_rescue_5types": {
+        "both_solo_rescue": 0,
+        "parallel_only_rescue": 0,
+        "orthogonal_only_rescue": 0,
+        "combined_only_rescue": 0,
+        "solo_rescue_combined_fail": 0,
+        "neither_rescued": 0
+      },
+      "aux_geometry": {
+        "alpha_final": 0.7923975474380169,
+        "cos_a0_a1": 0.6781557259767834,
+        "cos_a1_J0": -0.5287329656814617,
+        "delta_O_over_delta_A_norm": 0.2997857785557929,
+        "delta_J_norm": 4.518116677665677
+      },
+      "meets_R31_P02": false,
+      "meets_R31_P03": false
+    },
+    "h0_h7": {
+      "heads": [
+        0,
+        7
+      ],
+      "mask": 129,
+      "applicable": true,
+      "is_fixed_6": true,
+      "alpha_0_float": 0.7151263809637919,
+      "Pi_0_parallel_energy_share": 0.9062131629951156,
+      "J_par0_energy_float": 25.36432291711342,
+      "J_perp0_energy_float": 2.6250331779603515,
+      "ADD": {
+        "N_strict": 224,
+        "acc_bit1": 0.875,
+        "norm_rho_95_float": -0.26143986520520024,
+        "rescue_count": 0,
+        "damage_count": 0,
+        "rescue_ids": [],
+        "damage_ids": []
+      },
+      "PARALLEL_ONLY": {
+        "N_strict": 256,
+        "acc_bit1": 1.0,
+        "norm_rho_95_float": 0.13106987893456906,
+        "rescue_count": 32,
+        "damage_count": 0,
+        "rescue_ids": [
+          32,
+          34,
+          36,
+          38,
+          40,
+          42,
+          44,
+          46,
+          96,
+          98,
+          100,
+          102,
+          104,
+          106,
+          108,
+          110,
+          160,
+          162,
+          164,
+          166,
+          168,
+          170,
+          172,
+          174,
+          224,
+          226,
+          228,
+          230,
+          232,
+          234,
+          236,
+          238
+        ],
+        "damage_ids": []
+      },
+      "ORTHOGONAL_ONLY": {
+        "N_strict": 224,
+        "acc_bit1": 0.875,
+        "norm_rho_95_float": -0.3280181586980905,
+        "rescue_count": 0,
+        "damage_count": 0,
+        "rescue_ids": [],
+        "damage_ids": []
+      },
+      "FULL_FROZEN": {
+        "N_strict": 256,
+        "acc_bit1": 1.0,
+        "norm_rho_95_float": 0.06187986121257385,
+        "rescue_count": 32,
+        "damage_count": 0,
+        "rescue_ids": [
+          32,
+          34,
+          36,
+          38,
+          40,
+          42,
+          44,
+          46,
+          96,
+          98,
+          100,
+          102,
+          104,
+          106,
+          108,
+          110,
+          160,
+          162,
+          164,
+          166,
+          168,
+          170,
+          172,
+          174,
+          224,
+          226,
+          228,
+          230,
+          232,
+          234,
+          236,
+          238
+        ],
+        "damage_ids": []
+      },
+      "CURRENT": {
+        "N_strict": 256,
+        "acc_bit1": 1.0,
+        "norm_rho_95_float": 0.5247482275862849,
+        "rescue_count": 32,
+        "damage_count": 0,
+        "rescue_ids": [
+          32,
+          34,
+          36,
+          38,
+          40,
+          42,
+          44,
+          46,
+          96,
+          98,
+          100,
+          102,
+          104,
+          106,
+          108,
+          110,
+          160,
+          162,
+          164,
+          166,
+          168,
+          170,
+          172,
+          174,
+          224,
+          226,
+          228,
+          230,
+          232,
+          234,
+          236,
+          238
+        ],
+        "damage_ids": []
+      },
+      "I_rescue_synergy": 0,
+      "input_rescue_5types": {
+        "both_solo_rescue": 0,
+        "parallel_only_rescue": 32,
+        "orthogonal_only_rescue": 0,
+        "combined_only_rescue": 0,
+        "solo_rescue_combined_fail": 0,
+        "neither_rescued": 0
+      },
+      "aux_geometry": {
+        "alpha_final": 0.7088677214951974,
+        "cos_a0_a1": 0.604532751273954,
+        "cos_a1_J0": -0.5597325435267331,
+        "delta_O_over_delta_A_norm": 0.2895675873188371,
+        "delta_J_norm": 5.647815176888057
+      },
+      "meets_R31_P02": true,
+      "meets_R31_P03": false
+    },
+    "h1_h2": {
+      "heads": [
+        1,
+        2
+      ],
+      "mask": 6,
+      "applicable": true,
+      "is_fixed_6": false,
+      "alpha_0_float": 1.0314871118401847,
+      "Pi_0_parallel_energy_share": 0.937938660491505,
+      "J_par0_energy_float": 41.21264892831063,
+      "J_perp0_energy_float": 2.7269503912377253,
+      "ADD": {
+        "N_strict": 256,
+        "acc_bit1": 1.0,
+        "norm_rho_95_float": 0.3903821568182283,
+        "rescue_count": 0,
+        "damage_count": 0,
+        "rescue_ids": [],
+        "damage_ids": []
+      },
+      "PARALLEL_ONLY": {
+        "N_strict": 256,
+        "acc_bit1": 1.0,
+        "norm_rho_95_float": 0.4479970454435426,
+        "rescue_count": 0,
+        "damage_count": 0,
+        "rescue_ids": [],
+        "damage_ids": []
+      },
+      "ORTHOGONAL_ONLY": {
+        "N_strict": 256,
+        "acc_bit1": 1.0,
+        "norm_rho_95_float": 0.24538610391728946,
+        "rescue_count": 0,
+        "damage_count": 0,
+        "rescue_ids": [],
+        "damage_ids": []
+      },
+      "FULL_FROZEN": {
+        "N_strict": 256,
+        "acc_bit1": 1.0,
+        "norm_rho_95_float": 0.3145095105623121,
+        "rescue_count": 0,
+        "damage_count": 0,
+        "rescue_ids": [],
+        "damage_ids": []
+      },
+      "CURRENT": {
+        "N_strict": 256,
+        "acc_bit1": 1.0,
+        "norm_rho_95_float": 0.6328549596714397,
+        "rescue_count": 0,
+        "damage_count": 0,
+        "rescue_ids": [],
+        "damage_ids": []
+      },
+      "I_rescue_synergy": 0,
+      "input_rescue_5types": {
+        "both_solo_rescue": 0,
+        "parallel_only_rescue": 0,
+        "orthogonal_only_rescue": 0,
+        "combined_only_rescue": 0,
+        "solo_rescue_combined_fail": 0,
+        "neither_rescued": 0
+      },
+      "aux_geometry": {
+        "alpha_final": 0.7695641610201682,
+        "cos_a0_a1": 0.6365549996794595,
+        "cos_a1_J0": -0.549942307209765,
+        "delta_O_over_delta_A_norm": 0.4275382843515627,
+        "delta_J_norm": 4.824545112968737
+      },
+      "meets_R31_P02": false,
+      "meets_R31_P03": false
+    },
+    "h1_h3": {
+      "heads": [
+        1,
+        3
+      ],
+      "mask": 10,
+      "applicable": true,
+      "is_fixed_6": true,
+      "alpha_0_float": 0.9445361728061414,
+      "Pi_0_parallel_energy_share": 0.888286290905741,
+      "J_par0_energy_float": 37.006450885808235,
+      "J_perp0_energy_float": 4.654048960558425,
+      "ADD": {
+        "N_strict": 240,
+        "acc_bit1": 0.9375,
+        "norm_rho_95_float": -0.05397262010558778,
+        "rescue_count": 0,
+        "damage_count": 0,
+        "rescue_ids": [],
+        "damage_ids": []
+      },
+      "PARALLEL_ONLY": {
+        "N_strict": 256,
+        "acc_bit1": 1.0,
+        "norm_rho_95_float": 0.23449257687229053,
+        "rescue_count": 16,
+        "damage_count": 0,
+        "rescue_ids": [
+          35,
+          39,
+          43,
+          47,
+          99,
+          103,
+          107,
+          111,
+          163,
+          167,
+          171,
+          175,
+          227,
+          231,
+          235,
+          239
+        ],
+        "damage_ids": []
+      },
+      "ORTHOGONAL_ONLY": {
+        "N_strict": 240,
+        "acc_bit1": 0.9375,
+        "norm_rho_95_float": -0.260489280333886,
+        "rescue_count": 0,
+        "damage_count": 0,
+        "rescue_ids": [],
+        "damage_ids": []
+      },
+      "FULL_FROZEN": {
+        "N_strict": 248,
+        "acc_bit1": 0.96875,
+        "norm_rho_95_float": 0.06511668740918407,
+        "rescue_count": 8,
+        "damage_count": 0,
+        "rescue_ids": [
+          43,
+          47,
+          107,
+          111,
+          171,
+          175,
+          235,
+          239
+        ],
+        "damage_ids": []
+      },
+      "CURRENT": {
+        "N_strict": 248,
+        "acc_bit1": 0.96875,
+        "norm_rho_95_float": 0.0605228336274929,
+        "rescue_count": 8,
+        "damage_count": 0,
+        "rescue_ids": [
+          43,
+          47,
+          107,
+          111,
+          171,
+          175,
+          235,
+          239
+        ],
+        "damage_ids": []
+      },
+      "I_rescue_synergy": -8,
+      "input_rescue_5types": {
+        "both_solo_rescue": 0,
+        "parallel_only_rescue": 8,
+        "orthogonal_only_rescue": 0,
+        "combined_only_rescue": 0,
+        "solo_rescue_combined_fail": 8,
+        "neither_rescued": 0
+      },
+      "aux_geometry": {
+        "alpha_final": 0.5126450016130326,
+        "cos_a0_a1": 0.6424176814070011,
+        "cos_a1_J0": -0.4637749196741729,
+        "delta_O_over_delta_A_norm": 0.6598849806950988,
+        "delta_J_norm": 5.042429298924166
+      },
+      "meets_R31_P02": true,
+      "meets_R31_P03": false
+    },
+    "h1_h4": {
+      "heads": [
+        1,
+        4
+      ],
+      "mask": 18,
+      "applicable": true,
+      "is_fixed_6": false,
+      "alpha_0_float": 1.2388979446142525,
+      "Pi_0_parallel_energy_share": 0.9773440734977478,
+      "J_par0_energy_float": 45.26255649620238,
+      "J_perp0_energy_float": 1.0492365801247843,
+      "ADD": {
+        "N_strict": 256,
+        "acc_bit1": 1.0,
+        "norm_rho_95_float": 0.4669425872834552,
+        "rescue_count": 0,
+        "damage_count": 0,
+        "rescue_ids": [],
+        "damage_ids": []
+      },
+      "PARALLEL_ONLY": {
+        "N_strict": 256,
+        "acc_bit1": 1.0,
+        "norm_rho_95_float": 0.5079260024988739,
+        "rescue_count": 0,
+        "damage_count": 0,
+        "rescue_ids": [],
+        "damage_ids": []
+      },
+      "ORTHOGONAL_ONLY": {
+        "N_strict": 256,
+        "acc_bit1": 1.0,
+        "norm_rho_95_float": 0.40571839027050083,
+        "rescue_count": 0,
+        "damage_count": 0,
+        "rescue_ids": [],
+        "damage_ids": []
+      },
+      "FULL_FROZEN": {
+        "N_strict": 256,
+        "acc_bit1": 1.0,
+        "norm_rho_95_float": 0.467500049647036,
+        "rescue_count": 0,
+        "damage_count": 0,
+        "rescue_ids": [],
+        "damage_ids": []
+      },
+      "CURRENT": {
+        "N_strict": 256,
+        "acc_bit1": 1.0,
+        "norm_rho_95_float": 0.7987974476452263,
+        "rescue_count": 0,
+        "damage_count": 0,
+        "rescue_ids": [],
+        "damage_ids": []
+      },
+      "I_rescue_synergy": 0,
+      "input_rescue_5types": {
+        "both_solo_rescue": 0,
+        "parallel_only_rescue": 0,
+        "orthogonal_only_rescue": 0,
+        "combined_only_rescue": 0,
+        "solo_rescue_combined_fail": 0,
+        "neither_rescued": 0
+      },
+      "aux_geometry": {
+        "alpha_final": 0.9829940707732417,
+        "cos_a0_a1": 0.5974639798580169,
+        "cos_a1_J0": -0.5701689759184444,
+        "delta_O_over_delta_A_norm": 0.35153669244626956,
+        "delta_J_norm": 5.225852765062182
+      },
+      "meets_R31_P02": false,
+      "meets_R31_P03": false
+    },
+    "h1_h5": {
+      "heads": [
+        1,
+        5
+      ],
+      "mask": 34,
+      "applicable": true,
+      "is_fixed_6": false,
+      "alpha_0_float": 0.8937988596764496,
+      "Pi_0_parallel_energy_share": 0.9096065136111998,
+      "J_par0_energy_float": 27.515982642341807,
+      "J_perp0_energy_float": 2.73444128338568,
+      "ADD": {
+        "N_strict": 256,
+        "acc_bit1": 1.0,
+        "norm_rho_95_float": 0.2510987469109939,
+        "rescue_count": 0,
+        "damage_count": 0,
+        "rescue_ids": [],
+        "damage_ids": []
+      },
+      "PARALLEL_ONLY": {
+        "N_strict": 247,
+        "acc_bit1": 0.96484375,
+        "norm_rho_95_float": 0.03513967065761857,
+        "rescue_count": 0,
+        "damage_count": 9,
+        "rescue_ids": [],
+        "damage_ids": [
+          145,
+          149,
+          153,
+          157,
+          209,
+          213,
+          217,
+          221,
+          223
+        ]
+      },
+      "ORTHOGONAL_ONLY": {
+        "N_strict": 256,
+        "acc_bit1": 1.0,
+        "norm_rho_95_float": 0.09129791613667726,
+        "rescue_count": 0,
+        "damage_count": 0,
+        "rescue_ids": [],
+        "damage_ids": []
+      },
+      "FULL_FROZEN": {
+        "N_strict": 232,
+        "acc_bit1": 0.90625,
+        "norm_rho_95_float": -0.11343528033443534,
+        "rescue_count": 0,
+        "damage_count": 24,
+        "rescue_ids": [],
+        "damage_ids": [
+          17,
+          21,
+          25,
+          27,
+          29,
+          31,
+          81,
+          85,
+          89,
+          91,
+          93,
+          95,
+          145,
+          149,
+          153,
+          155,
+          157,
+          159,
+          209,
+          213,
+          217,
+          219,
+          221,
+          223
+        ]
+      },
+      "CURRENT": {
+        "N_strict": 256,
+        "acc_bit1": 1.0,
+        "norm_rho_95_float": 0.6491834218809371,
+        "rescue_count": 0,
+        "damage_count": 0,
+        "rescue_ids": [],
+        "damage_ids": []
+      },
+      "I_rescue_synergy": -15,
+      "input_rescue_5types": {
+        "both_solo_rescue": 0,
+        "parallel_only_rescue": 0,
+        "orthogonal_only_rescue": 0,
+        "combined_only_rescue": 0,
+        "solo_rescue_combined_fail": 0,
+        "neither_rescued": 0
+      },
+      "aux_geometry": {
+        "alpha_final": 0.6701739811122519,
+        "cos_a0_a1": 0.3061917704440047,
+        "cos_a1_J0": -0.07424321380199297,
+        "delta_O_over_delta_A_norm": 0.25473552025853563,
+        "delta_J_norm": 6.2386786645438805
+      },
+      "meets_R31_P02": false,
+      "meets_R31_P03": false
+    },
+    "h1_h6": {
+      "heads": [
+        1,
+        6
+      ],
+      "mask": 66,
+      "applicable": true,
+      "is_fixed_6": false,
+      "alpha_0_float": 0.9588589807984952,
+      "Pi_0_parallel_energy_share": 0.9027924426581416,
+      "J_par0_energy_float": 27.14076902107349,
+      "J_perp0_energy_float": 2.922363697629185,
+      "ADD": {
+        "N_strict": 256,
+        "acc_bit1": 1.0,
+        "norm_rho_95_float": 0.6970699997951231,
+        "rescue_count": 0,
+        "damage_count": 0,
+        "rescue_ids": [],
+        "damage_ids": []
+      },
+      "PARALLEL_ONLY": {
+        "N_strict": 256,
+        "acc_bit1": 1.0,
+        "norm_rho_95_float": 0.5098218734277472,
+        "rescue_count": 0,
+        "damage_count": 0,
+        "rescue_ids": [],
+        "damage_ids": []
+      },
+      "ORTHOGONAL_ONLY": {
+        "N_strict": 256,
+        "acc_bit1": 1.0,
+        "norm_rho_95_float": 0.6079077863388239,
+        "rescue_count": 0,
+        "damage_count": 0,
+        "rescue_ids": [],
+        "damage_ids": []
+      },
+      "FULL_FROZEN": {
+        "N_strict": 256,
+        "acc_bit1": 1.0,
+        "norm_rho_95_float": 0.4366997970615626,
+        "rescue_count": 0,
+        "damage_count": 0,
+        "rescue_ids": [],
+        "damage_ids": []
+      },
+      "CURRENT": {
+        "N_strict": 256,
+        "acc_bit1": 1.0,
+        "norm_rho_95_float": 0.8189870635087239,
+        "rescue_count": 0,
+        "damage_count": 0,
+        "rescue_ids": [],
+        "damage_ids": []
+      },
+      "I_rescue_synergy": 0,
+      "input_rescue_5types": {
+        "both_solo_rescue": 0,
+        "parallel_only_rescue": 0,
+        "orthogonal_only_rescue": 0,
+        "combined_only_rescue": 0,
+        "solo_rescue_combined_fail": 0,
+        "neither_rescued": 0
+      },
+      "aux_geometry": {
+        "alpha_final": 0.7522037042372312,
+        "cos_a0_a1": 0.5938031749978145,
+        "cos_a1_J0": -0.46236859824765913,
+        "delta_O_over_delta_A_norm": 0.27397429733661843,
+        "delta_J_norm": 4.290822072324858
+      },
+      "meets_R31_P02": false,
+      "meets_R31_P03": false
+    },
+    "h1_h7": {
+      "heads": [
+        1,
+        7
+      ],
+      "mask": 130,
+      "applicable": true,
+      "is_fixed_6": true,
+      "alpha_0_float": 0.7966150699984746,
+      "Pi_0_parallel_energy_share": 0.8945754046213562,
+      "J_par0_energy_float": 28.431602107854445,
+      "J_perp0_energy_float": 3.3506288376616427,
+      "ADD": {
+        "N_strict": 243,
+        "acc_bit1": 0.94921875,
+        "norm_rho_95_float": -0.0059905763232789245,
+        "rescue_count": 0,
+        "damage_count": 0,
+        "rescue_ids": [],
+        "damage_ids": []
+      },
+      "PARALLEL_ONLY": {
+        "N_strict": 256,
+        "acc_bit1": 1.0,
+        "norm_rho_95_float": 0.3590451764467461,
+        "rescue_count": 13,
+        "damage_count": 0,
+        "rescue_ids": [
+          34,
+          38,
+          42,
+          46,
+          98,
+          102,
+          106,
+          110,
+          162,
+          166,
+          170,
+          174,
+          230
+        ],
+        "damage_ids": []
+      },
+      "ORTHOGONAL_ONLY": {
+        "N_strict": 232,
+        "acc_bit1": 0.90625,
+        "norm_rho_95_float": -0.07021670956353075,
+        "rescue_count": 0,
+        "damage_count": 11,
+        "rescue_ids": [],
+        "damage_ids": [
+          32,
+          36,
+          44,
+          96,
+          100,
+          108,
+          164,
+          172,
+          226,
+          234,
+          238
+        ]
+      },
+      "FULL_FROZEN": {
+        "N_strict": 256,
+        "acc_bit1": 1.0,
+        "norm_rho_95_float": 0.31997999101377866,
+        "rescue_count": 13,
+        "damage_count": 0,
+        "rescue_ids": [
+          34,
+          38,
+          42,
+          46,
+          98,
+          102,
+          106,
+          110,
+          162,
+          166,
+          170,
+          174,
+          230
+        ],
+        "damage_ids": []
+      },
+      "CURRENT": {
+        "N_strict": 256,
+        "acc_bit1": 1.0,
+        "norm_rho_95_float": 0.7120282446670537,
+        "rescue_count": 13,
+        "damage_count": 0,
+        "rescue_ids": [
+          34,
+          38,
+          42,
+          46,
+          98,
+          102,
+          106,
+          110,
+          162,
+          166,
+          170,
+          174,
+          230
+        ],
+        "damage_ids": []
+      },
+      "I_rescue_synergy": 11,
+      "input_rescue_5types": {
+        "both_solo_rescue": 0,
+        "parallel_only_rescue": 13,
+        "orthogonal_only_rescue": 0,
+        "combined_only_rescue": 0,
+        "solo_rescue_combined_fail": 0,
+        "neither_rescued": 0
+      },
+      "aux_geometry": {
+        "alpha_final": 0.7490990171553055,
+        "cos_a0_a1": 0.5324948661973969,
+        "cos_a1_J0": -0.5245785838551095,
+        "delta_O_over_delta_A_norm": 0.32768348482886944,
+        "delta_J_norm": 5.213238256867826
+      },
+      "meets_R31_P02": true,
+      "meets_R31_P03": false
+    },
+    "h2_h3": {
+      "heads": [
+        2,
+        3
+      ],
+      "mask": 12,
+      "applicable": true,
+      "is_fixed_6": false,
+      "alpha_0_float": 0.9117151528663138,
+      "Pi_0_parallel_energy_share": 0.9239554671843537,
+      "J_par0_energy_float": 36.50564813090821,
+      "J_perp0_energy_float": 3.004533287418055,
+      "ADD": {
+        "N_strict": 244,
+        "acc_bit1": 0.953125,
+        "norm_rho_95_float": 0.006402772299307135,
+        "rescue_count": 0,
+        "damage_count": 0,
+        "rescue_ids": [],
+        "damage_ids": []
+      },
+      "PARALLEL_ONLY": {
+        "N_strict": 249,
+        "acc_bit1": 0.97265625,
+        "norm_rho_95_float": 0.23238208718840944,
+        "rescue_count": 5,
+        "damage_count": 0,
+        "rescue_ids": [
+          55,
+          99,
+          103,
+          227,
+          231
+        ],
+        "damage_ids": []
+      },
+      "ORTHOGONAL_ONLY": {
+        "N_strict": 238,
+        "acc_bit1": 0.9296875,
+        "norm_rho_95_float": -0.0260378284924318,
+        "rescue_count": 4,
+        "damage_count": 10,
+        "rescue_ids": [
+          51,
+          55,
+          179,
+          183
+        ],
+        "damage_ids": [
+          35,
+          39,
+          43,
+          107,
+          111,
+          163,
+          167,
+          171,
+          235,
+          239
+        ]
+      },
+      "FULL_FROZEN": {
+        "N_strict": 256,
+        "acc_bit1": 1.0,
+        "norm_rho_95_float": 0.0782147014208715,
+        "rescue_count": 12,
+        "damage_count": 0,
+        "rescue_ids": [
+          51,
+          55,
+          99,
+          103,
+          115,
+          119,
+          179,
+          183,
+          227,
+          231,
+          243,
+          247
+        ],
+        "damage_ids": []
+      },
+      "CURRENT": {
+        "N_strict": 256,
+        "acc_bit1": 1.0,
+        "norm_rho_95_float": 0.3021028753081522,
+        "rescue_count": 12,
+        "damage_count": 0,
+        "rescue_ids": [
+          51,
+          55,
+          99,
+          103,
+          115,
+          119,
+          179,
+          183,
+          227,
+          231,
+          243,
+          247
+        ],
+        "damage_ids": []
+      },
+      "I_rescue_synergy": 13,
+      "input_rescue_5types": {
+        "both_solo_rescue": 1,
+        "parallel_only_rescue": 4,
+        "orthogonal_only_rescue": 3,
+        "combined_only_rescue": 4,
+        "solo_rescue_combined_fail": 0,
+        "neither_rescued": 0
+      },
+      "aux_geometry": {
+        "alpha_final": 0.582199345502121,
+        "cos_a0_a1": 0.6654793825124555,
+        "cos_a1_J0": -0.5565948745876591,
+        "delta_O_over_delta_A_norm": 0.5827211348752245,
+        "delta_J_norm": 5.327407921873892
+      },
+      "meets_R31_P02": false,
+      "meets_R31_P03": false
+    },
+    "h2_h4": {
+      "heads": [
+        2,
+        4
+      ],
+      "mask": 20,
+      "applicable": true,
+      "is_fixed_6": false,
+      "alpha_0_float": 1.1803237975675336,
+      "Pi_0_parallel_energy_share": 0.9782421410959118,
+      "J_par0_energy_float": 43.90221855891003,
+      "J_perp0_energy_float": 0.9764640438727059,
+      "ADD": {
+        "N_strict": 256,
+        "acc_bit1": 1.0,
+        "norm_rho_95_float": 0.3651634566622233,
+        "rescue_count": 0,
+        "damage_count": 0,
+        "rescue_ids": [],
+        "damage_ids": []
+      },
+      "PARALLEL_ONLY": {
+        "N_strict": 256,
+        "acc_bit1": 1.0,
+        "norm_rho_95_float": 0.5782832379256498,
+        "rescue_count": 0,
+        "damage_count": 0,
+        "rescue_ids": [],
+        "damage_ids": []
+      },
+      "ORTHOGONAL_ONLY": {
+        "N_strict": 256,
+        "acc_bit1": 1.0,
+        "norm_rho_95_float": 0.2951934016005956,
+        "rescue_count": 0,
+        "damage_count": 0,
+        "rescue_ids": [],
+        "damage_ids": []
+      },
+      "FULL_FROZEN": {
+        "N_strict": 256,
+        "acc_bit1": 1.0,
+        "norm_rho_95_float": 0.5262521031218916,
+        "rescue_count": 0,
+        "damage_count": 0,
+        "rescue_ids": [],
+        "damage_ids": []
+      },
+      "CURRENT": {
+        "N_strict": 256,
+        "acc_bit1": 1.0,
+        "norm_rho_95_float": 0.8013765180577591,
+        "rescue_count": 0,
+        "damage_count": 0,
+        "rescue_ids": [],
+        "damage_ids": []
+      },
+      "I_rescue_synergy": 0,
+      "input_rescue_5types": {
+        "both_solo_rescue": 0,
+        "parallel_only_rescue": 0,
+        "orthogonal_only_rescue": 0,
+        "combined_only_rescue": 0,
+        "solo_rescue_combined_fail": 0,
+        "neither_rescued": 0
+      },
+      "aux_geometry": {
+        "alpha_final": 0.9977277488719374,
+        "cos_a0_a1": 0.6541541249289399,
+        "cos_a1_J0": -0.6237197457745656,
+        "delta_O_over_delta_A_norm": 0.3717769160017095,
+        "delta_J_norm": 5.097209043592778
+      },
+      "meets_R31_P02": false,
+      "meets_R31_P03": false
+    },
+    "h2_h5": {
+      "heads": [
+        2,
+        5
+      ],
+      "mask": 36,
+      "applicable": true,
+      "is_fixed_6": false,
+      "alpha_0_float": 0.8545419722317176,
+      "Pi_0_parallel_energy_share": 0.8931548667546009,
+      "J_par0_energy_float": 26.815021075412865,
+      "J_perp0_energy_float": 3.2077913992578266,
+      "ADD": {
+        "N_strict": 256,
+        "acc_bit1": 1.0,
+        "norm_rho_95_float": 0.293471754758249,
+        "rescue_count": 0,
+        "damage_count": 0,
+        "rescue_ids": [],
+        "damage_ids": []
+      },
+      "PARALLEL_ONLY": {
+        "N_strict": 255,
+        "acc_bit1": 0.99609375,
+        "norm_rho_95_float": 0.08055351823088415,
+        "rescue_count": 0,
+        "damage_count": 1,
+        "rescue_ids": [],
+        "damage_ids": [
+          221
+        ]
+      },
+      "ORTHOGONAL_ONLY": {
+        "N_strict": 256,
+        "acc_bit1": 1.0,
+        "norm_rho_95_float": 0.13646791911185518,
+        "rescue_count": 0,
+        "damage_count": 0,
+        "rescue_ids": [],
+        "damage_ids": []
+      },
+      "FULL_FROZEN": {
+        "N_strict": 232,
+        "acc_bit1": 0.90625,
+        "norm_rho_95_float": -0.06871949069554696,
+        "rescue_count": 0,
+        "damage_count": 24,
+        "rescue_ids": [],
+        "damage_ids": [
+          17,
+          21,
+          25,
+          27,
+          29,
+          31,
+          81,
+          85,
+          89,
+          91,
+          93,
+          95,
+          145,
+          149,
+          153,
+          155,
+          157,
+          159,
+          209,
+          213,
+          217,
+          219,
+          221,
+          223
+        ]
+      },
+      "CURRENT": {
+        "N_strict": 256,
+        "acc_bit1": 1.0,
+        "norm_rho_95_float": 0.6614409857931364,
+        "rescue_count": 0,
+        "damage_count": 0,
+        "rescue_ids": [],
+        "damage_ids": []
+      },
+      "I_rescue_synergy": -23,
+      "input_rescue_5types": {
+        "both_solo_rescue": 0,
+        "parallel_only_rescue": 0,
+        "orthogonal_only_rescue": 0,
+        "combined_only_rescue": 0,
+        "solo_rescue_combined_fail": 0,
+        "neither_rescued": 0
+      },
+      "aux_geometry": {
+        "alpha_final": 0.6393393831527149,
+        "cos_a0_a1": 0.35207516687025564,
+        "cos_a1_J0": -0.12670570250379232,
+        "delta_O_over_delta_A_norm": 0.2626470856359968,
+        "delta_J_norm": 5.877034252260037
+      },
+      "meets_R31_P02": false,
+      "meets_R31_P03": false
+    },
+    "h2_h6": {
+      "heads": [
+        2,
+        6
+      ],
+      "mask": 68,
+      "applicable": true,
+      "is_fixed_6": false,
+      "alpha_0_float": 0.9352680136317156,
+      "Pi_0_parallel_energy_share": 0.9197727899781651,
+      "J_par0_energy_float": 27.14606549594277,
+      "J_perp0_energy_float": 2.367816401549765,
+      "ADD": {
+        "N_strict": 256,
+        "acc_bit1": 1.0,
+        "norm_rho_95_float": 0.6443215506408508,
+        "rescue_count": 0,
+        "damage_count": 0,
+        "rescue_ids": [],
+        "damage_ids": []
+      },
+      "PARALLEL_ONLY": {
+        "N_strict": 256,
+        "acc_bit1": 1.0,
+        "norm_rho_95_float": 0.5337108566111801,
+        "rescue_count": 0,
+        "damage_count": 0,
+        "rescue_ids": [],
+        "damage_ids": []
+      },
+      "ORTHOGONAL_ONLY": {
+        "N_strict": 256,
+        "acc_bit1": 1.0,
+        "norm_rho_95_float": 0.5187085556040814,
+        "rescue_count": 0,
+        "damage_count": 0,
+        "rescue_ids": [],
+        "damage_ids": []
+      },
+      "FULL_FROZEN": {
+        "N_strict": 256,
+        "acc_bit1": 1.0,
+        "norm_rho_95_float": 0.4672288828392807,
+        "rescue_count": 0,
+        "damage_count": 0,
+        "rescue_ids": [],
+        "damage_ids": []
+      },
+      "CURRENT": {
+        "N_strict": 256,
+        "acc_bit1": 1.0,
+        "norm_rho_95_float": 0.7926565493029263,
+        "rescue_count": 0,
+        "damage_count": 0,
+        "rescue_ids": [],
+        "damage_ids": []
+      },
+      "I_rescue_synergy": 0,
+      "input_rescue_5types": {
+        "both_solo_rescue": 0,
+        "parallel_only_rescue": 0,
+        "orthogonal_only_rescue": 0,
+        "combined_only_rescue": 0,
+        "solo_rescue_combined_fail": 0,
+        "neither_rescued": 0
+      },
+      "aux_geometry": {
+        "alpha_final": 0.7187073253450154,
+        "cos_a0_a1": 0.655715578961512,
+        "cos_a1_J0": -0.512422040114638,
+        "delta_O_over_delta_A_norm": 0.25257975472230126,
+        "delta_J_norm": 3.9412753705674692
+      },
+      "meets_R31_P02": false,
+      "meets_R31_P03": false
+    },
+    "h2_h7": {
+      "heads": [
+        2,
+        7
+      ],
+      "mask": 132,
+      "applicable": true,
+      "is_fixed_6": true,
+      "alpha_0_float": 0.7505911088845705,
+      "Pi_0_parallel_energy_share": 0.89479832418441,
+      "J_par0_energy_float": 26.74984037065995,
+      "J_perp0_energy_float": 3.144985812705861,
+      "ADD": {
+        "N_strict": 227,
+        "acc_bit1": 0.88671875,
+        "norm_rho_95_float": -0.13937380172195654,
+        "rescue_count": 0,
+        "damage_count": 0,
+        "rescue_ids": [],
+        "damage_ids": []
+      },
+      "PARALLEL_ONLY": {
+        "N_strict": 256,
+        "acc_bit1": 1.0,
+        "norm_rho_95_float": 0.24449248825811423,
+        "rescue_count": 29,
+        "damage_count": 0,
+        "rescue_ids": [
+          32,
+          34,
+          36,
+          38,
+          40,
+          42,
+          44,
+          46,
+          96,
+          98,
+          100,
+          102,
+          104,
+          106,
+          108,
+          110,
+          160,
+          162,
+          164,
+          166,
+          170,
+          172,
+          174,
+          226,
+          228,
+          230,
+          234,
+          236,
+          238
+        ],
+        "damage_ids": []
+      },
+      "ORTHOGONAL_ONLY": {
+        "N_strict": 224,
+        "acc_bit1": 0.875,
+        "norm_rho_95_float": -0.20893328075844014,
+        "rescue_count": 0,
+        "damage_count": 3,
+        "rescue_ids": [],
+        "damage_ids": [
+          168,
+          224,
+          232
+        ]
+      },
+      "FULL_FROZEN": {
+        "N_strict": 256,
+        "acc_bit1": 1.0,
+        "norm_rho_95_float": 0.18838403827370453,
+        "rescue_count": 29,
+        "damage_count": 0,
+        "rescue_ids": [
+          32,
+          34,
+          36,
+          38,
+          40,
+          42,
+          44,
+          46,
+          96,
+          98,
+          100,
+          102,
+          104,
+          106,
+          108,
+          110,
+          160,
+          162,
+          164,
+          166,
+          170,
+          172,
+          174,
+          226,
+          228,
+          230,
+          234,
+          236,
+          238
+        ],
+        "damage_ids": []
+      },
+      "CURRENT": {
+        "N_strict": 256,
+        "acc_bit1": 1.0,
+        "norm_rho_95_float": 0.6821604637332911,
+        "rescue_count": 29,
+        "damage_count": 0,
+        "rescue_ids": [
+          32,
+          34,
+          36,
+          38,
+          40,
+          42,
+          44,
+          46,
+          96,
+          98,
+          100,
+          102,
+          104,
+          106,
+          108,
+          110,
+          160,
+          162,
+          164,
+          166,
+          170,
+          172,
+          174,
+          226,
+          228,
+          230,
+          234,
+          236,
+          238
+        ],
+        "damage_ids": []
+      },
+      "I_rescue_synergy": 3,
+      "input_rescue_5types": {
+        "both_solo_rescue": 0,
+        "parallel_only_rescue": 29,
+        "orthogonal_only_rescue": 0,
+        "combined_only_rescue": 0,
+        "solo_rescue_combined_fail": 0,
+        "neither_rescued": 0
+      },
+      "aux_geometry": {
+        "alpha_final": 0.7566381135705039,
+        "cos_a0_a1": 0.5788699719522226,
+        "cos_a1_J0": -0.5548735865998917,
+        "delta_O_over_delta_A_norm": 0.3232854994126316,
+        "delta_J_norm": 5.328169316934666
+      },
+      "meets_R31_P02": true,
+      "meets_R31_P03": false
+    },
+    "h3_h4": {
+      "heads": [
+        3,
+        4
+      ],
+      "mask": 24,
+      "applicable": true,
+      "is_fixed_6": false,
+      "alpha_0_float": 1.2035112089694289,
+      "Pi_0_parallel_energy_share": 0.9785547081235468,
+      "J_par0_energy_float": 48.39975950796459,
+      "J_perp0_energy_float": 1.060693858791795,
+      "ADD": {
+        "N_strict": 256,
+        "acc_bit1": 1.0,
+        "norm_rho_95_float": 0.46147945242243193,
+        "rescue_count": 0,
+        "damage_count": 0,
+        "rescue_ids": [],
+        "damage_ids": []
+      },
+      "PARALLEL_ONLY": {
+        "N_strict": 256,
+        "acc_bit1": 1.0,
+        "norm_rho_95_float": 0.6539562243123853,
+        "rescue_count": 0,
+        "damage_count": 0,
+        "rescue_ids": [],
+        "damage_ids": []
+      },
+      "ORTHOGONAL_ONLY": {
+        "N_strict": 256,
+        "acc_bit1": 1.0,
+        "norm_rho_95_float": 0.43760362646111006,
+        "rescue_count": 0,
+        "damage_count": 0,
+        "rescue_ids": [],
+        "damage_ids": []
+      },
+      "FULL_FROZEN": {
+        "N_strict": 256,
+        "acc_bit1": 1.0,
+        "norm_rho_95_float": 0.5628112882018204,
+        "rescue_count": 0,
+        "damage_count": 0,
+        "rescue_ids": [],
+        "damage_ids": []
+      },
+      "CURRENT": {
+        "N_strict": 256,
+        "acc_bit1": 1.0,
+        "norm_rho_95_float": 0.7966978483353556,
+        "rescue_count": 0,
+        "damage_count": 0,
+        "rescue_ids": [],
+        "damage_ids": []
+      },
+      "I_rescue_synergy": 0,
+      "input_rescue_5types": {
+        "both_solo_rescue": 0,
+        "parallel_only_rescue": 0,
+        "orthogonal_only_rescue": 0,
+        "combined_only_rescue": 0,
+        "solo_rescue_combined_fail": 0,
+        "neither_rescued": 0
+      },
+      "aux_geometry": {
+        "alpha_final": 1.027100965681194,
+        "cos_a0_a1": 0.8172973345914913,
+        "cos_a1_J0": -0.783784658135091,
+        "delta_O_over_delta_A_norm": 0.48602861057590235,
+        "delta_J_norm": 4.249103299314908
+      },
+      "meets_R31_P02": false,
+      "meets_R31_P03": false
+    },
+    "h3_h5": {
+      "heads": [
+        3,
+        5
+      ],
+      "mask": 40,
+      "applicable": true,
+      "is_fixed_6": false,
+      "alpha_0_float": 0.8637791750686387,
+      "Pi_0_parallel_energy_share": 0.8868461684436678,
+      "J_par0_energy_float": 29.559062091158864,
+      "J_perp0_energy_float": 3.771478359878156,
+      "ADD": {
+        "N_strict": 256,
+        "acc_bit1": 1.0,
+        "norm_rho_95_float": 0.213539981838357,
+        "rescue_count": 0,
+        "damage_count": 0,
+        "rescue_ids": [],
+        "damage_ids": []
+      },
+      "PARALLEL_ONLY": {
+        "N_strict": 241,
+        "acc_bit1": 0.94140625,
+        "norm_rho_95_float": -0.011460543420734893,
+        "rescue_count": 0,
+        "damage_count": 15,
+        "rescue_ids": [],
+        "damage_ids": [
+          21,
+          29,
+          85,
+          89,
+          93,
+          145,
+          149,
+          153,
+          157,
+          159,
+          209,
+          213,
+          217,
+          221,
+          223
+        ]
+      },
+      "ORTHOGONAL_ONLY": {
+        "N_strict": 246,
+        "acc_bit1": 0.9609375,
+        "norm_rho_95_float": 0.026531657334208945,
+        "rescue_count": 0,
+        "damage_count": 10,
+        "rescue_ids": [],
+        "damage_ids": [
+          91,
+          95,
+          147,
+          151,
+          155,
+          159,
+          211,
+          215,
+          219,
+          223
+        ]
+      },
+      "FULL_FROZEN": {
+        "N_strict": 228,
+        "acc_bit1": 0.890625,
+        "norm_rho_95_float": -0.20199941248326458,
+        "rescue_count": 0,
+        "damage_count": 28,
+        "rescue_ids": [],
+        "damage_ids": [
+          17,
+          21,
+          25,
+          27,
+          29,
+          31,
+          81,
+          85,
+          89,
+          91,
+          93,
+          95,
+          145,
+          147,
+          149,
+          151,
+          153,
+          155,
+          157,
+          159,
+          209,
+          211,
+          213,
+          215,
+          217,
+          219,
+          221,
+          223
+        ]
+      },
+      "CURRENT": {
+        "N_strict": 256,
+        "acc_bit1": 1.0,
+        "norm_rho_95_float": 0.4327009761376248,
+        "rescue_count": 0,
+        "damage_count": 0,
+        "rescue_ids": [],
+        "damage_ids": []
+      },
+      "I_rescue_synergy": -3,
+      "input_rescue_5types": {
+        "both_solo_rescue": 0,
+        "parallel_only_rescue": 0,
+        "orthogonal_only_rescue": 0,
+        "combined_only_rescue": 0,
+        "solo_rescue_combined_fail": 0,
+        "neither_rescued": 0
+      },
+      "aux_geometry": {
+        "alpha_final": 0.6232655346528871,
+        "cos_a0_a1": 0.4706156259095504,
+        "cos_a1_J0": -0.22731799307466616,
+        "delta_O_over_delta_A_norm": 0.3521066040693789,
+        "delta_J_norm": 5.374747546940029
+      },
+      "meets_R31_P02": false,
+      "meets_R31_P03": false
+    },
+    "h3_h6": {
+      "heads": [
+        3,
+        6
+      ],
+      "mask": 72,
+      "applicable": true,
+      "is_fixed_6": false,
+      "alpha_0_float": 0.8994672077371161,
+      "Pi_0_parallel_energy_share": 0.878909831588831,
+      "J_par0_energy_float": 26.810294756955006,
+      "J_perp0_energy_float": 3.693738527653106,
+      "ADD": {
+        "N_strict": 256,
+        "acc_bit1": 1.0,
+        "norm_rho_95_float": 0.527452438477693,
+        "rescue_count": 0,
+        "damage_count": 0,
+        "rescue_ids": [],
+        "damage_ids": []
+      },
+      "PARALLEL_ONLY": {
+        "N_strict": 256,
+        "acc_bit1": 1.0,
+        "norm_rho_95_float": 0.5060618687414816,
+        "rescue_count": 0,
+        "damage_count": 0,
+        "rescue_ids": [],
+        "damage_ids": []
+      },
+      "ORTHOGONAL_ONLY": {
+        "N_strict": 256,
+        "acc_bit1": 1.0,
+        "norm_rho_95_float": 0.4271889251639882,
+        "rescue_count": 0,
+        "damage_count": 0,
+        "rescue_ids": [],
+        "damage_ids": []
+      },
+      "FULL_FROZEN": {
+        "N_strict": 256,
+        "acc_bit1": 1.0,
+        "norm_rho_95_float": 0.43086361787227917,
+        "rescue_count": 0,
+        "damage_count": 0,
+        "rescue_ids": [],
+        "damage_ids": []
+      },
+      "CURRENT": {
+        "N_strict": 256,
+        "acc_bit1": 1.0,
+        "norm_rho_95_float": 0.795870258904798,
+        "rescue_count": 0,
+        "damage_count": 0,
+        "rescue_ids": [],
+        "damage_ids": []
+      },
+      "I_rescue_synergy": 0,
+      "input_rescue_5types": {
+        "both_solo_rescue": 0,
+        "parallel_only_rescue": 0,
+        "orthogonal_only_rescue": 0,
+        "combined_only_rescue": 0,
+        "solo_rescue_combined_fail": 0,
+        "neither_rescued": 0
+      },
+      "aux_geometry": {
+        "alpha_final": 0.7342782121302636,
+        "cos_a0_a1": 0.6846295215246928,
+        "cos_a1_J0": -0.5024675950462312,
+        "delta_O_over_delta_A_norm": 0.239887219382129,
+        "delta_J_norm": 4.278104215425718
+      },
+      "meets_R31_P02": false,
+      "meets_R31_P03": false
+    },
+    "h3_h7": {
+      "heads": [
+        3,
+        7
+      ],
+      "mask": 136,
+      "applicable": true,
+      "is_fixed_6": true,
+      "alpha_0_float": 0.7818538567082541,
+      "Pi_0_parallel_energy_share": 0.9342765914732907,
+      "J_par0_energy_float": 30.11537073419494,
+      "J_perp0_energy_float": 2.118521251373323,
+      "ADD": {
+        "N_strict": 239,
+        "acc_bit1": 0.93359375,
+        "norm_rho_95_float": -0.017811899480508524,
+        "rescue_count": 0,
+        "damage_count": 0,
+        "rescue_ids": [],
+        "damage_ids": []
+      },
+      "PARALLEL_ONLY": {
+        "N_strict": 256,
+        "acc_bit1": 1.0,
+        "norm_rho_95_float": 0.38168197430616424,
+        "rescue_count": 17,
+        "damage_count": 0,
+        "rescue_ids": [
+          34,
+          36,
+          38,
+          42,
+          44,
+          46,
+          98,
+          100,
+          102,
+          106,
+          108,
+          110,
+          162,
+          164,
+          166,
+          170,
+          174
+        ],
+        "damage_ids": []
+      },
+      "ORTHOGONAL_ONLY": {
+        "N_strict": 230,
+        "acc_bit1": 0.8984375,
+        "norm_rho_95_float": -0.05015464425560834,
+        "rescue_count": 0,
+        "damage_count": 9,
+        "rescue_ids": [],
+        "damage_ids": [
+          32,
+          40,
+          96,
+          104,
+          160,
+          172,
+          228,
+          230,
+          234
+        ]
+      },
+      "FULL_FROZEN": {
+        "N_strict": 256,
+        "acc_bit1": 1.0,
+        "norm_rho_95_float": 0.31473597622742544,
+        "rescue_count": 17,
+        "damage_count": 0,
+        "rescue_ids": [
+          34,
+          36,
+          38,
+          42,
+          44,
+          46,
+          98,
+          100,
+          102,
+          106,
+          108,
+          110,
+          162,
+          164,
+          166,
+          170,
+          174
+        ],
+        "damage_ids": []
+      },
+      "CURRENT": {
+        "N_strict": 256,
+        "acc_bit1": 1.0,
+        "norm_rho_95_float": 0.6896072022030476,
+        "rescue_count": 17,
+        "damage_count": 0,
+        "rescue_ids": [
+          34,
+          36,
+          38,
+          42,
+          44,
+          46,
+          98,
+          100,
+          102,
+          106,
+          108,
+          110,
+          162,
+          164,
+          166,
+          170,
+          174
+        ],
+        "damage_ids": []
+      },
+      "I_rescue_synergy": 9,
+      "input_rescue_5types": {
+        "both_solo_rescue": 0,
+        "parallel_only_rescue": 17,
+        "orthogonal_only_rescue": 0,
+        "combined_only_rescue": 0,
+        "solo_rescue_combined_fail": 0,
+        "neither_rescued": 0
+      },
+      "aux_geometry": {
+        "alpha_final": 0.8188952378433049,
+        "cos_a0_a1": 0.7020544819455999,
+        "cos_a1_J0": -0.6587578209666255,
+        "delta_O_over_delta_A_norm": 0.30166650536033796,
+        "delta_J_norm": 4.999960933137943
+      },
+      "meets_R31_P02": true,
+      "meets_R31_P03": false
+    },
+    "h4_h5": {
+      "heads": [
+        4,
+        5
+      ],
+      "mask": 48,
+      "applicable": true,
+      "is_fixed_6": false,
+      "alpha_0_float": 0.9749924579963885,
+      "Pi_0_parallel_energy_share": 0.7023911995737069,
+      "J_par0_energy_float": 29.193132585963173,
+      "J_perp0_energy_float": 12.369365070159194,
+      "ADD": {
+        "N_strict": 256,
+        "acc_bit1": 1.0,
+        "norm_rho_95_float": 0.3244551915771142,
+        "rescue_count": 0,
+        "damage_count": 0,
+        "rescue_ids": [],
+        "damage_ids": []
+      },
+      "PARALLEL_ONLY": {
+        "N_strict": 256,
+        "acc_bit1": 1.0,
+        "norm_rho_95_float": 0.2895648407766467,
+        "rescue_count": 0,
+        "damage_count": 0,
+        "rescue_ids": [],
+        "damage_ids": []
+      },
+      "ORTHOGONAL_ONLY": {
+        "N_strict": 256,
+        "acc_bit1": 1.0,
+        "norm_rho_95_float": 0.16376925741074744,
+        "rescue_count": 0,
+        "damage_count": 0,
+        "rescue_ids": [],
+        "damage_ids": []
+      },
+      "FULL_FROZEN": {
+        "N_strict": 247,
+        "acc_bit1": 0.96484375,
+        "norm_rho_95_float": 0.03583560436858009,
+        "rescue_count": 0,
+        "damage_count": 9,
+        "rescue_ids": [],
+        "damage_ids": [
+          16,
+          24,
+          80,
+          88,
+          92,
+          144,
+          152,
+          208,
+          216
+        ]
+      },
+      "CURRENT": {
+        "N_strict": 256,
+        "acc_bit1": 1.0,
+        "norm_rho_95_float": 0.31809999612871975,
+        "rescue_count": 0,
+        "damage_count": 0,
+        "rescue_ids": [],
+        "damage_ids": []
+      },
+      "I_rescue_synergy": -9,
+      "input_rescue_5types": {
+        "both_solo_rescue": 0,
+        "parallel_only_rescue": 0,
+        "orthogonal_only_rescue": 0,
+        "combined_only_rescue": 0,
+        "solo_rescue_combined_fail": 0,
+        "neither_rescued": 0
+      },
+      "aux_geometry": {
+        "alpha_final": 0.5299738808800439,
+        "cos_a0_a1": 0.3829390604926227,
+        "cos_a1_J0": 0.07445953875098758,
+        "delta_O_over_delta_A_norm": 0.42672639740010054,
+        "delta_J_norm": 7.882327858970536
+      },
+      "meets_R31_P02": false,
+      "meets_R31_P03": false
+    },
+    "h4_h6": {
+      "heads": [
+        4,
+        6
+      ],
+      "mask": 80,
+      "applicable": true,
+      "is_fixed_6": false,
+      "alpha_0_float": 0.9803648461213659,
+      "Pi_0_parallel_energy_share": 0.8887055051487373,
+      "J_par0_energy_float": 23.846367438926723,
+      "J_perp0_energy_float": 2.9863316956822157,
+      "ADD": {
+        "N_strict": 256,
+        "acc_bit1": 1.0,
+        "norm_rho_95_float": 0.5979132348575181,
+        "rescue_count": 0,
+        "damage_count": 0,
+        "rescue_ids": [],
+        "damage_ids": []
+      },
+      "PARALLEL_ONLY": {
+        "N_strict": 256,
+        "acc_bit1": 1.0,
+        "norm_rho_95_float": 0.6583554119213333,
+        "rescue_count": 0,
+        "damage_count": 0,
+        "rescue_ids": [],
+        "damage_ids": []
+      },
+      "ORTHOGONAL_ONLY": {
+        "N_strict": 256,
+        "acc_bit1": 1.0,
+        "norm_rho_95_float": 0.5987682833834391,
+        "rescue_count": 0,
+        "damage_count": 0,
+        "rescue_ids": [],
+        "damage_ids": []
+      },
+      "FULL_FROZEN": {
+        "N_strict": 256,
+        "acc_bit1": 1.0,
+        "norm_rho_95_float": 0.4564388155148241,
+        "rescue_count": 0,
+        "damage_count": 0,
+        "rescue_ids": [],
+        "damage_ids": []
+      },
+      "CURRENT": {
+        "N_strict": 256,
+        "acc_bit1": 1.0,
+        "norm_rho_95_float": 0.8294367311276534,
+        "rescue_count": 0,
+        "damage_count": 0,
+        "rescue_ids": [],
+        "damage_ids": []
+      },
+      "I_rescue_synergy": 0,
+      "input_rescue_5types": {
+        "both_solo_rescue": 0,
+        "parallel_only_rescue": 0,
+        "orthogonal_only_rescue": 0,
+        "combined_only_rescue": 0,
+        "solo_rescue_combined_fail": 0,
+        "neither_rescued": 0
+      },
+      "aux_geometry": {
+        "alpha_final": 0.90555125270431,
+        "cos_a0_a1": 0.5650676646868844,
+        "cos_a1_J0": -0.42204248216165624,
+        "delta_O_over_delta_A_norm": 0.3039855276906496,
+        "delta_J_norm": 5.116649185189281
+      },
+      "meets_R31_P02": false,
+      "meets_R31_P03": false
+    },
+    "h4_h7": {
+      "heads": [
+        4,
+        7
+      ],
+      "mask": 144,
+      "applicable": true,
+      "is_fixed_6": false,
+      "alpha_0_float": 0.753225316505787,
+      "Pi_0_parallel_energy_share": 0.6260142188918266,
+      "J_par0_energy_float": 22.643537556845764,
+      "J_perp0_energy_float": 13.527426094634013,
+      "ADD": {
+        "N_strict": 224,
+        "acc_bit1": 0.875,
+        "norm_rho_95_float": -0.44334419877484843,
+        "rescue_count": 0,
+        "damage_count": 0,
+        "rescue_ids": [],
+        "damage_ids": []
+      },
+      "PARALLEL_ONLY": {
+        "N_strict": 235,
+        "acc_bit1": 0.91796875,
+        "norm_rho_95_float": -0.05251405169835067,
+        "rescue_count": 17,
+        "damage_count": 6,
+        "rescue_ids": [
+          32,
+          36,
+          40,
+          44,
+          96,
+          100,
+          104,
+          108,
+          160,
+          164,
+          168,
+          172,
+          224,
+          228,
+          232,
+          236,
+          238
+        ],
+        "damage_ids": [
+          16,
+          24,
+          80,
+          88,
+          152,
+          216
+        ]
+      },
+      "ORTHOGONAL_ONLY": {
+        "N_strict": 194,
+        "acc_bit1": 0.7578125,
+        "norm_rho_95_float": -0.703222427559278,
+        "rescue_count": 0,
+        "damage_count": 30,
+        "rescue_ids": [],
+        "damage_ids": [
+          16,
+          18,
+          20,
+          22,
+          24,
+          26,
+          28,
+          30,
+          80,
+          82,
+          84,
+          86,
+          88,
+          90,
+          92,
+          94,
+          144,
+          146,
+          148,
+          152,
+          154,
+          156,
+          158,
+          208,
+          210,
+          212,
+          216,
+          218,
+          220,
+          222
+        ]
+      },
+      "FULL_FROZEN": {
+        "N_strict": 192,
+        "acc_bit1": 0.75,
+        "norm_rho_95_float": -0.3295944565653273,
+        "rescue_count": 0,
+        "damage_count": 32,
+        "rescue_ids": [],
+        "damage_ids": [
+          16,
+          18,
+          20,
+          22,
+          24,
+          26,
+          28,
+          30,
+          80,
+          82,
+          84,
+          86,
+          88,
+          90,
+          92,
+          94,
+          144,
+          146,
+          148,
+          150,
+          152,
+          154,
+          156,
+          158,
+          208,
+          210,
+          212,
+          214,
+          216,
+          218,
+          220,
+          222
+        ]
+      },
+      "CURRENT": {
+        "N_strict": 192,
+        "acc_bit1": 0.75,
+        "norm_rho_95_float": -1.2399333179442453,
+        "rescue_count": 0,
+        "damage_count": 32,
+        "rescue_ids": [],
+        "damage_ids": [
+          16,
+          18,
+          20,
+          22,
+          24,
+          26,
+          28,
+          30,
+          80,
+          82,
+          84,
+          86,
+          88,
+          90,
+          92,
+          94,
+          144,
+          146,
+          148,
+          150,
+          152,
+          154,
+          156,
+          158,
+          208,
+          210,
+          212,
+          214,
+          216,
+          218,
+          220,
+          222
+        ]
+      },
+      "I_rescue_synergy": -13,
+      "input_rescue_5types": {
+        "both_solo_rescue": 0,
+        "parallel_only_rescue": 0,
+        "orthogonal_only_rescue": 0,
+        "combined_only_rescue": 0,
+        "solo_rescue_combined_fail": 17,
+        "neither_rescued": 15
+      },
+      "aux_geometry": {
+        "alpha_final": -0.36428262052591953,
+        "cos_a0_a1": 0.5123526009298097,
+        "cos_a1_J0": 0.055002519288729866,
+        "delta_O_over_delta_A_norm": 1.3639673669145491,
+        "delta_J_norm": 8.538750798322782
+      },
+      "meets_R31_P02": false,
+      "meets_R31_P03": false
+    },
+    "h5_h6": {
+      "heads": [
+        5,
+        6
+      ],
+      "mask": 96,
+      "applicable": true,
+      "is_fixed_6": false,
+      "alpha_0_float": 0.9394375872741076,
+      "Pi_0_parallel_energy_share": 0.9043420324603739,
+      "J_par0_energy_float": 25.16885211809502,
+      "J_perp0_energy_float": 2.662268425555989,
+      "ADD": {
+        "N_strict": 256,
+        "acc_bit1": 1.0,
+        "norm_rho_95_float": 0.4817698306785343,
+        "rescue_count": 0,
+        "damage_count": 0,
+        "rescue_ids": [],
+        "damage_ids": []
+      },
+      "PARALLEL_ONLY": {
+        "N_strict": 256,
+        "acc_bit1": 1.0,
+        "norm_rho_95_float": 0.22270618739944265,
+        "rescue_count": 0,
+        "damage_count": 0,
+        "rescue_ids": [],
+        "damage_ids": []
+      },
+      "ORTHOGONAL_ONLY": {
+        "N_strict": 256,
+        "acc_bit1": 1.0,
+        "norm_rho_95_float": 0.4736131445002311,
+        "rescue_count": 0,
+        "damage_count": 0,
+        "rescue_ids": [],
+        "damage_ids": []
+      },
+      "FULL_FROZEN": {
+        "N_strict": 256,
+        "acc_bit1": 1.0,
+        "norm_rho_95_float": 0.21161204474120046,
+        "rescue_count": 0,
+        "damage_count": 0,
+        "rescue_ids": [],
+        "damage_ids": []
+      },
+      "CURRENT": {
+        "N_strict": 256,
+        "acc_bit1": 1.0,
+        "norm_rho_95_float": 0.7778411318857381,
+        "rescue_count": 0,
+        "damage_count": 0,
+        "rescue_ids": [],
+        "damage_ids": []
+      },
+      "I_rescue_synergy": 0,
+      "input_rescue_5types": {
+        "both_solo_rescue": 0,
+        "parallel_only_rescue": 0,
+        "orthogonal_only_rescue": 0,
+        "combined_only_rescue": 0,
+        "solo_rescue_combined_fail": 0,
+        "neither_rescued": 0
+      },
+      "aux_geometry": {
+        "alpha_final": 0.8150571837838049,
+        "cos_a0_a1": 0.34214893374061534,
+        "cos_a1_J0": -0.14821647704074584,
+        "delta_O_over_delta_A_norm": 0.2452995750627073,
+        "delta_J_norm": 6.302341709824055
+      },
+      "meets_R31_P02": false,
+      "meets_R31_P03": false
+    },
+    "h5_h7": {
+      "heads": [
+        5,
+        7
+      ],
+      "mask": 160,
+      "applicable": true,
+      "is_fixed_6": true,
+      "alpha_0_float": 0.7088458480535869,
+      "Pi_0_parallel_energy_share": 0.7649114820407615,
+      "J_par0_energy_float": 22.667324138962044,
+      "J_perp0_energy_float": 6.966593864839245,
+      "ADD": {
+        "N_strict": 229,
+        "acc_bit1": 0.89453125,
+        "norm_rho_95_float": -0.14652036365006912,
+        "rescue_count": 0,
+        "damage_count": 0,
+        "rescue_ids": [],
+        "damage_ids": []
+      },
+      "PARALLEL_ONLY": {
+        "N_strict": 256,
+        "acc_bit1": 1.0,
+        "norm_rho_95_float": 0.22393767573876275,
+        "rescue_count": 27,
+        "damage_count": 0,
+        "rescue_ids": [
+          32,
+          34,
+          36,
+          38,
+          40,
+          42,
+          44,
+          46,
+          96,
+          98,
+          100,
+          102,
+          106,
+          108,
+          110,
+          162,
+          164,
+          166,
+          170,
+          172,
+          174,
+          226,
+          228,
+          230,
+          234,
+          236,
+          238
+        ],
+        "damage_ids": []
+      },
+      "ORTHOGONAL_ONLY": {
+        "N_strict": 224,
+        "acc_bit1": 0.875,
+        "norm_rho_95_float": -0.3251108120082574,
+        "rescue_count": 0,
+        "damage_count": 5,
+        "rescue_ids": [],
+        "damage_ids": [
+          104,
+          160,
+          168,
+          224,
+          232
+        ]
+      },
+      "FULL_FROZEN": {
+        "N_strict": 249,
+        "acc_bit1": 0.97265625,
+        "norm_rho_95_float": 0.04555239560951716,
+        "rescue_count": 27,
+        "damage_count": 7,
+        "rescue_ids": [
+          32,
+          34,
+          36,
+          38,
+          40,
+          42,
+          44,
+          46,
+          96,
+          98,
+          100,
+          102,
+          106,
+          108,
+          110,
+          162,
+          164,
+          166,
+          170,
+          172,
+          174,
+          226,
+          228,
+          230,
+          234,
+          236,
+          238
+        ],
+        "damage_ids": [
+          16,
+          24,
+          80,
+          88,
+          152,
+          208,
+          216
+        ]
+      },
+      "CURRENT": {
+        "N_strict": 256,
+        "acc_bit1": 1.0,
+        "norm_rho_95_float": 0.41924011887779133,
+        "rescue_count": 27,
+        "damage_count": 0,
+        "rescue_ids": [
+          32,
+          34,
+          36,
+          38,
+          40,
+          42,
+          44,
+          46,
+          96,
+          98,
+          100,
+          102,
+          106,
+          108,
+          110,
+          162,
+          164,
+          166,
+          170,
+          172,
+          174,
+          226,
+          228,
+          230,
+          234,
+          236,
+          238
+        ],
+        "damage_ids": []
+      },
+      "I_rescue_synergy": -2,
+      "input_rescue_5types": {
+        "both_solo_rescue": 0,
+        "parallel_only_rescue": 27,
+        "orthogonal_only_rescue": 0,
+        "combined_only_rescue": 0,
+        "solo_rescue_combined_fail": 0,
+        "neither_rescued": 0
+      },
+      "aux_geometry": {
+        "alpha_final": 0.6048822281283104,
+        "cos_a0_a1": 0.4206521157094166,
+        "cos_a1_J0": -0.07861431212192294,
+        "delta_O_over_delta_A_norm": 0.32756677898648695,
+        "delta_J_norm": 8.246158478651601
+      },
+      "meets_R31_P02": true,
+      "meets_R31_P03": false
+    },
+    "h6_h7": {
+      "heads": [
+        6,
+        7
+      ],
+      "mask": 192,
+      "applicable": true,
+      "is_fixed_6": false,
+      "alpha_0_float": 0.8115315525031467,
+      "Pi_0_parallel_energy_share": 0.9529233492695588,
+      "J_par0_energy_float": 23.55055648608872,
+      "J_perp0_energy_float": 1.163452782485557,
+      "ADD": {
+        "N_strict": 256,
+        "acc_bit1": 1.0,
+        "norm_rho_95_float": 0.23256154074203675,
+        "rescue_count": 0,
+        "damage_count": 0,
+        "rescue_ids": [],
+        "damage_ids": []
+      },
+      "PARALLEL_ONLY": {
+        "N_strict": 256,
+        "acc_bit1": 1.0,
+        "norm_rho_95_float": 0.5552204712655832,
+        "rescue_count": 0,
+        "damage_count": 0,
+        "rescue_ids": [],
+        "damage_ids": []
+      },
+      "ORTHOGONAL_ONLY": {
+        "N_strict": 256,
+        "acc_bit1": 1.0,
+        "norm_rho_95_float": 0.20970926112149735,
+        "rescue_count": 0,
+        "damage_count": 0,
+        "rescue_ids": [],
+        "damage_ids": []
+      },
+      "FULL_FROZEN": {
+        "N_strict": 256,
+        "acc_bit1": 1.0,
+        "norm_rho_95_float": 0.4465763898509008,
+        "rescue_count": 0,
+        "damage_count": 0,
+        "rescue_ids": [],
+        "damage_ids": []
+      },
+      "CURRENT": {
+        "N_strict": 256,
+        "acc_bit1": 1.0,
+        "norm_rho_95_float": 0.8125239519904348,
+        "rescue_count": 0,
+        "damage_count": 0,
+        "rescue_ids": [],
+        "damage_ids": []
+      },
+      "I_rescue_synergy": 0,
+      "input_rescue_5types": {
+        "both_solo_rescue": 0,
+        "parallel_only_rescue": 0,
+        "orthogonal_only_rescue": 0,
+        "combined_only_rescue": 0,
+        "solo_rescue_combined_fail": 0,
+        "neither_rescued": 0
+      },
+      "aux_geometry": {
+        "alpha_final": 0.8375218102334505,
+        "cos_a0_a1": 0.5312818868563701,
+        "cos_a1_J0": -0.42061969232292956,
+        "delta_O_over_delta_A_norm": 0.13259177571761574,
+        "delta_J_norm": 5.731211798333434
+      },
+      "meets_R31_P02": false,
+      "meets_R31_P03": false
+    }
+  },
+  "predictions_cpu": {
+    "R31-P01_cpu_part": {
+      "category": "calibration",
+      "status": "CONFIRMED"
+    },
+    "R31-P02": {
+      "category": "exploration",
+      "status": "CONFIRMED",
+      "passing_pairs": [
+        "h1_h3",
+        "h0_h7",
+        "h1_h7",
+        "h2_h7",
+        "h3_h7",
+        "h5_h7"
+      ],
+      "count": 6
+    },
+    "R31-P03": {
+      "category": "exploration",
+      "status": "FALSIFIED",
+      "passing_pairs": [],
+      "count": 0
+    }
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "project": "Project SPECTRA",
+  "round": "Round 31",
+  "sprint": "Sprint 32",
+  "allowed_statuses": ["CONFIRMED", "FALSIFIED", "NOT_TESTED"],
+  "predictions": [
+    {
+      "id": "R31-P01",
+      "probe": "Probe D",
+      "environment": "CPU+GPU",
+      "category": "calibration",
+      "statement": "CPU guards (Sprint 31 6-pair exact repro, M26 orthogonal decomposition/orthogonality/energy identity, M27 FULL_FROZEN restoration, positive-scalar invariance, synthetic parallel/orthogonal/zero controls) and GPU guards (5330 K bit-exact replay final_logit_max_abs_diff==0.0, AdamW component recon rel err <= 1e-6, FULL logit err <= 1e-5 & exact classification match, M28..M30 identities, state/RNG invariance, total_actual_caps==0, AST assert==0) all pass.",
+      "threshold": {"all_cpu_and_gpu_guards_pass": true}
+    },
+    {
+      "id": "R31-P02",
+      "probe": "Probe D",
+      "environment": "CPU",
+      "category": "exploration",
+      "statement": "Among the fixed 6 pairs on 5330 W (h1_h3, h0_h7, h1_h7, h2_h7, h3_h7, h5_h7), at least 4/6 satisfy strict positive-margin bit-1 counts N_ADD_3000 < 244 AND N_PARALLEL_ONLY >= 244 in exact rational arithmetic (solo rescue by frozen parallel cancellation J_{||,0} = -alpha_0 * a_0).",
+      "threshold": {"min_parallel_only_rescue_pairs": 4, "fixed_6_pairs": ["h1_h3", "h0_h7", "h1_h7", "h2_h7", "h3_h7", "h5_h7"]}
+    },
+    {
+      "id": "R31-P03",
+      "probe": "Probe D",
+      "environment": "CPU",
+      "category": "exploration",
+      "statement": "Among the same fixed 6 pairs on 5330 W, at least 1/6 satisfies N_ADD_3000 < 244 AND N_ORTHOGONAL_ONLY >= 244 in exact rational arithmetic (solo rescue by frozen orthogonal component J_{perp,0}).",
+      "threshold": {"min_orthogonal_only_rescue_pairs": 1, "fixed_6_pairs": ["h1_h3", "h0_h7", "h1_h7", "h2_h7", "h3_h7", "h5_h7"]}
+    },
+    {
+      "id": "R31-P04",
+      "probe": "Probe D",
+      "environment": "GPU",
+      "category": "exploration",
+      "statement": "In 5330 K 1-step local attribution (M30, all 8 heads with positive amplitude), Step 2960 current-gradient damage share Lambda_G(2960) >= 0.80 AND Step 2961 history damage share Lambda_H(2961) >= 0.80.",
+      "threshold": {"min_lambda_G_2960": 0.8, "min_lambda_H_2961": 0.8}
+    },
+    {
+      "id": "R31-P05",
+      "probe": "Probe D",
+      "environment": "GPU",
+      "category": "exploration",
+      "statement": "Among the 3 heads that actually fail at Step 2961 (h1, h2, h3), at least 2/3 satisfy acc_BASE >= 0.95, acc_HISTORY_ONLY < 0.95, acc_CURRENT_ONLY >= 0.95, AND acc_FULL < 0.95 simultaneously (solo failure reproduction by history component).",
+      "threshold": {"min_history_solo_fail_heads": 2, "target_heads": ["h1", "h2", "h3"]}
+    },
+    {
+      "id": "R31-P06",
+      "probe": "Probe D",
+      "environment": "GPU",
+      "category": "exploration",
+      "statement": "For ALL 3/3 heads that fail at Step 2961 (h1, h2, h3), norm_rho_95^post < norm_rho_95^pre AND M29 residual damage share Lambda_{r,h} = [-phi_r]_+ / ([-phi_r]_+ + [-phi_b]_+) >= 0.75.",
+      "threshold": {"required_heads": 3, "min_lambda_r": 0.75, "target_heads": ["h1", "h2", "h3"]}
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "seed": 5330,
+  "branch": "K_keep_coverage",
+  "final_logit_max_abs_diff": 0.0,
+  "exact_metrics_match": true,
+  "N_shock": 39,
+  "N_bad_all": 2,
+  "step3000_256": {
+    "R_1": 0.25,
+    "R_2": 0.5714285714285714,
+    "F_all": 0.8313725490196079
+  },
+  "bit_exact_validated": true
+}
