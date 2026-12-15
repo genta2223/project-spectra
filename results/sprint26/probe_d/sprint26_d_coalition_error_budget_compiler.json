@@ -1,0 +1,395 @@
+{
+  "project": "Project SPECTRA",
+  "round": "Round 25",
+  "sprint": "Sprint 26",
+  "probe": "Probe D (COALITION-ERROR-BUDGET-COMPILER)",
+  "timestamp_utc": "2026-12-15T10:18:29+00:00",
+  "elapsed_sec": 39.939336300012656,
+  "environment": {
+    "python": "3.11.9",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "numpy": "2.4.6"
+  },
+  "stage1_independent_verification": {
+    "5322C_29mask": {
+      "passed": true,
+      "hash_ok": true,
+      "support_size": 66,
+      "neg_weights": 0,
+      "sign_mismatches": 0,
+      "sum_equals_one": true,
+      "nonzero_residual_coords": 0
+    },
+    "tamper_rejected": true
+  },
+  "stage2_reduced_8mask": {
+    "reduced_mask_ids": [
+      65,
+      68,
+      96,
+      130,
+      144,
+      160,
+      192,
+      255
+    ],
+    "status": "EXACT",
+    "support_size": 66,
+    "residual_norm": 0.0,
+    "independent_reverify_passed": true
+  },
+  "stage3_error_budget": {
+    "seed_5322_C_backbone_relief": {
+      "rounds_executed": 12,
+      "round_logs": [
+        {
+          "round": 0,
+          "active_constraints": 7424,
+          "total_slack_active": 0.0034341642341797107,
+          "float_max_viol_per_mask": 35,
+          "float_total_viol": 139
+        },
+        {
+          "round": 1,
+          "active_constraints": 7416,
+          "total_slack_active": 0.0031663330243718356,
+          "float_max_viol_per_mask": 32,
+          "float_total_viol": 135
+        },
+        {
+          "round": 2,
+          "active_constraints": 7409,
+          "total_slack_active": 0.002917800561869408,
+          "float_max_viol_per_mask": 30,
+          "float_total_viol": 135
+        },
+        {
+          "round": 3,
+          "active_constraints": 7401,
+          "total_slack_active": 0.0026783152695349028,
+          "float_max_viol_per_mask": 29,
+          "float_total_viol": 133
+        },
+        {
+          "round": 4,
+          "active_constraints": 7394,
+          "total_slack_active": 0.0024433285546626112,
+          "float_max_viol_per_mask": 26,
+          "float_total_viol": 125
+        },
+        {
+          "round": 5,
+          "active_constraints": 7388,
+          "total_slack_active": 0.0022447964747948725,
+          "float_max_viol_per_mask": 29,
+          "float_total_viol": 124
+        },
+        {
+          "round": 6,
+          "active_constraints": 7382,
+          "total_slack_active": 0.002051940638853327,
+          "float_max_viol_per_mask": 29,
+          "float_total_viol": 127
+        },
+        {
+          "round": 7,
+          "active_constraints": 7376,
+          "total_slack_active": 0.0018589179026838117,
+          "float_max_viol_per_mask": 29,
+          "float_total_viol": 123
+        },
+        {
+          "round": 8,
+          "active_constraints": 7371,
+          "total_slack_active": 0.0016743176196381358,
+          "float_max_viol_per_mask": 29,
+          "float_total_viol": 123
+        },
+        {
+          "round": 9,
+          "active_constraints": 7366,
+          "total_slack_active": 0.0014903329947080564,
+          "float_max_viol_per_mask": 29,
+          "float_total_viol": 119
+        },
+        {
+          "round": 10,
+          "active_constraints": 7361,
+          "total_slack_active": 0.0013040574463599563,
+          "float_max_viol_per_mask": 27,
+          "float_total_viol": 114
+        },
+        {
+          "round": 11,
+          "active_constraints": 7357,
+          "total_slack_active": 0.0011300869310208565,
+          "float_max_viol_per_mask": 27,
+          "float_total_viol": 111
+        },
+        {
+          "round": 12,
+          "active_constraints": 7353,
+          "total_slack_active": 0.0009488471661507549,
+          "float_max_viol_per_mask": 24,
+          "float_total_viol": 110
+        }
+      ],
+      "exact_max_violations_per_mask": 24,
+      "exact_min_correct_per_mask": 232,
+      "exact_total_violations": 110,
+      "exact_violations_by_mask": {
+        "255": 0,
+        "3": 0,
+        "5": 1,
+        "6": 0,
+        "9": 0,
+        "10": 0,
+        "12": 0,
+        "17": 0,
+        "18": 0,
+        "20": 4,
+        "24": 0,
+        "33": 0,
+        "34": 0,
+        "36": 0,
+        "40": 0,
+        "48": 23,
+        "65": 0,
+        "66": 0,
+        "68": 0,
+        "72": 0,
+        "80": 7,
+        "96": 11,
+        "129": 0,
+        "130": 0,
+        "132": 0,
+        "136": 0,
+        "144": 17,
+        "160": 23,
+        "192": 24
+      },
+      "u_linf_norm": 1.0
+    },
+    "seed_5322_A_strong_all": {
+      "rounds_executed": 12,
+      "round_logs": [
+        {
+          "round": 0,
+          "active_constraints": 7424,
+          "total_slack_active": 0.0018483901319688897,
+          "float_max_viol_per_mask": 15,
+          "float_total_viol": 68
+        },
+        {
+          "round": 1,
+          "active_constraints": 7417,
+          "total_slack_active": 0.0015922782285344274,
+          "float_max_viol_per_mask": 15,
+          "float_total_viol": 68
+        },
+        {
+          "round": 2,
+          "active_constraints": 7411,
+          "total_slack_active": 0.0013481977721557822,
+          "float_max_viol_per_mask": 16,
+          "float_total_viol": 69
+        },
+        {
+          "round": 3,
+          "active_constraints": 7405,
+          "total_slack_active": 0.0011702717284690703,
+          "float_max_viol_per_mask": 15,
+          "float_total_viol": 63
+        },
+        {
+          "round": 4,
+          "active_constraints": 7399,
+          "total_slack_active": 0.0010038539579500514,
+          "float_max_viol_per_mask": 15,
+          "float_total_viol": 64
+        },
+        {
+          "round": 5,
+          "active_constraints": 7394,
+          "total_slack_active": 0.0008808585113777263,
+          "float_max_viol_per_mask": 16,
+          "float_total_viol": 66
+        },
+        {
+          "round": 6,
+          "active_constraints": 7388,
+          "total_slack_active": 0.000732336040772428,
+          "float_max_viol_per_mask": 14,
+          "float_total_viol": 62
+        },
+        {
+          "round": 7,
+          "active_constraints": 7383,
+          "total_slack_active": 0.0006291856958219417,
+          "float_max_viol_per_mask": 14,
+          "float_total_viol": 61
+        },
+        {
+          "round": 8,
+          "active_constraints": 7378,
+          "total_slack_active": 0.0005359790810412023,
+          "float_max_viol_per_mask": 14,
+          "float_total_viol": 61
+        },
+        {
+          "round": 9,
+          "active_constraints": 7373,
+          "total_slack_active": 0.00043878856970853194,
+          "float_max_viol_per_mask": 14,
+          "float_total_viol": 63
+        },
+        {
+          "round": 10,
+          "active_constraints": 7368,
+          "total_slack_active": 0.00035835834532202166,
+          "float_max_viol_per_mask": 14,
+          "float_total_viol": 66
+        },
+        {
+          "round": 11,
+          "active_constraints": 7364,
+          "total_slack_active": 0.00030446045996602403,
+          "float_max_viol_per_mask": 14,
+          "float_total_viol": 66
+        },
+        {
+          "round": 12,
+          "active_constraints": 7360,
+          "total_slack_active": 0.0002488202651740667,
+          "float_max_viol_per_mask": 15,
+          "float_total_viol": 67
+        }
+      ],
+      "exact_max_violations_per_mask": 15,
+      "exact_min_correct_per_mask": 241,
+      "exact_total_violations": 67,
+      "exact_violations_by_mask": {
+        "255": 0,
+        "3": 0,
+        "5": 1,
+        "6": 0,
+        "9": 0,
+        "10": 0,
+        "12": 0,
+        "17": 0,
+        "18": 0,
+        "20": 0,
+        "24": 0,
+        "33": 0,
+        "34": 0,
+        "36": 0,
+        "40": 0,
+        "48": 15,
+        "65": 0,
+        "66": 0,
+        "68": 0,
+        "72": 0,
+        "80": 12,
+        "96": 12,
+        "129": 0,
+        "130": 0,
+        "132": 0,
+        "136": 0,
+        "144": 9,
+        "160": 6,
+        "192": 12
+      },
+      "u_linf_norm": 1.0
+    },
+    "seed_5321_A_strong_all": {
+      "rounds_executed": 0,
+      "round_logs": [
+        {
+          "round": 0,
+          "active_constraints": 7424,
+          "total_slack_active": 0.0,
+          "float_max_viol_per_mask": 0,
+          "float_total_viol": 0
+        }
+      ],
+      "exact_max_violations_per_mask": 0,
+      "exact_min_correct_per_mask": 256,
+      "exact_total_violations": 0,
+      "exact_violations_by_mask": {
+        "255": 0,
+        "3": 0,
+        "5": 0,
+        "6": 0,
+        "9": 0,
+        "10": 0,
+        "12": 0,
+        "17": 0,
+        "18": 0,
+        "20": 0,
+        "24": 0,
+        "33": 0,
+        "34": 0,
+        "36": 0,
+        "40": 0,
+        "48": 0,
+        "65": 0,
+        "66": 0,
+        "68": 0,
+        "72": 0,
+        "80": 0,
+        "96": 0,
+        "129": 0,
+        "130": 0,
+        "132": 0,
+        "136": 0,
+        "144": 0,
+        "160": 0,
+        "192": 0
+      },
+      "u_linf_norm": 1.0
+    }
+  },
+  "stage4_m08_hitting": {
+    "exact_certificates_count": 2,
+    "disjoint_witness_pair": false,
+    "shared_constraints_between_29mask_and_8mask": 3,
+    "min_total_violations_hitting_bound": 1,
+    "budget_12_per_mask_compatible_with_hitting_bound": true
+  },
+  "auxiliary_fresh_seeds_5323_5324_geometry": {
+    "seed_5323": {
+      "SHARED_L1_FULL_lp": "FEASIBLE",
+      "SHARED_ALL_lp": "FEASIBLE",
+      "T_compat_L1_FULL_linf": 1.1010935701783484
+    },
+    "seed_5324": {
+      "SHARED_L1_FULL_lp": "FEASIBLE",
+      "SHARED_ALL_lp": "FEASIBLE",
+      "T_compat_L1_FULL_linf": 1.0780121785054366
+    }
+  },
+  "calibration": {
+    "max_recon_err": 2.387107744361572e-06,
+    "syn_sep": true,
+    "syn_inf": true,
+    "syn_95": true
+  },
+  "predictions": {
+    "R25-P01": {
+      "category": "calibration",
+      "status": "PASS",
+      "pass": true
+    },
+    "R25-P02": {
+      "category": "exploration",
+      "status": "CONFIRMED",
+      "pass": true
+    },
+    "R25-P03": {
+      "category": "exploration",
+      "status": "FALSIFIED",
+      "pass": false,
+      "exact_max_viol_5322C": 24
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "independent_5322C_29mask": {
+    "passed": true,
+    "hash_ok": true,
+    "support_size": 66,
+    "neg_weights": 0,
+    "sign_mismatches": 0,
+    "sum_equals_one": true,
+    "nonzero_residual_coords": 0
+  },
+  "tamper_rejected": true,
+  "tamper_detail": {
+    "passed": false,
+    "hash_ok": true,
+    "support_size": 66,
+    "neg_weights": 0,
+    "sign_mismatches": 0,
+    "sum_equals_one": false,
+    "nonzero_residual_coords": 65
+  }
+}

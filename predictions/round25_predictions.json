@@ -1,0 +1,57 @@
+{
+  "project": "Project SPECTRA",
+  "round": "Round 25",
+  "sprint": "Sprint 26",
+  "reference_commit": "4c693d7",
+  "allowed_statuses": ["PASS", "CONFIRMED", "FALSIFIED", "NOT_TESTED", "INVALID"],
+  "predictions": [
+    {
+      "id": "R25-P01",
+      "probe": "Probe D",
+      "environment": "CPU",
+      "category": "calibration",
+      "statement": "Original logit recon err <= 1e-5, asset SHA-256 hashes match, independent rational verifier re-certifies 5322 C 66-constraint certificate with zero residual, rejects tampered certificate, and synthetic separable/incompatible/95%-separation controls all pass.",
+      "threshold": {"max_recon_err": 1e-5}
+    },
+    {
+      "id": "R25-P02",
+      "probe": "Probe D",
+      "environment": "CPU",
+      "category": "exploration",
+      "statement": "On the pre-fixed reduced 8-mask subfamily of 5322 C_backbone_relief saved in Sprint 25, an EXACT rational Farkas certificate (|W| <= 66, p >= 0, sum(p) == 1, A_W^T p == 0 identically) is obtained without altering the mask family.",
+      "threshold": {"max_support": 66, "exact_zero_residual": true}
+    },
+    {
+      "id": "R25-P03",
+      "probe": "Probe D",
+      "environment": "CPU",
+      "category": "exploration",
+      "statement": "On 5322 C_backbone_relief, the pre-fixed error-budget construction (all 29 masks x 256 inputs, <= 12 rounds of minimum-margin constraint dropping) yields a single shared Head achieving >= 244/256 strictly positive-margin classifications on EVERY mask (max_S e_S(u) <= 12), verified in exact rational arithmetic over all 7,424 constraints.",
+      "threshold": {"max_rounds": 12, "max_violations_per_mask": 12, "min_correct_per_mask": 244}
+    },
+    {
+      "id": "R25-P04",
+      "probe": "Probe D",
+      "environment": "GPU",
+      "category": "exploration",
+      "statement": "Among formation-eligible new seeds [5325, 5326, 5327, 5328], at least 1 exhibits HIGH formation risk at Step 1000 AND local shock sensitivity Q_shock = max(||u_15||, ||u_240||) / max(||u_51||, ||u_204||) >= 3.0 (NOT_TESTED if 0 HIGH seeds).",
+      "threshold": {"min_q_shock": 3.0}
+    },
+    {
+      "id": "R25-P05",
+      "probe": "Probe D",
+      "environment": "GPU",
+      "category": "exploration",
+      "statement": "Both HIGH and LOW formation-risk groups appear among formation-eligible seeds in [5325..5328], and the pre-fixed rule (HIGH -> N_shock > 0, LOW -> N_shock == 0 where N_shock = count(||u_t||_2 > 0.05)) matches 100% of formation-eligible seeds (NOT_TESTED if only 1 group forms).",
+      "threshold": {"shadow_tau": 0.05}
+    },
+    {
+      "id": "R25-P06",
+      "probe": "Probe D",
+      "environment": "GPU",
+      "category": "exploration",
+      "statement": "Among formation-eligible seeds in [5325..5328] with R_1(1000) > 0, at least 1 exhibits N_shock == 0, N_bad_all == 0, P_pres(2000) == 1.0, and R_2(2000) > R_2(1000) while R_1(2000) < R_1(1000) (NOT_TESTED if no eligible seed has R_1(1000) > 0).",
+      "threshold": {"max_shock": 0, "max_bad_all": 0, "min_p_pres": 1.0}
+    }
+  ]
+}

@@ -88,7 +88,7 @@
 - **Novelty Audit**: `NOT_AUDITED` (`publication: FROZEN`)
 
 ### 10. `SPECTRA-D-C01` — Shared Readout Incompatibility of Archived Feature Matrices
-- **Class**: **`C` (`CERTIFIED INSTANCE`)** — promoted in Sprint 25 (`R24-P02: CONFIRMED`; `internal_exact_verification: PASS_REPORTED`, `independent_certificate_audit: PENDING`)
+- **Class**: **`C` (`CERTIFIED INSTANCE`)** — promoted in Sprint 25 (`R24-P02: CONFIRMED`; `internal_exact_verification: PASS_REPORTED`, **`independent_certificate_audit: PASS`** in Sprint 26 `results/sprint26/probe_d/independent_certificate_verification.json`, tamper rejection `PASS`)
 - **Statement**: On archived Sprint 20 feature matrix `seed_5322_C_backbone_relief`, no single 65D linear readout strictly separates all 29 masks (`SHARED_ALL`, 28 pairs + full) across all 256 inputs.
 - **Exact Certificate (`results/sprint25/probe_d/exact_coalition_certificates.json`)**: **`EXACT` zero-residual rational Farkas certificate** (`|W| = 66 <= 66`, `21` distinct masks, $p_i \ge 0$, $\sum p_i = 1$, $A_W^\top p = \mathbf{0}$ identically in `fractions.Fraction` on exact IEEE dyadic rationals from stored `float32` features; residual `0.0`). On `seed_5322_A_strong_all`, certificate remains `NUMERICAL` (`|W| = 65`, `22` masks, residual `3.10e-10`).
 - **Novelty Audit**: `NOT_AUDITED` (`publication: FROZEN`)
@@ -96,12 +96,13 @@
 ### 11. `SPECTRA-D-M08` — Coalition Error-Budget Certificate
 - **Class**: `M`
 - **Statement**: Given a coalition family $\mathcal{F}$ with per-mask error budget $k$ (at most $k$ inputs per mask violating $a_{S,x}^\top u > 0$), feasibility of $\max_{S \in \mathcal{F}} e_S(u) \le k$ is certified constructively by any finite readout $u$ verified in exact arithmetic over all $|\mathcal{F}| \cdot 256$ constraints, while infeasibility is lower-bounded by certificate hitting constraints over incompatible witness families $\{W_j\}$.
-- **Proof Status**: `DERIVED` (`empirical_application: PENDING` in Sprint 26).
+- **Proof Status**: `DERIVED` (`empirical_application: VERIFIED` in Sprint 26: exact-verified error-budget construction over 7,424 constraints gives `max_viol = 24 (110/7424)` on `5322 C`, `max_viol = 15 (67/7424)` on `5322 A`, `0/7424` on `5321 A`; 2 exact certificates share 3 constraints, hitting bound `>= 1`).
 - **Novelty Audit**: `NOT_AUDITED` (`publication: FROZEN`)
 
-### 12. `SPECTRA-D-E07` — 8-Mask Incompatibility Localization
-- **Class**: `E` (`NUMERICAL`)
-- **Statement**: Greedy mask removal localizes the 29-mask incompatibility of `5322 C_backbone_relief` to an 8-mask subfamily (`L0=0, L1=4, cross=3, full=True`) and `5322 A_strong_all` to a 9-mask subfamily (`L0=1, L1=4, cross=3, full=True`). Exact rational upgrade of the 8-mask subfamily pending Sprint 26.
+### 12. `SPECTRA-D-E07` / `SPECTRA-D-C02` — 8-Mask Localized Exact Incompatibility Certificate
+- **Class**: **`C` (`CERTIFIED INSTANCE`)** — promoted in Sprint 26 (`R25-P02: CONFIRMED`)!
+- **Statement**: On the pre-fixed reduced 8-mask subfamily (`L0=0, L1=4, cross=3, full=True`) of `5322 C_backbone_relief`, no single 65D linear readout strictly separates all 2,048 constraints.
+- **Exact Certificate (`results/sprint26/probe_d/error_budget_certificates.json`)**: **`EXACT` zero-residual rational Farkas certificate** (`|W| = 66 <= 66`, residual `0.0`, `independent_certificate_audit: PASS`). On `5322 A`, localized 9-mask subfamily remains `NUMERICAL`.
 - **Novelty Audit**: `NOT_AUDITED` (`publication: FROZEN`)
 
 ### 13. `SPECTRA-D-E08` — Intervention-Free Stable Trajectories
