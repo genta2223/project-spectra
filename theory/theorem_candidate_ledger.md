@@ -182,8 +182,8 @@
 - **Novelty Audit**: `NOT_AUDITED` (`publication: FROZEN`)
 
 ### 26. `SPECTRA-D-E15` — Uniform Singleton Coverage and Functional Autonomy
-- **Class**: `E` (`status: PARTIAL_PROSPECTIVE_TRANSFER` — exploratory `2/2` [`5325, 5328`], prospective `1/2` [`5330` complete autonomy, `5329` incomplete `3/8, bad=85`])
-- **Statement**: Fixed 10% uniform cyclic single-head coverage (`C_uniform_singleton`, `100/1000` steps) achieved complete single-head autonomy (`R_1 = 1.0`, `min_h acc_256({h}) = 1.0`, `R_2 = 1.0`) on exploratory seeds `5325, 5328` and prospectively on `5330` (`R27-P04: CONFIRMED`), while failing to stabilize `HIGH`-risk `5329` (`S1 = 3/8, N_bad_all = 85`). Selective singleton preservation `B_preserve_singleton` remains `CONDITIONAL_SUCCESS / HOLD`.
+- **Class**: `E` (`status: PARTIAL_SUCCESS / LONG_TERM_LIMIT` — exploratory `2/2` [`5325, 5328`], prospective `1/2` [`5330`], long-term Step 2000→3000 shows late collapse on `5330 K` [`R_1: 8/8 -> 2/8, N_shock=39, bad=2`])
+- **Statement**: Fixed 10% uniform cyclic single-head coverage (`C_uniform_singleton`, `100/1000` steps) achieved complete single-head autonomy (`R_1 = 1.0`, `min_h acc_256({h}) = 1.0`, `R_2 = 1.0`) on `5325, 5328, 5330` at Step 2000 (`R27-P04: CONFIRMED`), failed on `HIGH`-risk `5329` (`S1 = 3/8, bad = 85`), and in Sprint 29 long-term continuation (`5330 K`) suffered late collapse after Step 2900. Selective singleton preservation `B_preserve_singleton` remains `CONDITIONAL_SUCCESS / HOLD`.
 - **Novelty Audit**: `NOT_AUDITED` (`publication: FROZEN`)
 
 ### 27. `SPECTRA-D-E16` — Coexistence of Large Updates and High Robustness (`COUNTEREXAMPLE_ASSET`)
@@ -210,9 +210,9 @@
 - **Proof Status**: `DERIVED`.
 - **Novelty Audit**: `NOT_AUDITED` (`publication: FROZEN`)
 
-### 31. `SPECTRA-D-E18` — Coexistence of Full `ADD` Sufficiency and `RI` Failure
-- **Class**: `E`
-- **Statement**: In Sprint 28, both `5329 C` (`ADD 28/28, RI 19/28, M11_crit 9/28`) and `5330 C` (`ADD 28/28 [both-bit 100%], RI 22/28, M11_crit 6/28, b_K in [-4.89, -3.81]`) exhibited complete additive pair sufficiency alongside `RI` failure, showing that apparent `RI` vulnerability reflects strong target-amplitude compression $b_K < 0$ compensated by residual suppression.
+### 31. `SPECTRA-D-E18` — Coexistence of Full `ADD` Sufficiency and `RI` Failure (`SCALE_CONDITIONAL_INTERPRETATION`)
+- **Class**: `E` (`SCALE_CONDITIONAL_INTERPRETATION` — per `SPECTRA-D-M18`, `RI` vs `RI-norm` difference is governed by positive gain scaling $\kappa > 0$)
+- **Statement**: In Sprint 28, both `5329 C` (`ADD 28/28, RI 19/28, M11_crit 9/28`) and `5330 C` (`ADD 28/28 [both-bit 100%], RI 22/28, M11_crit 6/28, b_K in [-4.89, -3.81]`) exhibited complete additive pair sufficiency alongside `RI` failure, reflecting strong target-amplitude compression $b_K < 0$ compensated by residual suppression (scale-conditional under unnormalized `RI`).
 - **Novelty Audit**: `NOT_AUDITED` (`publication: FROZEN`)
 
 ### 32. `SPECTRA-D-E19` — All-255 Non-Empty Mask OR-Type Sufficiency
@@ -228,4 +228,43 @@
 ### 34. `SPECTRA-D-E21` / `SPECTRA-D-E22` — Transient Instability and High-Risk Destabilization under Uniform Coverage
 - **Class**: `E`
 - **Statement**: (`E21`) On `LOW`-risk `5330 C`, complete functional autonomy coexisted with brief mid-trajectory instability (`N_bad_all = 5`). (`E22`) On `HIGH`-risk `5329 C`, uniform singleton coverage exacerbated instability (`N_bad_all = 85`, `min_t P_2 = 0.0`, `N_shock = 765`), establishing risk-stratified limits of uniform coverage.
+- **Novelty Audit**: `NOT_AUDITED` (`publication: FROZEN`)
+
+### 35. `SPECTRA-D-M18` — Positive-Scale Classification Equivalence (`CALIBRATION_ASSET`)
+- **Class**: `M` (`CALIBRATION_ASSET` — `RI-norm` reclassified from discovery to calibration identity)
+- **Statement**: For $\kappa = b_S / b_S^{\mathrm{ADD}} > 0$, $z_{\mathrm{RI-norm}} = b_S t_X + \kappa r_S^{\mathrm{ADD}} = \kappa (b_S^{\mathrm{ADD}} t_X + r_S^{\mathrm{ADD}}) = \kappa z_{\mathrm{ADD}}$, which is strictly sign-equivalent to $z_{\mathrm{ADD}}$ on every input.
+- **Proof Status**: `DERIVED`.
+- **Novelty Audit**: `NOT_AUDITED` (`publication: FROZEN`)
+
+### 36. `SPECTRA-D-M19` — Scale-Invariant Functional Margin Reserve
+- **Class**: `M`
+- **Statement**: For $b > 0$, define normalized residual $e = r / b$ and scale-invariant 95% / 100% functional margin reserves $\widehat\rho_{95} = 1 - q_{(244)}(r/b) = \rho_{95} / b$ and $\widehat\rho_{100} = 1 - q_{(256)}(r/b) = \rho_{100} / b$. Both are strictly invariant under arbitrary positive scalar rescaling $z \mapsto c z$ ($c > 0$).
+- **Proof Status**: `DERIVED`.
+- **Novelty Audit**: `NOT_AUDITED` (`publication: FROZEN`)
+
+### 37. `SPECTRA-D-M20` — Cardinality-Constrained Additive Margin Bound
+- **Class**: `M`
+- **Statement**: Writing per-head additive margin increment $a_h(x) = m_{\{h\}}(x) - m_\varnothing(x)$ with ascending order statistics $a_{(1)}(x) \le \dots \le a_{(8)}(x)$, the worst-case 1st-order additive margin over all size-$k$ coalitions satisfies the exact closed form $\min_{|S|=k} m_S^{\mathrm{ADD}}(x) = m_\varnothing(x) + \sum_{i=1}^k a_{(i)}(x)$.
+- **Proof Status**: `DERIVED`.
+- **Novelty Audit**: `NOT_AUDITED` (`publication: FROZEN`)
+
+### 38. `SPECTRA-D-M21` — Universal Input Core
+- **Class**: `M`
+- **Statement**: Define $G_*^{\mathrm{ADD}} = \{x \in \{0..255\} : \min_{1 \le k \le 8} \min_{|S|=k} m_S^{\mathrm{ADD}}(x) > 0\}$. Then $|G_*^{\mathrm{ADD}}| \ge 244$ is a sufficient (but not necessary) condition for all 255 non-empty additive masks to achieve $\ge 95\%$ strict positive-margin accuracy.
+- **Proof Status**: `DERIVED`.
+- **Novelty Audit**: `NOT_AUDITED` (`publication: FROZEN`)
+
+### 39. `SPECTRA-D-C03` (Candidate) & `SPECTRA-D-C04` (Candidate) — Exact Rational Margin Certificates
+- **Class**: `C` (Candidate finite instances; Sprint 29 `results/sprint29/probe_d/exact_functional_margin_certificates.json`)
+- **Statement**: (`C03`) All `15/15` existing critical pairs (`5329 C: 9/9`, `5330 C: 6/6`) satisfy the exact dyadic rational order chain $q_{(244)}(r) < b \le q_{(244)}(r_{\mathrm{ADD}}) < b_{\mathrm{ADD}}$. (`C04`) On `5330 C` Step 2000, exact dyadic arithmetic certifies System B both-bit `ADD` sufficiency on `221/255` non-empty masks (`min_ok = 199/256`).
+- **Novelty Audit**: `NOT_AUDITED` (`publication: FROZEN`)
+
+### 40. `SPECTRA-D-E23` & `SPECTRA-D-E24` — Higher-Order Compression-Compensation & Bit-0 Extrapolation Barrier
+- **Class**: `E`
+- **Statement**: (`E23`) On `5330 C` Step 2000, all `219/219` higher-order masks ($k \ge 3$; non-independent subsets of one model) satisfy $D_S > 0$, $C_S > 0$, `ORIG` & `ADD` sufficient, and `RI` insufficient (`R28-P03: CONFIRMED`). (`E24`) On `5330 C`, System A (`bit-1 ADD`) achieves `255/255` whereas System B (`both-bit ADD`) drops to `221/255` (`34` failures from bit-0 additive extrapolation).
+- **Novelty Audit**: `NOT_AUDITED` (`publication: FROZEN`)
+
+### 41. `SPECTRA-D-E25`, `SPECTRA-D-E26` (`COUNTEREXAMPLE_ASSET`), & `SPECTRA-D-E27` — Silent Autonomy Erosion, Late Kept-Coverage Collapse, and Dynamic Separation
+- **Class**: `E` (`E26: COUNTEREXAMPLE_ASSET`)
+- **Statement**: (`E25`) Under `5330 W_withdraw_coverage`, zero shocks/bad steps (`N_shock=0, N_bad_all=0`, `FSNR: 786 -> 1248`) masked severe silent autonomy erosion (`R_1: 8/8 -> 2/8`, `ADD_255: 221 -> 107`). (`E26`) Under `5330 K_keep_coverage`, `8/8` autonomy held through Step 2900 before collapsing (`N_shock=39, bad=2, R_1=2/8, R_2=16/28, F_all=212/255, FSNR=9.0`). (`E27`) Real-model sufficiency and 1st-order `ADD` sufficiency diverged in opposite directions between `5330 K` (`F_all=212, ADD=234`) and `5330 W` (`F_all=247, ADD=107`). Note: `5328 W` retained `8/8` 95%-sufficient singletons (`min_s = 0.9922`, `F_all=255/255`, `ADD_both=255/255`) over Step 2000→3000 with caveat of growing `h5` residual.
 - **Novelty Audit**: `NOT_AUDITED` (`publication: FROZEN`)

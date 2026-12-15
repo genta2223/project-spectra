@@ -1,0 +1,86 @@
+{
+  "project": "Project SPECTRA",
+  "round": "Round 28",
+  "sprint": "Sprint 29",
+  "theme": "Compression-Compensation Geometry and Autonomy Persistence",
+  "phase": "THEOREM_GUIDED_DISCOVERY",
+  "sources": {
+    "cpu": "results/sprint29/probe_d/sprint29_d_signal_compression_compiler.json",
+    "gpu": "results/sprint29_colab/probe_d/colab_sprint29_d_results.json"
+  },
+  "gpu_guards": {
+    "pass": true,
+    "guards_11_all_true": true,
+    "repro_step2000_max_abs_diff": {"seed_5328": 0.0, "seed_5330": 0.0},
+    "max_k0_v1": 0.5546875,
+    "max_k0_cross_token_ratio": 5.0480016079008905e-15,
+    "max_branch_init_diff": 0.0,
+    "max_m15_err": 0.0,
+    "m16_mismatches": 0,
+    "max_m17_err": 0.0,
+    "total_actual_caps": 0,
+    "raw_logits_npz_all_6_states_256_masks_verified": true
+  },
+  "summary_counts": {
+    "calibration": {
+      "total": 1,
+      "PASS": 1,
+      "FAIL": 0
+    },
+    "exploration": {
+      "total": 5,
+      "CONFIRMED": 1,
+      "FALSIFIED": 4,
+      "NOT_TESTED": 0,
+      "INVALID": 0
+    }
+  },
+  "predictions": {
+    "R28-P01": {
+      "environment": "CPU",
+      "category": "calibration",
+      "status": "PASS",
+      "detail": "All 10/10 calibration & M15..M17 controls passed (Sprint 28 pair repro exact, M16 mismatches=0, M15/M17 err=0)"
+    },
+    "R28-P02": {
+      "environment": "CPU",
+      "category": "exploration",
+      "status": "FALSIFIED",
+      "detail": "5330 C System B (both-bit ADD) achieved 221/255 (exact strict=221/255, min_ok=199/256), whereas System A (bit-1 ADD) achieved 255/255; 34 mask failures stem from bit-0 linear extrapolation"
+    },
+    "R28-P03": {
+      "environment": "CPU",
+      "category": "exploration",
+      "status": "CONFIRMED",
+      "detail": "5330 C higher-order k>=3 (219 masks): D_S>0 on 219/219 (100.0%) and ORIG & ADD & !RI & D>0 & C>0 coexistence on 219/219 (100.0%); 15/15 critical pairs exact-rational certified"
+    },
+    "R28-P04": {
+      "environment": "GPU",
+      "category": "exploration",
+      "status": "FALSIFIED",
+      "detail": "5328 W retained 8/8 sufficient singletons and F_all=255/255 (ADD_both=255/255) but min_h acc_256=0.9922 < 1.0 (h5 lost 2/256); 5330 W silently eroded to S1=2/8, F_all=247/255"
+    },
+    "R28-P05": {
+      "environment": "GPU",
+      "category": "exploration",
+      "status": "FALSIFIED",
+      "detail": "5328 K retained 8/8 but 5328 W also retained 8/8 (gain=0 < 2); 5330 K suffered late collapse after Step 2900 to S1=2/8, R_2=16/28, N_shock=39, bad=2"
+    },
+    "R28-P06": {
+      "environment": "GPU",
+      "category": "exploration",
+      "status": "FALSIFIED",
+      "detail": "5330 W Step 3000 dropped to R_2^ORIG=27/28 and R_2^{ADD,both}=21/28 (6 ORIG-sufficient pairs failed both-bit ADD)"
+    }
+  },
+  "gpu_seed_summary": {
+    "seed_5328": {
+      "K_keep_coverage": {"N_bad_all": 0, "N_shock": 0, "S1": 8, "min_s": 1.0, "F_all_255": 255, "R_2_ORIG": 28, "R_2_ADD_both": 28, "all255_ADD_both": 157},
+      "W_withdraw_coverage": {"N_bad_all": 0, "N_shock": 0, "S1": 8, "min_s": 0.9921875, "F_all_255": 255, "R_2_ORIG": 28, "R_2_ADD_both": 28, "all255_ADD_both": 255}
+    },
+    "seed_5330": {
+      "K_keep_coverage": {"N_bad_all": 2, "N_shock": 39, "S1": 2, "min_s": 0.59765625, "F_all_255": 212, "R_2_ORIG": 16, "R_2_ADD_both": 20, "all255_ADD_both": 234},
+      "W_withdraw_coverage": {"N_bad_all": 0, "N_shock": 0, "S1": 2, "min_s": 0.78125, "F_all_255": 247, "R_2_ORIG": 27, "R_2_ADD_both": 21, "all255_ADD_both": 107}
+    }
+  }
+}
