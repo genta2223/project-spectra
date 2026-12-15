@@ -1,0 +1,57 @@
+{
+  "project": "Project SPECTRA",
+  "round": "Round 34",
+  "sprint": "Sprint 35",
+  "allowed_statuses": ["CONFIRMED", "FALSIFIED", "NOT_TESTED"],
+  "note": "Primary exploration predictions do not require Trigger-Aftershock event occurrence; CPU and GPU calibrations are recorded independently.",
+  "predictions": [
+    {
+      "id": "R34-P01",
+      "probe": "Probe D",
+      "environment": "CPU+GPU",
+      "category": "calibration",
+      "statement": "CPU (M41..M43 exact rational identities, origin energy repro, synthetic common/dispersed/weighted/zero controls) and GPU (5331/5332 Step-2000 K/W exact initial match, K bit-exact replay vs Sprint 34 Step 2000/3000 raw logits & Step 2500 summary, M44..M46 checks, k0 guard, RNG invariance, caps==0, AST assert==0) all pass.",
+      "threshold": {"all_cpu_and_gpu_guards_pass": true}
+    },
+    {
+      "id": "R34-P02",
+      "probe": "Probe D",
+      "environment": "CPU",
+      "category": "exploration",
+      "statement": "On Step-2000 unweighted cancellation matrix Q, exact rational orthogonal dispersion Delta_perp(s) = 6*||(I - P_v)D||_F^2 / ||Q||_F^2 satisfies Delta_perp(5332) >= max(Delta_perp(5330), Delta_perp(5331)) + 0.05.",
+      "threshold": {"min_dispersion_gap": 0.05}
+    },
+    {
+      "id": "R34-P03",
+      "probe": "Probe D",
+      "environment": "CPU",
+      "category": "exploration",
+      "statement": "On BOTH fresh seeds 5331 and 5332 at Step 2000 (2/2), the gap g_s = sigma_1(C_s)^2 / ||C_s||_F^2 - E_{C_s}(v_incid) satisfies 0 <= g_s <= 0.02.",
+      "threshold": {"required_seeds": 2, "max_gap": 0.02}
+    },
+    {
+      "id": "R34-P04",
+      "probe": "Probe D",
+      "environment": "CPU+GPU",
+      "category": "exploration",
+      "statement": "On fixed subject 5332 K full-retained mask (with b > 0 at both steps), normalized 100% classification margin drops by rho_100(2000) - rho_100(3000) >= 0.10.",
+      "threshold": {"min_rho100_drop": 0.1}
+    },
+    {
+      "id": "R34-P05",
+      "probe": "Probe D",
+      "environment": "GPU",
+      "category": "exploration",
+      "statement": "On at least 1 seed in [5331, 5332], same-seed K vs W comparison at Step 3000 satisfies median singleton reserve M_{1,K}(3000) - M_{1,W}(3000) >= 0.15.",
+      "threshold": {"min_median_reserve_gap": 0.15}
+    },
+    {
+      "id": "R34-P06",
+      "probe": "Probe D",
+      "environment": "GPU",
+      "category": "exploration",
+      "statement": "On at least 1 seed in [5331, 5332], W_withdraw simultaneously achieves N_shock == 0, N_bad_all == 0, final full-retained both-bit acc >= 0.95, singleton sufficiency loss >= 2 (8/8 -> <= 6/8), AND pair preservation P_2 >= 0.90.",
+      "threshold": {"max_shock": 0, "max_bad_all": 0, "min_full_acc": 0.95, "min_singleton_loss": 2, "min_p2": 0.9}
+    }
+  ]
+}

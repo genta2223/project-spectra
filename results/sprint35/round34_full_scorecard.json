@@ -1,0 +1,43 @@
+{
+  "project": "Project SPECTRA",
+  "round": "Round 34",
+  "sprint": "Sprint 35",
+  "timestamp_utc": "2026-12-15T18:29:54.452758+00:00",
+  "status": "CPU_COMPLETE_GPU_PENDING",
+  "calibration": {
+    "R34-P01": {
+      "status": "PENDING_GPU",
+      "cpu_status": "PASS",
+      "gpu_status": "PENDING",
+      "evidence": "CPU M41..M43 exact rational + M45/M46 + synth controls PASS (27.75s); GPU pending."
+    }
+  },
+  "exploration": {
+    "R34-P02": {
+      "environment": "CPU",
+      "status": "CONFIRMED",
+      "evidence": "Delta_perp(5330)=0.0374, Delta_perp(5331)=0.0288, Delta_perp(5332)=0.1875; gap=+0.1501 vs +0.0500."
+    },
+    "R34-P03": {
+      "environment": "CPU",
+      "status": "CONFIRMED",
+      "evidence": "gap(5331)=0.000087, gap(5332)=0.004329 (both <= 0.02 required)."
+    },
+    "R34-P04": {
+      "environment": "CPU+GPU",
+      "status": "PENDING_GPU",
+      "cpu_precheck": "FALSIFIED",
+      "evidence": "CPU archived pre-check on 5332 K full-retained: rho_100 0.9477 -> 0.8908 (drop=+0.0569 vs +0.10); awaiting GPU K_keep bit-exact replay confirmation."
+    },
+    "R34-P05": {
+      "environment": "GPU",
+      "status": "PENDING",
+      "evidence": "Awaiting Colab T4 GPU execution of colab_sprint35_d_silent_robustness_erosion_fork.py."
+    },
+    "R34-P06": {
+      "environment": "GPU",
+      "status": "PENDING",
+      "evidence": "Awaiting Colab T4 GPU execution of colab_sprint35_d_silent_robustness_erosion_fork.py."
+    }
+  }
+}

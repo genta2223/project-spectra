@@ -374,7 +374,7 @@
 - **Statement**:
   - (`C11`) On `5330 W` fixed 5 `h7` pairs, both LOO `SHARED_HEAD` (`256, 256, 256, 256, 253`) and `NONSHARED_HEAD` (`256, 256, 256, 256, 248`) achieve strict `5/5` exact rational rescue (`R32-P02 CONFIRMED`, `R32-P03 FALSIFIED`).
   - (`E39`) All 28 pairs' initial parallel cancellation matrix $C_0 \in \mathbb{R}^{256 \times 28}$ is approximately rank-1 (`top1_energy_share = 96.6%`, `effective_rank = 1.21`, disjoint-pair cosine `= 0.951`).
-  - (`E40`) Calibrated prospective Trigger–Aftershock transfer succeeded `2/2` on fresh seeds `5331@(1120,1121)` (`LG=0.971, LH=0.999`) and `5332@(1130,1131)` (`LG=0.966, LH=0.998`; `R32-P04/P05 CONFIRMED`).
+  - (`E40`, **`status: SUCCESSFUL_HOLD`**) Calibrated prospective Trigger–Aftershock transfer succeeded `2/2` on fresh seeds `5331@(1120,1121)` (`LG=0.971, LH=0.999`) and `5332@(1130,1131)` (`LG=0.966, LH=0.998`; `R32-P04/P05 CONFIRMED`). Moved to `SUCCESSFUL_HOLD` after Sprint 34 confirmed 0 eligible events in mature Step 2001–3000 continuation (`R33-P04 FALSIFIED`).
   - (`E41`) Delayed Functional Polarity Reversal (DFPR): the singleton impulse gradient switches from current-gradient damage at $s$ to history-carried damage at $s+1$.
   - (`E42`, `HYPOTHESIS`) Pre-update margin reserve buffering absorbed history damage at Steps `1121/1131` (`0` solo history failures, `R32-P06 FALSIFIED`); tested in Sprint 34 GPU.
 - **Novelty Audit**: `NOT_AUDITED` (`publication: FROZEN`)
@@ -386,5 +386,25 @@
   - (`M38`) **Common-Baseline Origin Decomposition**: Three fixed Step-2000 origin directions `BASE_ONLY` ($v_{\mathrm{base}} = \widetilde r_\varnothing$), `SINGLE_MEAN` ($v_{\mathrm{single}} = -\frac{1}{8}\sum_h \widetilde r_h$), and `INCIDENCE_MEAN` ($v_{\mathrm{pair}} = \widetilde r_\varnothing - \frac{1}{4}\sum_h \widetilde r_h$) separate shared empty-mask baseline cancellation from singleton-mean cancellation.
   - (`M39`) **Impulse-Origin Functional Attribution**: Holding $d, u_G$, denominator, and head update fixed at Aftershock $s+1$, decomposing $u_H = u_I + u_O$ (`BASE_ORIGIN`, `IMPULSE_ONLY`, `OLDER_ONLY`, `FULL_ORIGIN`) yields exact 2-factor Shapley attributions $\phi_I, \phi_O$ and impulse-origin damage share $\Lambda_I = D_I / (D_I + D_O)$.
   - (`M40`) **Reserve–Damage Boundary Crossing Condition**: Under 1-step margin drop $d_h = \rho_h^{\mathrm{pre}} - \rho_h^{\mathrm{post}}$, a sufficient head ($\rho_h^{\mathrm{pre}} > 0$) crosses the 95% failure boundary iff $d_h \ge \rho_h^{\mathrm{pre}}$ (equivalently $\mathcal{B}_h = \rho_h^{\mathrm{pre}} - d_h \le 0$).
-- **Proof Status**: `DERIVED` (`empirical_application: PENDING` in Sprint 34).
+- **Proof Status**: `DERIVED` (`M37/M38` verified in Sprint 34 CPU `R33-P02/P03 CONFIRMED`; `M39/M40` calibrated `err=0.0`, no mature-phase events in Step 2001–3000).
+- **Novelty Audit**: `NOT_AUDITED` (`publication: FROZEN`)
+
+### 58. `SPECTRA-D-C12..C14` (Candidates) & `SPECTRA-D-E43..E44` — Sprint 34 Official Findings (`R33-P01..P06`)
+- **Class**: `C` (`C12..C14`) / `E` (`E43..E44`) — `R33-P01: PASS`, `R33-P02/P03: CONFIRMED`, `R33-P04: FALSIFIED`, `R33-P05/P06: NOT_TESTED`
+- **Statement**:
+  - (`C12` / `C13` / `C14`) Exact rational certification on `5330 W`: `BASE_ONLY` ($\widetilde r_\varnothing$) explains `92.9763%` of $C_0$ Frobenius energy (`C14`, `R33-P02 CONFIRMED`) and rescues `4/6` fixed pairs (`C12`, `h0_h7..h3_h7 = 256/256`; `R33-P03 CONFIRMED`), while `INCIDENCE_MEAN` explains `96.5665%` (vs SVD `96.6106%`) and rescues all `6/6` (`C13`). `M37` factorization holds identically on `7,168/7,168` entries (`num_rank = 8 <= 8`).
+  - (`E43`) Silent FSNR Decay: on `5332 K` (Step 2000→3000), full-retained FSNR dropped `12.66x` (`1644.9 -> 129.9`, peak ratio `15.08x`) while maintaining `R_1 = R_2 = F_all = 1.0` and `N_bad_all = 0`.
+  - (`E44`, `HYPOTHESIS`) Silent Classification Robustness Erosion under FSNR decay and coverage withdrawal; tested in Sprint 35.
+- **Novelty Audit**: `NOT_AUDITED` (`publication: FROZEN`)
+
+### 59. `SPECTRA-D-M41..M46` (Candidates) — Complete-Graph Common-Mode Decomposition, Spectral Concentration, Log-FSNR Budget, & Perturbation Radius
+- **Class**: `M`
+- **Statement**:
+  - (`M41`) **Complete-Graph Common-Mode Decomposition**: For $q_{ij} = r_0 - r_i - r_j$, $v = r_0 - 2\bar r$, and centered singletons $d_h = r_h - \bar r$ ($\sum_h d_h = 0$), the unweighted matrix $Q \in \mathbb{Q}^{256 \times 28}$ satisfies $Q Q^\top = 28 v v^\top + 6 D D^\top$ and $\|Q\|_F^2 = 28\|v\|^2 + 6\|D\|_F^2$.
+  - (`M42`) **Spectral Concentration Bound**: Defining common-mode energy fraction $\eta_{\mathrm{common}} = 28\|v\|^2 / \|Q\|_F^2$ and orthogonal dispersion $\Delta_\perp = 6\|(I - P_v)D\|_F^2 / \|Q\|_F^2 = 1 - \mathcal{E}_Q(v)$, $\Delta_\perp$ exactly measures the residual Frobenius energy outside the incidence common mode $v$.
+  - (`M43`) **Weighted Common-Mode Decomposition**: For $C_0 = Q \operatorname{diag}(s)$, $w_{ij} = s_{ij}^2$, $W = \sum w_{ij}$, $\mu_w = \frac{1}{W}\sum w_{ij} q_{ij}$, $\|C_0\|_F^2 = W \|\mu_w\|^2 + \sum w_{ij} \|q_{ij} - \mu_w\|^2$.
+  - (`M44`) **Log-FSNR Signal–Residual Budget**: $\Delta \log \mathrm{FSNR} = 2\Delta \log b - \Delta \log(E_{\mathrm{tot}}/256)$ exactly partitions FSNR change into amplitude vs total-residual (`E_add + E_mix_res`) contributions.
+  - (`M45`) **FSNR–Tail Margin Lower Bounds**: By Markov/Cantelli on $e = r/b$ ($\frac{1}{256}\sum e_x^2 = 1/\mathrm{FSNR}$), $\rho_{100} \ge 1 - \sqrt{256 / \mathrm{FSNR}}$ and $\rho_{95} \ge 1 - \sqrt{256 / (13 \cdot \mathrm{FSNR})}$.
+  - (`M46`) **Normalized Logit Perturbation Radius**: Under additive worst-case normalized margin shift $\delta < 0$, $\rho_{100}$ is the exact 100%-accuracy margin radius and $\rho_{95}$ is the exact 95%-strict-sufficiency margin radius.
+- **Proof Status**: `DERIVED` (`empirical_application: PENDING` in Sprint 35).
 - **Novelty Audit**: `NOT_AUDITED` (`publication: FROZEN`)

@@ -1,0 +1,213 @@
+{
+  "project": "Project SPECTRA",
+  "round": "Round 33",
+  "sprint": "Sprint 34",
+  "probe": "Probe D (IMPULSE-ORIGIN-RESERVE-TRANSFER)",
+  "dry_run": false,
+  "elapsed_sec": 97.94479292100004,
+  "device": "cuda",
+  "guards": {
+    "step2000_replay_verified_ok": true,
+    "native_full_zero_ok": true,
+    "analytic_full_le_1e5_ok": true,
+    "adamw_recon_le_1e6_ok": true,
+    "m35_recon_le_1e6_ok": true,
+    "m39_m40_identities_ok": true,
+    "full_cls_exact_ok": true,
+    "rng_and_state_invariance_ok": true,
+    "total_actual_caps_zero_ok": true,
+    "no_assert_explicit_ok": true,
+    "pass": true,
+    "max_repro2k_diff": 0.0,
+    "max_native_full_logit_err": 0.0,
+    "max_analytic_full_logit_err": 1.9073486328125e-06,
+    "max_adamw_recon_rel_err": 6.898918728660424e-08,
+    "max_m35_recon_rel_err": 7.784053000813122e-08,
+    "max_m39_err": 0.0,
+    "max_m40_err": 0.0
+  },
+  "predictions": {
+    "R33-P01_gpu_part": {
+      "category": "calibration",
+      "status": "CONFIRMED"
+    },
+    "R33-P04": {
+      "category": "exploration",
+      "status": "FALSIFIED",
+      "eligible_pair_count": 0
+    },
+    "R33-P05": {
+      "category": "exploration",
+      "status": "NOT_TESTED"
+    },
+    "R33-P06": {
+      "category": "exploration",
+      "status": "NOT_TESTED",
+      "buffered_obs_count": 0
+    }
+  },
+  "seeds": [
+    {
+      "seed": 5331,
+      "repro_step2000_max_abs_diff": 0.0,
+      "step2000_summary": {
+        "R_1": 1.0,
+        "R_2": 1.0,
+        "F_all": 1.0,
+        "FSNR_full": 1274.5583264289894
+      },
+      "step2000_aux_c0_origin": {
+        "top1_energy_share": 0.9706454344150598,
+        "effective_rank": 1.1840019225004295,
+        "E_v_base": 0.9072673131842547
+      },
+      "step2500_summary": {
+        "R_1": 1.0,
+        "R_2": 1.0,
+        "F_all": 1.0,
+        "FSNR_full": 1755.16772932151
+      },
+      "step3000_summary": {
+        "R_1": 1.0,
+        "R_2": 1.0,
+        "F_all": 1.0,
+        "FSNR_full": 1512.814480119738
+      },
+      "N_bad_all": 0,
+      "atlas_100": [
+        {
+          "step": 2100,
+          "n_1": 8,
+          "FSNR_full": 1157.2471993151216
+        },
+        {
+          "step": 2200,
+          "n_1": 8,
+          "FSNR_full": 1096.7761887668044
+        },
+        {
+          "step": 2300,
+          "n_1": 8,
+          "FSNR_full": 1351.7786724594628
+        },
+        {
+          "step": 2400,
+          "n_1": 8,
+          "FSNR_full": 1295.055386193066
+        },
+        {
+          "step": 2500,
+          "n_1": 8,
+          "FSNR_full": 1755.16772932151
+        },
+        {
+          "step": 2600,
+          "n_1": 8,
+          "FSNR_full": 1305.3086068180683
+        },
+        {
+          "step": 2700,
+          "n_1": 8,
+          "FSNR_full": 1626.4141872469027
+        },
+        {
+          "step": 2800,
+          "n_1": 8,
+          "FSNR_full": 1488.424629764153
+        },
+        {
+          "step": 2900,
+          "n_1": 8,
+          "FSNR_full": 1775.465954258731
+        },
+        {
+          "step": 3000,
+          "n_1": 8,
+          "FSNR_full": 1512.814480119738
+        }
+      ],
+      "eligible_pairs": []
+    },
+    {
+      "seed": 5332,
+      "repro_step2000_max_abs_diff": 0.0,
+      "step2000_summary": {
+        "R_1": 1.0,
+        "R_2": 1.0,
+        "F_all": 1.0,
+        "FSNR_full": 1644.857824774651
+      },
+      "step2000_aux_c0_origin": {
+        "top1_energy_share": 0.8350641588003118,
+        "effective_rank": 1.967188985073597,
+        "E_v_base": 0.7696507438218042
+      },
+      "step2500_summary": {
+        "R_1": 1.0,
+        "R_2": 1.0,
+        "F_all": 1.0,
+        "FSNR_full": 488.82497508145747
+      },
+      "step3000_summary": {
+        "R_1": 1.0,
+        "R_2": 1.0,
+        "F_all": 1.0,
+        "FSNR_full": 129.86797747910637
+      },
+      "N_bad_all": 0,
+      "atlas_100": [
+        {
+          "step": 2100,
+          "n_1": 8,
+          "FSNR_full": 1958.955765887404
+        },
+        {
+          "step": 2200,
+          "n_1": 8,
+          "FSNR_full": 1658.101762664102
+        },
+        {
+          "step": 2300,
+          "n_1": 8,
+          "FSNR_full": 738.1485222823511
+        },
+        {
+          "step": 2400,
+          "n_1": 8,
+          "FSNR_full": 665.4946762689775
+        },
+        {
+          "step": 2500,
+          "n_1": 8,
+          "FSNR_full": 488.82497508145747
+        },
+        {
+          "step": 2600,
+          "n_1": 8,
+          "FSNR_full": 282.7801034159433
+        },
+        {
+          "step": 2700,
+          "n_1": 8,
+          "FSNR_full": 272.05714956464067
+        },
+        {
+          "step": 2800,
+          "n_1": 8,
+          "FSNR_full": 214.8681400868392
+        },
+        {
+          "step": 2900,
+          "n_1": 8,
+          "FSNR_full": 150.54557292701622
+        },
+        {
+          "step": 3000,
+          "n_1": 8,
+          "FSNR_full": 129.86797747910637
+        }
+      ],
+      "eligible_pairs": []
+    }
+  ]
+}
