@@ -101,8 +101,8 @@
 
 ### 12. `SPECTRA-D-E07` / `SPECTRA-D-C02` — 8-Mask Localized Exact Incompatibility Certificate
 - **Class**: **`C` (`CERTIFIED INSTANCE`)** — promoted in Sprint 26 (`R25-P02: CONFIRMED`)!
-- **Statement**: On the pre-fixed reduced 8-mask subfamily (`L0=0, L1=4, cross=3, full=True`) of `5322 C_backbone_relief`, no single 65D linear readout strictly separates all 2,048 constraints.
-- **Exact Certificate (`results/sprint26/probe_d/error_budget_certificates.json`)**: **`EXACT` zero-residual rational Farkas certificate** (`|W| = 66 <= 66`, residual `0.0`, `independent_certificate_audit: PASS`). On `5322 A`, localized 9-mask subfamily remains `NUMERICAL`.
+- **Statement**: On the pre-fixed reduced 8-mask subfamily `[65, 68, 96, 130, 144, 160, 192, 255]` (`L0=0, L1=4, cross=3, full=True`) of `5322 C_backbone_relief`, no single 65D linear readout strictly separates all 2,048 constraints.
+- **Exact Certificate (`results/sprint26/probe_d/error_budget_certificates.json`)**: **`EXACT` zero-residual rational Farkas certificate** (`|W| = 66 <= 66`, residual `0.0`, `independent_verification: PASS`; `inclusion_minimality: PENDING`, `perturbation_robustness_radius: PENDING`). On `5322 A`, localized 9-mask subfamily remains `NUMERICAL`. Error-budget construction search: `HOLD` (`5322 C: 1 <= E_* <= 24`, `5322 A: 0 <= E_* <= 15`, 95% sufficiency `OPEN`).
 - **Novelty Audit**: `NOT_AUDITED` (`publication: FROZEN`)
 
 ### 13. `SPECTRA-D-E08` — Intervention-Free Stable Trajectories
@@ -113,4 +113,43 @@
 ### 14. `SPECTRA-D-E09` — Cross-Order Robustness Separation
 - **Class**: `E` (`COUNTEREXAMPLE`)
 - **Statement**: Even along an intervention-free, zero-instability trajectory (`seed 5324`: `cap = 0`, `N_bad_all = 0`), pairwise robustness can strictly improve (`R_2: 23/28 -> 26/28`, `P_pres = 1.0`) while single-head autonomy simultaneously collapses (`R_1: 0.25 -> 0.0`).
+- **Novelty Audit**: `NOT_AUDITED` (`publication: FROZEN`)
+
+### 15. `SPECTRA-D-M09` — Minimal Obstruction Criterion (MUS)
+- **Class**: `M`
+- **Statement**: An incompatible coalition family $\mathcal{F}$ is inclusion-minimal (MUS) iff $\mathcal{F}$ admits a valid Farkas incompatibility certificate AND every proper deletion $\mathcal{F} \setminus \{S\}$ ($S \in \mathcal{F}$) admits a strictly positive-margin separating readout $u_S$ verified over all constraints in $\mathcal{F} \setminus \{S\}$.
+- **Proof Status**: `DERIVED` (`empirical_application: PENDING` in Sprint 27).
+- **Novelty Audit**: `NOT_AUDITED` (`publication: FROZEN`)
+
+### 16. `SPECTRA-D-M10` — Robust Coalition Incompatibility Radius
+- **Class**: `M`
+- **Statement**: Given an affinely independent 66-constraint Farkas simplex $D = \begin{bmatrix} A_W^\top \\ \mathbf{1}^\top \end{bmatrix} \in \mathbb{Q}^{66 \times 66}$ with strictly positive certificate $p > 0$ and $D^{-1} = [B \mid p]$, any entrywise perturbation $\|\Delta A_W\|_\infty < r_\infty = \min_i \frac{p_i}{\|B_{i,:}\|_1}$ preserves incompatibility (simplex interior containment of the origin).
+- **Proof Status**: `DERIVED` (`empirical_application: PENDING` in Sprint 27).
+- **Novelty Audit**: `NOT_AUDITED` (`publication: FROZEN`)
+
+### 17. `SPECTRA-D-M11` — Coalition Residual Compensation Identity
+- **Class**: `M`
+- **Statement**: For a head pair $\{i, j\}$ with non-additive interaction $K_{ij} = z_{ij} - z_i - z_j + z_\varnothing$, additive residual prediction $\widetilde{r}_{ij} = r_i + r_j - r_\varnothing$, and interaction residual $r_K = r_{ij} - \widetilde{r}_{ij}$, the residual energy satisfies the exact algebraic identity
+  $$\|r_{ij}\|_2^2 - \|\widetilde{r}_{ij}\|_2^2 = 2 \langle \widetilde{r}_{ij}, r_K \rangle + \|r_K\|_2^2.$$
+- **Proof Status**: `DERIVED`.
+- **Novelty Audit**: `NOT_AUDITED` (`publication: FROZEN`)
+
+### 18. `SPECTRA-D-E10` — Formation Reserve Prospective Prediction (`SUCCESSFUL_HOLD`)
+- **Class**: `E` (`status: SUCCESSFUL_HOLD`)
+- **Statement**: Pre-fixed Step-1000 Formation Reserve rule (`Q_reserve < 10.0` or `acc < 0.95` or `b_S <= 0` $\Rightarrow$ `HIGH`) achieved `4/4` prospective accuracy on brand-new seeds `[5325..5328]` (`HIGH: [5326, 5328] -> N_shock > 0`, `LOW: [5325, 5327] -> N_shock = 0`; `R25-P05: CONFIRMED`).
+- **Novelty Audit**: `NOT_AUDITED` (`publication: FROZEN`)
+
+### 19. `SPECTRA-D-E11` — Complete Singleton Carrier Swap
+- **Class**: `E`
+- **Statement**: On `seed 5328`, single-head sufficiency rate remained constant (`R_1: 1/8 -> 1/8`) while the carrier head completely swapped (`h3 -> h7`, `P_1 = 0.0`).
+- **Novelty Audit**: `NOT_AUDITED` (`publication: FROZEN`)
+
+### 20. `SPECTRA-D-E12` — Signal Growth Coexisting with Singleton Erosion
+- **Class**: `E`
+- **Statement**: On shock-free `seed 5325` (`N_shock = 0`, `N_bad_all = 0`, `R_2 = 28/28`, `P_2 = 1.0`), heads `h3` and `h6` lost singleton sufficiency despite increasing target amplitude $b_X$ as their additive leakage $E_{\mathrm{add}}$ grew `~4.6–4.8x`.
+- **Novelty Audit**: `NOT_AUDITED` (`publication: FROZEN`)
+
+### 21. `SPECTRA-D-E13` — Sprint 20 vs Sprint 25 Static Protocol Equivalence (`AUDIT PASS`)
+- **Class**: `E` (`AUDIT PASS`)
+- **Statement**: Static and bit-level audit verified zero functional differences in Step 0→1000 pre-training protocol between Sprint 20 and Sprint 25 (all 5 dataset arrays bit-identical).
 - **Novelty Audit**: `NOT_AUDITED` (`publication: FROZEN`)

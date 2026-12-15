@@ -1,0 +1,90 @@
+{
+  "project": "Project SPECTRA",
+  "round": "Round 25",
+  "sprint": "Sprint 26",
+  "timestamp_utc": "2026-12-15T11:23:16+00:00",
+  "summary": {
+    "calibration": {
+      "passed": 1,
+      "total": 1,
+      "ids": [
+        "R25-P01"
+      ]
+    },
+    "exploration": {
+      "confirmed": 3,
+      "falsified": 2,
+      "not_tested": 0,
+      "total": 5,
+      "confirmed_ids": [
+        "R25-P02",
+        "R25-P05",
+        "R25-P06"
+      ],
+      "falsified_ids": [
+        "R25-P03",
+        "R25-P04"
+      ],
+      "not_tested_ids": []
+    }
+  },
+  "predictions": {
+    "R25-P01": {
+      "category": "calibration",
+      "status": "PASS",
+      "pass": true
+    },
+    "R25-P02": {
+      "category": "exploration",
+      "status": "CONFIRMED",
+      "pass": true
+    },
+    "R25-P03": {
+      "category": "exploration",
+      "status": "FALSIFIED",
+      "pass": false,
+      "exact_max_viol_5322C": 24
+    },
+    "R25-P04": {
+      "category": "exploration",
+      "status": "FALSIFIED",
+      "pass": false,
+      "matching_seeds": []
+    },
+    "R25-P05": {
+      "category": "exploration",
+      "status": "CONFIRMED",
+      "pass": true,
+      "high_seeds": [
+        5326,
+        5328
+      ],
+      "low_seeds": [
+        5325,
+        5327
+      ],
+      "counterexamples": []
+    },
+    "R25-P06": {
+      "category": "exploration",
+      "status": "CONFIRMED",
+      "pass": true,
+      "matching_seeds": [
+        5325
+      ]
+    }
+  },
+  "guards": {
+    "pass": true,
+    "max_k0_v1_all256": 0.578125,
+    "max_k0_cross_token_ratio": 6.097117385435715e-15,
+    "max_diag_state_diff": 0.0,
+    "total_actual_caps": 0
+  },
+  "cpu_calibration": {
+    "max_recon_err": 2.387107744361572e-06,
+    "syn_sep": true,
+    "syn_inf": true,
+    "syn_95": true
+  }
+}
