@@ -1,0 +1,84 @@
+{
+  "project": "Project SPECTRA",
+  "round": "Round 27",
+  "sprint": "Sprint 28",
+  "theme": "Full-Hull Robustness and Functional Autonomy Transfer",
+  "phase": "THEOREM_GUIDED_DISCOVERY",
+  "sources": {
+    "cpu": "results/sprint28/probe_d/sprint28_d_full_hull_robustness_compiler.json",
+    "gpu": "results/sprint28_colab/probe_d/colab_sprint28_d_results.json"
+  },
+  "gpu_guards": {
+    "pass": true,
+    "max_k0_v1": 0.6640625,
+    "max_k0_cross_token_ratio": 6.320900344428657e-15,
+    "max_m11_identity_err": 1.8189894035458565e-12,
+    "max_m14_identity_err": 0.0,
+    "total_actual_caps": 0,
+    "raw_logits_npz_all_256_masks_verified": true
+  },
+  "summary_counts": {
+    "calibration": {
+      "total": 1,
+      "PASS": 1,
+      "FAIL": 0
+    },
+    "exploration": {
+      "total": 5,
+      "CONFIRMED": 2,
+      "FALSIFIED": 3,
+      "NOT_TESTED": 0,
+      "INVALID": 0
+    }
+  },
+  "predictions": {
+    "R27-P01": {
+      "environment": "CPU",
+      "category": "calibration",
+      "status": "PASS",
+      "detail": "All 9/9 calibration & exact verification controls passed (C02 hash, exact inverse, r_0 match, synthetic controls, L_hull <= U_hull)"
+    },
+    "R27-P02": {
+      "environment": "CPU",
+      "category": "exploration",
+      "status": "FALSIFIED",
+      "detail": "130-point cross-polytope inclusion at 100*r_0 failed strict non-negativity at first point e0_pos (attempted=1, certified=0, remaining=NOT_EVALUATED, target_cube_containment=UNKNOWN); L_hull retained at r_0=1.616e-12"
+    },
+    "R27-P03": {
+      "environment": "CPU",
+      "category": "exploration",
+      "status": "CONFIRMED",
+      "detail": "Exact rational 66-facet support-function upper bound over all 2,048 constraints yields U_hull=1.572e-08 < eps_ref=5.100e-07 (ratio=0.03081); C02 moved to SUCCESSFUL_HOLD"
+    },
+    "R27-P04": {
+      "environment": "GPU",
+      "category": "exploration",
+      "status": "CONFIRMED",
+      "detail": "Fresh seed 5330 C_uniform_singleton achieved min_h acc_256({h})=1.0 (8/8 perfect), R_2=1.0 (28/28), and all 255 non-empty masks sufficient (R_k=[0,1,1,1,1,1,1,1,1], D_hole=0.0)"
+    },
+    "R27-P05": {
+      "environment": "GPU",
+      "category": "exploration",
+      "status": "FALSIFIED",
+      "detail": "Seed 5330 C gained +5 singletons over A (8 vs 3) and P_2=1.0, but had N_bad_all=5 > 0; seed 5329 C gained +1 (3 vs 2) with N_bad_all=85"
+    },
+    "R27-P06": {
+      "environment": "GPU",
+      "category": "exploration",
+      "status": "FALSIFIED",
+      "detail": "Both 5329 C and 5330 C achieved R_2=1.0 (28/28) and full ADD 28/28, yet RI failed on 9/28 (5329 C) and 6/28 (5330 C) with M11_crit=9 and 6 due to target-amplitude compression (b_K < 0)"
+    }
+  },
+  "gpu_seed_summary": {
+    "seed_5329": {
+      "step1000_reserve": {"risk_label": "HIGH", "Q_reserve": 9.89, "reserve_matched_A": true},
+      "A_original": {"N_bad_all": 20, "N_shock": 115, "S1": 2, "R_2": 1.0, "RI": 23, "ADD": 25, "M11_crit": 5},
+      "C_uniform_singleton": {"N_bad_all": 85, "N_shock": 765, "S1": 3, "min_s_acc": 0.875, "R_2": 1.0, "RI": 19, "ADD": 28, "M11_crit": 9}
+    },
+    "seed_5330": {
+      "step1000_reserve": {"risk_label": "LOW", "Q_reserve": 10.25, "reserve_matched_A": true},
+      "A_original": {"N_bad_all": 0, "N_shock": 0, "S1": 3, "R_2": 0.9285714285714286, "RI": 17, "ADD": 20, "M11_crit": 9},
+      "C_uniform_singleton": {"N_bad_all": 5, "N_shock": 187, "S1": 8, "min_s_acc": 1.0, "R_2": 1.0, "RI": 22, "ADD": 28, "M11_crit": 6}
+    }
+  }
+}

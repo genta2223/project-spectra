@@ -100,9 +100,13 @@
 - **Novelty Audit**: `NOT_AUDITED` (`publication: FROZEN`)
 
 ### 12. `SPECTRA-D-E07` / `SPECTRA-D-C02` — 8-Mask Localized Exact Incompatibility Certificate
-- **Class**: **`C` (`CERTIFIED_STRUCTURAL_ASSET`)** — promoted in Sprint 27 (`R26-P02: CONFIRMED`)!
+- **Class**: **`C` (`CERTIFIED_STRUCTURAL_ASSET`; `track_status: SUCCESSFUL_HOLD`)** — full-hull upper bound certified in Sprint 28 (`R27-P03: CONFIRMED`)!
 - **Statement**: On the pre-fixed reduced 8-mask subfamily $\mathcal{F}_8 = [65, 68, 96, 130, 144, 160, 192, 255]$ (`L0=0, L1=4, cross=3, full=True`) of `5322 C_backbone_relief`, no single 65D linear readout strictly separates all 2,048 constraints, whereas every proper 7-mask deletion admits a strictly positive-margin separating readout.
-- **Exact Certificate (`results/sprint26/probe_d/error_budget_certificates.json`, `results/sprint27/probe_d/{exact_deletion_witnesses.json, robust_incompatibility_certificate.json}`, `results/sprint28/probe_d/full_hull_exact_bound_certificates.json`)**: **`EXACT` zero-residual rational Farkas certificate** (`|W| = 66 <= 66`, residual `0.0`, `independent_verification: PASS`; **`inclusion_minimality: CERTIFIED (8/8 EXACT_FEASIBLE)`** over 1,792 constraints with `min_exact_margin = 4.00e-05..5.88e-04`; **`induced_compatibility_complex: BOUNDARY_OF_7_SIMPLEX (H_6)`**; **`witness_simplex_robustness: r_0 = 1.616e-12 (scope: EXISTING_66_VERTEX_WITNESS_SIMPLEX, ratio = 3.20e-6)`**; **`full_constraint_hull: lower_bound=1.616e-12 (R27-P02 FALSIFIED at 100*r_0, 0/130), upper_bound=1.572e-08 (R27-P03 CONFIRMED: 0.03081 * eps_ref < eps_ref = 5.100e-07)`**). On `5322 A`, localized 9-mask subfamily remains `NUMERICAL`. Error-budget construction search: `HOLD` (`5322 C: 1 <= E_* <= 24`, `5322 A: 0 <= E_* <= 15`, 95% sufficiency `OPEN`).
+- **Exact Certificate (`results/sprint26/probe_d/error_budget_certificates.json`, `results/sprint27/probe_d/{exact_deletion_witnesses.json, robust_incompatibility_certificate.json}`, `results/sprint28/probe_d/full_hull_exact_bound_certificates.json`)**: **`EXACT` zero-residual rational Farkas certificate** (`|W| = 66 <= 66`, residual `0.0`, `independent_verification: PASS`; **`inclusion_minimality: CERTIFIED (8/8 EXACT_FEASIBLE)`** over 1,792 constraints with `min_exact_margin = 4.00e-05..5.88e-04`; **`induced_compatibility_complex: BOUNDARY_OF_7_SIMPLEX (H_6)`**; **`witness_simplex_robustness: r_0 = 1.616e-12 (scope: EXISTING_66_VERTEX_WITNESS_SIMPLEX, ratio = 3.20e-6)`**; **`full_constraint_hull: [1.616e-12, 1.572e-08] < eps_ref = 5.100e-07 (ratio = 0.03081, R27-P03 CONFIRMED)`**).
+- **Explicit Scope & Caveats**:
+  1. 130-point lower-bound construction at $100 r_0$: `attempted=1, certified=0, remaining=NOT_EVALUATED, target_cube_containment=UNKNOWN` (`R27-P02: FALSIFIED`, $L_{\mathrm{hull}}$ retained at $r_0$).
+  2. Perturbation domain is the augmented 65-coordinate matrix $A_{\mathcal{F}_8}$ (fixed-bias perturbation and real parameter perturbation remain `NOT_CERTIFIED`).
+  3. Reference scale domain difference: Sprint 27 $\epsilon_{\mathrm{ref}} = 5.048 \times 10^{-7}$ (max over 66 support vertices) vs Sprint 28 $\epsilon_{\mathrm{ref}} = 5.100 \times 10^{-7}$ (max over all 2,048 constraints).
 - **Novelty Audit**: `NOT_AUDITED` (`publication: FROZEN`)
 
 ### 13. `SPECTRA-D-E08` — Intervention-Free Stable Trajectories
@@ -135,8 +139,8 @@
 - **Novelty Audit**: `NOT_AUDITED` (`publication: FROZEN`)
 
 ### 18. `SPECTRA-D-E10` — Formation Reserve Prospective Prediction (`SUCCESSFUL_HOLD`)
-- **Class**: `E` (`status: SUCCESSFUL_HOLD`)
-- **Statement**: Pre-fixed Step-1000 Formation Reserve rule (`Q_reserve < 10.0` or `acc < 0.95` or `b_S <= 0` $\Rightarrow$ `HIGH`) achieved `4/4` prospective accuracy on brand-new seeds `[5325..5328]` (`HIGH: [5326, 5328] -> N_shock > 0`, `LOW: [5325, 5327] -> N_shock = 0`; `R25-P05: CONFIRMED`).
+- **Class**: `E` (`status: SUCCESSFUL_HOLD`, scope: original `k in {4, 6}` mask distribution)
+- **Statement**: Pre-fixed Step-1000 Formation Reserve rule (`Q_reserve < 10.0` or `acc < 0.95` or `b_S <= 0` $\Rightarrow$ `HIGH`) achieved **`6/6` prospective accuracy** across brand-new seeds `[5325..5330]` (`HIGH: [5326, 5328, 5329] -> N_shock > 0`, `LOW: [5325, 5327, 5330] -> N_shock = 0`).
 - **Novelty Audit**: `NOT_AUDITED` (`publication: FROZEN`)
 
 ### 19. `SPECTRA-D-E11` — Complete Singleton Carrier Swap
@@ -178,11 +182,50 @@
 - **Novelty Audit**: `NOT_AUDITED` (`publication: FROZEN`)
 
 ### 26. `SPECTRA-D-E15` — Uniform Singleton Coverage and Functional Autonomy
-- **Class**: `E` (`fresh_seed_transfer: PENDING`)
-- **Statement**: Fixed 10% uniform cyclic single-head coverage (`C_matched_singleton`, `100/1000` steps) achieved simultaneous complete single-head autonomy and pairwise stability on both Sprint 27 seeds (`5325, 5328`): `R_1 = 1.0 (8/8 all256 = 1.0)`, `R_2 = 1.0 (28/28)`, `P_1 = 1.0`, `P_2 = 1.0`, `A_mid = 1.0`, `N_bad_all = 0`, and `M11` critical pairs `0/28`. Selective singleton preservation `B_preserve_singleton` is recorded as `CONDITIONAL_SUCCESS / HOLD`.
+- **Class**: `E` (`status: PARTIAL_PROSPECTIVE_TRANSFER` — exploratory `2/2` [`5325, 5328`], prospective `1/2` [`5330` complete autonomy, `5329` incomplete `3/8, bad=85`])
+- **Statement**: Fixed 10% uniform cyclic single-head coverage (`C_uniform_singleton`, `100/1000` steps) achieved complete single-head autonomy (`R_1 = 1.0`, `min_h acc_256({h}) = 1.0`, `R_2 = 1.0`) on exploratory seeds `5325, 5328` and prospectively on `5330` (`R27-P04: CONFIRMED`), while failing to stabilize `HIGH`-risk `5329` (`S1 = 3/8, N_bad_all = 85`). Selective singleton preservation `B_preserve_singleton` remains `CONDITIONAL_SUCCESS / HOLD`.
 - **Novelty Audit**: `NOT_AUDITED` (`publication: FROZEN`)
 
 ### 27. `SPECTRA-D-E16` — Coexistence of Large Updates and High Robustness (`COUNTEREXAMPLE_ASSET`)
 - **Class**: `E` (`COUNTEREXAMPLE_ASSET`)
 - **Statement**: Frequent post-fork updates exceeding the shadow threshold $\tau = 0.05$ do NOT imply test instability or coalition degradation: Sprint 27 `C_matched_singleton` logged `N_shock = 185 (5325)` and `306 (5328)` yet achieved `N_bad_all = 0` across all 1,001 steps and the highest robustness metrics (`R_1 = R_2 = P_1 = P_2 = A_mid = 1.0`).
+- **Novelty Audit**: `NOT_AUDITED` (`publication: FROZEN`)
+
+### 28. `SPECTRA-D-M15` — Compression–Compensation 4-Condition Decomposition
+- **Class**: `M`
+- **Statement**: For any non-empty head subset $S$, write $z_S = b_S t_X + r_S$ and $z_S^{\mathrm{ADD}} = \sum_{h \in S} z_{\{h\}} - (|S|-1) z_\varnothing = b_S^{\mathrm{ADD}} t_X + r_S^{\mathrm{ADD}}$. The 4 conditions `ORIG` ($b_S t_X + r_S$), `RI` ($b_S t_X + r_S^{\mathrm{ADD}}$), `ADD` ($b_S^{\mathrm{ADD}} t_X + r_S^{\mathrm{ADD}}$), and `SR` ($b_S^{\mathrm{ADD}} t_X + r_S$) cleanly separate target-amplitude compression $D_S = b_S^{\mathrm{ADD}} - b_S$ from residual interaction $r_S - r_S^{\mathrm{ADD}}$.
+- **Proof Status**: `DERIVED`.
+- **Novelty Audit**: `NOT_AUDITED` (`publication: FROZEN`)
+
+### 29. `SPECTRA-D-M16` — Exact Functional Margin Threshold
+- **Class**: `M`
+- **Statement**: For bit-1 logit $z = b t_X + r$ on all 256 inputs ($t_X(x) \in \{\pm 1\}$), the strict positive-margin accuracy satisfies $\mathrm{acc}_>(z) \ge 244/256$ ($\approx 0.953125 \ge 0.95$) if and only if $b > q_{(244)}(r)$, where $q_{(244)}(r)$ is the 244th order statistic of $-t_X(x) r(x)$ across $x \in \{0..255\}$.
+- **Proof Status**: `DERIVED`.
+- **Novelty Audit**: `NOT_AUDITED` (`publication: FROZEN`)
+
+### 30. `SPECTRA-D-M17` — Compression–Compensation Balance Identity
+- **Class**: `M`
+- **Statement**: Defining the 95%-threshold functional margin excess $\rho_{\mathrm{ORIG}} = b_S - q_{(244)}(r_S)$, $\rho_{\mathrm{ADD}} = b_S^{\mathrm{ADD}} - q_{(244)}(r_S^{\mathrm{ADD}})$, compression $D_S = b_S^{\mathrm{ADD}} - b_S$, and threshold-relief $H_S = q_{(244)}(r_S^{\mathrm{ADD}}) - q_{(244)}(r_S)$, the exact balance identity holds:
+  $$\rho_{\mathrm{ORIG}} - \rho_{\mathrm{ADD}} = H_S - D_S.$$
+- **Proof Status**: `DERIVED`.
+- **Novelty Audit**: `NOT_AUDITED` (`publication: FROZEN`)
+
+### 31. `SPECTRA-D-E18` — Coexistence of Full `ADD` Sufficiency and `RI` Failure
+- **Class**: `E`
+- **Statement**: In Sprint 28, both `5329 C` (`ADD 28/28, RI 19/28, M11_crit 9/28`) and `5330 C` (`ADD 28/28 [both-bit 100%], RI 22/28, M11_crit 6/28, b_K in [-4.89, -3.81]`) exhibited complete additive pair sufficiency alongside `RI` failure, showing that apparent `RI` vulnerability reflects strong target-amplitude compression $b_K < 0$ compensated by residual suppression.
+- **Novelty Audit**: `NOT_AUDITED` (`publication: FROZEN`)
+
+### 32. `SPECTRA-D-E19` — All-255 Non-Empty Mask OR-Type Sufficiency
+- **Class**: `E`
+- **Statement**: On prospective seed `5330 C_uniform_singleton`, every single one of the 255 non-empty head subsets achieved $\ge 95\%$ sufficiency (`R_k = [0, 1, 1, 1, 1, 1, 1, 1, 1]`, `D_hole = 0.0`, `min_h acc_256({h}) = 1.0`).
+- **Novelty Audit**: `NOT_AUDITED` (`publication: FROZEN`)
+
+### 33. `SPECTRA-D-E20` — Shared-Readout Margin Amplification under Uniform Coverage
+- **Class**: `E`
+- **Statement**: On Sprint 27 `5325, 5328`, `C_matched_singleton` amplified shared-readout $\Gamma_{\ell_2}$ by `23.9x / 30.3x` on `SHARED_SINGLE_FULL` (9 masks) and `3.8x / 6.8x` on `SHARED_ALL` (29 masks) relative to `A_original` (with the caveat of unnormalized pre-head feature scale change).
+- **Novelty Audit**: `NOT_AUDITED` (`publication: FROZEN`)
+
+### 34. `SPECTRA-D-E21` / `SPECTRA-D-E22` — Transient Instability and High-Risk Destabilization under Uniform Coverage
+- **Class**: `E`
+- **Statement**: (`E21`) On `LOW`-risk `5330 C`, complete functional autonomy coexisted with brief mid-trajectory instability (`N_bad_all = 5`). (`E22`) On `HIGH`-risk `5329 C`, uniform singleton coverage exacerbated instability (`N_bad_all = 85`, `min_t P_2 = 0.0`, `N_shock = 765`), establishing risk-stratified limits of uniform coverage.
 - **Novelty Audit**: `NOT_AUDITED` (`publication: FROZEN`)
