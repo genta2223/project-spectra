@@ -1,0 +1,158 @@
+{
+  "project": "Project SPECTRA",
+  "round": "Round 27",
+  "sprint": "Sprint 28",
+  "probe": "Probe D (FULL-HULL-ROBUSTNESS-COMPILER)",
+  "timestamp_utc": "2026-12-15T13:31:10.261763+00:00",
+  "elapsed_sec": 14.332693899981678,
+  "stage_timings_sec": {
+    "stage1_inverse": 1.6050856999936514,
+    "stage2_upper_bound": 1.624160400009714,
+    "stage3_lower_bound": 6.40472319998662,
+    "aux_sprint27_geom": 3.511068299994804
+  },
+  "environment": {
+    "python": "3.11.9",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "numpy": "2.4.6"
+  },
+  "calibration_controls_9": {
+    "1_c02_integrity_ok": true,
+    "2_exact_inverse_and_positivity_ok": true,
+    "3_r0_match_sprint27_ok": true,
+    "4_synthetic_known_radius_ok": true,
+    "5_synthetic_vertex_addition_ok": true,
+    "6_all_66_upper_bounds_exact_ok": true,
+    "7_lower_bound_certs_exact_ok": true,
+    "8_L_hull_le_U_hull_ok": true,
+    "9_explicit_no_assert_checks_ok": true
+  },
+  "synthetic_controls": {
+    "known_radius_4d_ok": true,
+    "known_radius_4d_L": 0.25,
+    "known_radius_4d_true": 0.25,
+    "known_radius_4d_U": 0.25,
+    "vertex_addition_increase_ok": true,
+    "inner_r0_2d": 0.08333333333333334,
+    "outer_L_2d": 0.5,
+    "pass": true
+  },
+  "full_hull_bounds": {
+    "r0_float": 1.6156254276392173e-12,
+    "r_target_100r0_float": 1.6156254276392173e-10,
+    "L_hull_float": 1.6156254276392173e-12,
+    "U_hull_float": 1.5715002975167465e-08,
+    "eps_ref_float": 5.100439466332318e-07,
+    "M_float": 8.557117462158203,
+    "L_hull_over_r0": 1.0,
+    "U_hull_over_r0": 9726.88514696784,
+    "U_hull_over_eps_ref": 0.030811076337443503,
+    "U_hull_lt_eps_ref": true,
+    "best_facet_index": 52,
+    "best_argmax_row": 1797,
+    "cross_polytope_certified_count": 0,
+    "cross_polytope_total": 130,
+    "cross_polytope_timed_out": false
+  },
+  "auxiliary_sprint27_autonomy_geometry": {
+    "seed_5325": {
+      "A_original": {
+        "SHARED_SINGLE_FULL": {
+          "lp_status": "FEASIBLE",
+          "Gamma_linf": 0.24790336981737054,
+          "Gamma_l2": 0.15919118711237526
+        },
+        "SHARED_ALL": {
+          "lp_status": "FEASIBLE",
+          "Gamma_linf": 3.668128210909115,
+          "Gamma_l2": 0.9679977521628255
+        }
+      },
+      "B_preserve_singleton": {
+        "SHARED_SINGLE_FULL": {
+          "lp_status": "FEASIBLE",
+          "Gamma_linf": 0.2502133440355163,
+          "Gamma_l2": 0.22638747464667985
+        },
+        "SHARED_ALL": {
+          "lp_status": "FEASIBLE",
+          "Gamma_linf": 0.792102923797115,
+          "Gamma_l2": 0.32440124106981755
+        }
+      },
+      "C_matched_singleton": {
+        "SHARED_SINGLE_FULL": {
+          "lp_status": "FEASIBLE",
+          "Gamma_linf": 13.518968917316146,
+          "Gamma_l2": 3.7990150029747056
+        },
+        "SHARED_ALL": {
+          "lp_status": "FEASIBLE",
+          "Gamma_linf": 13.696505757261903,
+          "Gamma_l2": 3.721892373472178
+        }
+      }
+    },
+    "seed_5328": {
+      "A_original": {
+        "SHARED_SINGLE_FULL": {
+          "lp_status": "FEASIBLE",
+          "Gamma_linf": 0.15187771812924586,
+          "Gamma_l2": 0.11729227786618408
+        },
+        "SHARED_ALL": {
+          "lp_status": "FEASIBLE",
+          "Gamma_linf": 2.7108970771187595,
+          "Gamma_l2": 0.5184039242179844
+        }
+      },
+      "B_preserve_singleton": {
+        "SHARED_SINGLE_FULL": {
+          "lp_status": "FEASIBLE",
+          "Gamma_linf": 0.40380746585638905,
+          "Gamma_l2": 0.1886963115701646
+        },
+        "SHARED_ALL": {
+          "lp_status": "FEASIBLE",
+          "Gamma_linf": 1.95796896504517,
+          "Gamma_l2": 0.5038256968487616
+        }
+      },
+      "C_matched_singleton": {
+        "SHARED_SINGLE_FULL": {
+          "lp_status": "FEASIBLE",
+          "Gamma_linf": 12.867880800651271,
+          "Gamma_l2": 3.5421481670810637
+        },
+        "SHARED_ALL": {
+          "lp_status": "FEASIBLE",
+          "Gamma_linf": 13.379058563638495,
+          "Gamma_l2": 3.5230021489557073
+        }
+      }
+    }
+  },
+  "predictions": {
+    "R27-P01": {
+      "category": "calibration",
+      "status": "PASS",
+      "pass": true
+    },
+    "R27-P02": {
+      "category": "exploration",
+      "status": "FALSIFIED",
+      "pass": false,
+      "certified_points": 0,
+      "L_hull_float": 1.6156254276392173e-12,
+      "r_target_100r0_float": 1.6156254276392173e-10
+    },
+    "R27-P03": {
+      "category": "exploration",
+      "status": "CONFIRMED",
+      "pass": true,
+      "U_hull_float": 1.5715002975167465e-08,
+      "eps_ref_float": 5.100439466332318e-07,
+      "U_hull_over_eps_ref": 0.030811076337443503
+    }
+  }
+}

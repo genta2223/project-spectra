@@ -1,0 +1,57 @@
+{
+  "project": "Project SPECTRA",
+  "round": "Round 27",
+  "sprint": "Sprint 28",
+  "reference_commit": "80cb8c9",
+  "allowed_statuses": ["PASS", "CONFIRMED", "FALSIFIED", "NOT_TESTED", "INVALID"],
+  "predictions": [
+    {
+      "id": "R27-P01",
+      "probe": "Probe D",
+      "environment": "CPU",
+      "category": "calibration",
+      "statement": "C02 certificate, exact inverse D^{-1} = [B, p], and existing r_0 re-verification, synthetic known-radius convex hull control (true radius in [L, U]), synthetic radius-increase-by-adding-vertices control, and L_hull <= U_hull verification all pass.",
+      "threshold": {"all_9_controls_pass": true}
+    },
+    {
+      "id": "R27-P02",
+      "probe": "Probe D",
+      "environment": "CPU",
+      "category": "exploration",
+      "statement": "For 5322 C fixed 8-mask family F_8 (2,048-constraint convex hull K), pre-fixed 130-point cross-polytope inclusion construction (target y_j^+- = +- 65 * r_L * e_j, r_L = 100 * r_0) obtains exact rational convex-combination certificates for all 130 points, certifying L_hull >= 100 * r_0 (no post-hoc target lowering; timeout -> NOT_TESTED).",
+      "threshold": {"required_target_multiplier": 100, "required_certified_points": 130}
+    },
+    {
+      "id": "R27-P03",
+      "probe": "Probe D",
+      "environment": "CPU",
+      "category": "exploration",
+      "statement": "Exact rational support-function evaluation of the full 2,048-constraint convex hull K along the fixed 66 facet normals v_i = -B_{i,:} yields strict upper bound U_hull = min_i max_{a in A_F8} (a^T v_i) / ||v_i||_1 < eps_ref = 2^(-24) * M.",
+      "threshold": {"ref_scale_bits": -24, "strict_less_than_eps_ref": true}
+    },
+    {
+      "id": "R27-P04",
+      "probe": "Probe D",
+      "environment": "GPU",
+      "category": "exploration",
+      "statement": "On at least 1 formation-eligible fresh independent seed in [5329, 5330], C_uniform_singleton achieves all-8 singleton all256 accuracy == 1.0 (min_h acc_256({h}) == 1.0) AND all-28 pair 95% sufficiency (R_2 == 1.0).",
+      "threshold": {"min_singleton_acc256": 1.0, "min_r2": 1.0}
+    },
+    {
+      "id": "R27-P05",
+      "probe": "Probe D",
+      "environment": "GPU",
+      "category": "exploration",
+      "statement": "On at least 1 formation-eligible fresh independent seed in [5329, 5330], C_uniform_singleton increases sufficient singletons over A_original by >= 2 (|S_{1,C}(2000)| - |S_{1,A}(2000)| >= 2), while simultaneously achieving P_2 == 1.0 and N_bad_all == 0 across all 1,001 steps.",
+      "threshold": {"min_singleton_gain_vs_a": 2, "min_p2": 1.0, "max_bad_all": 0}
+    },
+    {
+      "id": "R27-P06",
+      "probe": "Probe D",
+      "environment": "GPU",
+      "category": "exploration",
+      "statement": "On at least 1 formation-eligible fresh independent seed in [5329, 5330], C_uniform_singleton final state simultaneously achieves R_2 == 1.0 (28/28), M11 critical pairs == 0/28, amplitude-fixed RI proxy R_{2,RI} == 1.0 (28/28), and full additive ADD proxy R_{2,ADD} >= 26/28.",
+      "threshold": {"min_r2": 1.0, "max_m11_crit": 0, "min_r2_ri": 1.0, "min_r2_add": 0.9285714}
+    }
+  ]
+}
