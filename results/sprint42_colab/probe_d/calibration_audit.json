@@ -1,0 +1,134 @@
+{
+  "dry_run": false,
+  "device": "cuda",
+  "jvp_synthetic_linear_control": {
+    "max_abs_err": 0.0,
+    "tol": 1e-06,
+    "pass": true
+  },
+  "completed_checkpoints": 8,
+  "expected_checkpoints": 8,
+  "stopped_early_budget": false,
+  "all_invariance_ok": true,
+  "max_gram_add_err": 2.220446049250313e-16,
+  "max_attn_offdiag": 0.0,
+  "max_jvp_recon_rel": 1.9500358956844618e-07,
+  "total_updates_run": 8000,
+  "diagnostic_parameter_perturbations": 0,
+  "diagnostic_optimizer_steps": 0,
+  "per_checkpoint_invariance": {
+    "seed_5338_REF_step1000": {
+      "param_hash_match": true,
+      "opt_hash_match": true,
+      "rng_match": true,
+      "gram_add_err": 2.220446049250313e-16,
+      "attn_offdiag_max": 0.0,
+      "max_jvp_recon_rel": 1.4574198609270364e-07,
+      "jvp_recon_by_dir": {
+        "uniform": 9.630265324882064e-08,
+        "nonuniform": 1.0199416287493747e-07,
+        "signed": 1.4574198609270364e-07,
+        "singleton_h0": 1.1778883869300583e-07
+      }
+    },
+    "seed_5338_REF_step2000": {
+      "param_hash_match": true,
+      "opt_hash_match": true,
+      "rng_match": true,
+      "gram_add_err": 1.1102230246251565e-16,
+      "attn_offdiag_max": 0.0,
+      "max_jvp_recon_rel": 1.8530914884879162e-07,
+      "jvp_recon_by_dir": {
+        "uniform": 1.3138774470897437e-07,
+        "nonuniform": 1.4450808285924064e-07,
+        "signed": 1.6994991857625563e-07,
+        "singleton_h0": 1.8530914884879162e-07
+      }
+    },
+    "seed_5338_DEEP_step1000": {
+      "param_hash_match": true,
+      "opt_hash_match": true,
+      "rng_match": true,
+      "gram_add_err": 1.1102230246251565e-16,
+      "attn_offdiag_max": 0.0,
+      "max_jvp_recon_rel": 1.8866831427586908e-07,
+      "jvp_recon_by_dir": {
+        "uniform": 9.402498227717664e-08,
+        "nonuniform": 9.358945013863094e-08,
+        "signed": 1.8866831427586908e-07,
+        "singleton_h0": 1.1041742383782222e-07
+      }
+    },
+    "seed_5338_DEEP_step2000": {
+      "param_hash_match": true,
+      "opt_hash_match": true,
+      "rng_match": true,
+      "gram_add_err": 2.220446049250313e-16,
+      "attn_offdiag_max": 0.0,
+      "max_jvp_recon_rel": 1.3981699173814105e-07,
+      "jvp_recon_by_dir": {
+        "uniform": 1.0559880871458314e-07,
+        "nonuniform": 1.3981699173814105e-07,
+        "signed": 1.2818309519126687e-07,
+        "singleton_h0": 1.3746204395286756e-07
+      }
+    },
+    "seed_5339_REF_step1000": {
+      "param_hash_match": true,
+      "opt_hash_match": true,
+      "rng_match": true,
+      "gram_add_err": 2.220446049250313e-16,
+      "attn_offdiag_max": 0.0,
+      "max_jvp_recon_rel": 1.2113211860505991e-07,
+      "jvp_recon_by_dir": {
+        "uniform": 1.0281746468801919e-07,
+        "nonuniform": 1.2113211860505991e-07,
+        "signed": 1.1590112547883609e-07,
+        "singleton_h0": 1.0321581703812254e-07
+      }
+    },
+    "seed_5339_REF_step2000": {
+      "param_hash_match": true,
+      "opt_hash_match": true,
+      "rng_match": true,
+      "gram_add_err": 1.1102230246251565e-16,
+      "attn_offdiag_max": 0.0,
+      "max_jvp_recon_rel": 1.9500358956844618e-07,
+      "jvp_recon_by_dir": {
+        "uniform": 9.61325783754248e-08,
+        "nonuniform": 1.1110557356834868e-07,
+        "signed": 1.9500358956844618e-07,
+        "singleton_h0": 1.318703247090816e-07
+      }
+    },
+    "seed_5339_DEEP_step1000": {
+      "param_hash_match": true,
+      "opt_hash_match": true,
+      "rng_match": true,
+      "gram_add_err": 2.220446049250313e-16,
+      "attn_offdiag_max": 0.0,
+      "max_jvp_recon_rel": 1.304270359517623e-07,
+      "jvp_recon_by_dir": {
+        "uniform": 8.054553228961063e-08,
+        "nonuniform": 9.687906581961012e-08,
+        "signed": 1.304270359517623e-07,
+        "singleton_h0": 1.0739720111822122e-07
+      }
+    },
+    "seed_5339_DEEP_step2000": {
+      "param_hash_match": true,
+      "opt_hash_match": true,
+      "rng_match": true,
+      "gram_add_err": 2.220446049250313e-16,
+      "attn_offdiag_max": 0.0,
+      "max_jvp_recon_rel": 1.8117133676719088e-07,
+      "jvp_recon_by_dir": {
+        "uniform": 8.220482258546212e-08,
+        "nonuniform": 9.179874980189165e-08,
+        "signed": 1.8117133676719088e-07,
+        "singleton_h0": 9.506094063968705e-08
+      }
+    }
+  },
+  "all_pass": true
+}

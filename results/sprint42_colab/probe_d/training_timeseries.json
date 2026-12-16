@@ -1,0 +1,58 @@
+{
+  "seed_5338_REF_step1000": {
+    "train_loss": 0.0013652159832417965,
+    "test_acc": 1.0,
+    "full_both_bit_acc": 1.0,
+    "n_1": 8,
+    "R_1": 1.0
+  },
+  "seed_5338_REF_step2000": {
+    "train_loss": 0.0005278588505461812,
+    "test_acc": 1.0,
+    "full_both_bit_acc": 1.0,
+    "n_1": 8,
+    "R_1": 1.0
+  },
+  "seed_5338_DEEP_step1000": {
+    "train_loss": 0.001706481445580721,
+    "test_acc": 1.0,
+    "full_both_bit_acc": 1.0,
+    "n_1": 7,
+    "R_1": 0.875
+  },
+  "seed_5338_DEEP_step2000": {
+    "train_loss": 0.00045192064135335386,
+    "test_acc": 1.0,
+    "full_both_bit_acc": 1.0,
+    "n_1": 8,
+    "R_1": 1.0
+  },
+  "seed_5339_REF_step1000": {
+    "train_loss": 0.001375617808662355,
+    "test_acc": 1.0,
+    "full_both_bit_acc": 1.0,
+    "n_1": 6,
+    "R_1": 0.75
+  },
+  "seed_5339_REF_step2000": {
+    "train_loss": 0.0004328044014982879,
+    "test_acc": 1.0,
+    "full_both_bit_acc": 1.0,
+    "n_1": 8,
+    "R_1": 1.0
+  },
+  "seed_5339_DEEP_step1000": {
+    "train_loss": 0.004362199455499649,
+    "test_acc": 1.0,
+    "full_both_bit_acc": 1.0,
+    "n_1": 6,
+    "R_1": 0.75
+  },
+  "seed_5339_DEEP_step2000": {
+    "train_loss": 0.001762418425641954,
+    "test_acc": 1.0,
+    "full_both_bit_acc": 1.0,
+    "n_1": 8,
+    "R_1": 1.0
+  }
+}

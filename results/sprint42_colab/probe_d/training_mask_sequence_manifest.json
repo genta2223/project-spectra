@@ -1,0 +1,12 @@
+{
+  "seed_5338": {
+    "total_steps": 2000,
+    "phase1_steps": 500,
+    "sha256": "5f4edcfc8697eea644b45e56f2364dd706d1e35eb4225852508a6382eed9c8b8"
+  },
+  "seed_5339": {
+    "total_steps": 2000,
+    "phase1_steps": 500,
+    "sha256": "aae48b30cf3ded52ba0d088af7334167d6b3dbe9282d06f64eb5fd2889d71808"
+  }
+}
