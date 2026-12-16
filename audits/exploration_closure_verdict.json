@@ -1,0 +1,11 @@
+{
+  "schema_version": "1.0",
+  "timestamp_utc": "2026-12-16T12:10:09.682137+00:00",
+  "exploration_phase": "CLOSED_FOR_NOVELTY_AUDIT",
+  "sprint43_new_gpu_experiment": "NO_GO",
+  "novelty_audit_ready": true,
+  "publication_status": "FROZEN",
+  "novelty_status": "NOT_AUDITED",
+  "all_mandatory_gates_pass": true,
+  "elapsed_sec": 3.1699164999999994
+}

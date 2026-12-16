@@ -1,0 +1,168 @@
+{
+  "schema_version": "1.0",
+  "audit_task": "F08_OPTIONAL_255_SUPPORT_SCAN",
+  "status_disclaimer": "DIAGNOSTIC_NUMERICAL_ONLY_NOT_FORMAL_PROOF (official R41-P06 verdict remains NOT_TESTED)",
+  "executed": true,
+  "timed_out": false,
+  "elapsed_sec": 0.19413799999983894,
+  "per_checkpoint": {
+    "seed_5338_DEEP_step1000": {
+      "numerical_min_q_S_over_255_supports": 0.9459227491573953,
+      "exact_rational_eval_of_best_witness": 0.9459227491573953,
+      "best_support_mask": 2,
+      "best_support_size": 1,
+      "valid_support_eigenvector_hits": 187,
+      "best_p_simplex": [
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "seed_5338_DEEP_step2000": {
+      "numerical_min_q_S_over_255_supports": 0.9069664073728905,
+      "exact_rational_eval_of_best_witness": 0.9069664073728925,
+      "best_support_mask": 199,
+      "best_support_size": 5,
+      "valid_support_eigenvector_hits": 162,
+      "best_p_simplex": [
+        0.07810094465600252,
+        0.3510015680700494,
+        0.28134181570592187,
+        0.0,
+        0.0,
+        0.0,
+        0.05130533458653654,
+        0.23825033698148962
+      ]
+    },
+    "seed_5338_REF_step1000": {
+      "numerical_min_q_S_over_255_supports": 0.8389377301423337,
+      "exact_rational_eval_of_best_witness": 0.8389377301423337,
+      "best_support_mask": 140,
+      "best_support_size": 3,
+      "valid_support_eigenvector_hits": 126,
+      "best_p_simplex": [
+        0.0,
+        0.0,
+        0.4461097776422174,
+        0.1659355729365019,
+        0.0,
+        0.0,
+        0.0,
+        0.3879546494212807
+      ]
+    },
+    "seed_5338_REF_step2000": {
+      "numerical_min_q_S_over_255_supports": 0.8489052873459402,
+      "exact_rational_eval_of_best_witness": 0.8489052873459404,
+      "best_support_mask": 140,
+      "best_support_size": 3,
+      "valid_support_eigenvector_hits": 108,
+      "best_p_simplex": [
+        0.0,
+        0.0,
+        0.5844091144738226,
+        0.0412343225465727,
+        0.0,
+        0.0,
+        0.0,
+        0.37435656297960473
+      ]
+    },
+    "seed_5339_DEEP_step1000": {
+      "numerical_min_q_S_over_255_supports": 0.9870210904359412,
+      "exact_rational_eval_of_best_witness": 0.9870210904359412,
+      "best_support_mask": 18,
+      "best_support_size": 2,
+      "valid_support_eigenvector_hits": 119,
+      "best_p_simplex": [
+        0.0,
+        0.6891476167594934,
+        0.0,
+        0.0,
+        0.3108523832405067,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "seed_5339_DEEP_step2000": {
+      "numerical_min_q_S_over_255_supports": 0.936550170684415,
+      "exact_rational_eval_of_best_witness": 0.936550170684415,
+      "best_support_mask": 70,
+      "best_support_size": 3,
+      "valid_support_eigenvector_hits": 162,
+      "best_p_simplex": [
+        0.0,
+        0.2991681138826636,
+        0.3545704739426731,
+        0.0,
+        0.0,
+        0.0,
+        0.3462614121746634,
+        0.0
+      ]
+    },
+    "seed_5339_REF_step1000": {
+      "numerical_min_q_S_over_255_supports": 0.769390585703211,
+      "exact_rational_eval_of_best_witness": 0.7693905857032107,
+      "best_support_mask": 35,
+      "best_support_size": 3,
+      "valid_support_eigenvector_hits": 104,
+      "best_p_simplex": [
+        0.25876319938779574,
+        0.30070666436507115,
+        0.0,
+        0.0,
+        0.0,
+        0.4405301362471332,
+        0.0,
+        0.0
+      ]
+    },
+    "seed_5339_REF_step2000": {
+      "numerical_min_q_S_over_255_supports": 0.8986084048203206,
+      "exact_rational_eval_of_best_witness": 0.8986084048203204,
+      "best_support_mask": 52,
+      "best_support_size": 3,
+      "valid_support_eigenvector_hits": 151,
+      "best_p_simplex": [
+        0.0,
+        0.0,
+        0.17902324681387052,
+        0.0,
+        0.0060490289656697765,
+        0.8149277242204596,
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "p06_numerical_diagnostic_reference": {
+    "seed_5338_REF": {
+      "num_min_step1000": 0.8389377301423337,
+      "num_min_step2000": 0.8489052873459404,
+      "abs_diff_diagnostic": 0.009967557203606647
+    },
+    "seed_5338_DEEP": {
+      "num_min_step1000": 0.9459227491573953,
+      "num_min_step2000": 0.9069664073728925,
+      "abs_diff_diagnostic": 0.0389563417845028
+    },
+    "seed_5339_REF": {
+      "num_min_step1000": 0.7693905857032107,
+      "num_min_step2000": 0.8986084048203204,
+      "abs_diff_diagnostic": 0.12921781911710972
+    },
+    "seed_5339_DEEP": {
+      "num_min_step1000": 0.9870210904359412,
+      "num_min_step2000": 0.936550170684415,
+      "abs_diff_diagnostic": 0.05047091975152618
+    }
+  }
+}

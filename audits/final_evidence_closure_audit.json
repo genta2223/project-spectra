@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "audit_name": "SPECTRA-FINAL-EVIDENCE-CLOSURE-AUDIT",
+  "timestamp_utc": "2026-12-16T12:10:09.681097+00:00",
+  "execution_mode": "CPU_ONLY_APPEND_ONLY",
+  "new_training_updates": 0,
+  "new_gpu_runs": 0,
+  "diagnostic_perturbations": 0,
+  "new_exploration_predictions": 0,
+  "elapsed_sec": 3.1699164999999994,
+  "hard_budget_sec": 120.0,
+  "mandatory_gates": {
+    "F01_round40_recomputed_matches_official": true,
+    "F02_all_68_qp_exact_kkt_gate_passed": true,
+    "F03_canonical_rational_grams_all_psd": true,
+    "F04_round41_exact_rational_P02_P05_match_official": true,
+    "F05_witness_certificates_match_official": true,
+    "F06_exact_fraction_interval_P06_match_official": true,
+    "F07_functional_scope_documented": true,
+    "F10_claim_freeze_manifest_10_claims": true,
+    "cpu_budget_le_120s": true
+  },
+  "all_mandatory_pass": true,
+  "optional_f08_executed": true,
+  "optional_f08_timed_out": false,
+  "generated_audit_files": [
+    "audits/round40_recertified_scorecard_crosscheck.json",
+    "audits/canonical_gram_consistency_audit.json",
+    "audits/round41_exact_threshold_crosscheck.json",
+    "audits/final_functional_witness_certificates.json",
+    "audits/p06_archived_simplex_support_scan.json",
+    "audits/final_claim_evidence_manifest.json",
+    "audits/final_evidence_closure_audit.json",
+    "audits/exploration_closure_verdict.json"
+  ]
+}

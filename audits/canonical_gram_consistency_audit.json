@@ -1,0 +1,585 @@
+{
+  "schema_version": "1.0",
+  "audit_tasks": [
+    "F02_EXACT_KKT_TIER_SEPARATION",
+    "F03_CANONICAL_RATIONAL_GRAM"
+  ],
+  "f02_qp_summary": {
+    "total_qps": 68,
+    "sprint41_qps": 36,
+    "sprint42_qps": 32,
+    "formal_interval_count": 68,
+    "exact_rational_kkt_gate_passed_count": 68,
+    "strict_spd_unique_minimizer_count": 68,
+    "all_68_exact_kkt_passed": true,
+    "all_17_checkpoints_dual_regret_gate_passed": true
+  },
+  "f02_per_checkpoint": {
+    "sprint41:seed_5335_REF_step1000": {
+      "dual_regret_formal_gate_passed": true,
+      "full": {
+        "formal_interval": true,
+        "exact_rational_kkt": true,
+        "strict_spd_unique_minimizer": true,
+        "min_eig_f64": 0.12989765759350566
+      },
+      "modules": {
+        "EMBED_LN": {
+          "formal_interval": true,
+          "exact_rational_kkt": true,
+          "strict_spd_unique_minimizer": true,
+          "min_eig_f64": 0.013710570262945167
+        },
+        "MLP": {
+          "formal_interval": true,
+          "exact_rational_kkt": true,
+          "strict_spd_unique_minimizer": true,
+          "min_eig_f64": 0.018303423581869975
+        },
+        "ATTN": {
+          "formal_interval": true,
+          "exact_rational_kkt": true,
+          "strict_spd_unique_minimizer": true,
+          "min_eig_f64": 0.058599082341838526
+        }
+      }
+    },
+    "sprint41:seed_5335_REF_step2000": {
+      "dual_regret_formal_gate_passed": true,
+      "full": {
+        "formal_interval": true,
+        "exact_rational_kkt": true,
+        "strict_spd_unique_minimizer": true,
+        "min_eig_f64": 0.20622203555925656
+      },
+      "modules": {
+        "EMBED_LN": {
+          "formal_interval": true,
+          "exact_rational_kkt": true,
+          "strict_spd_unique_minimizer": true,
+          "min_eig_f64": 0.02615035545013835
+        },
+        "MLP": {
+          "formal_interval": true,
+          "exact_rational_kkt": true,
+          "strict_spd_unique_minimizer": true,
+          "min_eig_f64": 0.012256909834156239
+        },
+        "ATTN": {
+          "formal_interval": true,
+          "exact_rational_kkt": true,
+          "strict_spd_unique_minimizer": true,
+          "min_eig_f64": 0.04195153417490912
+        }
+      }
+    },
+    "sprint41:seed_5335_REF_step500": {
+      "dual_regret_formal_gate_passed": true,
+      "full": {
+        "formal_interval": true,
+        "exact_rational_kkt": true,
+        "strict_spd_unique_minimizer": true,
+        "min_eig_f64": 0.15122826532637948
+      },
+      "modules": {
+        "EMBED_LN": {
+          "formal_interval": true,
+          "exact_rational_kkt": true,
+          "strict_spd_unique_minimizer": true,
+          "min_eig_f64": 0.01171808253788632
+        },
+        "MLP": {
+          "formal_interval": true,
+          "exact_rational_kkt": true,
+          "strict_spd_unique_minimizer": true,
+          "min_eig_f64": 0.018070320365471113
+        },
+        "ATTN": {
+          "formal_interval": true,
+          "exact_rational_kkt": true,
+          "strict_spd_unique_minimizer": true,
+          "min_eig_f64": 0.06769424780177224
+        }
+      }
+    },
+    "sprint41:seed_5336_REF_step1000": {
+      "dual_regret_formal_gate_passed": true,
+      "full": {
+        "formal_interval": true,
+        "exact_rational_kkt": true,
+        "strict_spd_unique_minimizer": true,
+        "min_eig_f64": 0.2516825860426469
+      },
+      "modules": {
+        "EMBED_LN": {
+          "formal_interval": true,
+          "exact_rational_kkt": true,
+          "strict_spd_unique_minimizer": true,
+          "min_eig_f64": 0.03820812634275361
+        },
+        "MLP": {
+          "formal_interval": true,
+          "exact_rational_kkt": true,
+          "strict_spd_unique_minimizer": true,
+          "min_eig_f64": 0.010945147497137141
+        },
+        "ATTN": {
+          "formal_interval": true,
+          "exact_rational_kkt": true,
+          "strict_spd_unique_minimizer": true,
+          "min_eig_f64": 0.0903467984576505
+        }
+      }
+    },
+    "sprint41:seed_5336_REF_step2000": {
+      "dual_regret_formal_gate_passed": true,
+      "full": {
+        "formal_interval": true,
+        "exact_rational_kkt": true,
+        "strict_spd_unique_minimizer": true,
+        "min_eig_f64": 0.17443138876209752
+      },
+      "modules": {
+        "EMBED_LN": {
+          "formal_interval": true,
+          "exact_rational_kkt": true,
+          "strict_spd_unique_minimizer": true,
+          "min_eig_f64": 0.03641569979361067
+        },
+        "MLP": {
+          "formal_interval": true,
+          "exact_rational_kkt": true,
+          "strict_spd_unique_minimizer": true,
+          "min_eig_f64": 0.041003457478657176
+        },
+        "ATTN": {
+          "formal_interval": true,
+          "exact_rational_kkt": true,
+          "strict_spd_unique_minimizer": true,
+          "min_eig_f64": 0.06369548218057422
+        }
+      }
+    },
+    "sprint41:seed_5336_REF_step500": {
+      "dual_regret_formal_gate_passed": true,
+      "full": {
+        "formal_interval": true,
+        "exact_rational_kkt": true,
+        "strict_spd_unique_minimizer": true,
+        "min_eig_f64": 0.16812247689047627
+      },
+      "modules": {
+        "EMBED_LN": {
+          "formal_interval": true,
+          "exact_rational_kkt": true,
+          "strict_spd_unique_minimizer": true,
+          "min_eig_f64": 0.046593042329691935
+        },
+        "MLP": {
+          "formal_interval": true,
+          "exact_rational_kkt": true,
+          "strict_spd_unique_minimizer": true,
+          "min_eig_f64": 0.014323055198043375
+        },
+        "ATTN": {
+          "formal_interval": true,
+          "exact_rational_kkt": true,
+          "strict_spd_unique_minimizer": true,
+          "min_eig_f64": 0.03699819525102543
+        }
+      }
+    },
+    "sprint41:seed_5337_REF_step1000": {
+      "dual_regret_formal_gate_passed": true,
+      "full": {
+        "formal_interval": true,
+        "exact_rational_kkt": true,
+        "strict_spd_unique_minimizer": true,
+        "min_eig_f64": 0.13450559478109358
+      },
+      "modules": {
+        "EMBED_LN": {
+          "formal_interval": true,
+          "exact_rational_kkt": true,
+          "strict_spd_unique_minimizer": true,
+          "min_eig_f64": 0.01514925186283181
+        },
+        "MLP": {
+          "formal_interval": true,
+          "exact_rational_kkt": true,
+          "strict_spd_unique_minimizer": true,
+          "min_eig_f64": 0.020668747936847132
+        },
+        "ATTN": {
+          "formal_interval": true,
+          "exact_rational_kkt": true,
+          "strict_spd_unique_minimizer": true,
+          "min_eig_f64": 0.07896015758153144
+        }
+      }
+    },
+    "sprint41:seed_5337_REF_step2000": {
+      "dual_regret_formal_gate_passed": true,
+      "full": {
+        "formal_interval": true,
+        "exact_rational_kkt": true,
+        "strict_spd_unique_minimizer": true,
+        "min_eig_f64": 0.16186386607341746
+      },
+      "modules": {
+        "EMBED_LN": {
+          "formal_interval": true,
+          "exact_rational_kkt": true,
+          "strict_spd_unique_minimizer": true,
+          "min_eig_f64": 0.020233687908378584
+        },
+        "MLP": {
+          "formal_interval": true,
+          "exact_rational_kkt": true,
+          "strict_spd_unique_minimizer": true,
+          "min_eig_f64": 0.013874496188255417
+        },
+        "ATTN": {
+          "formal_interval": true,
+          "exact_rational_kkt": true,
+          "strict_spd_unique_minimizer": true,
+          "min_eig_f64": 0.05234085017430949
+        }
+      }
+    },
+    "sprint41:seed_5337_REF_step500": {
+      "dual_regret_formal_gate_passed": true,
+      "full": {
+        "formal_interval": true,
+        "exact_rational_kkt": true,
+        "strict_spd_unique_minimizer": true,
+        "min_eig_f64": 0.1552136300606724
+      },
+      "modules": {
+        "EMBED_LN": {
+          "formal_interval": true,
+          "exact_rational_kkt": true,
+          "strict_spd_unique_minimizer": true,
+          "min_eig_f64": 0.026204886606050786
+        },
+        "MLP": {
+          "formal_interval": true,
+          "exact_rational_kkt": true,
+          "strict_spd_unique_minimizer": true,
+          "min_eig_f64": 0.011977547773496593
+        },
+        "ATTN": {
+          "formal_interval": true,
+          "exact_rational_kkt": true,
+          "strict_spd_unique_minimizer": true,
+          "min_eig_f64": 0.08819680596882604
+        }
+      }
+    },
+    "sprint42:seed_5338_DEEP_step1000": {
+      "dual_regret_formal_gate_passed": true,
+      "full": {
+        "formal_interval": true,
+        "exact_rational_kkt": true,
+        "strict_spd_unique_minimizer": true,
+        "min_eig_f64": 0.23515477391294298
+      },
+      "modules": {
+        "EMBED_LN": {
+          "formal_interval": true,
+          "exact_rational_kkt": true,
+          "strict_spd_unique_minimizer": true,
+          "min_eig_f64": 0.03020353448059374
+        },
+        "MLP": {
+          "formal_interval": true,
+          "exact_rational_kkt": true,
+          "strict_spd_unique_minimizer": true,
+          "min_eig_f64": 0.02406461459405836
+        },
+        "ATTN": {
+          "formal_interval": true,
+          "exact_rational_kkt": true,
+          "strict_spd_unique_minimizer": true,
+          "min_eig_f64": 0.040892925473319366
+        }
+      }
+    },
+    "sprint42:seed_5338_DEEP_step2000": {
+      "dual_regret_formal_gate_passed": true,
+      "full": {
+        "formal_interval": true,
+        "exact_rational_kkt": true,
+        "strict_spd_unique_minimizer": true,
+        "min_eig_f64": 0.15369425803807485
+      },
+      "modules": {
+        "EMBED_LN": {
+          "formal_interval": true,
+          "exact_rational_kkt": true,
+          "strict_spd_unique_minimizer": true,
+          "min_eig_f64": 0.02451335706032132
+        },
+        "MLP": {
+          "formal_interval": true,
+          "exact_rational_kkt": true,
+          "strict_spd_unique_minimizer": true,
+          "min_eig_f64": 0.03721577932065956
+        },
+        "ATTN": {
+          "formal_interval": true,
+          "exact_rational_kkt": true,
+          "strict_spd_unique_minimizer": true,
+          "min_eig_f64": 0.06011086474783868
+        }
+      }
+    },
+    "sprint42:seed_5338_REF_step1000": {
+      "dual_regret_formal_gate_passed": true,
+      "full": {
+        "formal_interval": true,
+        "exact_rational_kkt": true,
+        "strict_spd_unique_minimizer": true,
+        "min_eig_f64": 0.36791216790102904
+      },
+      "modules": {
+        "EMBED_LN": {
+          "formal_interval": true,
+          "exact_rational_kkt": true,
+          "strict_spd_unique_minimizer": true,
+          "min_eig_f64": 0.05139021921620514
+        },
+        "MLP": {
+          "formal_interval": true,
+          "exact_rational_kkt": true,
+          "strict_spd_unique_minimizer": true,
+          "min_eig_f64": 0.04082902279743949
+        },
+        "ATTN": {
+          "formal_interval": true,
+          "exact_rational_kkt": true,
+          "strict_spd_unique_minimizer": true,
+          "min_eig_f64": 0.09905184154368984
+        }
+      }
+    },
+    "sprint42:seed_5338_REF_step2000": {
+      "dual_regret_formal_gate_passed": true,
+      "full": {
+        "formal_interval": true,
+        "exact_rational_kkt": true,
+        "strict_spd_unique_minimizer": true,
+        "min_eig_f64": 0.32483425416737394
+      },
+      "modules": {
+        "EMBED_LN": {
+          "formal_interval": true,
+          "exact_rational_kkt": true,
+          "strict_spd_unique_minimizer": true,
+          "min_eig_f64": 0.054167075605923716
+        },
+        "MLP": {
+          "formal_interval": true,
+          "exact_rational_kkt": true,
+          "strict_spd_unique_minimizer": true,
+          "min_eig_f64": 0.04034951039181196
+        },
+        "ATTN": {
+          "formal_interval": true,
+          "exact_rational_kkt": true,
+          "strict_spd_unique_minimizer": true,
+          "min_eig_f64": 0.14223518668002993
+        }
+      }
+    },
+    "sprint42:seed_5339_DEEP_step1000": {
+      "dual_regret_formal_gate_passed": true,
+      "full": {
+        "formal_interval": true,
+        "exact_rational_kkt": true,
+        "strict_spd_unique_minimizer": true,
+        "min_eig_f64": 0.12203978232620144
+      },
+      "modules": {
+        "EMBED_LN": {
+          "formal_interval": true,
+          "exact_rational_kkt": true,
+          "strict_spd_unique_minimizer": true,
+          "min_eig_f64": 0.021971415722269776
+        },
+        "MLP": {
+          "formal_interval": true,
+          "exact_rational_kkt": true,
+          "strict_spd_unique_minimizer": true,
+          "min_eig_f64": 0.01696282683653491
+        },
+        "ATTN": {
+          "formal_interval": true,
+          "exact_rational_kkt": true,
+          "strict_spd_unique_minimizer": true,
+          "min_eig_f64": 0.018035124571159147
+        }
+      }
+    },
+    "sprint42:seed_5339_DEEP_step2000": {
+      "dual_regret_formal_gate_passed": true,
+      "full": {
+        "formal_interval": true,
+        "exact_rational_kkt": true,
+        "strict_spd_unique_minimizer": true,
+        "min_eig_f64": 0.23632414714246086
+      },
+      "modules": {
+        "EMBED_LN": {
+          "formal_interval": true,
+          "exact_rational_kkt": true,
+          "strict_spd_unique_minimizer": true,
+          "min_eig_f64": 0.017343794756241666
+        },
+        "MLP": {
+          "formal_interval": true,
+          "exact_rational_kkt": true,
+          "strict_spd_unique_minimizer": true,
+          "min_eig_f64": 0.009661073636674622
+        },
+        "ATTN": {
+          "formal_interval": true,
+          "exact_rational_kkt": true,
+          "strict_spd_unique_minimizer": true,
+          "min_eig_f64": 0.10422386874293052
+        }
+      }
+    },
+    "sprint42:seed_5339_REF_step1000": {
+      "dual_regret_formal_gate_passed": true,
+      "full": {
+        "formal_interval": true,
+        "exact_rational_kkt": true,
+        "strict_spd_unique_minimizer": true,
+        "min_eig_f64": 0.18561131646540005
+      },
+      "modules": {
+        "EMBED_LN": {
+          "formal_interval": true,
+          "exact_rational_kkt": true,
+          "strict_spd_unique_minimizer": true,
+          "min_eig_f64": 0.02432096940359522
+        },
+        "MLP": {
+          "formal_interval": true,
+          "exact_rational_kkt": true,
+          "strict_spd_unique_minimizer": true,
+          "min_eig_f64": 0.027350258904872637
+        },
+        "ATTN": {
+          "formal_interval": true,
+          "exact_rational_kkt": true,
+          "strict_spd_unique_minimizer": true,
+          "min_eig_f64": 0.10122062475476329
+        }
+      }
+    },
+    "sprint42:seed_5339_REF_step2000": {
+      "dual_regret_formal_gate_passed": true,
+      "full": {
+        "formal_interval": true,
+        "exact_rational_kkt": true,
+        "strict_spd_unique_minimizer": true,
+        "min_eig_f64": 0.23434448530981808
+      },
+      "modules": {
+        "EMBED_LN": {
+          "formal_interval": true,
+          "exact_rational_kkt": true,
+          "strict_spd_unique_minimizer": true,
+          "min_eig_f64": 0.0468524908176219
+        },
+        "MLP": {
+          "formal_interval": true,
+          "exact_rational_kkt": true,
+          "strict_spd_unique_minimizer": true,
+          "min_eig_f64": 0.018906709655981936
+        },
+        "ATTN": {
+          "formal_interval": true,
+          "exact_rational_kkt": true,
+          "strict_spd_unique_minimizer": true,
+          "min_eig_f64": 0.11944950411455751
+        }
+      }
+    }
+  },
+  "f03_canonical_functional_gram": {
+    "source_npz_sha256": "d4f8f55e24a4521667bb94b186951617c95f2111f9ba054b03b86ad95611c4b1",
+    "construction_rule": "Convert K_E, K_M, K_A, W_E^T W_M to exact Fraction FIRST, then K_EM^Q = K_E^Q + K_M^Q, K_T^Q = K_EM^Q + K_A^Q, K_S^Q = K_EM^Q + W_EM^Q + (W_EM^Q)^T.",
+    "all_8_canonical_psd_ok": true,
+    "max_abs_diff_K_EM_vs_f64sum": 3.637978807091713e-12,
+    "max_abs_diff_K_T_vs_f64sum": 5.3717030823463574e-12,
+    "per_checkpoint": {
+      "seed_5338_REF_step1000": {
+        "max_abs_diff_K_EM_vs_f64sum": 5.684341886080802e-14,
+        "max_abs_diff_K_T_vs_f64sum": 1.1368683772161603e-13,
+        "canonical_K_EM_psd": true,
+        "canonical_K_A_psd": true,
+        "canonical_K_T_psd": true,
+        "canonical_K_S_psd": true
+      },
+      "seed_5338_REF_step2000": {
+        "max_abs_diff_K_EM_vs_f64sum": 1.1368683772161603e-13,
+        "max_abs_diff_K_T_vs_f64sum": 1.3500311979441904e-13,
+        "canonical_K_EM_psd": true,
+        "canonical_K_A_psd": true,
+        "canonical_K_T_psd": true,
+        "canonical_K_S_psd": true
+      },
+      "seed_5338_DEEP_step1000": {
+        "max_abs_diff_K_EM_vs_f64sum": 4.547473508864641e-13,
+        "max_abs_diff_K_T_vs_f64sum": 6.608047442568932e-13,
+        "canonical_K_EM_psd": true,
+        "canonical_K_A_psd": true,
+        "canonical_K_T_psd": true,
+        "canonical_K_S_psd": true
+      },
+      "seed_5338_DEEP_step2000": {
+        "max_abs_diff_K_EM_vs_f64sum": 9.094947017729282e-13,
+        "max_abs_diff_K_T_vs_f64sum": 1.3393730569077889e-12,
+        "canonical_K_EM_psd": true,
+        "canonical_K_A_psd": true,
+        "canonical_K_T_psd": true,
+        "canonical_K_S_psd": true
+      },
+      "seed_5339_REF_step1000": {
+        "max_abs_diff_K_EM_vs_f64sum": 1.1368683772161603e-12,
+        "max_abs_diff_K_T_vs_f64sum": 1.1368683772161603e-12,
+        "canonical_K_EM_psd": true,
+        "canonical_K_A_psd": true,
+        "canonical_K_T_psd": true,
+        "canonical_K_S_psd": true
+      },
+      "seed_5339_REF_step2000": {
+        "max_abs_diff_K_EM_vs_f64sum": 2.2737367544323206e-13,
+        "max_abs_diff_K_T_vs_f64sum": 2.5579538487363607e-13,
+        "canonical_K_EM_psd": true,
+        "canonical_K_A_psd": true,
+        "canonical_K_T_psd": true,
+        "canonical_K_S_psd": true
+      },
+      "seed_5339_DEEP_step1000": {
+        "max_abs_diff_K_EM_vs_f64sum": 3.637978807091713e-12,
+        "max_abs_diff_K_T_vs_f64sum": 5.3717030823463574e-12,
+        "canonical_K_EM_psd": true,
+        "canonical_K_A_psd": true,
+        "canonical_K_T_psd": true,
+        "canonical_K_S_psd": true
+      },
+      "seed_5339_DEEP_step2000": {
+        "max_abs_diff_K_EM_vs_f64sum": 2.8421709430404007e-13,
+        "max_abs_diff_K_T_vs_f64sum": 5.258016244624741e-13,
+        "canonical_K_EM_psd": true,
+        "canonical_K_A_psd": true,
+        "canonical_K_T_psd": true,
+        "canonical_K_S_psd": true
+      }
+    }
+  }
+}

@@ -1,0 +1,365 @@
+{
+  "schema_version": "1.0",
+  "audit_tasks": [
+    "F07_FUNCTIONAL_EVALUATION_SCOPE_CLARIFICATION",
+    "F10_NOVELTY_AUDIT_CLAIM_FREEZE_MANIFEST"
+  ],
+  "novelty_audit_status": "NOT_AUDITED",
+  "publication_status": "FROZEN",
+  "f07_functional_evaluation_scope": {
+    "functional_gram_space": "8 singleton masks x 256 inputs = 2,048 dimensions (K_E, K_M, K_A in R^{8x8} computed from W_m in R^{2048x8}). The full mask is present in the batched 9-mask forward pass but strictly excluded from K_E, K_M, K_A.",
+    "jvp_reconstruction_guard_scope": "Basis JVP linear reconstruction guard (max_jvp_recon_rel = 1.95e-07) compares direct JVP against linear combination of basis JVPs on the module-summed response across 4 fixed calibration directions per checkpoint: uniform, nonuniform, signed, and singleton_basis."
+  },
+  "claim_count": 10,
+  "claims": [
+    {
+      "claim_id": "N01",
+      "title": "Architectural Support Separation in Pre-Projection Masked Bias-Free Attention",
+      "ledger_ids": [
+        "SPECTRA-D-M74",
+        "SPECTRA-D-M75",
+        "SPECTRA-D-M76",
+        "SPECTRA-D-M77",
+        "SPECTRA-D-C21"
+      ],
+      "sprints": [
+        "Sprint 39",
+        "Sprint 40",
+        "Sprint 41",
+        "Sprint 42"
+      ],
+      "evidence_class": "FORMAL_STRUCTURAL_IDENTITY_AND_EXACT_VERIFICATION",
+      "novelty_status": "NOT_AUDITED",
+      "primary_evidence": [
+        {
+          "path": "results/sprint39/round38_full_scorecard.json",
+          "sha256": "1ad7a3a1993f1f7742a122030f93c5ab06929afb05ca7ff4d3a309146dca591a"
+        },
+        {
+          "path": "results/sprint40/round39_full_scorecard.json",
+          "sha256": "39091a96b13ff7e06e05ccd41195abc5bb9d3696de47d51331a3e830b37ae3dc"
+        },
+        {
+          "path": "results/sprint41/round40_full_scorecard.json",
+          "sha256": "56a95694911bf126df760de9c7de58bfda6476859d25d221fa20c0ff2693b25c"
+        },
+        {
+          "path": "results/sprint42/round41_full_scorecard.json",
+          "sha256": "208e41f2d6306cfdfb5bcf285b8c2f56d12616021218dd4483bb721179934af0"
+        }
+      ],
+      "validity_conditions": "Bias-free QKV/output projection multi-head attention with pre-projection singleton head masks m = e_h; yields exact G^(A) = diag(a_0..a_7) (max_attn_offdiag == 0.0 across all 21 checkpoints in Sprints 39-42) and closed-form ATTN common-descent margin Gamma_A = (sum a_h^{-1})^{-1/2}.",
+      "counterexamples_or_boundaries": "Does not hold if attention output projection has bias or if masks are applied post-projection across shared weights.",
+      "prohibited_generalizations": "Do not extrapolate to standard unmasked multi-head attention or biased attention layers without re-deriving cross-head coupling."
+    },
+    {
+      "claim_id": "N02",
+      "title": "Mean vs Optimal Common-Descent Direction (Simplex QP & R_mean Erosion)",
+      "ledger_ids": [
+        "SPECTRA-D-M68",
+        "SPECTRA-D-M69",
+        "SPECTRA-D-M70",
+        "SPECTRA-D-E63",
+        "SPECTRA-D-E68"
+      ],
+      "sprints": [
+        "Sprint 39",
+        "Sprint 40",
+        "Sprint 41",
+        "Sprint 42"
+      ],
+      "evidence_class": "FORMAL_INTERVAL_CERTIFIED_EMPIRICAL_CONTRAST",
+      "novelty_status": "NOT_AUDITED",
+      "primary_evidence": [
+        {
+          "path": "results/sprint39/round38_full_scorecard.json",
+          "sha256": "1ad7a3a1993f1f7742a122030f93c5ab06929afb05ca7ff4d3a309146dca591a"
+        },
+        {
+          "path": "results/sprint40/round39_full_scorecard.json",
+          "sha256": "39091a96b13ff7e06e05ccd41195abc5bb9d3696de47d51331a3e830b37ae3dc"
+        },
+        {
+          "path": "results/sprint41/round40_full_scorecard.json",
+          "sha256": "56a95694911bf126df760de9c7de58bfda6476859d25d221fa20c0ff2693b25c"
+        },
+        {
+          "path": "results/sprint42/round41_full_scorecard.json",
+          "sha256": "208e41f2d6306cfdfb5bcf285b8c2f56d12616021218dd4483bb721179934af0"
+        }
+      ],
+      "validity_conditions": "Equal-weight gradient average u = (1/8)1 is not universally inefficient at Step 1000 (Sprint 40 R39-P05 FALSIFIED: 0/4 <= 0.50), but R_mean erodes between Step 1000 and Step 2000 on 2/3 REF seeds in Sprint 41 (R40-P05 CONFIRMED) and turns negative (-0.8899) on seed_5338_DEEP_step2000 in Sprint 42.",
+      "counterexamples_or_boundaries": "Seed-dependent trajectory: seed_5337_REF (Sprint 41) and seed_5339_REF/DEEP (Sprint 42) show R_mean increases from Step 1000 to Step 2000.",
+      "prohibited_generalizations": "Do not claim monotonic R_mean decline across all seeds or architectures."
+    },
+    {
+      "claim_id": "N03",
+      "title": "Module Dual-Regret Decomposition (Uniform-Regret & Quadratic-Boundary Identities)",
+      "ledger_ids": [
+        "SPECTRA-D-M79",
+        "SPECTRA-D-M81",
+        "SPECTRA-D-M82",
+        "SPECTRA-D-M83",
+        "SPECTRA-D-E66",
+        "SPECTRA-D-E69"
+      ],
+      "sprints": [
+        "Sprint 40",
+        "Sprint 41",
+        "Sprint 42"
+      ],
+      "evidence_class": "EXACT_ALGEBRAIC_IDENTITY_AND_68_OF_68_EXACT_KKT",
+      "novelty_status": "NOT_AUDITED",
+      "primary_evidence": [
+        {
+          "path": "results/sprint41/round40_full_scorecard.json",
+          "sha256": "56a95694911bf126df760de9c7de58bfda6476859d25d221fa20c0ff2693b25c"
+        },
+        {
+          "path": "results/sprint42/probe_d/sprint41_recertification_audit.json",
+          "sha256": "847b34a4df395af55e6ffc960a9caceee49862889abd3c83d5e0bd3a941e9b9e"
+        },
+        {
+          "path": "results/sprint42/probe_d/gradient_span_certificates.json",
+          "sha256": "3384d3c6067afa907b2da085ffa1b755ed82da63d2f6b6f4ee322c75dcc1c267"
+        }
+      ],
+      "validity_conditions": "For any additive PSD module Gram decomposition G = sum_m G^(m), sum_m [F_m(u)-F_m(p_m*)] = D_U + Gamma_*^2 C_mod and F_m(p*)-F_m(p_m*) = Q_m + L_m with Q_m >= 0, L_m >= 0. Verified with 68/68 Exact Rational KKT across Sprints 41-42; interior curvature dominates at Step 1000 (beta_bdry <= 0.30 on 3/3 Sprint 41 seeds and 4/4 Sprint 42 models).",
+      "counterexamples_or_boundaries": "beta_bdry is undefined when total regret R_mod == 0 and tier-restricted if minimizers are non-unique.",
+      "prohibited_generalizations": "Do not claim boundary regret is always zero; positive beta_bdry up to 0.2261 occurs."
+    },
+    {
+      "claim_id": "N04",
+      "title": "Optimal-Direction Shared-Layer Functional Dominance Across REF and DEEP",
+      "ledger_ids": [
+        "SPECTRA-D-M80",
+        "SPECTRA-D-M84",
+        "SPECTRA-D-M85",
+        "SPECTRA-D-M88",
+        "SPECTRA-D-E60",
+        "SPECTRA-D-E64",
+        "SPECTRA-D-E70"
+      ],
+      "sprints": [
+        "Sprint 40",
+        "Sprint 41",
+        "Sprint 42"
+      ],
+      "evidence_class": "EXACT_RATIONAL_THRESHOLD_CERTIFIED",
+      "novelty_status": "NOT_AUDITED",
+      "primary_evidence": [
+        {
+          "path": "results/sprint40/round39_full_scorecard.json",
+          "sha256": "39091a96b13ff7e06e05ccd41195abc5bb9d3696de47d51331a3e830b37ae3dc"
+        },
+        {
+          "path": "results/sprint42/round41_full_scorecard.json",
+          "sha256": "208e41f2d6306cfdfb5bcf285b8c2f56d12616021218dd4483bb721179934af0"
+        },
+        {
+          "path": "results/sprint42/probe_d/mixture_and_role_asymmetry_results.json",
+          "sha256": "c25070eb33f8c5f1e95720f819d3c2b78f883c8cd78e4e801d659d2c8e05109f"
+        }
+      ],
+      "validity_conditions": "Evaluated on the 8 singleton masks x 256 inputs = 2,048-dim functional tangent space. At the exact KKT optimal mixture p* at Step 2000, 4/4 models across REF (2L x 4H) and DEEP (4L x 2H) satisfy q_S(p*) >= 0.95 (0.9569..0.9887) AND T_{S/A}(p*) >= 3.0 (3.3169..5.2340), verified via exact rational squared inequality T^2 >= 9.",
+      "counterexamples_or_boundaries": "Scope is 8-singleton functional tangent energy at fixed architectures (d_model=64, Task_X); full-mask response is excluded from K_m.",
+      "prohibited_generalizations": "Do not claim shared dominance holds uniformly over all linear combinations of singleton gradients (refuted by N05)."
+    },
+    {
+      "claim_id": "N05",
+      "title": "Direction-Selective Functional Dominance (Simplex & Signed-Span Counterexamples)",
+      "ledger_ids": [
+        "SPECTRA-D-M86",
+        "SPECTRA-D-M87",
+        "SPECTRA-D-E71",
+        "SPECTRA-D-E72"
+      ],
+      "sprints": [
+        "Sprint 42"
+      ],
+      "evidence_class": "EXACT_RATIONAL_WITNESS_CERTIFIED",
+      "novelty_status": "NOT_AUDITED",
+      "primary_evidence": [
+        {
+          "path": "results/sprint42/round41_full_scorecard.json",
+          "sha256": "208e41f2d6306cfdfb5bcf285b8c2f56d12616021218dd4483bb721179934af0"
+        },
+        {
+          "path": "results/sprint42/probe_d/gradient_span_certificates.json",
+          "sha256": "3384d3c6067afa907b2da085ffa1b755ed82da63d2f6b6f4ee322c75dcc1c267"
+        },
+        {
+          "path": "results/sprint42_colab/probe_d/checkpoint_param_and_func_grams.npz",
+          "sha256": "d4f8f55e24a4521667bb94b186951617c95f2111f9ba054b03b86ad95611c4b1"
+        }
+      ],
+      "validity_conditions": "Shared dominance is direction-selective, NOT uniform over Delta_8 or R^8: R41-P03 (q_min^Delta >= 0.90) is FALSIFIED by exact rational simplex witnesses on 2/4 models (5338_REF: 0.8489, 5339_REF: 0.8986), and R41-P04 (signed span q_S(p) <= 0.80) is CONFIRMED on 4/4 models (0.6527, 0.5796, 0.4988, 0.0874).",
+      "counterexamples_or_boundaries": "Even on DEEP models where U_Delta >= 0.90 (0.9179, 0.9366), signed combinations drop q_S(p) as low as 0.0874 via destructive shared-layer interference.",
+      "prohibited_generalizations": "Do not claim q_S(p) >= 0.90 everywhere on the gradient cone or linear span."
+    },
+    {
+      "claim_id": "N06",
+      "title": "Functional-Geometric Role Asymmetry (FGRA) of Attention",
+      "ledger_ids": [
+        "SPECTRA-D-M89",
+        "SPECTRA-D-E73"
+      ],
+      "sprints": [
+        "Sprint 42"
+      ],
+      "evidence_class": "EXACT_RATIONAL_THRESHOLD_CERTIFIED",
+      "novelty_status": "NOT_AUDITED",
+      "primary_evidence": [
+        {
+          "path": "results/sprint42/round41_full_scorecard.json",
+          "sha256": "208e41f2d6306cfdfb5bcf285b8c2f56d12616021218dd4483bb721179934af0"
+        },
+        {
+          "path": "results/sprint42/probe_d/mixture_and_role_asymmetry_results.json",
+          "sha256": "c25070eb33f8c5f1e95720f819d3c2b78f883c8cd78e4e801d659d2c8e05109f"
+        }
+      ],
+      "validity_conditions": "At Step 2000 under R_mod > 1e-6, 3/4 models (5338_REF, 5338_DEEP, 5339_REF) exhibit simultaneous tiny Attention functional tangent share q_A(p*) <= 0.05 (0.0113..0.0431) and large Attention dual-regret share R_A / R_mod >= 0.40 (0.5033..0.8118).",
+      "counterexamples_or_boundaries": "Non-universal: seed_5339_DEEP_step2000 has q_A(p*) = 0.0147 <= 0.05 but R_A / R_mod = 0.1653 < 0.40.",
+      "prohibited_generalizations": "Do not claim Attention always carries >= 40% of module dual regret across all seeds/depths."
+    },
+    {
+      "claim_id": "N07",
+      "title": "Temporal Decoupling Limits (Absolute vs Relative Regret & Unresolved q_min^Delta Stability)",
+      "ledger_ids": [
+        "SPECTRA-D-E66",
+        "SPECTRA-D-E67",
+        "SPECTRA-D-E74"
+      ],
+      "sprints": [
+        "Sprint 41",
+        "Sprint 42"
+      ],
+      "evidence_class": "MIXED_FALSIFIED_AND_NOT_TESTED",
+      "novelty_status": "NOT_AUDITED",
+      "primary_evidence": [
+        {
+          "path": "results/sprint41/round40_full_scorecard.json",
+          "sha256": "56a95694911bf126df760de9c7de58bfda6476859d25d221fa20c0ff2693b25c"
+        },
+        {
+          "path": "results/sprint42/round41_full_scorecard.json",
+          "sha256": "208e41f2d6306cfdfb5bcf285b8c2f56d12616021218dd4483bb721179934af0"
+        }
+      ],
+      "validity_conditions": "While C_mod declines from Step 1000 to 2000 on 2/3 REF seeds (Sprint 41 R40-P03 CONFIRMED), strict trajectory decoupling R40-P04 was FALSIFIED (1/3), and R41-P06 (|Delta q_min^Delta| <= 0.10 with |Delta R_mean| >= 0.20) is formally NOT_TESTED (2/4 fail |Delta R_mean| >= 0.20; 2/4 straddle 0.10 under RATIONAL_PSD bounds).",
+      "counterexamples_or_boundaries": "R40-P04 FALSIFIED and R41-P06 NOT_TESTED must remain explicitly preserved as negative/inconclusive boundaries.",
+      "prohibited_generalizations": "Do not claim temporal invariance of q_min^Delta or universal trajectory decoupling."
+    },
+    {
+      "claim_id": "N08",
+      "title": "Early Step-500 Shared Dominance & Non-Layer-Aligned Internal Redistribution",
+      "ledger_ids": [
+        "SPECTRA-D-M78",
+        "SPECTRA-D-E61",
+        "SPECTRA-D-E62",
+        "SPECTRA-D-E65"
+      ],
+      "sprints": [
+        "Sprint 40",
+        "Sprint 41"
+      ],
+      "evidence_class": "CONFIRMED_EARLY_DOMINANCE_AND_FALSIFIED_LAYER_BLOCK",
+      "novelty_status": "NOT_AUDITED",
+      "primary_evidence": [
+        {
+          "path": "results/sprint40/round39_full_scorecard.json",
+          "sha256": "39091a96b13ff7e06e05ccd41195abc5bb9d3696de47d51331a3e830b37ae3dc"
+        },
+        {
+          "path": "results/sprint41/round40_full_scorecard.json",
+          "sha256": "56a95694911bf126df760de9c7de58bfda6476859d25d221fa20c0ff2693b25c"
+        },
+        {
+          "path": "results/sprint41_colab/probe_d/checkpoint_tangent_responses.json",
+          "sha256": "bbb0470f43a16c05591afc6d193e8a8e1e629b562752002d2f3753eafe9a27fc"
+        }
+      ],
+      "validity_conditions": "Shared-layer dominance is already established by Step 500 (Sprint 41 R40-P02 CONFIRMED 3/3: q_S = 0.9981..0.9990, T_{S/A} = 7.15..12.48) with strong constructive cross-module tangent interference (Sprint 40 R39-P04 CONFIRMED 4/4: I_tan = +0.6528..+0.9626). Layer-block cosine alignment B_layer >= 0.10 in DEEP was FALSIFIED (R39-P03: 0/2).",
+      "counterexamples_or_boundaries": "Layer-block alignment hypothesis B_layer >= 0.10 failed on both DEEP seeds (0.0446, 0.0887).",
+      "prohibited_generalizations": "Do not claim heads align preferentially within the same transformer layer in DEEP models."
+    },
+    {
+      "claim_id": "N09",
+      "title": "Exact Rational Certificate Pipeline (LDL^T PSD + Exact Rational KKT + Canonical Grams)",
+      "ledger_ids": [
+        "SPECTRA-D-M81",
+        "SPECTRA-D-M82",
+        "SPECTRA-D-M86",
+        "SPECTRA-D-M87"
+      ],
+      "sprints": [
+        "Sprint 41",
+        "Sprint 42"
+      ],
+      "evidence_class": "FORMAL_EXACT_RATIONAL_ENGINEERING_ASSET",
+      "novelty_status": "NOT_AUDITED",
+      "primary_evidence": [
+        {
+          "path": "results/sprint42/probe_d/rational_psd_and_kkt_regression_audit.json",
+          "sha256": "7f674b3822dbf41e852e521025c4c9fa3c1d867bd3b55e6d6504950ee3947f2c"
+        },
+        {
+          "path": "results/sprint42/probe_d/sprint41_recertification_audit.json",
+          "sha256": "847b34a4df395af55e6ffc960a9caceee49862889abd3c83d5e0bd3a941e9b9e"
+        },
+        {
+          "path": "results/sprint42/probe_d/gradient_span_certificates.json",
+          "sha256": "3384d3c6067afa907b2da085ffa1b755ed82da63d2f6b6f4ee322c75dcc1c267"
+        }
+      ],
+      "validity_conditions": "Fixed rational LDL^T PSD checker verified against independent all-principal-minors Bareiss determinant across 7 controls; upgrades Sprint 41 from 5/9 full to 36/36 FORMAL_INTERVAL_CERTIFIED & 36/36 Exact Rational KKT, and certifies 32/32 Sprint 42 QPs (total 68/68 Exact Rational KKT) with zero diagonal regularization.",
+      "counterexamples_or_boundaries": "Certificates apply strictly to the recorded float64 Gram matrices converted to exact dyadic rationals; they do not eliminate upstream GPU floating-point forward/JVP discretization (bounded separately by gram_add_err <= 2.22e-16 and jvp_recon_rel <= 1.95e-7).",
+      "prohibited_generalizations": "Do not conflate exact rational certification of recorded Grams with exact real-arithmetic certification of neural network training."
+    },
+    {
+      "claim_id": "N10",
+      "title": "SGF Four-Level Integration (Coalition Geometry -> Margin/Decay -> Parameter Gram/Regret -> Functional Tangent Span)",
+      "ledger_ids": [
+        "SPECTRA-D-C01",
+        "SPECTRA-D-C02",
+        "SPECTRA-D-M74",
+        "SPECTRA-D-M81",
+        "SPECTRA-D-M84",
+        "SPECTRA-D-M89"
+      ],
+      "sprints": [
+        "Sprint 10",
+        "Sprint 25",
+        "Sprint 28",
+        "Sprint 39",
+        "Sprint 40",
+        "Sprint 41",
+        "Sprint 42"
+      ],
+      "evidence_class": "SYNTHESIS_FRAMEWORK_WITH_BOUNDED_SCOPE",
+      "novelty_status": "NOT_AUDITED",
+      "primary_evidence": [
+        {
+          "path": "results/sprint39/round38_full_scorecard.json",
+          "sha256": "1ad7a3a1993f1f7742a122030f93c5ab06929afb05ca7ff4d3a309146dca591a"
+        },
+        {
+          "path": "results/sprint40/round39_full_scorecard.json",
+          "sha256": "39091a96b13ff7e06e05ccd41195abc5bb9d3696de47d51331a3e830b37ae3dc"
+        },
+        {
+          "path": "results/sprint41/round40_full_scorecard.json",
+          "sha256": "56a95694911bf126df760de9c7de58bfda6476859d25d221fa20c0ff2693b25c"
+        },
+        {
+          "path": "results/sprint42/round41_full_scorecard.json",
+          "sha256": "208e41f2d6306cfdfb5bcf285b8c2f56d12616021218dd4483bb721179934af0"
+        }
+      ],
+      "validity_conditions": "Connects four empirically verified levels on small masked binary-routing transformers (Task_R / Task_X, 8 heads, d_model=64): (1) coalition sufficient sets & skeleton-hole geometry, (2) selective decay & functional stability, (3) exact rational parameter-space common-descent & module dual regret, and (4) direction-selective functional tangent span & FGRA.",
+      "counterexamples_or_boundaries": "All experiments are confined to 256-input synthetic boolean routing tasks with 8-head d_model=64 transformers; multiple hypotheses were falsified along the way (R39-P03, R39-P05, R40-P04, R41-P03) and R41-P06 remains NOT_TESTED.",
+      "prohibited_generalizations": "Do not extrapolate to large-scale language models, non-boolean tasks, or unmasked architectures without external validation."
+    }
+  ]
+}
