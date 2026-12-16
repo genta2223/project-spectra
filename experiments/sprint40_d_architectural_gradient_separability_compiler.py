@@ -421,12 +421,16 @@ def main() -> None:
                 "Gamma_star": vv["full"]["Gamma_star"],
                 "Gamma_mean": gamma_mean,
                 "R_mean": r_mean,
+                "Gamma_E": vv["modules"]["EMBED_LN"]["Gamma_star"],
+                "Gamma_M": vv["modules"]["MLP"]["Gamma_star"],
+                "Gamma_A": vv["modules"]["ATTN"]["Gamma_star"],
                 "B_layer": bl,
                 "C_mod": vv["C_mod"],
                 "M77_err": vv["M77_err"],
                 "M79_err": vv["M79_err"],
                 "attn_offdiag_max": vv["attn_offdiag_max"],
                 "duality_gap": vv["full"]["duality_gap"],
+                "max_module_duality_gap": max(vv["modules"][mn]["duality_gap"] for mn in MOD_NAMES),
             }
         p03_st = "CONFIRMED" if deep_bl_ok else "FALSIFIED"
         p05_st = "CONFIRMED" if len(p05_hits) >= 1 else "FALSIFIED"

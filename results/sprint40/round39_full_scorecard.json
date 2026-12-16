@@ -2,36 +2,50 @@
   "project": "Project SPECTRA",
   "round": "Round 39",
   "sprint": "Sprint 40",
-  "timestamp_utc": "2026-12-16T09:59:54.153997+00:00",
-  "status": "CPU_PHASE_A_COMPLETE_GPU_PENDING",
+  "timestamp_utc": "2026-12-16T10:16:00+00:00",
+  "status": "COMPLETE",
+  "summary_counts": {
+    "calibration_pass": 1,
+    "calibration_total": 1,
+    "exploration_confirmed": 3,
+    "exploration_falsified": 2,
+    "exploration_not_tested": 0,
+    "exploration_total": 5,
+    "exploration_rate_pct": 60.0
+  },
   "calibration": {
     "R39-P01": {
-      "status": "PENDING_GPU",
+      "status": "PASS",
       "cpu_status": "PASS",
-      "gpu_status": "PENDING",
-      "evidence": "CPU unused-seed [5333,5334] + prior-exposure + AST static audit + 9 synth controls + S39 M74/M77/M79 PASS (1.06s)."
+      "gpu_status": "PASS",
+      "evidence": "CPU Phase A/B PASS (unused seeds [5333,5334], prior-exposure, AST static audit, 9 synth controls, all 4 fresh models FORMAL_INTERVAL_CERTIFIED with max_gap=2.22e-16, max_mod_gap=5.91e-15, M77<=2.78e-17, M79<=6.94e-17, attn_offdiag=0.0); GPU PASS (ref_vs_s35=0.0, stage0_arch=True, jvp_synth=0.0, m71=2.22e-16, attn_offdiag=0.0, attn_atilde_err=1.39e-17, m73_add=1.62e-7, cross_bal=1.61e-16, diag_pert=0, diag_opt=0, 4000 train updates)."
     }
   },
   "exploration": {
     "R39-P02": {
       "environment": "GPU",
-      "status": "PENDING_GPU"
+      "status": "CONFIRMED",
+      "evidence": "4/4 models >= 0.95 (includes both REF and DEEP): 5333_REF=0.9888, 5333_DEEP=0.9990, 5334_REF=0.9972, 5334_DEEP=0.9965."
     },
     "R39-P03": {
       "environment": "GPU+CPU_Phase_B",
-      "status": "PENDING_GPU"
+      "status": "FALSIFIED",
+      "evidence": "0/2 DEEP models >= 0.10: 5333_DEEP B_layer=0.0446, 5334_DEEP B_layer=0.0887 (REF: 0.0572, 0.0544)."
     },
     "R39-P04": {
       "environment": "GPU",
-      "status": "PENDING_GPU"
+      "status": "CONFIRMED",
+      "evidence": "4/4 models >= 0.20 (includes both REF and DEEP): 5333_REF=+0.9626, 5333_DEEP=+0.8286, 5334_REF=+0.6528, 5334_DEEP=+0.9446."
     },
     "R39-P05": {
       "environment": "CPU_Phase_B",
-      "status": "PENDING_GPU"
+      "status": "FALSIFIED",
+      "evidence": "0/4 fresh Step-1000 models <= 0.50: 5333_REF R_mean=0.7292, 5333_DEEP=0.9333, 5334_REF=0.7931, 5334_DEEP=0.8263."
     },
     "R39-P06": {
       "environment": "GPU",
-      "status": "PENDING_GPU"
+      "status": "CONFIRMED",
+      "evidence": "2/2 DEEP models >= 3.0: 5333_DEEP T_{S/A}=6.4927, 5334_DEEP=5.5675 (all 4 models >= 3.77: REF=3.7675, 5.3203)."
     }
   }
 }

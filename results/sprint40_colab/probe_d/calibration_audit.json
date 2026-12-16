@@ -1,0 +1,23 @@
+{
+  "ref_vs_s35_max_diff": 0.0,
+  "ref_vs_s35_ok": true,
+  "stage0_arch_cal_pass": true,
+  "jvp_synthetic_linear_control": {
+    "max_abs_err": 0.0,
+    "tol": 1e-06,
+    "pass": true
+  },
+  "max_m71_err": 2.220446049250313e-16,
+  "max_attn_offdiag": 0.0,
+  "max_attn_atilde_err": 1.3877787807814457e-17,
+  "min_mod_eig": 0.0034819628714315254,
+  "max_m73_add_rel_err": 1.6243755445520605e-07,
+  "max_cross_bal_rel_err": 1.6079174280940892e-16,
+  "all_diag_hash_inv": true,
+  "all_diag_rng_inv": true,
+  "completed_models": 4,
+  "total_train_updates": 4000,
+  "diagnostic_parameter_perturbations": 0,
+  "diagnostic_optimizer_steps": 0,
+  "all_pass": true
+}
