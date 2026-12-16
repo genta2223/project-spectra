@@ -1,0 +1,37 @@
+{
+  "project": "Project SPECTRA",
+  "round": "Round 39",
+  "sprint": "Sprint 40",
+  "timestamp_utc": "2026-12-16T09:59:54.153997+00:00",
+  "status": "CPU_PHASE_A_COMPLETE_GPU_PENDING",
+  "calibration": {
+    "R39-P01": {
+      "status": "PENDING_GPU",
+      "cpu_status": "PASS",
+      "gpu_status": "PENDING",
+      "evidence": "CPU unused-seed [5333,5334] + prior-exposure + AST static audit + 9 synth controls + S39 M74/M77/M79 PASS (1.06s)."
+    }
+  },
+  "exploration": {
+    "R39-P02": {
+      "environment": "GPU",
+      "status": "PENDING_GPU"
+    },
+    "R39-P03": {
+      "environment": "GPU+CPU_Phase_B",
+      "status": "PENDING_GPU"
+    },
+    "R39-P04": {
+      "environment": "GPU",
+      "status": "PENDING_GPU"
+    },
+    "R39-P05": {
+      "environment": "CPU_Phase_B",
+      "status": "PENDING_GPU"
+    },
+    "R39-P06": {
+      "environment": "GPU",
+      "status": "PENDING_GPU"
+    }
+  }
+}

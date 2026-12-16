@@ -476,10 +476,10 @@
 - **Class**: `C` (`C19`) / `E` (`E55..E59`) — **Research Track Status**: `fixed_target_directional_recovery = CLOSED_WITH_EMPIRICAL_ASSETS`, `common_descent_convex_geometry = STRONG_PROMOTE`, `modular_functional_origin = STRONG_PROMOTE`
 - **Statement**:
   - (`C19`, **`FINITE_WITNESS_REPORTED`**) Target-excluding `LOO_SHARED_GRADIENT -0.001` witness on `5332_W_step3000`: recovers `h6` (`239 -> 252`, `+0.3626`) and `h4` (`252`) with `min_28pair = +0.2938`, `full_rho100 = 0.9060`, `8/8` singletons improved.
-  - (`E55..E59`, Candidates): (`E55`) ADD-dominated directional response on `h3_h4` (`FULL phi_A=-0.0820`, `H6 phi_A=+0.1579`, `R37-P03 FALSIFIED`); (`E56`) Linear prediction recovery via quantile recalculation (`M65`); (`E57`) Low-dimensional concentration of 8×3 functional response (`M66`); (`E58`) `EMBED_LN` gradient energy localization observed in Sprint 38 `loo_direction_manifest.json`; (`E59`) Module-resolved common descent & tangent amplification (`R38-P03..P06`).
+  - (`E55..E59`, Candidates; `E59 -> VERIFIED`): (`E55`) ADD-dominated directional response on `h3_h4` (`FULL phi_A=-0.0820`, `H6 phi_A=+0.1579`, `R37-P03 FALSIFIED`); (`E56`) Linear prediction recovery via quantile recalculation (`M65`); (`E57`) Low-dimensional concentration of 8×3 functional response (`M66`); (`E58`) `EMBED_LN` gradient energy localization observed in Sprint 38 `loo_direction_manifest.json`; (`E59`, **`VERIFIED`**, Sprint 39 commit `95b4c63`) Module-resolved common descent & tangent geometry (`R38-P02/P04/P06 CONFIRMED`, `R38-P03/P05 FALSIFIED`; `5331_W q_E=0.8928`, `5332_W q_E=0.8239`, `I_tan=+0.6033..+0.8369`, `L_A=0.0224..0.0560`, `C_mod=0.0538..0.1217`).
 - **Novelty Audit**: `NOT_AUDITED` (`publication: FROZEN`)
 
-### 66. `SPECTRA-D-M68..M73` (Candidates) — Common-Descent Convex Hull Dual, Module Gram Decomposition, & Module-Resolved Tangent Response
+### 66. `SPECTRA-D-M68..M73` (`VERIFIED_APPLICATION`, Sprint 39 commit `95b4c63`) — Common-Descent Convex Hull Dual, Module Gram Decomposition, & Module-Resolved Tangent Response
 - **Class**: `M`
 - **Statement**:
   - (`M68`) **Common-Descent Convex Hull Dual**: For unit gradients $V = [v_0,\dots,v_7]$ with Gram matrix $G = V^\top V$, the maximum worst-head cosine margin $\Gamma_* = \max_{\|u\|_2 \le 1} \min_h u^\top v_h$ equals the minimum-norm point in the convex hull $\Gamma_* = \min_{p \in \Delta_8} \sqrt{p^\top G p}$ (certified via exact KKT upper/lower bounds $\min_h (Gp)_h / \sqrt{p^\top G p} \le \Gamma_* \le \sqrt{p^\top G p}$).
@@ -488,5 +488,26 @@
   - (`M71`) **Additive Module Gram Decomposition**: Partitioning backbone parameters disjointly into $E$ (`EMBED_LN`), $M$ (`MLP`), $A$ (`ATTN`) without within-module renormalization gives $G = G^{(E)} + G^{(M)} + G^{(A)}$ with each $G^{(m)} \succeq 0$ and $\mathcal{A} = \mathcal{A}_E + \mathcal{A}_M + \mathcal{A}_A$.
   - (`M72`) **Module-Constrained Common-Descent Margin & Complementarity**: Solving $\Gamma_m = \min_{p \in \Delta_8} \sqrt{p^\top G^{(m)} p}$ yields $\Gamma_E^2 + \Gamma_M^2 + \Gamma_A^2 \le \Gamma_*^2$ and complementarity index $\mathcal{C}_{\mathrm{mod}} = 1 - (\Gamma_E^2 + \Gamma_M^2 + \Gamma_A^2)/\Gamma_*^2 \in [0, 1]$.
   - (`M73`) **Module-Resolved Tangent Response Decomposition**: For $d_{\mathrm{avg}} = d_E + d_M + d_A$, linearity of JVP gives $J d_{\mathrm{avg}} = J d_E + J d_M + J d_A$, partitioning concatenated 8-singleton tangent energy into diagonal terms $T_E, T_M, T_A$ and cross-module interaction $X = 2\sum_{m<n}\langle U_m, U_n \rangle$, with amplification $\mathcal{L}_m = q_m / p_m$ and $\mathcal{I}_{\mathrm{tan}} = X / (T_E + T_M + T_A)$.
-- **Proof Status**: `DERIVED` (`empirical_application: PENDING` in Sprint 39).
+- **Proof Status**: `VERIFIED_APPLICATION` (Sprint 39 commit `95b4c63`: `max_full_gap=1.33e-15`, `max_mod_gap=4.86e-15`, `m71=2.22e-16..5.55e-16`, `m73_add=2.49e-7`, `cross_bal=3.49e-16`, `actual_parameter_perturbations=0`, `optimizer_steps=0`).
+- **Novelty Audit**: `NOT_AUDITED` (`publication: FROZEN`)
+
+### 67. `SPECTRA-D-C20..C21` & `SPECTRA-D-E60..E64` — Sprint 39 Assets & Architectural Gradient Separability Hypotheses
+- **Class**: `C` (`C20..C21`) / `E` (`E60..E64`) — **Research Track Status**: `existing_four_model_local_diagnostics = SUCCESSFUL_HOLD`, `architectural_gradient_separability = STRONG_PROMOTE`, `independent_model_generalization = STRONG_PROMOTE`
+- **Statement**:
+  - (`C20`, **`NUMERICALLY_CERTIFIED [FLOAT64_PRIMAL_DUAL_BOUNDS]`**) Existing 4-model common-descent certificates (`5331_K/W`, `5332_K/W`, `max_gap <= 4.86e-15`); explicitly distinguished from formal exact rational/interval proofs.
+  - (`C21`, **`STRUCTURAL_CERTIFICATE_CANDIDATE`**) Exact diagonal support of bias-free pre-projection masked Attention (`G^(A) = diag(a_0..a_7)`, `offdiag == 0.0`, $\tilde{\mathcal{A}}_A = 1/n$).
+  - (`E60..E64`, Candidates): (`E60`) Shared-layer (`EMBED_LN + MLP`) dominance in tangent response ($q_S \ge 0.95$) across `REF (2,4,64)` and `DEEP (4,2,64)` (`R39-P02`); (`E61`) Layer-block alignment $B_{\mathrm{layer}} \ge 0.10$ in 4-layer `DEEP` architecture (`R39-P03`); (`E62`) Cross-module constructive tangent interference $\mathcal{I}_{\mathrm{tan}} \ge 0.20$ transfer (`R39-P04`); (`E63`) Equal-weight mean inefficiency $R_{\mathrm{mean}} \le 0.50$ on fresh trained models (`R39-P05`); (`E64`) Shared-to-private directional sensitivity ratio $\mathcal{T}_{S/A} \ge 3.0$ in `DEEP` (`R39-P06`).
+- **Novelty Audit**: `NOT_AUDITED` (`publication: FROZEN`)
+
+### 68. `SPECTRA-D-M74..M80` (Candidates) — Mask-Induced Support Separation, Private–Shared Gram Decomposition, & Directional Sensitivity Ratio
+- **Class**: `M`
+- **Statement**:
+  - (`M74`) **Mask-Induced Support Separation**: In bias-free multi-head attention (`qkv/proj` `bias=False`) with pre-projection head mask $m = e_h$, the singleton gradient on `ATTN` parameters is strictly supported on head $h$'s disjoint slice, so $\langle v_{h,A}, v_{h',A}\rangle = 0$ for all $h \neq h'$.
+  - (`M75`) **ATTN Structural Orthogonality Baseline**: Under `M74`, independently within-module renormalized ATTN gradients satisfy $\tilde{G}^{(A)} = I_n$ and $\tilde{\mathcal{A}}_A = 1/n$ identically.
+  - (`M76`) **Private–Shared Gram Decomposition**: $G = G_S + D_A$ where $G_S = G^{(E)} + G^{(M)} \succeq 0$ is the shared-parameter Gram matrix and $D_A = G^{(A)} = \operatorname{diag}(a_0,\dots,a_{n-1}) \succeq 0$ is strictly diagonal.
+  - (`M77`) **Closed-Form ATTN Common-Descent Margin**: When $a_h > 0$ for all $h$, $\Gamma_A = \min_{p \in \Delta_n} \sqrt{\sum_h a_h p_h^2} = (\sum_h a_h^{-1})^{-1/2}$ (with $\Gamma_A = 0$ if any $a_h = 0$).
+  - (`M78`) **Layer-Block Alignment Index**: For fixed architecture partition into layers, $B_{\mathrm{layer}} = C_{\mathrm{within}} - C_{\mathrm{between}}$ measures within-layer vs between-layer off-diagonal cosine excess without post-hoc clustering.
+  - (`M79`) **Dual-Minimizer Mismatch Identity**: $\Gamma_*^2 \mathcal{C}_{\mathrm{mod}} = \sum_{m \in \{E,M,A\}} [F_m(p^*) - F_m(p_m^*)] \ge 0$, where $F_m(p) = p^\top G^{(m)} p$.
+  - (`M80`) **Shared-to-Private Directional Sensitivity Ratio**: $\mathcal{T}_{S/A} = \frac{\|U_E + U_M\|_2 / \|d_E + d_M\|_2}{\|U_A\|_2 / \|d_A\|_2}$ compares per-unit-parameter tangent response gain of shared layers vs private Attention slices.
+- **Proof Status**: `DERIVED` (`empirical_application: PENDING` in Sprint 40).
 - **Novelty Audit**: `NOT_AUDITED` (`publication: FROZEN`)

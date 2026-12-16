@@ -1,0 +1,60 @@
+{
+  "schema_version": "1.0",
+  "sprint": "Sprint 40",
+  "static_source_audit": {
+    "target_file": "colab/colab_sprint40_d_architectural_transfer_tangent_probe.py",
+    "ast_assert_count": 0,
+    "dynamic_self_n_heads_slicing": true,
+    "no_global_N_HEADS_in_forward": true,
+    "qkv_bias_false": true,
+    "proj_bias_false": true,
+    "mask_applied_before_proj": true,
+    "all_pass": true
+  },
+  "synthetic_9_controls": {
+    "ctrl1_indep_attn_4_heads": true,
+    "ctrl2_indep_attn_8_heads": true,
+    "ctrl3_indep_attn_16_heads": true,
+    "ctrl4_shared_bias_breaks_sep": true,
+    "ctrl5_shared_pos_align": true,
+    "ctrl6_shared_neg_align": true,
+    "ctrl7_zero_attn_boundary": true,
+    "ctrl8_common_dual_zero_Cmod": true,
+    "ctrl9_differing_dual_pos_Cmod": true,
+    "all_pass": true
+  },
+  "sprint39_archived_m74_m77_m79_calibration": {
+    "seed_5331_K_step3000": {
+      "certificate_tier": "FORMAL_INTERVAL_CERTIFIED",
+      "attn_offdiag_max": 0.0,
+      "M77_Gamma_A_closed": 0.14672366870416975,
+      "M77_err": 0.0,
+      "C_mod": 0.053774758133669054,
+      "M79_err": 4.5102810375396984e-17
+    },
+    "seed_5331_W_step3000": {
+      "certificate_tier": "FORMAL_INTERVAL_CERTIFIED",
+      "attn_offdiag_max": 0.0,
+      "M77_Gamma_A_closed": 0.1330238518612941,
+      "M77_err": 0.0,
+      "C_mod": 0.09591481545852609,
+      "M79_err": 2.7755575615628914e-17
+    },
+    "seed_5332_K_step3000": {
+      "certificate_tier": "FORMAL_INTERVAL_CERTIFIED",
+      "attn_offdiag_max": 0.0,
+      "M77_Gamma_A_closed": 0.07312932933496805,
+      "M77_err": 0.0,
+      "C_mod": 0.12166813893533313,
+      "M79_err": 0.0
+    },
+    "seed_5332_W_step3000": {
+      "certificate_tier": "FORMAL_INTERVAL_CERTIFIED",
+      "attn_offdiag_max": 0.0,
+      "M77_Gamma_A_closed": 0.0925479939952134,
+      "M77_err": 1.3877787807814457e-17,
+      "C_mod": 0.09238912756370932,
+      "M79_err": 1.3877787807814457e-17
+    }
+  }
+}

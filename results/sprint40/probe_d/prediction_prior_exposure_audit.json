@@ -1,0 +1,42 @@
+{
+  "schema_version": "1.0",
+  "sprint": "Sprint 40",
+  "round": "Round 39",
+  "unused_seed_audit": {
+    "target_seeds": [
+      "5333",
+      "5334"
+    ],
+    "hits_excluding_sprint40": {
+      "5333": [],
+      "5334": []
+    },
+    "all_unused": true
+  },
+  "prior_exposure_audit": {
+    "prediction_checks": {
+      "R39-P02_fresh_q_S": {
+        "found": [],
+        "prior_exposed": false
+      },
+      "R39-P03_DEEP_B_layer": {
+        "found": [],
+        "prior_exposed": false
+      },
+      "R39-P04_fresh_I_tan": {
+        "found": [],
+        "prior_exposed": false
+      },
+      "R39-P05_fresh_R_mean": {
+        "found": [],
+        "prior_exposed": false
+      },
+      "R39-P06_DEEP_T_S_over_A": {
+        "found": [],
+        "prior_exposed": false
+      }
+    },
+    "all_unexposed": true
+  },
+  "all_pass": true
+}

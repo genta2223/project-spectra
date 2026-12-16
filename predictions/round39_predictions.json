@@ -1,0 +1,57 @@
+{
+  "project": "Project SPECTRA",
+  "round": "Round 39",
+  "sprint": "Sprint 40",
+  "allowed_statuses": ["CONFIRMED", "FALSIFIED", "NOT_TESTED"],
+  "note": "Training phase is fixed at 1000 updates per model (4 models x 1000 = 4000 updates max across unused seeds [5333, 5334] x {REF(2,4,64), DEEP(4,2,64)}). Diagnostic phase strictly enforces diagnostic_parameter_perturbations == 0 and diagnostic_optimizer_steps == 0. ATTN exact diagonality (offdiag == 0.0), 1/n baseline, and M77 closed form are calibration guards (R39-P01), not exploration wins.",
+  "predictions": [
+    {
+      "id": "R39-P01",
+      "probe": "Probe D",
+      "environment": "CPU+GPU",
+      "category": "calibration",
+      "statement": "Variable-architecture calibration (REF bit-exact match with legacy class, dynamic self.n_layers/self.n_heads mask slicing, bias=False attention, zero QKV/proj support overlap, decoupled mask RNG vs init RNG), M74..M80 verification (ATTN offdiag==0.0, 1/8 baseline, M77 closed form), 9 synthetic controls, prior-exposure audit, unused-seed [5333, 5334] audit, Gram/JVP balances, diagnostic_parameter_perturbations==0, diagnostic_optimizer_steps==0, AST assert==0 all pass.",
+      "threshold": {"all_cpu_and_gpu_guards_pass": true}
+    },
+    {
+      "id": "R39-P02",
+      "probe": "Probe D",
+      "environment": "GPU",
+      "category": "exploration",
+      "statement": "Among the 4 new Step-1000 models ({5333, 5334} x {REF, DEEP}), at least 3/4 satisfy shared-layer tangent response share q_S = q_E + q_M = 1 - q_A >= 0.95, and the passing set includes BOTH REF and DEEP.",
+      "threshold": {"min_models": 3, "min_q_S": 0.95, "must_include_both_arch": true}
+    },
+    {
+      "id": "R39-P03",
+      "probe": "Probe D",
+      "environment": "GPU+CPU_Phase_B",
+      "category": "exploration",
+      "statement": "On BOTH DEEP models (5333_DEEP, 5334_DEEP: 2/2) at Step 1000, the full normalized singleton gradient Gram matrix satisfies layer-block alignment B_layer = C_within - C_between >= 0.10 (4 layers x 2 heads: 4 within-layer pairs vs 24 between-layer pairs; no post-hoc clustering or reordering).",
+      "threshold": {"required_deep_models": 2, "min_B_layer": 0.10}
+    },
+    {
+      "id": "R39-P04",
+      "probe": "Probe D",
+      "environment": "GPU",
+      "category": "exploration",
+      "statement": "Among the 4 new Step-1000 models, at least 3/4 satisfy cross-module tangent interaction I_tan >= 0.20, and the passing set includes BOTH REF and DEEP.",
+      "threshold": {"min_models": 3, "min_I_tan": 0.20, "must_include_both_arch": true}
+    },
+    {
+      "id": "R39-P05",
+      "probe": "Probe D",
+      "environment": "CPU_Phase_B",
+      "category": "exploration",
+      "statement": "Among the 4 new Step-1000 models, at least 1/4 satisfies equal-weight common-descent efficiency ratio R_mean = Gamma_mean / Gamma_* <= 0.50 (with Gamma_* > 0).",
+      "threshold": {"min_models": 1, "max_R_mean": 0.50}
+    },
+    {
+      "id": "R39-P06",
+      "probe": "Probe D",
+      "environment": "GPU",
+      "category": "exploration",
+      "statement": "On BOTH DEEP models (5333_DEEP, 5334_DEEP: 2/2) at Step 1000, shared-to-private directional sensitivity ratio T_{S/A} = (||U_E + U_M|| / ||d_E + d_M||) / (||U_A|| / ||d_A||) >= 3.0.",
+      "threshold": {"required_deep_models": 2, "min_T_S_over_A": 3.0}
+    }
+  ]
+}

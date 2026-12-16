@@ -1,0 +1,65 @@
+{
+  "schema_version": "1.0",
+  "experiment": "ARCHITECTURAL-GRADIENT-SEPARABILITY-COMPILER",
+  "sprint": "Sprint 40",
+  "round": "Round 39",
+  "phase": "PHASE_A_COMPLETE",
+  "timestamp_utc": "2026-12-16T09:59:54.097223+00:00",
+  "platform": "Windows-10-10.0.26300-SP0",
+  "elapsed_sec": 1.0595773000095505,
+  "cpu_guards": {
+    "unused_seed_and_exposure_audit_pass": true,
+    "static_colab_source_audit_pass": true,
+    "synthetic_9_controls_pass": true,
+    "s39_attn_offdiag_max": 0.0,
+    "s39_m77_max_err": 1.3877787807814457e-17,
+    "s39_m79_max_err": 4.5102810375396984e-17,
+    "phase_b_executed": false,
+    "phase_b_pass": true,
+    "diagnostic_parameter_perturbations": 0,
+    "diagnostic_optimizer_steps": 0,
+    "all_pass": true
+  },
+  "sprint39_archived_calibration": {
+    "seed_5331_K_step3000": {
+      "certificate_tier": "FORMAL_INTERVAL_CERTIFIED",
+      "attn_offdiag_max": 0.0,
+      "M77_Gamma_A_closed": 0.14672366870416975,
+      "M77_err": 0.0,
+      "C_mod": 0.053774758133669054,
+      "M79_err": 4.5102810375396984e-17
+    },
+    "seed_5331_W_step3000": {
+      "certificate_tier": "FORMAL_INTERVAL_CERTIFIED",
+      "attn_offdiag_max": 0.0,
+      "M77_Gamma_A_closed": 0.1330238518612941,
+      "M77_err": 0.0,
+      "C_mod": 0.09591481545852609,
+      "M79_err": 2.7755575615628914e-17
+    },
+    "seed_5332_K_step3000": {
+      "certificate_tier": "FORMAL_INTERVAL_CERTIFIED",
+      "attn_offdiag_max": 0.0,
+      "M77_Gamma_A_closed": 0.07312932933496805,
+      "M77_err": 0.0,
+      "C_mod": 0.12166813893533313,
+      "M79_err": 0.0
+    },
+    "seed_5332_W_step3000": {
+      "certificate_tier": "FORMAL_INTERVAL_CERTIFIED",
+      "attn_offdiag_max": 0.0,
+      "M77_Gamma_A_closed": 0.0925479939952134,
+      "M77_err": 1.3877787807814457e-17,
+      "C_mod": 0.09238912756370932,
+      "M79_err": 1.3877787807814457e-17
+    }
+  },
+  "phase_b": {
+    "phase_b_executed": false
+  },
+  "predictions": {
+    "R39-P01_cpu": "PASS",
+    "R39-P03": "PENDING_GPU",
+    "R39-P05": "PENDING_GPU"
+  }
+}
