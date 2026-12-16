@@ -1,0 +1,13 @@
+{
+  "schema_version": "1.0",
+  "sprint": "Sprint 38",
+  "synthetic_controls": {
+    "add_dominated_ok": true,
+    "nonadd_dominated_ok": true,
+    "zero_margin_tie_ok": true,
+    "all_pass": true
+  },
+  "empty_mask_available_in_s37_npz": false,
+  "R37_P03_status": "PENDING_GPU_EMPTY_MASK",
+  "note": "Sprint 37 perturbed_logits.npz stores 37 masks (full + 8 singletons + 28 pairs) without empty mask (mask_id=0). Per zero-interpolation guard, R37-P03 is deferred to Sprint 38 GPU 38-mask run."
+}

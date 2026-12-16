@@ -431,17 +431,19 @@
 - **Proof Status**: `VERIFIED` / `VERIFIED_APPLICATION` (Sprint 36 CPU+GPU `6/6` sweep: `R35-P01 PASS`, `R35-P02..P06 CONFIRMED`; `M47` `5330/5331/5332` angles `1.23°/0.54°/4.23°`; `M52` 100% pass across all 24 perturbed states).
 - **Novelty Audit**: `NOT_AUDITED` (`publication: FROZEN`)
 
-### 62. `SPECTRA-D-C16..C17` (Candidates, `CERTIFICATE_PENDING`) & `SPECTRA-D-E49..E51` — Structured Nuisance Leakage & Functional Compatibility
-- **Class**: `C` (`C16..C17`, `CERTIFICATE_PENDING`) / `E` (`E49..E51`)
+### 62. `SPECTRA-D-C16..C18` & `SPECTRA-D-E49..E54` — Nuisance-Fiber Hold, Local Compatibility, & Shared Gradient Geometry
+- **Class**: `C` (`C16..C18`) / `E` (`E49..E54`) — **Research Track Status**: `nuisance_fiber_geometry = SUCCESSFUL_HOLD`, `shared_functional_recovery = STRONG_PROMOTE`, `functional_gradient_geometry = STRONG_PROMOTE`
 - **Statement**:
-  - (`C16`, `CERTIFICATE_PENDING`) Exact finite Walsh-$a_0$ leakage structure on `5332 K/W` Step 3000 (`E_Y_a0 = 98.69% / 97.70%` of `E_add`), certified in Sprint 37 CPU (`M53..M55`).
-  - (`C17`, `CERTIFICATE_PENDING`) Exact cooperative failure input sets $E_{\mathrm{coop}} = \{x : 1+a > 0, 1+m > 0, 1+a+m \le 0\}$ on fixed 4 failed singletons, certified in Sprint 37 CPU (`M56`).
-  - (`E49`, **`STRONG_SUPPORT`**) Structured Non-Target Bit Leakage: non-target Walsh-1 bit $a_0 \in \{\pm 1\}$ dominates `5332 K/W` `E_add` explosion (`187.5x / 108.9x`), simultaneously driving FSNR drop and flat-residual margin buffering.
-  - (`E50`, **`OBSERVED`**) Direction-Dependent Functional Trade-Off: on `5332_W_step3000`, `BACKBONE_GRADIENT -0.001` rescued `h6` (`-0.1520 -> +0.0092`, `239 -> 244`) while breaking the weakest pair (`-> -0.0422`).
-  - (`E51`, **`HYPOTHESIS`**) Local Functional Compatibility via Function-Derived Directions (`H6_GRADIENT`, fixed 1:1 `FIXED_MEAN_GRADIENT`); tested in Sprint 37 GPU (`R36-P05/P06`).
+  - (`C16`, **`CERTIFIED_INSTANCE_REPORTED`**) Exact rational Walsh-$a_0$ leakage & adverse-fiber structure on `5332 K/W` Step 3000 (`T_13` adverse occupancy `13/13` on both, `L_structured = 0.8728 / 0.8807` with gaps `0.0181 / 0.0334`; `R36-P02/P03 CONFIRMED`).
+  - (`C17`, `CERTIFICATE_REPORTED`) Exact rational cooperative failure input sets $E_{\mathrm{coop}}$ certified in Sprint 37 CPU (`results/sprint37/probe_d/cooperative_failure_sets.json`).
+  - (`C18`, **`FINITE_WITNESS_REPORTED`**) Fixed 2-direction local functional compatibility witness on `5332_W_step3000`: BOTH `H6_GRADIENT` (`+0.5067` on `h6`, `h3_h4 = +0.1781`) and `FIXED_MEAN_GRADIENT` (`+0.4789`, `h3_h4 = +0.0691`) at `-0.001` achieve full compatibility + jackpot (`0` new singleton failures, `R36-P05/P06 CONFIRMED`).
+  - (`E49`, **`CONFIRMED / HOLD`**) Structured Non-Target Bit Leakage: non-target Walsh-1 bit $a_0 \in \{\pm 1\}$ dominates `5332 K/W` `E_add` explosion (`187.5x / 108.9x`) and concentrates 100% (`13/13`) of `T_13` into $G_-$. Track moved to `SUCCESSFUL_HOLD`.
+  - (`E50`, **`MAINTAIN`**) Direction-Dependent Functional Trade-Off: on `5332_W_step3000`, `FULL_GRADIENT -0.001` rescued `h6` (`239 -> 244`) while breaking `h3_h4` (`+0.0449 -> -0.0422`, `NONADD_shift = -0.2414`).
+  - (`E51`, **`CONFIRMED`**) Local Functional Compatibility via Function-Derived Directions (`H6_GRADIENT`, fixed 1:1 `FIXED_MEAN_GRADIENT`), verified in Sprint 37 GPU (`R36-P05/P06 CONFIRMED`).
+  - (`E52..E54`, **`HYPOTHESIS`**) (`E52`) Residual-reduction dominance (`E_add`, `E_mix_res` drop, `noise_share_abs >= 0.70`) in `H6_GRADIENT` recovery (`R37-P02`); (`E53`) Collective alignment gap $\mathcal{A}_W - \mathcal{A}_K \ge 0.10$ across 8 singleton gradients (`R37-P04`); (`E54`) Target-excluding `LOO_SHARED_GRADIENT` cross-head recovery (`R37-P05/P06`).
 - **Novelty Audit**: `NOT_AUDITED` (`publication: FROZEN`)
 
-### 63. `SPECTRA-D-M53..M59` (Candidates) — Flat Walsh Leakage, Structured Bound, Adverse Fiber, Cooperative Failure, Symmetric Response, & Local Compatibility
+### 63. `SPECTRA-D-M53..M59` (`M53..M58: VERIFIED_APPLICATION`, `M59: MAINTAIN`) — Flat Walsh Leakage, Structured Bound, Adverse Fiber, Cooperative Failure, Symmetric Response, & Local Compatibility
 - **Class**: `M`
 - **Statement**:
   - (`M53`) **Flat Walsh Leakage Theorem**: Projecting $z_X = b t_X + c u + w$ onto fixed non-target Walsh mode $u = a_0 \in \{\pm 1\}$ ($b > 0$, $\ell = c/b$, $\chi(x) = t_X(x) u(x) \in \{\pm 1\}$, $e(x) = t_X(x) w(x)/b$) yields $f(x) = 1 + \ell \chi(x) + e(x)$ with exact orthogonal energy $\mathrm{FSNR}^{-1} = \ell^2 + \|e\|_2^2/256$.
@@ -450,6 +452,20 @@
   - (`M56`) **Cooperative Failure Input Set**: $E_{\mathrm{coop}} = \{x : 1+a(x)>0, 1+m(x)>0, 1+a(x)+m(x) \le 0\}$ necessarily satisfies $-1 < a(x) < 0$ and $-1 < m(x) < 0$ on every $x \in E_{\mathrm{coop}}$.
   - (`M57`) **Even–Odd Directional Response Decomposition**: For $f_+ = f(\theta_0 + \epsilon d)$, $f_- = f(\theta_0 - \epsilon d)$, $E_d = \frac{f_+ + f_-}{2} - f_0$ isolates even nonlinear curvature while $R_{\mathrm{odd}} = \frac{f_+ - f_-}{2} - \epsilon j$ isolates odd higher-order remainder, with $f_\pm - (f_0 \pm \epsilon j) = E_d \pm R_{\mathrm{odd}}$.
   - (`M58`) **Model-Nonlinearity vs Rank-Switch Decomposition**: For $q$-th order statistic margin $\rho_q$ with baseline critical input $x_k$, $\Delta \rho_q^\pm = \pm \epsilon j_{x_k} + R_{\mathrm{model}}^\pm + R_{\mathrm{switch}}^\pm$ where $R_{\mathrm{model}}^\pm = (f_\pm(x_k) - f_0(x_k)) \mp \epsilon j_{x_k}$ and $R_{\mathrm{switch}}^\pm = \rho_q^\pm - f_\pm(x_k)$.
-  - (`M59`) **Local Functional Compatibility Constraint**: Simultaneous recovery of failed head $h$ and preservation of all pairs/full mask under $-\epsilon d$ requires aligned local margin derivatives along $d$ with bounded curvature $R_{\mathrm{model}} + R_{\mathrm{switch}}$.
-- **Proof Status**: `DERIVED` (`empirical_application: PENDING` in Sprint 37).
+  - (`M59`, `MAINTAIN`) **Local Functional Compatibility Constraint**: Simultaneous recovery of failed head $h$ and preservation of all pairs/full mask under $-\epsilon d$ requires aligned local margin derivatives along $d$ with bounded curvature $R_{\mathrm{model}} + R_{\mathrm{switch}}$.
+- **Proof Status**: `M53..M58: VERIFIED_APPLICATION` (Sprint 37 CPU+GPU `official 5/5`, `novel 4/4`); `M59: MAINTAIN`.
+- **Novelty Audit**: `NOT_AUDITED` (`publication: FROZEN`)
+
+### 64. `SPECTRA-D-M60..M67` (Candidates) — Singleton Gradient Gram Geometry, Collective Alignment, LOO Shared Direction, Linear-Quantile Budget, & Directional Coalition Interaction
+- **Class**: `M`
+- **Statement**:
+  - (`M60`) **Singleton Gradient Gram Geometry**: Normalized backbone gradients $V = [v_0, \dots, v_7]$ define the $8\times 8$ positive-semidefinite Gram matrix $G = V^\top V$ with top eigenvalue share $\gamma_1 = \lambda_{\max}(G)/8$ and spectral effective rank.
+  - (`M61`) **Common Descent Direction Condition**: A unit direction $u$ simultaneously descends all 8 singleton losses iff $u^\top v_h > 0$ for all $h = 0..7$ (convex cone non-empty when $\min_h (G\mathbf{1})_h > 0$).
+  - (`M62`) **Collective Alignment Index**: $\mathcal{A} = \|\frac{1}{8}\sum_{h=0}^7 v_h\|_2^2 = \frac{1}{64}\mathbf{1}^\top G \mathbf{1} = \frac{1}{8} + \frac{7}{8}\bar c$, where $\bar c = \frac{1}{56}\sum_{i\neq j} G_{ij}$.
+  - (`M63`) **Leave-One-Head-Out (LOO) Shared Descent Direction**: $v_{-h} = (\sum_{j \neq h} v_j) / \|\sum_{j \neq h} v_j\|_2$ tests cross-head shared recovery with strict zero leakage of target head $h$'s gradient.
+  - (`M64`) **Loss-Gradient vs Margin-Gradient Separation**: Quantifies alignment and divergence between BCE loss gradient $g_h$ and quantile-margin directional derivative $j_{h, x_k}$.
+  - (`M65`) **Linear Quantile-Switch vs Nonlinear Margin Budget**: $\Delta \rho_q = A + S_{\mathrm{lin}} + C_{\mathrm{nl}}$ where $A = -\epsilon j_{x_k}$ (baseline critical-input linear gain), $S_{\mathrm{lin}} = \rho_q^{\mathrm{lin}} - (f_0(x_k) - \epsilon j_{x_k})$ (linear quantile switch), and $C_{\mathrm{nl}} = \rho_q^{\mathrm{actual}} - \rho_q^{\mathrm{lin}}$ (nonlinear residual correction).
+  - (`M66`) **Functional Response Matrix**: The $8 \times 3$ matrices $R_{h,d} = \Delta \rho_{95, h}(d)$ and $R^{\mathrm{lin}}_{h,d} = \Delta \rho_{95, h}^{\mathrm{lin}}(d)$ capture per-direction improvement $I_d$, damage $D_d$, sign agreement, and response rank.
+  - (`M67`) **Directional Coalition Non-Additive Attribution**: For a pair $(i,j)$ under perturbation $0 \to 1$ with baseline denominator $b_0$ fixed, writing $f_{\mathrm{ORIG}} = f_{\mathrm{ADD}} + J$ ($f_{\mathrm{ADD}} = (z_i + z_j - z_\varnothing)t_X/b_0$), 2-factor Shapley over `(ADD_0+J_0, ADD_1+J_0, ADD_0+J_1, ADD_1+J_1)` yields exact $\Delta \rho_{95} = \phi_A + \phi_J$.
+- **Proof Status**: `DERIVED` (`empirical_application: PENDING` in Sprint 38).
 - **Novelty Audit**: `NOT_AUDITED` (`publication: FROZEN`)

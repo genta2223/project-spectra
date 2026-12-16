@@ -1,0 +1,42 @@
+{
+  "project": "Project SPECTRA",
+  "round": "Round 37",
+  "sprint": "Sprint 38",
+  "timestamp_utc": "2026-12-16T08:53:58.597629+00:00",
+  "status": "CPU_COMPLETE_GPU_PENDING",
+  "calibration": {
+    "R37-P01": {
+      "status": "PENDING_GPU",
+      "cpu_status": "PASS",
+      "gpu_status": "PENDING",
+      "evidence": "CPU prior-exposure audit + M44/M65/M66/M67 synth controls + lin.rho_95 8/8 repro PASS (0.67s); GPU pending."
+    }
+  },
+  "exploration": {
+    "R37-P02": {
+      "environment": "CPU",
+      "status": "CONFIRMED",
+      "evidence": "5332_W h6 H6_GRADIENT -0.001: E_add 985.07->505.05, E_mix 156.44->79.94, noise_share_abs=0.7932 (>=0.70)."
+    },
+    "R37-P03": {
+      "environment": "GPU_38mask",
+      "status": "PENDING_GPU_EMPTY_MASK",
+      "evidence": "Empty mask (mask_id=0) absent from Sprint 37 37-mask NPZ; deferred without interpolation to Sprint 38 GPU 38-mask run."
+    },
+    "R37-P04": {
+      "environment": "GPU",
+      "status": "PENDING",
+      "evidence": "Awaiting Colab T4 GPU execution of colab_sprint38_d_loo_shared_recovery_probe.py."
+    },
+    "R37-P05": {
+      "environment": "GPU",
+      "status": "PENDING",
+      "evidence": "Awaiting Colab T4 GPU execution of colab_sprint38_d_loo_shared_recovery_probe.py."
+    },
+    "R37-P06": {
+      "environment": "GPU",
+      "status": "PENDING",
+      "evidence": "Awaiting Colab T4 GPU execution of colab_sprint38_d_loo_shared_recovery_probe.py."
+    }
+  }
+}

@@ -1,0 +1,324 @@
+{
+  "schema_version": "1.0",
+  "experiment": "FUNCTIONAL-RESPONSE-SPECTRUM-COMPILER",
+  "sprint": "Sprint 38",
+  "round": "Round 37",
+  "timestamp_utc": "2026-12-16T08:53:58.541129+00:00",
+  "platform": "Windows-10-10.0.26300-SP0",
+  "elapsed_sec": 0.6660721999942325,
+  "cpu_guards": {
+    "stage0_prior_exposure_all_unexposed": true,
+    "sprint37_repro_and_lin_8of8_ok": true,
+    "max_m44_err": 2.3592239273284576e-16,
+    "max_m65_err": 5.551115123125783e-17,
+    "m67_synthetic_controls_pass": true,
+    "optimizer_steps": 0,
+    "all_pass": true
+  },
+  "predictions": {
+    "R37-P01_cpu": "PASS",
+    "R37-P02": "CONFIRMED",
+    "R37-P03": "PENDING_GPU_EMPTY_MASK"
+  },
+  "r37_p02_m44_5332W_h6": {
+    "before": {
+      "b_X": 4.04461484739295,
+      "E_add": 985.0738938857402,
+      "E_Y_a0": 180.32351256429737,
+      "E_mix_res": 156.43694992420964,
+      "E_tot": 1141.5108438099498,
+      "FSNR": 3.6687174670568634
+    },
+    "after": {
+      "b_X": 4.4129820711549455,
+      "E_add": 505.0526780689701,
+      "E_Y_a0": 59.82502472909974,
+      "E_mix_res": 79.93750938151051,
+      "E_tot": 584.9901874504807,
+      "FSNR": 8.522278256278915
+    },
+    "delta_log_FSNR": 0.8428415690951642,
+    "signal_term_2dlogb": 0.17432867705819297,
+    "noise_term_neg_dlogE": 0.6685128920369712,
+    "identity_err": 0.0,
+    "signal_share_abs": 0.2068344555493913,
+    "noise_share_abs": 0.7931655444506086,
+    "E_add_decreased": true,
+    "E_mix_res_decreased": true
+  },
+  "m44_5332W_H6GRAD_all9": {
+    "full": {
+      "before": {
+        "b_X": 7.59272070415318,
+        "E_add": 70.31259982895429,
+        "E_Y_a0": 68.69621342870538,
+        "E_mix_res": 2.1235388264935438,
+        "E_tot": 72.43613865544783,
+        "FSNR": 203.7415113906931
+      },
+      "after": {
+        "b_X": 7.625158881909675,
+        "E_add": 71.50721936125632,
+        "E_Y_a0": 70.82204646606226,
+        "E_mix_res": 1.8598159176563704,
+        "E_tot": 73.3670352789127,
+        "FSNR": 202.87885730767516
+      },
+      "delta_log_FSNR": -0.004243050489625496,
+      "signal_term_2dlogb": 0.008526346052980957,
+      "noise_term_neg_dlogE": -0.012769396542606585,
+      "identity_err": 1.3183898417423734e-16,
+      "signal_share_abs": 0.4003779635628958,
+      "noise_share_abs": 0.5996220364371041,
+      "E_add_decreased": false,
+      "E_mix_res_decreased": true
+    },
+    "h0": {
+      "before": {
+        "b_X": 3.592337363399565,
+        "E_add": 129.9822951197737,
+        "E_Y_a0": 11.942815731439504,
+        "E_mix_res": 30.377581971288677,
+        "E_tot": 160.3598770910624,
+        "FSNR": 20.60148286118961
+      },
+      "after": {
+        "b_X": 3.639837416328198,
+        "E_add": 103.90037222674769,
+        "E_Y_a0": 5.922241913183988,
+        "E_mix_res": 20.714789176065302,
+        "E_tot": 124.61516140281299,
+        "FSNR": 27.216548649857465
+      },
+      "delta_log_FSNR": 0.2784621377849293,
+      "signal_term_2dlogb": 0.026271896018544197,
+      "noise_term_neg_dlogE": 0.252190241766385,
+      "identity_err": 1.1102230246251565e-16,
+      "signal_share_abs": 0.09434638485335249,
+      "noise_share_abs": 0.9056536151466476,
+      "E_add_decreased": true,
+      "E_mix_res_decreased": true
+    },
+    "h1": {
+      "before": {
+        "b_X": 3.6543054240755737,
+        "E_add": 142.51234218462676,
+        "E_Y_a0": 3.7073406776612505,
+        "E_mix_res": 117.69807895336044,
+        "E_tot": 260.21042113798717,
+        "FSNR": 13.137870139677268
+      },
+      "after": {
+        "b_X": 3.742053005630594,
+        "E_add": 92.60614371865742,
+        "E_Y_a0": 1.3768391538861657,
+        "E_mix_res": 83.76219560405109,
+        "E_tot": 176.3683393227085,
+        "FSNR": 20.325405070916688
+      },
+      "delta_log_FSNR": 0.43637267483188164,
+      "signal_term_2dlogb": 0.04745670422984134,
+      "noise_term_neg_dlogE": 0.3889159706020404,
+      "identity_err": 1.1102230246251565e-16,
+      "signal_share_abs": 0.1087526945818151,
+      "noise_share_abs": 0.891247305418185,
+      "E_add_decreased": true,
+      "E_mix_res_decreased": true
+    },
+    "h2": {
+      "before": {
+        "b_X": 3.8322849662508816,
+        "E_add": 165.15365787014815,
+        "E_Y_a0": 0.8444654238264158,
+        "E_mix_res": 62.68998037920731,
+        "E_tot": 227.84363824935548,
+        "FSNR": 16.5013185924408
+      },
+      "after": {
+        "b_X": 3.861829215575197,
+        "E_add": 145.6078280097201,
+        "E_Y_a0": 0.041500838916687155,
+        "E_mix_res": 49.47216346359551,
+        "E_tot": 195.0799914733156,
+        "FSNR": 19.571015679644404
+      },
+      "delta_log_FSNR": 0.17060938748286122,
+      "signal_term_2dlogb": 0.01535947808000263,
+      "noise_term_neg_dlogE": 0.15524990940285877,
+      "identity_err": 1.6653345369377348e-16,
+      "signal_share_abs": 0.09002715680897437,
+      "noise_share_abs": 0.9099728431910257,
+      "E_add_decreased": true,
+      "E_mix_res_decreased": true
+    },
+    "h3": {
+      "before": {
+        "b_X": 2.992246028545196,
+        "E_add": 735.3923726675337,
+        "E_Y_a0": 7.922283351590447,
+        "E_mix_res": 215.77026913059683,
+        "E_tot": 951.1626417981305,
+        "FSNR": 2.4097932266085103
+      },
+      "after": {
+        "b_X": 3.133340353435159,
+        "E_add": 510.9119562903094,
+        "E_Y_a0": 2.642412532668149,
+        "E_mix_res": 170.58429193802752,
+        "E_tot": 681.4962482283369,
+        "FSNR": 3.688006177250406
+      },
+      "delta_log_FSNR": 0.42554503491844026,
+      "signal_term_2dlogb": 0.09215071107979111,
+      "noise_term_neg_dlogE": 0.33339432383864936,
+      "identity_err": 2.220446049250313e-16,
+      "signal_share_abs": 0.21654749443252844,
+      "noise_share_abs": 0.7834525055674716,
+      "E_add_decreased": true,
+      "E_mix_res_decreased": true
+    },
+    "h4": {
+      "before": {
+        "b_X": 5.805702961282805,
+        "E_add": 1071.4618567521197,
+        "E_Y_a0": 123.8073623968399,
+        "E_mix_res": 308.36358849556655,
+        "E_tot": 1379.8254452476863,
+        "FSNR": 6.253532915796429
+      },
+      "after": {
+        "b_X": 5.9992714951158685,
+        "E_add": 823.0401590658328,
+        "E_Y_a0": 121.57257869296629,
+        "E_mix_res": 282.85936142810675,
+        "E_tot": 1105.8995204939395,
+        "FSNR": 8.331464114158281
+      },
+      "delta_log_FSNR": 0.2868926341658684,
+      "signal_term_2dlogb": 0.06559468145820523,
+      "noise_term_neg_dlogE": 0.22129795270766298,
+      "identity_err": 2.220446049250313e-16,
+      "signal_share_abs": 0.2286384300137918,
+      "noise_share_abs": 0.7713615699862083,
+      "E_add_decreased": true,
+      "E_mix_res_decreased": true
+    },
+    "h5": {
+      "before": {
+        "b_X": 6.338007532060146,
+        "E_add": 38.06444084875778,
+        "E_Y_a0": 8.666543987526754,
+        "E_mix_res": 58.10849002689126,
+        "E_tot": 96.17293087564904,
+        "FSNR": 106.92828857704387
+      },
+      "after": {
+        "b_X": 6.378127748402861,
+        "E_add": 30.708740199301282,
+        "E_Y_a0": 5.19322592361366,
+        "E_mix_res": 57.92368289814326,
+        "E_tot": 88.63242309744454,
+        "FSNR": 117.49889161595739
+      },
+      "delta_log_FSNR": 0.09427049092123586,
+      "signal_term_2dlogb": 0.012620296523499558,
+      "noise_term_neg_dlogE": 0.08165019439773655,
+      "identity_err": 2.3592239273284576e-16,
+      "signal_share_abs": 0.13387324495895472,
+      "noise_share_abs": 0.8661267550410453,
+      "E_add_decreased": true,
+      "E_mix_res_decreased": true
+    },
+    "h6": {
+      "before": {
+        "b_X": 4.04461484739295,
+        "E_add": 985.0738938857402,
+        "E_Y_a0": 180.32351256429737,
+        "E_mix_res": 156.43694992420964,
+        "E_tot": 1141.5108438099498,
+        "FSNR": 3.6687174670568634
+      },
+      "after": {
+        "b_X": 4.4129820711549455,
+        "E_add": 505.0526780689701,
+        "E_Y_a0": 59.82502472909974,
+        "E_mix_res": 79.93750938151051,
+        "E_tot": 584.9901874504807,
+        "FSNR": 8.522278256278915
+      },
+      "delta_log_FSNR": 0.8428415690951642,
+      "signal_term_2dlogb": 0.17432867705819297,
+      "noise_term_neg_dlogE": 0.6685128920369712,
+      "identity_err": 0.0,
+      "signal_share_abs": 0.2068344555493913,
+      "noise_share_abs": 0.7931655444506086,
+      "E_add_decreased": true,
+      "E_mix_res_decreased": true
+    },
+    "h7": {
+      "before": {
+        "b_X": 6.269426543265581,
+        "E_add": 208.133841784183,
+        "E_Y_a0": 0.21332616788198777,
+        "E_mix_res": 21.481433742053035,
+        "E_tot": 229.61527552623605,
+        "FSNR": 43.82226542802222
+      },
+      "after": {
+        "b_X": 6.361446133847156,
+        "E_add": 193.97726558564722,
+        "E_Y_a0": 0.6872402716490031,
+        "E_mix_res": 16.762698511652047,
+        "E_tot": 210.73996409729926,
+        "FSNR": 49.15919604674324
+      },
+      "delta_log_FSNR": 0.11492189942963561,
+      "signal_term_2dlogb": 0.029141681966161202,
+      "noise_term_neg_dlogE": 0.0857802174634745,
+      "identity_err": 9.71445146547012e-17,
+      "signal_share_abs": 0.25357814403340984,
+      "noise_share_abs": 0.7464218559665902,
+      "E_add_decreased": true,
+      "E_mix_res_decreased": true
+    }
+  },
+  "m66_summary_5332W": {
+    "FULL_GRADIENT": {
+      "improved_count_actual": 3,
+      "damaged_count_actual": 5,
+      "improved_count_lin": 3,
+      "I_total_improve": 0.18877738407054476,
+      "D_total_damage": 0.17684837548123616,
+      "sign_agreement_rate": 1.0
+    },
+    "H6_GRADIENT": {
+      "improved_count_actual": 8,
+      "damaged_count_actual": 0,
+      "improved_count_lin": 8,
+      "I_total_improve": 1.5315106999512724,
+      "D_total_damage": 0.0,
+      "sign_agreement_rate": 1.0
+    },
+    "FIXED_MEAN_GRADIENT": {
+      "improved_count_actual": 7,
+      "damaged_count_actual": 1,
+      "improved_count_lin": 7,
+      "I_total_improve": 1.0742981926715962,
+      "D_total_damage": 0.005091056672769767,
+      "sign_agreement_rate": 1.0
+    }
+  },
+  "m67_status": {
+    "schema_version": "1.0",
+    "sprint": "Sprint 38",
+    "synthetic_controls": {
+      "add_dominated_ok": true,
+      "nonadd_dominated_ok": true,
+      "zero_margin_tie_ok": true,
+      "all_pass": true
+    },
+    "empty_mask_available_in_s37_npz": false,
+    "R37_P03_status": "PENDING_GPU_EMPTY_MASK",
+    "note": "Sprint 37 perturbed_logits.npz stores 37 masks (full + 8 singletons + 28 pairs) without empty mask (mask_id=0). Per zero-interpolation guard, R37-P03 is deferred to Sprint 38 GPU 38-mask run."
+  }
+}

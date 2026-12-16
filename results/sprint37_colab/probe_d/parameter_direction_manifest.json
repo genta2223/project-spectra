@@ -1,0 +1,128 @@
+{
+  "diag_seed": 37001,
+  "rel_eps": 0.001,
+  "models": {
+    "seed_5332_W_step3000": {
+      "backbone_param_l2_norm": 13.957045998520027,
+      "raw_full_grad_l2_norm": 0.0010249156583911612,
+      "raw_h6_grad_l2_norm": 17.665892041435686,
+      "cos_FULL_vs_H6": 0.11234545221717149,
+      "cos_MEAN_vs_FULL": 0.7457698997997989,
+      "cos_MEAN_vs_H6": 0.7457698760500002,
+      "mean_1to1_symmetry_err": 2.3749798683248002e-08,
+      "rel_eps_checks": {
+        "FULL_GRADIENT": 0.0009999999950859077,
+        "H6_GRADIENT": 0.000999999963615547,
+        "FIXED_MEAN_GRADIENT": 0.00099999994003943
+      },
+      "cross_group_leak_norms": {
+        "FULL_GRADIENT": 0.0,
+        "H6_GRADIENT": 0.0,
+        "FIXED_MEAN_GRADIENT": 0.0
+      },
+      "gemini_aux_8singleton_grad_cosines": {
+        "h0": {
+          "raw_grad_l2_norm": 1.5515941199300711,
+          "cos_with_FULL_GRADIENT": -0.13482826359066624,
+          "cos_with_H6_GRADIENT": 0.4400667180924566
+        },
+        "h1": {
+          "raw_grad_l2_norm": 3.0725868183845497,
+          "cos_with_FULL_GRADIENT": -0.03428143667448861,
+          "cos_with_H6_GRADIENT": 0.5135154248723246
+        },
+        "h2": {
+          "raw_grad_l2_norm": 1.6623365738815332,
+          "cos_with_FULL_GRADIENT": -0.10658954618355594,
+          "cos_with_H6_GRADIENT": 0.41737007176645813
+        },
+        "h3": {
+          "raw_grad_l2_norm": 11.679351559979908,
+          "cos_with_FULL_GRADIENT": 0.004174381270211197,
+          "cos_with_H6_GRADIENT": 0.523729137566907
+        },
+        "h4": {
+          "raw_grad_l2_norm": 6.310471704450368,
+          "cos_with_FULL_GRADIENT": -0.2269749363267308,
+          "cos_with_H6_GRADIENT": 0.43045252003217704
+        },
+        "h5": {
+          "raw_grad_l2_norm": 0.03743732217467789,
+          "cos_with_FULL_GRADIENT": -0.02339443888937015,
+          "cos_with_H6_GRADIENT": 0.25801789525866
+        },
+        "h6": {
+          "raw_grad_l2_norm": 17.665892041435686,
+          "cos_with_FULL_GRADIENT": 0.11234545221717149,
+          "cos_with_H6_GRADIENT": 1.0
+        },
+        "h7": {
+          "raw_grad_l2_norm": 0.07948451134469964,
+          "cos_with_FULL_GRADIENT": 0.08465549418916646,
+          "cos_with_H6_GRADIENT": 0.3076689370911182
+        }
+      }
+    },
+    "seed_5332_K_step3000": {
+      "backbone_param_l2_norm": 14.017514384506477,
+      "raw_full_grad_l2_norm": 0.0007301705075707684,
+      "raw_h6_grad_l2_norm": 0.043675222822700796,
+      "cos_FULL_vs_H6": 0.14737094636611922,
+      "cos_MEAN_vs_FULL": 0.7574202776882321,
+      "cos_MEAN_vs_H6": 0.7574202722778482,
+      "mean_1to1_symmetry_err": 5.41038380763581e-09,
+      "rel_eps_checks": {
+        "FULL_GRADIENT": 0.0009999999672704474,
+        "H6_GRADIENT": 0.000999999965428,
+        "FIXED_MEAN_GRADIENT": 0.001000000006044437
+      },
+      "cross_group_leak_norms": {
+        "FULL_GRADIENT": 0.0,
+        "H6_GRADIENT": 0.0,
+        "FIXED_MEAN_GRADIENT": 0.0
+      },
+      "gemini_aux_8singleton_grad_cosines": {
+        "h0": {
+          "raw_grad_l2_norm": 0.08585701261777738,
+          "cos_with_FULL_GRADIENT": 0.16109485753114514,
+          "cos_with_H6_GRADIENT": -0.5922312897553919
+        },
+        "h1": {
+          "raw_grad_l2_norm": 0.11334556535723662,
+          "cos_with_FULL_GRADIENT": 0.10028239150593934,
+          "cos_with_H6_GRADIENT": -0.0500080855564501
+        },
+        "h2": {
+          "raw_grad_l2_norm": 0.1215003719325105,
+          "cos_with_FULL_GRADIENT": 0.12375557450700676,
+          "cos_with_H6_GRADIENT": -0.6063594255452525
+        },
+        "h3": {
+          "raw_grad_l2_norm": 0.19285684626082905,
+          "cos_with_FULL_GRADIENT": 0.11878603588920604,
+          "cos_with_H6_GRADIENT": -0.5114633742757801
+        },
+        "h4": {
+          "raw_grad_l2_norm": 0.04107976022794756,
+          "cos_with_FULL_GRADIENT": 0.015353840233999492,
+          "cos_with_H6_GRADIENT": 0.34874384490626836
+        },
+        "h5": {
+          "raw_grad_l2_norm": 0.018102695278050328,
+          "cos_with_FULL_GRADIENT": 0.14608969075994047,
+          "cos_with_H6_GRADIENT": 0.3318891227714485
+        },
+        "h6": {
+          "raw_grad_l2_norm": 0.043675222822700796,
+          "cos_with_FULL_GRADIENT": 0.14737094636611922,
+          "cos_with_H6_GRADIENT": 1.0000000000000002
+        },
+        "h7": {
+          "raw_grad_l2_norm": 0.02981024553655662,
+          "cos_with_FULL_GRADIENT": 0.25093062443736747,
+          "cos_with_H6_GRADIENT": 0.2237249640486348
+        }
+      }
+    }
+  }
+}

@@ -2,43 +2,51 @@
   "project": "Project SPECTRA",
   "round": "Round 36",
   "sprint": "Sprint 37",
-  "timestamp_utc": "2026-12-16T08:10:20.622717+00:00",
-  "status": "CPU_COMPLETE_GPU_PENDING",
+  "timestamp_utc": "2026-12-16T08:52:00+00:00",
+  "status": "COMPLETE",
+  "dual_scorecard": {
+    "calibration": "1/1 PASS",
+    "official_exploration": "5/5 CONFIRMED",
+    "excluding_prior_known_result": "4/4 CONFIRMED",
+    "novel_GPU_counterfactual": "2/2 CONFIRMED"
+  },
   "calibration": {
     "R36-P01": {
-      "status": "PENDING_GPU",
+      "status": "PASS",
       "cpu_status": "PASS",
-      "gpu_status": "PENDING",
-      "evidence": "CPU M53..M58 exact rational + 6 synth controls PASS (1.30s); GPU pending."
+      "gpu_status": "PASS",
+      "evidence": "CPU M53..M58 exact rational + 6 synth controls PASS (1.30s); GPU PASS (ref=0.0, fg_repro=True, z=0.0, rel_eps_err=6.00e-11, leak=0.0, mean_sym=2.37e-8, jvp_synth=0.0, m52=True, m57=2.22e-16, m58=5.55e-17, hash_inv=True, rng_inv=True, optimizer_steps=0)."
     }
   },
   "exploration": {
     "R36-P02": {
       "environment": "CPU",
       "status": "CONFIRMED",
-      "evidence": "T_13 adverse-fiber count: 5332_K=13/13, 5332_W=13/13 (both >= 12/13 required)."
+      "evidence": "T_13 adverse-fiber count: 5332_K=13/13, 5332_W=13/13 (both >= 12/13, tie-break independent)."
     },
     "R36-P03": {
       "environment": "CPU",
       "status": "CONFIRMED",
-      "evidence": "L_structured: 5332_K=0.8728 (gap=0.0181), 5332_W=0.8807 (gap=0.0334)."
+      "evidence": "L_structured: 5332_K=0.8728 (gap=0.0181), 5332_W=0.8807 (gap=0.0334); both >= 0.75 with gap <= 0.10."
     },
     "R36-P04": {
       "environment": "CPU",
-      "category": "exploration_reverification",
-      "already_recorded_in_s36_json": true,
       "status": "CONFIRMED",
-      "evidence": "5332_W h6 BACKBONE_GRADIENT -0.001 exact rational: N_lin=243 (<244), N_actual=244 (>=244)."
+      "evidence_status": "RETROSPECTIVE_EXACT_REVERIFICATION",
+      "already_recorded_in_s36_json": true,
+      "novel_prospective_confirmation": false,
+      "evidence": "5332_W h6 BACKBONE_GRADIENT -0.001 exact rational: N_lin=243 (<244), N_actual=244 (>=244); M58 delta=+0.1611 = linear(+0.2274) + R_model(+0.0105) + R_switch(-0.0768)."
     },
     "R36-P05": {
       "environment": "GPU",
-      "status": "PENDING",
-      "evidence": "Awaiting Colab T4 GPU execution of colab_sprint37_d_fixed_functional_compatibility_probe.py."
+      "status": "CONFIRMED",
+      "evidence": "5332_W H6_GRADIENT -0.001 improved h6 rho_95 by +0.5067 (-0.1520 -> +0.3547, N_strict 239 -> 252; >= +0.10 required)."
     },
     "R36-P06": {
       "environment": "GPU",
-      "status": "PENDING",
-      "evidence": "Awaiting Colab T4 GPU execution of colab_sprint37_d_fixed_functional_compatibility_probe.py."
+      "status": "CONFIRMED",
+      "aux_jackpot_zero_new_single_fail": true,
+      "evidence": "BOTH H6_GRADIENT and FIXED_MEAN_GRADIENT at -0.001 satisfied all 3 compatibility conditions + jackpot (0 new singleton failures), recovering h6 (252/256) and lifting weakest pair h3_h4 (+0.1781 / +0.0691) with full_rho100=0.9149 / 0.9064."
     }
   }
 }

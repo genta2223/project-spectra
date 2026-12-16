@@ -1,0 +1,57 @@
+{
+  "project": "Project SPECTRA",
+  "round": "Round 37",
+  "sprint": "Sprint 38",
+  "allowed_statuses": ["CONFIRMED", "FALSIFIED", "NOT_TESTED"],
+  "note": "Zero training updates / zero optimizer steps in both CPU and GPU experiments. Prior-exposure audit moves already-observed lin.rho_95 8/8 improvement into R37-P01 calibration so R37-P02..P06 are strictly unobserved prior to Sprint 38. Fixed relative perturbation norm 0.001 (+/-1) only; LOO_SHARED_GRADIENT uses equal-weight unit-gradient mean excluding target head. CPU and GPU calibrations are recorded independently.",
+  "predictions": [
+    {
+      "id": "R37-P01",
+      "probe": "Probe D",
+      "environment": "CPU+GPU",
+      "category": "calibration",
+      "statement": "CPU (prior-exposure audit, M65..M67 identities, Sprint 37 metric & lin.rho_95 8/8 improvement exact repro, synthetic ADD-dom / NONADD-dom / zero-margin-tie controls) and GPU (4 final models baseline logit exact 0.0, Sprint 37 h6 grad norm & cosine repro <= 0.002, Gram symmetry <= 1e-12 / diag 1 <= 1e-10 / min eig >= -1e-10, M62 identity <= 1e-10, LOO target-head exclusion check, rel eps 0.001 err <= 1e-8, cross-group leak 0.0, JVP synthetic linear control <= 1e-6, M52/M65 checks, zero-dir exact 0.0, model-hash & RNG invariance, optimizer_steps == 0, AST assert == 0) all pass.",
+      "threshold": {"all_cpu_and_gpu_guards_pass": true}
+    },
+    {
+      "id": "R37-P02",
+      "probe": "Probe D",
+      "environment": "CPU",
+      "category": "exploration",
+      "statement": "On 5332_W_step3000 h6 under H6_GRADIENT -0.001 recovery, M44 FSNR budget residual reduction dominates: (1) E_add decreases, (2) E_mix_res decreases, and (3) M44 noise_share_abs >= 0.70.",
+      "threshold": {"E_add_decreases": true, "E_mix_res_decreases": true, "min_noise_share_abs": 0.70}
+    },
+    {
+      "id": "R37-P03",
+      "probe": "Probe D",
+      "environment": "CPU_or_GPU_38mask",
+      "category": "exploration",
+      "statement": "On 5332_W_step3000 weakest pair h3_h4 under M67 4-condition non-additive attribution (baseline denominator fixed), FULL_GRADIENT -0.001 has phi_J^F <= -0.02 AND H6_GRADIENT -0.001 has phi_J^{H6} >= +0.02 (evaluated strictly with empty mask; if empty mask is absent from Sprint 37 NPZ, deferred without interpolation to Sprint 38 GPU 38-mask run).",
+      "threshold": {"max_phi_J_F": -0.02, "min_phi_J_H6": 0.02}
+    },
+    {
+      "id": "R37-P04",
+      "probe": "Probe D",
+      "environment": "GPU",
+      "category": "exploration",
+      "statement": "On BOTH seeds 5331 and 5332 (2/2), collective alignment index A_B = ||(1/8) sum_{h=0}^7 v_{h,B}||_2^2 of the 8 normalized singleton backbone gradients satisfies A_W - A_K >= 0.10.",
+      "threshold": {"required_seeds": 2, "min_alignment_gap": 0.10}
+    },
+    {
+      "id": "R37-P05",
+      "probe": "Probe D",
+      "environment": "GPU",
+      "category": "exploration",
+      "statement": "On 5332_W_step3000, negative perturbation (-0.001) along target-excluding LOO_SHARED_GRADIENT (equal-weight mean of unit gradients of the other 7 singletons) improves h6 rho_95 by at least +0.15 (rho_95,h6^LOO - rho_95,h6^0 >= 0.15).",
+      "threshold": {"min_rho95_gain": 0.15}
+    },
+    {
+      "id": "R37-P06",
+      "probe": "Probe D",
+      "environment": "GPU",
+      "category": "exploration",
+      "statement": "On at least 1 of the 2 fixed targets ([5331, W, h3] and [5332, W, h6]), target-excluding LOO_SHARED_GRADIENT -0.001 simultaneously achieves: (1) baseline insufficient N_target^0 < 244, (2) recovered N_target^LOO >= 244, (3) all 28 pairs preserved (min_p rho_95,p^LOO > 0), (4) zero new failures among initially sufficient singletons, (5) full-retained rho_100^LOO >= 0.75, (6) full-retained both-bit acc >= 0.95.",
+      "threshold": {"min_targets": 1, "total_targets": 2, "strict_min_ok": 244, "min_pair_rho95_gt": 0.0, "max_new_single_fails": 0, "min_full_rho100": 0.75, "min_full_acc": 0.95}
+    }
+  ]
+}
