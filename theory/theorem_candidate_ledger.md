@@ -440,7 +440,9 @@
   - (`E49`, **`CONFIRMED / HOLD`**) Structured Non-Target Bit Leakage: non-target Walsh-1 bit $a_0 \in \{\pm 1\}$ dominates `5332 K/W` `E_add` explosion (`187.5x / 108.9x`) and concentrates 100% (`13/13`) of `T_13` into $G_-$. Track moved to `SUCCESSFUL_HOLD`.
   - (`E50`, **`MAINTAIN`**) Direction-Dependent Functional Trade-Off: on `5332_W_step3000`, `FULL_GRADIENT -0.001` rescued `h6` (`239 -> 244`) while breaking `h3_h4` (`+0.0449 -> -0.0422`, `NONADD_shift = -0.2414`).
   - (`E51`, **`CONFIRMED`**) Local Functional Compatibility via Function-Derived Directions (`H6_GRADIENT`, fixed 1:1 `FIXED_MEAN_GRADIENT`), verified in Sprint 37 GPU (`R36-P05/P06 CONFIRMED`).
-  - (`E52..E54`, **`HYPOTHESIS`**) (`E52`) Residual-reduction dominance (`E_add`, `E_mix_res` drop, `noise_share_abs >= 0.70`) in `H6_GRADIENT` recovery (`R37-P02`); (`E53`) Collective alignment gap $\mathcal{A}_W - \mathcal{A}_K \ge 0.10$ across 8 singleton gradients (`R37-P04`); (`E54`) Target-excluding `LOO_SHARED_GRADIENT` cross-head recovery (`R37-P05/P06`).
+  - (`E52`, **`CONFIRMED`**) Residual-reduction dominance (`E_add 985.07->505.05`, `E_mix_res 156.44->79.94`, `noise_share_abs = 0.7932 >= 0.70`) in `H6_GRADIENT` recovery (`R37-P02 CONFIRMED`).
+  - (`E53`, **`FALSIFIED_AS_UNIVERSAL_CLAIM`**) Collective alignment gap $\mathcal{A}_W - \mathcal{A}_K \ge 0.10$ held on `5332 (+0.2083)` but failed on `5331 (-0.1061)` (`R37-P04 FALSIFIED 1/2`).
+  - (`E54`, **`CONFIRMED_FINITE_INSTANCE`**) Target-excluding `LOO_SHARED_GRADIENT -0.001` recovered `5332_W h6` (`+0.3626`, `239 -> 252`, `min_28pair = +0.2938`, `8/8` improved; `R37-P05/P06 CONFIRMED`), while `5331_W h3` improved (`8/8` improved) without crossing `244` (`240`).
 - **Novelty Audit**: `NOT_AUDITED` (`publication: FROZEN`)
 
 ### 63. `SPECTRA-D-M53..M59` (`M53..M58: VERIFIED_APPLICATION`, `M59: MAINTAIN`) — Flat Walsh Leakage, Structured Bound, Adverse Fiber, Cooperative Failure, Symmetric Response, & Local Compatibility
@@ -456,7 +458,7 @@
 - **Proof Status**: `M53..M58: VERIFIED_APPLICATION` (Sprint 37 CPU+GPU `official 5/5`, `novel 4/4`); `M59: MAINTAIN`.
 - **Novelty Audit**: `NOT_AUDITED` (`publication: FROZEN`)
 
-### 64. `SPECTRA-D-M60..M67` (Candidates) — Singleton Gradient Gram Geometry, Collective Alignment, LOO Shared Direction, Linear-Quantile Budget, & Directional Coalition Interaction
+### 64. `SPECTRA-D-M60..M67` (`VERIFIED_APPLICATION`) — Singleton Gradient Gram Geometry, Collective Alignment, LOO Shared Direction, Linear-Quantile Budget, & Directional Coalition Interaction
 - **Class**: `M`
 - **Statement**:
   - (`M60`) **Singleton Gradient Gram Geometry**: Normalized backbone gradients $V = [v_0, \dots, v_7]$ define the $8\times 8$ positive-semidefinite Gram matrix $G = V^\top V$ with top eigenvalue share $\gamma_1 = \lambda_{\max}(G)/8$ and spectral effective rank.
@@ -467,5 +469,24 @@
   - (`M65`) **Linear Quantile-Switch vs Nonlinear Margin Budget**: $\Delta \rho_q = A + S_{\mathrm{lin}} + C_{\mathrm{nl}}$ where $A = -\epsilon j_{x_k}$ (baseline critical-input linear gain), $S_{\mathrm{lin}} = \rho_q^{\mathrm{lin}} - (f_0(x_k) - \epsilon j_{x_k})$ (linear quantile switch), and $C_{\mathrm{nl}} = \rho_q^{\mathrm{actual}} - \rho_q^{\mathrm{lin}}$ (nonlinear residual correction).
   - (`M66`) **Functional Response Matrix**: The $8 \times 3$ matrices $R_{h,d} = \Delta \rho_{95, h}(d)$ and $R^{\mathrm{lin}}_{h,d} = \Delta \rho_{95, h}^{\mathrm{lin}}(d)$ capture per-direction improvement $I_d$, damage $D_d$, sign agreement, and response rank.
   - (`M67`) **Directional Coalition Non-Additive Attribution**: For a pair $(i,j)$ under perturbation $0 \to 1$ with baseline denominator $b_0$ fixed, writing $f_{\mathrm{ORIG}} = f_{\mathrm{ADD}} + J$ ($f_{\mathrm{ADD}} = (z_i + z_j - z_\varnothing)t_X/b_0$), 2-factor Shapley over `(ADD_0+J_0, ADD_1+J_0, ADD_0+J_1, ADD_1+J_1)` yields exact $\Delta \rho_{95} = \phi_A + \phi_J$.
-- **Proof Status**: `DERIVED` (`empirical_application: PENDING` in Sprint 38).
+- **Proof Status**: `VERIFIED_APPLICATION` (Sprint 38 CPU+GPU: `R37-P01 PASS`, `R37-P02/P05/P06 CONFIRMED`, `R37-P03/P04 FALSIFIED`, `m62=5.55e-17`, `m65=5.55e-17`, `m67 recon=0.0`).
+- **Novelty Audit**: `NOT_AUDITED` (`publication: FROZEN`)
+
+### 65. `SPECTRA-D-C19` & `SPECTRA-D-E55..E59` — Sprint 38 Assets & Modular Tangent Geometry Hypotheses
+- **Class**: `C` (`C19`) / `E` (`E55..E59`) — **Research Track Status**: `fixed_target_directional_recovery = CLOSED_WITH_EMPIRICAL_ASSETS`, `common_descent_convex_geometry = STRONG_PROMOTE`, `modular_functional_origin = STRONG_PROMOTE`
+- **Statement**:
+  - (`C19`, **`FINITE_WITNESS_REPORTED`**) Target-excluding `LOO_SHARED_GRADIENT -0.001` witness on `5332_W_step3000`: recovers `h6` (`239 -> 252`, `+0.3626`) and `h4` (`252`) with `min_28pair = +0.2938`, `full_rho100 = 0.9060`, `8/8` singletons improved.
+  - (`E55..E59`, Candidates): (`E55`) ADD-dominated directional response on `h3_h4` (`FULL phi_A=-0.0820`, `H6 phi_A=+0.1579`, `R37-P03 FALSIFIED`); (`E56`) Linear prediction recovery via quantile recalculation (`M65`); (`E57`) Low-dimensional concentration of 8×3 functional response (`M66`); (`E58`) `EMBED_LN` gradient energy localization observed in Sprint 38 `loo_direction_manifest.json`; (`E59`) Module-resolved common descent & tangent amplification (`R38-P03..P06`).
+- **Novelty Audit**: `NOT_AUDITED` (`publication: FROZEN`)
+
+### 66. `SPECTRA-D-M68..M73` (Candidates) — Common-Descent Convex Hull Dual, Module Gram Decomposition, & Module-Resolved Tangent Response
+- **Class**: `M`
+- **Statement**:
+  - (`M68`) **Common-Descent Convex Hull Dual**: For unit gradients $V = [v_0,\dots,v_7]$ with Gram matrix $G = V^\top V$, the maximum worst-head cosine margin $\Gamma_* = \max_{\|u\|_2 \le 1} \min_h u^\top v_h$ equals the minimum-norm point in the convex hull $\Gamma_* = \min_{p \in \Delta_8} \sqrt{p^\top G p}$ (certified via exact KKT upper/lower bounds $\min_h (Gp)_h / \sqrt{p^\top G p} \le \Gamma_* \le \sqrt{p^\top G p}$).
+  - (`M69`) **Positive-Definite Equalizing Witness**: When $G \succ 0$, $d_{\mathrm{eq}} = V G^{-1} \mathbf{1} / \sqrt{\mathbf{1}^\top G^{-1} \mathbf{1}}$ equalizes all 8 cosines at $\Gamma_{\mathrm{eq}} = 1 / \sqrt{\mathbf{1}^\top G^{-1} \mathbf{1}} \le \Gamma_*$ (with equality iff $G^{-1}\mathbf{1} \ge 0$).
+  - (`M70`) **Equal-Weight Mean Margin & Efficiency Ratio**: $\Gamma_{\mathrm{mean}} = \min_h (G\mathbf{1})_h / \sqrt{\mathbf{1}^\top G \mathbf{1}}$ and efficiency ratio $R_{\mathrm{mean}} = \Gamma_{\mathrm{mean}} / \Gamma_* \le 1$.
+  - (`M71`) **Additive Module Gram Decomposition**: Partitioning backbone parameters disjointly into $E$ (`EMBED_LN`), $M$ (`MLP`), $A$ (`ATTN`) without within-module renormalization gives $G = G^{(E)} + G^{(M)} + G^{(A)}$ with each $G^{(m)} \succeq 0$ and $\mathcal{A} = \mathcal{A}_E + \mathcal{A}_M + \mathcal{A}_A$.
+  - (`M72`) **Module-Constrained Common-Descent Margin & Complementarity**: Solving $\Gamma_m = \min_{p \in \Delta_8} \sqrt{p^\top G^{(m)} p}$ yields $\Gamma_E^2 + \Gamma_M^2 + \Gamma_A^2 \le \Gamma_*^2$ and complementarity index $\mathcal{C}_{\mathrm{mod}} = 1 - (\Gamma_E^2 + \Gamma_M^2 + \Gamma_A^2)/\Gamma_*^2 \in [0, 1]$.
+  - (`M73`) **Module-Resolved Tangent Response Decomposition**: For $d_{\mathrm{avg}} = d_E + d_M + d_A$, linearity of JVP gives $J d_{\mathrm{avg}} = J d_E + J d_M + J d_A$, partitioning concatenated 8-singleton tangent energy into diagonal terms $T_E, T_M, T_A$ and cross-module interaction $X = 2\sum_{m<n}\langle U_m, U_n \rangle$, with amplification $\mathcal{L}_m = q_m / p_m$ and $\mathcal{I}_{\mathrm{tan}} = X / (T_E + T_M + T_A)$.
+- **Proof Status**: `DERIVED` (`empirical_application: PENDING` in Sprint 39).
 - **Novelty Audit**: `NOT_AUDITED` (`publication: FROZEN`)

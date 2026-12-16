@@ -1,0 +1,25 @@
+{
+  "max_ref_logit_diff": 0.0,
+  "ref_logit_tol": 0.0,
+  "ref_logit_match_ok": true,
+  "s37_h6_grad_repro_ok": true,
+  "max_gram_sym_err": 0.0,
+  "max_gram_diag_err": 6.661338147750939e-16,
+  "min_gram_eig": 0.051487927610251484,
+  "max_m62_err": 5.551115123125783e-17,
+  "all_loo_target_excluded": true,
+  "max_zero_dir_diff": 0.0,
+  "max_rel_eps_err": 5.413282365765437e-11,
+  "max_cross_group_leak": 0.0,
+  "jvp_synthetic_linear_control": {
+    "max_abs_err": 0.0,
+    "tol": 1e-06,
+    "pass": true
+  },
+  "all_m52_sandwich_pass": true,
+  "max_m65_err": 5.551115123125783e-17,
+  "all_model_hashes_unchanged": true,
+  "rng_invariance_ok": true,
+  "optimizer_steps": 0,
+  "all_pass": true
+}

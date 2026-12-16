@@ -1,0 +1,33 @@
+{
+  "schema_version": "1.0",
+  "sprint": "Sprint 39",
+  "round": "Round 38",
+  "audited_files": [
+    "results/sprint36_colab/probe_d/colab_sprint36_d_results.json",
+    "results/sprint37_colab/probe_d/colab_sprint37_d_results.json",
+    "results/sprint38_colab/probe_d/colab_sprint38_d_results.json"
+  ],
+  "prediction_checks": {
+    "R38-P02_R_mean_Gamma_star": {
+      "found_keys": [],
+      "prior_exposed": false
+    },
+    "R38-P03_C_mod_module_Gram": {
+      "found_keys": [],
+      "prior_exposed": false
+    },
+    "R38-P04_q_E_module_JVP": {
+      "found_keys": [],
+      "prior_exposed": false
+    },
+    "R38-P05_L_A_ATTN_amplification": {
+      "found_keys": [],
+      "prior_exposed": false
+    },
+    "R38-P06_I_tan_cross_module": {
+      "found_keys": [],
+      "prior_exposed": false
+    }
+  },
+  "all_R38_P02_to_P06_unexposed": true
+}

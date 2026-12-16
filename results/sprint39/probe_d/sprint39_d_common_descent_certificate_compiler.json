@@ -1,0 +1,106 @@
+{
+  "schema_version": "1.0",
+  "experiment": "COMMON-DESCENT-CERTIFICATE-COMPILER",
+  "sprint": "Sprint 39",
+  "round": "Round 38",
+  "phase": "PHASE_A_COMPLETE",
+  "timestamp_utc": "2026-12-16T09:29:45.132121+00:00",
+  "platform": "Windows-10-10.0.26300-SP0",
+  "elapsed_sec": 0.7341868999938015,
+  "cpu_guards": {
+    "stage0_prior_exposure_all_unexposed": true,
+    "all_4_full_gram_certs_pass": true,
+    "max_full_duality_gap": 1.3322676295501878e-15,
+    "synthetic_4_controls_pass": true,
+    "phase_b_executed": false,
+    "phase_b_certs_pass": true,
+    "actual_parameter_perturbations": 0,
+    "optimizer_steps": 0,
+    "all_pass": true
+  },
+  "synthetic_4_controls": {
+    "ctrl1_aligned_ok": true,
+    "ctrl2_orthogonal_ok": true,
+    "ctrl3_antiparallel_zero_ok": true,
+    "ctrl4_module_complementarity_ok": true,
+    "ctrl4_C_mod": 1.0,
+    "all_pass": true
+  },
+  "predictions": {
+    "R38-P01_cpu": "PASS",
+    "R38-P02": "CONFIRMED",
+    "R38-P03": "PENDING_GPU_MODULE_GRAM"
+  },
+  "full_gram_summary": {
+    "seed_5331_K_step3000": {
+      "Gamma_star": 0.6916937393603165,
+      "Gamma_mean": 0.5852046086496552,
+      "R_mean": 0.8460458369781643,
+      "Gamma_eq": 0.6916937393603164,
+      "support": [
+        "h0",
+        "h1",
+        "h2",
+        "h3",
+        "h4",
+        "h5",
+        "h6",
+        "h7"
+      ],
+      "weakest_mean_head": "h1",
+      "duality_gap": 2.220446049250313e-16
+    },
+    "seed_5331_W_step3000": {
+      "Gamma_star": 0.5767003757910408,
+      "Gamma_mean": 0.4204532620350074,
+      "R_mean": 0.7290670852403824,
+      "Gamma_eq": 0.5764556683577622,
+      "support": [
+        "h0",
+        "h1",
+        "h2",
+        "h3",
+        "h5",
+        "h6"
+      ],
+      "weakest_mean_head": "h3",
+      "duality_gap": 5.551115123125783e-16
+    },
+    "seed_5332_K_step3000": {
+      "Gamma_star": 0.38037380972211493,
+      "Gamma_mean": 0.039899390067775424,
+      "R_mean": 0.1048952084711727,
+      "Gamma_eq": 0.36086817777944524,
+      "support": [
+        "h0",
+        "h1",
+        "h2",
+        "h4",
+        "h5",
+        "h6"
+      ],
+      "weakest_mean_head": "h6",
+      "duality_gap": 0.0
+    },
+    "seed_5332_W_step3000": {
+      "Gamma_star": 0.5619502143170267,
+      "Gamma_mean": 0.29136370115956944,
+      "R_mean": 0.5184866803791186,
+      "Gamma_eq": 0.5538893162223221,
+      "support": [
+        "h1",
+        "h2",
+        "h3",
+        "h5",
+        "h7"
+      ],
+      "weakest_mean_head": "h7",
+      "duality_gap": 1.3322676295501878e-15
+    }
+  },
+  "gemini_aux_5332W_2block_cosines": {
+    "within_L0_h0_h3_mean_cos": 0.8152674240946501,
+    "within_L1_h4_h7_mean_cos": 0.3436772351007074,
+    "between_L0_L1_mean_cos": 0.14075746941587186
+  }
+}

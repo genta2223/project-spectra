@@ -2,41 +2,51 @@
   "project": "Project SPECTRA",
   "round": "Round 37",
   "sprint": "Sprint 38",
-  "timestamp_utc": "2026-12-16T08:53:58.597629+00:00",
-  "status": "CPU_COMPLETE_GPU_PENDING",
+  "timestamp_utc": "2026-12-16T09:28:00+00:00",
+  "status": "COMPLETE",
+  "summary_counts": {
+    "calibration_pass": 1,
+    "calibration_total": 1,
+    "exploration_confirmed": 3,
+    "exploration_falsified": 2,
+    "exploration_not_tested": 0,
+    "exploration_total": 5,
+    "exploration_rate_pct": 60.0
+  },
   "calibration": {
     "R37-P01": {
-      "status": "PENDING_GPU",
+      "status": "PASS",
       "cpu_status": "PASS",
-      "gpu_status": "PENDING",
-      "evidence": "CPU prior-exposure audit + M44/M65/M66/M67 synth controls + lin.rho_95 8/8 repro PASS (0.67s); GPU pending."
+      "gpu_status": "PASS",
+      "evidence": "CPU PASS (0.67s); GPU PASS (ref=0.0, s37_repro=True, gram_sym=0.0, gram_diag=6.66e-16, min_eig=0.0515, m62=5.55e-17, all_loo_excluded=True, zero_dir=0.0, rel_eps=5.41e-11, leak=0.0, jvp_synth=0.0, m52=True, m65=5.55e-17, hash_inv=True, rng_inv=True, opt_steps=0)."
     }
   },
   "exploration": {
     "R37-P02": {
       "environment": "CPU",
       "status": "CONFIRMED",
-      "evidence": "5332_W h6 H6_GRADIENT -0.001: E_add 985.07->505.05, E_mix 156.44->79.94, noise_share_abs=0.7932 (>=0.70)."
+      "evidence": "5332_W h6 H6_GRADIENT -0.001: E_add 985.07->505.05, E_mix_res 156.44->79.94, M44 noise_share_abs=0.7932 (>= 0.70)."
     },
     "R37-P03": {
       "environment": "GPU_38mask",
-      "status": "PENDING_GPU_EMPTY_MASK",
-      "evidence": "Empty mask (mask_id=0) absent from Sprint 37 37-mask NPZ; deferred without interpolation to Sprint 38 GPU 38-mask run."
+      "status": "FALSIFIED",
+      "evidence": "Zero-interpolation 38-mask M67 on 5332_W h3_h4: FULL phi_A=-0.0820, phi_J=-0.0050 (>-0.02); H6 phi_A=+0.1579, phi_J=-0.0247 (<+0.02) — ADD-dominated directional response."
     },
     "R37-P04": {
       "environment": "GPU",
-      "status": "PENDING",
-      "evidence": "Awaiting Colab T4 GPU execution of colab_sprint38_d_loo_shared_recovery_probe.py."
+      "status": "FALSIFIED",
+      "evidence": "1/2 seeds: 5331 A_W - A_K = -0.1061 (< +0.10), 5332 A_W - A_K = +0.2083 (>= +0.10)."
     },
     "R37-P05": {
       "environment": "GPU",
-      "status": "PENDING",
-      "evidence": "Awaiting Colab T4 GPU execution of colab_sprint38_d_loo_shared_recovery_probe.py."
+      "status": "CONFIRMED",
+      "evidence": "5332_W target-excluding LOO_SHARED_GRADIENT -0.001 improved h6 rho_95 by +0.3626 (>= +0.15)."
     },
     "R37-P06": {
       "environment": "GPU",
-      "status": "PENDING",
-      "evidence": "Awaiting Colab T4 GPU execution of colab_sprint38_d_loo_shared_recovery_probe.py."
+      "status": "CONFIRMED",
+      "aux_jackpot_both_and_all8": false,
+      "evidence": "1/2 targets passed all 6 conditions: 5332_W h6 recovered (239->252, +0.2106), h4=252 (+0.0339), min_28pair=+0.2938, full=0.9060, 8/8 improved; 5331_W h3=240 (-0.5325), 8/8 improved."
     }
   }
 }

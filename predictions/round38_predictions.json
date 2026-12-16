@@ -1,0 +1,57 @@
+{
+  "project": "Project SPECTRA",
+  "round": "Round 38",
+  "sprint": "Sprint 39",
+  "allowed_statuses": ["CONFIRMED", "FALSIFIED", "NOT_TESTED"],
+  "note": "5332_W h6 recovery-direction search is formally CLOSED. Zero actual parameter perturbations (actual_parameter_perturbations == 0), zero training updates, zero optimizer steps in both CPU and GPU experiments. CPU and GPU calibrations are recorded independently.",
+  "predictions": [
+    {
+      "id": "R38-P01",
+      "probe": "Probe D",
+      "environment": "CPU+GPU",
+      "category": "calibration",
+      "statement": "CPU (prior-exposure audit, M68..M72 identities, convex QP upper/lower bound gap <= 1e-7, synthetic 4 controls: aligned / orthogonal / antiparallel-no-common-descent / module-complementarity) and GPU (4 models baseline logit 0.0, Sprint 38 Gram & module share repro, zero overlap/missing params, M71 Gram additive decomposition <= 1e-10, module Gram PSD min_eig >= -1e-10, direction decomposition rel_err <= 1e-7, JVP synthetic linear control <= 1e-6, M73 per-input JVP additivity rel L2 err <= 1e-5, cross-energy balance rel_err <= 1e-10, model & RNG hash invariance, actual_parameter_perturbations == 0, optimizer_steps == 0, AST assert == 0) all pass.",
+      "threshold": {"all_cpu_and_gpu_guards_pass": true}
+    },
+    {
+      "id": "R38-P02",
+      "probe": "Probe D",
+      "environment": "CPU_Phase_A",
+      "category": "exploration",
+      "statement": "Among the 4 fixed models (5331_K, 5331_W, 5332_K, 5332_W), at least 1 model satisfies equal-weight mean efficiency ratio R_mean = Gamma_mean / Gamma_* <= 0.50 (including Gamma_mean < 0).",
+      "threshold": {"min_models": 1, "max_R_mean": 0.50}
+    },
+    {
+      "id": "R38-P03",
+      "probe": "Probe D",
+      "environment": "CPU_Phase_B",
+      "category": "exploration",
+      "statement": "Among the 4 fixed models, at least 2 models satisfy module convex-geometry complementarity C_mod = 1 - (Gamma_E^2 + Gamma_M^2 + Gamma_A^2) / Gamma_*^2 >= 0.10 certified from Sprint 39 GPU module Gram matrices (PENDING_GPU_MODULE_GRAM in Phase A).",
+      "threshold": {"min_models": 2, "min_C_mod": 0.10}
+    },
+    {
+      "id": "R38-P04",
+      "probe": "Probe D",
+      "environment": "GPU",
+      "category": "exploration",
+      "statement": "On BOTH W models (5331_W, 5332_W: 2/2), unrenormalized module-projected JVP of fixed 8-singleton mean direction d_avg across all 8 singleton masks (baseline b_h fixed) satisfies EMBED_LN tangent energy share q_E = T_E / (T_E + T_M + T_A) >= 0.50.",
+      "threshold": {"required_w_models": 2, "min_q_E": 0.50}
+    },
+    {
+      "id": "R38-P05",
+      "probe": "Probe D",
+      "environment": "GPU",
+      "category": "exploration",
+      "statement": "Among the 4 fixed models, at least 1 model satisfies ATTN functional response amplification ratio L_A = q_A / p_A >= 2.0 (where p_A = ||d_A||_2^2 / ||d_avg||_2^2 > 0).",
+      "threshold": {"min_models": 1, "min_L_A": 2.0}
+    },
+    {
+      "id": "R38-P06",
+      "probe": "Probe D",
+      "environment": "GPU",
+      "category": "exploration",
+      "statement": "Among the 4 fixed models, at least 2 models satisfy normalized cross-module tangent interaction I_tan = (2 * sum_{m<n} <U_m, U_n>) / sum_m ||U_m||_2^2 >= 0.20 across concatenated 8-singleton tangent response vectors U_m.",
+      "threshold": {"min_models": 2, "min_I_tan": 0.20}
+    }
+  ]
+}
