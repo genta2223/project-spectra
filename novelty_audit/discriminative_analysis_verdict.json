@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "analysis_name": "NOVELTY_AUDIT_DRIVEN_DISCRIMINATIVE_ANALYSIS",
+  "timestamp_utc": "2026-12-16T12:57:11.867731+00:00",
+  "execution_mode": "CPU_ONLY_APPEND_ONLY",
+  "new_training_updates": 0,
+  "new_gpu_runs": 0,
+  "diagnostic_perturbations": 0,
+  "new_exploration_predictions": 0,
+  "elapsed_sec": 0.6945864999997866,
+  "analysis_a_discriminates_from_pairwise_conflict": true,
+  "analysis_b_closed_form_exact_all_8": true,
+  "analysis_b_attn_regret_exceeds_grad_energy_share_step2000": 3,
+  "analysis_c_n04_consistent_across_both_definitions": true,
+  "analysis_c_n05_signed_consistent_across_both_definitions": true,
+  "analysis_c_n05_simplex_counts": {
+    "energy_lt_090": 2,
+    "coherent_lt_090": 0
+  },
+  "constraints_and_caveats": [
+    "Derived strictly from archived Sprint 42 Grams (2 seeds x 2 architectures x 2 steps = 8 non-independent checkpoints); no statistical significance tests or p-values claimed.",
+    "Functional Grams K_E, K_M, K_A are evaluated on 8 singleton masks x 256 inputs = 2,048 dimensions (full mask excluded).",
+    "Does not claim universality across all architectures, tasks, or unmasked attention.",
+    "Publication remains FROZEN; this file supports Stage 3 Novelty Audit discrimination only."
+  ]
+}

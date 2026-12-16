@@ -1,0 +1,318 @@
+{
+  "schema_version": "1.0",
+  "analysis": "A_FGRA_PAIRWISE_CONFLICT_COMPARISON",
+  "source_npz_sha256": "d4f8f55e24a4521667bb94b186951617c95f2111f9ba054b03b86ad95611c4b1",
+  "source_certs_sha256": "3384d3c6067afa907b2da085ffa1b755ed82da63d2f6b6f4ee322c75dcc1c267",
+  "summary": {
+    "attn_zero_pairwise_conflict_all_8_cps": true,
+    "attn_positive_dual_regret_all_8_cps": true,
+    "attn_regret_share_ge_040_step2000_count": 3,
+    "discrimination_finding": "ATTN exhibits strictly zero pairwise gradient conflict (C_pair=0, C_severity=0) across all 8 CPs due to structural support separation, yet carries positive dual regret on 8/8 CPs and >=40% of total module dual regret on 3/4 Step-2000 models — a geometric bottleneck invisible to Recon/PCGrad pairwise conflict metrics."
+  },
+  "checkpoints": {
+    "seed_5338_REF_step1000": {
+      "EMBED_LN": {
+        "valid_pairs": 28,
+        "total_pairs": 28,
+        "negative_pairs": 6,
+        "C_pair": 0.21428571428571427,
+        "C_severity": 0.02902408768668916,
+        "min_cosine": -0.26086062831804635,
+        "max_cosine": 0.6383384467277659,
+        "mean_cosine": 0.21220238069337607,
+        "r_m_exact_float": 0.38350934617400434,
+        "q_m_pstar_exact_float": 0.6915178848367337
+      },
+      "MLP": {
+        "valid_pairs": 28,
+        "total_pairs": 28,
+        "negative_pairs": 8,
+        "C_pair": 0.2857142857142857,
+        "C_severity": 0.03520582859369636,
+        "min_cosine": -0.17003713399644144,
+        "max_cosine": 0.7869361600349238,
+        "mean_cosine": 0.18823965777876675,
+        "r_m_exact_float": 0.10976003016111588,
+        "q_m_pstar_exact_float": 0.2657845816618018
+      },
+      "ATTN": {
+        "valid_pairs": 28,
+        "total_pairs": 28,
+        "negative_pairs": 0,
+        "C_pair": 0.0,
+        "C_severity": 0.0,
+        "min_cosine": 0.0,
+        "max_cosine": 0.0,
+        "mean_cosine": 0.0,
+        "r_m_exact_float": 0.5067306236648798,
+        "q_m_pstar_exact_float": 0.04269753350146449
+      }
+    },
+    "seed_5338_REF_step2000": {
+      "EMBED_LN": {
+        "valid_pairs": 28,
+        "total_pairs": 28,
+        "negative_pairs": 13,
+        "C_pair": 0.4642857142857143,
+        "C_severity": 0.11451134918373869,
+        "min_cosine": -0.5000497917640138,
+        "max_cosine": 0.8302976358150493,
+        "mean_cosine": 0.06989031389024576,
+        "r_m_exact_float": 0.20260750072813719,
+        "q_m_pstar_exact_float": 0.3185593120414956
+      },
+      "MLP": {
+        "valid_pairs": 28,
+        "total_pairs": 28,
+        "negative_pairs": 11,
+        "C_pair": 0.39285714285714285,
+        "C_severity": 0.05950928958579389,
+        "min_cosine": -0.3964067890523495,
+        "max_cosine": 0.8264758219923766,
+        "mean_cosine": 0.15325095939796468,
+        "r_m_exact_float": 0.2941001965532083,
+        "q_m_pstar_exact_float": 0.6550030987659938
+      },
+      "ATTN": {
+        "valid_pairs": 28,
+        "total_pairs": 28,
+        "negative_pairs": 0,
+        "C_pair": 0.0,
+        "C_severity": 0.0,
+        "min_cosine": 0.0,
+        "max_cosine": 0.0,
+        "mean_cosine": 0.0,
+        "r_m_exact_float": 0.5032923027186545,
+        "q_m_pstar_exact_float": 0.026437589192510526
+      }
+    },
+    "seed_5338_DEEP_step1000": {
+      "EMBED_LN": {
+        "valid_pairs": 28,
+        "total_pairs": 28,
+        "negative_pairs": 2,
+        "C_pair": 0.07142857142857142,
+        "C_severity": 0.011491173304119659,
+        "min_cosine": -0.20995413001122243,
+        "max_cosine": 0.8716074772851145,
+        "mean_cosine": 0.458303694964361,
+        "r_m_exact_float": 0.21351628451782867,
+        "q_m_pstar_exact_float": 0.764866564976751
+      },
+      "MLP": {
+        "valid_pairs": 28,
+        "total_pairs": 28,
+        "negative_pairs": 2,
+        "C_pair": 0.07142857142857142,
+        "C_severity": 0.0030390191372994964,
+        "min_cosine": -0.058377736207874946,
+        "max_cosine": 0.8425646949568936,
+        "mean_cosine": 0.3875995875319759,
+        "r_m_exact_float": 0.2990428685712124,
+        "q_m_pstar_exact_float": 0.23118553048010773
+      },
+      "ATTN": {
+        "valid_pairs": 28,
+        "total_pairs": 28,
+        "negative_pairs": 0,
+        "C_pair": 0.0,
+        "C_severity": 0.0,
+        "min_cosine": 0.0,
+        "max_cosine": 0.0,
+        "mean_cosine": 0.0,
+        "r_m_exact_float": 0.48744084691095896,
+        "q_m_pstar_exact_float": 0.003947904543141331
+      }
+    },
+    "seed_5338_DEEP_step2000": {
+      "EMBED_LN": {
+        "valid_pairs": 28,
+        "total_pairs": 28,
+        "negative_pairs": 9,
+        "C_pair": 0.32142857142857145,
+        "C_severity": 0.1111454950424871,
+        "min_cosine": -0.7181462306643517,
+        "max_cosine": 0.8976509822719494,
+        "mean_cosine": 0.13091961195429722,
+        "r_m_exact_float": 0.08004661029933888,
+        "q_m_pstar_exact_float": 0.4444006284608662
+      },
+      "MLP": {
+        "valid_pairs": 28,
+        "total_pairs": 28,
+        "negative_pairs": 6,
+        "C_pair": 0.21428571428571427,
+        "C_severity": 0.0919529122764614,
+        "min_cosine": -0.6085423646069331,
+        "max_cosine": 0.8584596739726202,
+        "mean_cosine": 0.181888434480626,
+        "r_m_exact_float": 0.10814167642713447,
+        "q_m_pstar_exact_float": 0.5124926633837349
+      },
+      "ATTN": {
+        "valid_pairs": 28,
+        "total_pairs": 28,
+        "negative_pairs": 0,
+        "C_pair": 0.0,
+        "C_severity": 0.0,
+        "min_cosine": 0.0,
+        "max_cosine": 0.0,
+        "mean_cosine": 0.0,
+        "r_m_exact_float": 0.8118117132735266,
+        "q_m_pstar_exact_float": 0.04310670815539888
+      }
+    },
+    "seed_5339_REF_step1000": {
+      "EMBED_LN": {
+        "valid_pairs": 28,
+        "total_pairs": 28,
+        "negative_pairs": 12,
+        "C_pair": 0.42857142857142855,
+        "C_severity": 0.10578933102442509,
+        "min_cosine": -0.42755162260845564,
+        "max_cosine": 0.8620262893596473,
+        "mean_cosine": 0.1601447197524081,
+        "r_m_exact_float": 0.18063508598836556,
+        "q_m_pstar_exact_float": 0.8379356101653187
+      },
+      "MLP": {
+        "valid_pairs": 28,
+        "total_pairs": 28,
+        "negative_pairs": 7,
+        "C_pair": 0.25,
+        "C_severity": 0.045976736112681445,
+        "min_cosine": -0.4977670181653979,
+        "max_cosine": 0.8878469142281952,
+        "mean_cosine": 0.20191243442845827,
+        "r_m_exact_float": 0.3778932870612836,
+        "q_m_pstar_exact_float": 0.0977754475683015
+      },
+      "ATTN": {
+        "valid_pairs": 28,
+        "total_pairs": 28,
+        "negative_pairs": 0,
+        "C_pair": 0.0,
+        "C_severity": 0.0,
+        "min_cosine": 0.0,
+        "max_cosine": 0.0,
+        "mean_cosine": 0.0,
+        "r_m_exact_float": 0.4414716269503508,
+        "q_m_pstar_exact_float": 0.06428894226637975
+      }
+    },
+    "seed_5339_REF_step2000": {
+      "EMBED_LN": {
+        "valid_pairs": 28,
+        "total_pairs": 28,
+        "negative_pairs": 5,
+        "C_pair": 0.17857142857142858,
+        "C_severity": 0.0172427454872628,
+        "min_cosine": -0.25412613050185495,
+        "max_cosine": 0.7751482836210465,
+        "mean_cosine": 0.26317527759234915,
+        "r_m_exact_float": 0.2773224882501588,
+        "q_m_pstar_exact_float": 0.6378715003410894
+      },
+      "MLP": {
+        "valid_pairs": 28,
+        "total_pairs": 28,
+        "negative_pairs": 7,
+        "C_pair": 0.25,
+        "C_severity": 0.03303561098900017,
+        "min_cosine": -0.39257456997288176,
+        "max_cosine": 0.9309757406300279,
+        "mean_cosine": 0.1966477198610949,
+        "r_m_exact_float": 0.20598987724725512,
+        "q_m_pstar_exact_float": 0.35080035101534957
+      },
+      "ATTN": {
+        "valid_pairs": 28,
+        "total_pairs": 28,
+        "negative_pairs": 0,
+        "C_pair": 0.0,
+        "C_severity": 0.0,
+        "min_cosine": 0.0,
+        "max_cosine": 0.0,
+        "mean_cosine": 0.0,
+        "r_m_exact_float": 0.516687634502586,
+        "q_m_pstar_exact_float": 0.011328148643560952
+      }
+    },
+    "seed_5339_DEEP_step1000": {
+      "EMBED_LN": {
+        "valid_pairs": 28,
+        "total_pairs": 28,
+        "negative_pairs": 9,
+        "C_pair": 0.32142857142857145,
+        "C_severity": 0.12211156481068218,
+        "min_cosine": -0.6453953670228305,
+        "max_cosine": 0.9402354260607562,
+        "mean_cosine": 0.2142610504492275,
+        "r_m_exact_float": 0.3906298783992486,
+        "q_m_pstar_exact_float": 0.48972914201892337
+      },
+      "MLP": {
+        "valid_pairs": 28,
+        "total_pairs": 28,
+        "negative_pairs": 4,
+        "C_pair": 0.14285714285714285,
+        "C_severity": 0.031308614957681065,
+        "min_cosine": -0.23494748767820123,
+        "max_cosine": 0.9585535624709699,
+        "mean_cosine": 0.31272731280706967,
+        "r_m_exact_float": 0.3831081583285686,
+        "q_m_pstar_exact_float": 0.5091810895882608
+      },
+      "ATTN": {
+        "valid_pairs": 28,
+        "total_pairs": 28,
+        "negative_pairs": 0,
+        "C_pair": 0.0,
+        "C_severity": 0.0,
+        "min_cosine": 0.0,
+        "max_cosine": 0.0,
+        "mean_cosine": 0.0,
+        "r_m_exact_float": 0.22626196327218281,
+        "q_m_pstar_exact_float": 0.0010897683928157834
+      }
+    },
+    "seed_5339_DEEP_step2000": {
+      "EMBED_LN": {
+        "valid_pairs": 28,
+        "total_pairs": 28,
+        "negative_pairs": 10,
+        "C_pair": 0.35714285714285715,
+        "C_severity": 0.08878075137876616,
+        "min_cosine": -0.4115901214743133,
+        "max_cosine": 0.8421345795506374,
+        "mean_cosine": 0.24132761238228725,
+        "r_m_exact_float": 0.22026004115042633,
+        "q_m_pstar_exact_float": 0.737075857588464
+      },
+      "MLP": {
+        "valid_pairs": 28,
+        "total_pairs": 28,
+        "negative_pairs": 4,
+        "C_pair": 0.14285714285714285,
+        "C_severity": 0.0035349207734628406,
+        "min_cosine": -0.04660156853110087,
+        "max_cosine": 0.8084164738008219,
+        "mean_cosine": 0.363606734299105,
+        "r_m_exact_float": 0.6144853752341232,
+        "q_m_pstar_exact_float": 0.24818574586538866
+      },
+      "ATTN": {
+        "valid_pairs": 28,
+        "total_pairs": 28,
+        "negative_pairs": 0,
+        "C_pair": 0.0,
+        "C_severity": 0.0,
+        "min_cosine": 0.0,
+        "max_cosine": 0.0,
+        "mean_cosine": 0.0,
+        "r_m_exact_float": 0.1652545836154505,
+        "q_m_pstar_exact_float": 0.014738396546147335
+      }
+    }
+  }
+}
