@@ -1,0 +1,21 @@
+{
+  "max_ref_logit_diff": 0.0,
+  "ref_logit_tol": 0.0,
+  "ref_logit_match_ok": true,
+  "max_zero_dir_diff": 0.0,
+  "zero_dir_exact_ok": true,
+  "max_rel_eps_err": 4.719681286416422e-11,
+  "rel_eps_ok": true,
+  "max_cross_group_leak": 0.0,
+  "cross_group_leak_ok": true,
+  "jvp_synthetic_linear_control": {
+    "max_abs_err": 0.0,
+    "tol": 1e-06,
+    "pass": true
+  },
+  "all_m52_sandwich_pass": true,
+  "all_model_hashes_unchanged": true,
+  "rng_invariance_ok": true,
+  "optimizer_steps": 0,
+  "all_pass": true
+}

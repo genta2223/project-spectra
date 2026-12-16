@@ -1,0 +1,58 @@
+{
+  "project": "Project SPECTRA",
+  "round": "Round 36",
+  "sprint": "Sprint 37",
+  "allowed_statuses": ["CONFIRMED", "FALSIFIED", "NOT_TESTED"],
+  "note": "Zero training updates / zero optimizer steps in both CPU and GPU experiments. Fixed relative perturbation norm 0.001 (+/-1) only; FIXED_MEAN_GRADIENT uses fixed 1:1 normalized average. CPU and GPU calibrations are recorded independently.",
+  "predictions": [
+    {
+      "id": "R36-P01",
+      "probe": "Probe D",
+      "environment": "CPU+GPU",
+      "category": "calibration",
+      "statement": "CPU (M53..M58 exact rational identities, Sprint 36 metric repro, Walsh projection & Parseval, synthetic 6 controls) and GPU (5332 W/K baseline logit exact match 0.0, FULL_GRADIENT manifest & h6 recovery / weakest-pair failure reproduction, relative eps 0.001, cross-group leak 0.0, fixed 1:1 mean, JVP synthetic linear control <= 1e-6, M52/M57/M58 checks, model-hash & RNG invariance, optimizer_steps == 0, AST assert == 0) all pass.",
+      "threshold": {"all_cpu_and_gpu_guards_pass": true}
+    },
+    {
+      "id": "R36-P02",
+      "probe": "Probe D",
+      "environment": "CPU",
+      "category": "exploration",
+      "statement": "On BOTH 5332_K_full_step3000 and 5332_W_full_step3000 (2/2), at least 12 of the 13 lowest actual-margin inputs T_13 (ascending input-ID tie-break, with tie-break-independent bounds recorded) belong to the adverse fiber G_- = {x : ell * chi(x) = -|ell|}.",
+      "threshold": {"required_models": 2, "min_adverse_count_of_13": 12}
+    },
+    {
+      "id": "R36-P03",
+      "probe": "Probe D",
+      "environment": "CPU",
+      "category": "exploration",
+      "statement": "On BOTH 5332_K_full_step3000 and 5332_W_full_step3000 (2/2), M54 structured lower bound L_structured = 1 - |ell| - ||e||_inf satisfies L_structured >= 0.75 and 0 <= rho_100 - L_structured <= 0.10.",
+      "threshold": {"required_models": 2, "min_L_structured": 0.75, "max_gap": 0.10}
+    },
+    {
+      "id": "R36-P04",
+      "probe": "Probe D",
+      "environment": "CPU",
+      "category": "exploration_reverification",
+      "already_recorded_in_s36_json": true,
+      "statement": "On fixed target 5332_W_step3000, h6, BACKBONE_GRADIENT, eps = -0.001, first-order JVP prediction f_lin = f_0 - 0.001*j has exact strict count N_lin < 244 while actual forward has N_actual >= 244 (exact rational reverification + M57/M58 nonlinear & rank-switch decomposition).",
+      "threshold": {"N_lin_max": 243, "N_actual_min": 244}
+    },
+    {
+      "id": "R36-P05",
+      "probe": "Probe D",
+      "environment": "GPU",
+      "category": "exploration",
+      "statement": "On 5332_W_step3000, negative perturbation (-0.001, baseline b_X fixed) along new fixed direction H6_GRADIENT improves h6 rho_95 by at least +0.10 (rho_95,h6^- - rho_95,h6^0 >= 0.10).",
+      "threshold": {"min_rho95_improvement": 0.10}
+    },
+    {
+      "id": "R36-P06",
+      "probe": "Probe D",
+      "environment": "GPU",
+      "category": "exploration",
+      "statement": "On 5332_W_step3000, negative perturbation (-0.001) along at least one of the 2 new fixed directions (H6_GRADIENT, FIXED_MEAN_GRADIENT) simultaneously achieves: (1) N_h6^strict >= 244, (2) all 28 pairs preserved (min_p rho_95,p > 0), and (3) full-retained margin preserved (rho_100,full >= 0.75).",
+      "threshold": {"min_h6_strict": 244, "min_pair_rho95_gt": 0.0, "min_full_rho100": 0.75}
+    }
+  ]
+}

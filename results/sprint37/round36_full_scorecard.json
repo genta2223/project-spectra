@@ -1,0 +1,44 @@
+{
+  "project": "Project SPECTRA",
+  "round": "Round 36",
+  "sprint": "Sprint 37",
+  "timestamp_utc": "2026-12-16T08:10:20.622717+00:00",
+  "status": "CPU_COMPLETE_GPU_PENDING",
+  "calibration": {
+    "R36-P01": {
+      "status": "PENDING_GPU",
+      "cpu_status": "PASS",
+      "gpu_status": "PENDING",
+      "evidence": "CPU M53..M58 exact rational + 6 synth controls PASS (1.30s); GPU pending."
+    }
+  },
+  "exploration": {
+    "R36-P02": {
+      "environment": "CPU",
+      "status": "CONFIRMED",
+      "evidence": "T_13 adverse-fiber count: 5332_K=13/13, 5332_W=13/13 (both >= 12/13 required)."
+    },
+    "R36-P03": {
+      "environment": "CPU",
+      "status": "CONFIRMED",
+      "evidence": "L_structured: 5332_K=0.8728 (gap=0.0181), 5332_W=0.8807 (gap=0.0334)."
+    },
+    "R36-P04": {
+      "environment": "CPU",
+      "category": "exploration_reverification",
+      "already_recorded_in_s36_json": true,
+      "status": "CONFIRMED",
+      "evidence": "5332_W h6 BACKBONE_GRADIENT -0.001 exact rational: N_lin=243 (<244), N_actual=244 (>=244)."
+    },
+    "R36-P05": {
+      "environment": "GPU",
+      "status": "PENDING",
+      "evidence": "Awaiting Colab T4 GPU execution of colab_sprint37_d_fixed_functional_compatibility_probe.py."
+    },
+    "R36-P06": {
+      "environment": "GPU",
+      "status": "PENDING",
+      "evidence": "Awaiting Colab T4 GPU execution of colab_sprint37_d_fixed_functional_compatibility_probe.py."
+    }
+  }
+}

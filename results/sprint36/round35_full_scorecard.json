@@ -2,41 +2,49 @@
   "project": "Project SPECTRA",
   "round": "Round 35",
   "sprint": "Sprint 36",
-  "timestamp_utc": "2026-12-16T07:42:01.842234+00:00",
-  "status": "CPU_COMPLETE_GPU_PENDING",
+  "timestamp_utc": "2026-12-16T08:08:00+00:00",
+  "status": "COMPLETE",
+  "summary_counts": {
+    "calibration_pass": 1,
+    "calibration_total": 1,
+    "exploration_confirmed": 5,
+    "exploration_falsified": 0,
+    "exploration_not_tested": 0,
+    "exploration_total": 5
+  },
   "calibration": {
     "R35-P01": {
-      "status": "PENDING_GPU",
+      "status": "PASS",
       "cpu_status": "PASS",
-      "gpu_status": "PENDING",
-      "evidence": "CPU Stage 0 P06 audit + M47..M50 exact rational + synth controls PASS (1.11s); GPU pending."
+      "gpu_status": "PASS",
+      "evidence": "CPU Stage 0 P06 audit + M47..M50 exact rational + synth controls PASS (1.11s); GPU PASS (ref=0.0, z=0.0, jvp_synth=0.0, rel_eps_err=4.72e-11, leak=0.0, m52=True, hash_inv=True, rng_inv=True, optimizer_steps=0)."
     }
   },
   "exploration": {
     "R35-P02": {
       "environment": "CPU",
       "status": "CONFIRMED",
-      "evidence": "5332 K N_eff ratio=1.5794, 5332 W N_eff ratio=1.5572 (both >= 1.50 required)."
+      "evidence": "5332 K N_eff ratio=1.579x, 5332 W N_eff ratio=1.557x (both >= 1.50); E_Y_a0 = 98.69% (5332 K) and 97.70% (5332 W) of E_add."
     },
     "R35-P03": {
       "environment": "CPU",
       "status": "CONFIRMED",
-      "evidence": "3/4 failed singletons rescued by mixed-residual removal (['5331_W_h3', '5332_W_h4', '5332_W_h6']); >= 2/4 required."
+      "evidence": "3/4 failed singletons rescued by mixed-residual removal (5331_W_h3: 236->256, 5332_W_h4: 240->256, 5332_W_h6: 239->254; >= 2/4 required)."
     },
     "R35-P04": {
       "environment": "CPU",
       "status": "CONFIRMED",
-      "evidence": "3/4 failed singletons survive SCALE_ONLY while failing ACTUAL_FINAL (['5331_W_h3', '5332_W_h4', '5332_W_h6']); >= 2/4 required."
+      "evidence": "3/4 failed singletons survive SCALE_ONLY while failing ACTUAL_FINAL under exact squared comparison (5331_W_h3: 246 vs 236, 5332_W_h4: 256 vs 240, 5332_W_h6: 256 vs 239; >= 2/4 required)."
     },
     "R35-P05": {
       "environment": "GPU",
-      "status": "PENDING",
-      "evidence": "Awaiting Colab T4 GPU execution of colab_sprint36_d_directional_parameter_reserve_probe.py."
+      "status": "CONFIRMED",
+      "evidence": "12/12 perturbation conditions on 5332 K & W full-retained maintained rho_100^actual >= 0.75 (min_rho100_actual = 0.8668)."
     },
     "R35-P06": {
       "environment": "GPU",
-      "status": "PENDING",
-      "evidence": "Awaiting Colab T4 GPU execution of colab_sprint36_d_directional_parameter_reserve_probe.py."
+      "status": "CONFIRMED",
+      "evidence": "2/2 seeds satisfied D_K(d) < D_W(d) on >= 2/3 directions (5331: 2/3 [BB_ISO, HD_ISO]; 5332: 2/3 [BB_ISO, BB_GRAD])."
     }
   }
 }

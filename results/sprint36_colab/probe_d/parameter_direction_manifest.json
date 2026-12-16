@@ -1,0 +1,66 @@
+{
+  "diag_seed": 36001,
+  "rel_eps": 0.001,
+  "models": {
+    "seed_5331_K_step3000": {
+      "backbone_param_l2_norm": 12.189675336071721,
+      "head_param_l2_norm": 1.2367130523064436,
+      "raw_grad_l2_norm": 0.002645501938092226,
+      "rel_eps_checks": {
+        "BACKBONE_ISOTROPIC": 0.0009999999564043018,
+        "READOUT_ISOTROPIC": 0.0009999999729910724,
+        "BACKBONE_GRADIENT": 0.0010000000471968129
+      },
+      "cross_group_leak_norms": {
+        "BACKBONE_ISOTROPIC_head": 0.0,
+        "READOUT_ISOTROPIC_bb": 0.0,
+        "BACKBONE_GRADIENT_head": 0.0
+      }
+    },
+    "seed_5331_W_step3000": {
+      "backbone_param_l2_norm": 12.152507224139539,
+      "head_param_l2_norm": 1.2291839390528447,
+      "raw_grad_l2_norm": 0.0022320520770709317,
+      "rel_eps_checks": {
+        "BACKBONE_ISOTROPIC": 0.0010000000333404127,
+        "READOUT_ISOTROPIC": 0.000999999984507722,
+        "BACKBONE_GRADIENT": 0.0009999999592057815
+      },
+      "cross_group_leak_norms": {
+        "BACKBONE_ISOTROPIC_head": 0.0,
+        "READOUT_ISOTROPIC_bb": 0.0,
+        "BACKBONE_GRADIENT_head": 0.0
+      }
+    },
+    "seed_5332_K_step3000": {
+      "backbone_param_l2_norm": 14.017514384506477,
+      "head_param_l2_norm": 1.24600015203442,
+      "raw_grad_l2_norm": 0.0007301705075707684,
+      "rel_eps_checks": {
+        "BACKBONE_ISOTROPIC": 0.0009999999836165815,
+        "READOUT_ISOTROPIC": 0.0009999999999397715,
+        "BACKBONE_GRADIENT": 0.0009999999622682747
+      },
+      "cross_group_leak_norms": {
+        "BACKBONE_ISOTROPIC_head": 0.0,
+        "READOUT_ISOTROPIC_bb": 0.0,
+        "BACKBONE_GRADIENT_head": 0.0
+      }
+    },
+    "seed_5332_W_step3000": {
+      "backbone_param_l2_norm": 13.957045998520027,
+      "head_param_l2_norm": 1.2392922019779018,
+      "raw_grad_l2_norm": 0.0010249156583911612,
+      "rel_eps_checks": {
+        "BACKBONE_ISOTROPIC": 0.001000000013342265,
+        "READOUT_ISOTROPIC": 0.0010000000130496462,
+        "BACKBONE_GRADIENT": 0.0010000000086443624
+      },
+      "cross_group_leak_norms": {
+        "BACKBONE_ISOTROPIC_head": 0.0,
+        "READOUT_ISOTROPIC_bb": 0.0,
+        "BACKBONE_GRADIENT_head": 0.0
+      }
+    }
+  }
+}

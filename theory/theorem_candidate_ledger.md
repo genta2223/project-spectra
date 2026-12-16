@@ -413,20 +413,43 @@
 - **Class**: `C` (`C15`) / `E` (`E45..E48`) — **Research Track Status**: Track A/B/C = `SUCCESSFUL_HOLD`, Track D (fixed K/W withdrawal) = `CLOSED_WITH_EMPIRICAL_ASSETS`, Track E (Residual Tail & Parameter Geometry) = `STRONG_PROMOTE`
 - **Statement**:
   - (`C15`) Exact rational orthogonal dispersion gap on Step-2000 unweighted $Q$: $\Delta_\perp(5332) = 0.1875$ vs $\Delta_\perp(5330) = 0.0374$, $\Delta_\perp(5331) = 0.0288$ (exact gap `+0.1501 >= +0.0500`, `R34-P02 CONFIRMED`); weighted $C_0$ top-1 SVD vs `INCIDENCE_MEAN` gap $g_s = 0.000087 (5331), 0.004329 (5332) \le 0.02$ (`R34-P03 CONFIRMED`).
-  - (`E45`, **`STRONG_SUPPORT`**) Separation of FSNR and Negative-Tail Shape: `5332 K` full-retained FSNR fell `12.66x` while $\rho_{100}$ dropped only `0.0569` (`0.9477 -> 0.8908`), pointing to residual flattening rather than negative-tail concentration.
-  - (`E46`, **`REPLICATED`**) Singleton Withdrawal Erosion on Fresh Seeds: same-seed `K` vs `W` at Step 3000 yielded median singleton reserve gap `M_{1,K} - M_{1,W} = +0.2916 (5331), +0.3713 (5332) >= +0.15` (`R34-P05 CONFIRMED 2/2`), with `5332 W` losing `3/8` singletons (`h3, h4, h6`) and `5331 W` losing `1/8` (`h3`) while preserving `P_2 = 1.0`, `N_shock = 0`, `N_bad_full_trajectory = 0` (`R34-P06 CONFIRMED_AFTER_EVALUATOR_CORRECTION`).
-  - (`E47`, **`HYPOTHESIS`**) Additive–Mixed Residual Cooperation in Singleton Failure: tested via `M50` (`R35-P03`) and energy-matched `SCALE_ONLY / SHAPE_ONLY` (`R35-P04`) in Sprint 36 CPU.
-  - (`E48`, **`HYPOTHESIS`**) Separation of Logit Margin Reserve and Directional Parameter Sensitivity: tested via zero-training JVP & fixed `±0.001` parameter perturbation (`M51/M52`, `R35-P05/P06`) in Sprint 36 GPU.
+  - (`E45`, **`CONFIRMED`**) Separation of FSNR and Negative-Tail Shape: `5332 K/W` full-retained FSNR fell sharply while $N_{\mathrm{eff}}$ increased `1.579x / 1.557x` (`R35-P02 CONFIRMED`) due to non-target flat mode $a_0$ (`98.69% / 97.70%` of `E_add`), buffering $\rho_{100}$ (`0.8908`).
+  - (`E46`, **`CLOSED_WITH_ASSETS`**) Singleton Withdrawal Erosion on Fresh Seeds: same-seed `K` vs `W` at Step 3000 yielded median singleton reserve gap `M_{1,K} - M_{1,W} = +0.2916 (5331), +0.3713 (5332) >= +0.15` (`R34-P05 CONFIRMED 2/2`), with `5332 W` losing `3/8` singletons (`h3, h4, h6`) and `5331 W` losing `1/8` (`h3`) while preserving `P_2 = 1.0`, `N_shock = 0`, `N_bad_full_trajectory = 0` (`R34-P06 CONFIRMED_AFTER_EVALUATOR_CORRECTION`).
+  - (`E47`, **`CONFIRMED (3/4)`**) Additive–Mixed Residual Cooperation in Singleton Failure: verified via `M50` (`R35-P03 CONFIRMED 3/4`) and exact squared-comparison `SCALE_ONLY / SHAPE_ONLY` (`R35-P04 CONFIRMED 3/4`) on `5331_W_h3, 5332_W_h4, 5332_W_h6`.
+  - (`E48`, **`SUPPORTED`**) Separation of Logit Margin Reserve and Directional Parameter Sensitivity: verified via zero-training JVP & fixed `±0.001` parameter perturbation (`M51/M52`, `R35-P05 CONFIRMED 12/12 [min=0.8668]`, `R35-P06 CONFIRMED 2/2`).
 - **Novelty Audit**: `NOT_AUDITED` (`publication: FROZEN`)
 
-### 61. `SPECTRA-D-M47..M52` (Candidates) — Spectral Direction Alignment, Tail Concentration, Scale–Shape Budget, Additive–Mixed Tail Attribution, & Parameter-Space Sandwich
+### 61. `SPECTRA-D-M47..M52` (`VERIFIED` / `VERIFIED_APPLICATION`) — Spectral Direction Alignment, Tail Concentration, Scale–Shape Budget, Additive–Mixed Tail Attribution, & Parameter-Space Sandwich
 - **Class**: `M`
 - **Statement**:
   - (`M47`) **Spectral Direction Alignment Upper Bound**: For unit direction $v$ and positive-semidefinite Gram matrix $G = C_0 C_0^\top$ with top eigenvalues $\lambda_1 > \lambda_2$ and gap $g = (\lambda_1 - v^\top G v) / \operatorname{tr}(G)$, the angle $\theta$ between $v$ and the top eigenvector $u_1$ satisfies $\sin^2\theta \le g \cdot \operatorname{tr}(G) / (\lambda_1 - \lambda_2)$.
   - (`M48`) **Negative-Tail Concentration Factors**: For signed normalized residual $e(x) = t_X(x) r(x) / b$ with RMS $\sigma_e = \sqrt{\frac{1}{256}\sum_x e(x)^2} = \mathrm{FSNR}^{-1/2}$, define $\kappa_{100} = q_{(256)}(-e)/\sigma_e$, $\kappa_{95} = q_{(244)}(-e)/\sigma_e$, and effective support $N_{\mathrm{eff}} = (\sum e_x^2)^2 / \sum e_x^4$. Then $\rho_{100} = 1 - \sigma_e \kappa_{100}$ and $\rho_{95} = 1 - \sigma_e \kappa_{95}$.
   - (`M49`) **Scale–Shape Margin Budget**: Across $t_0 \to t_1$, $\Delta(1 - \rho_q) = \sigma_1 \kappa_1 - \sigma_0 \kappa_0 = B_{\mathrm{scale}} + B_{\mathrm{shape}}$ with $B_{\mathrm{scale}} = \frac{\kappa_0+\kappa_1}{2}(\sigma_1 - \sigma_0)$ and $B_{\mathrm{shape}} = \frac{\sigma_0+\sigma_1}{2}(\kappa_1 - \kappa_0)$ (shape compensation ratio $C_{\mathrm{shape}} = -B_{\mathrm{shape}} / B_{\mathrm{scale}}$ when $B_{\mathrm{scale}} > 0$).
-  - (`M50`) **Additive–Mixed Tail Attribution**: Decomposing $e = a + m$ (additive + cross-token mixed residual), evaluating `CLEAN (1)`, `ADD_RES_ONLY (1+a)`, `MIX_RES_ONLY (1+m)`, `FULL_RES (1+a+m)` yields exact 2-factor Shapley attributions $\phi_A, \phi_M$ and tail synergy $I_{\mathrm{tail}}$.
+  - (`M50`) **Additive–Mixed Tail Attribution**: Decomposing $e = a + m$ (additive + cross-token mixed residual), evaluating `CLEAN (1)`, `ADD_RES_ONLY (1+a)`, `MIX_RES_ONLY (1+m)`, `FULL_RES (1+a+m)` yields exact 2-factor Shapley attributions $\phi_A, \phi_M$ and tail synergy $I_{\mathrm{tail}}$ (distinguishing `I_tail_count`, `I_tail_rho95`, `I_tail_rho100`).
   - (`M51`) **Directional Parameter Functional Margin**: With baseline $b_X(\theta_0)$ fixed, first-order JVP $j_x(d) = D_\theta f_x(\theta_0)[d]$ defines linear prediction $f_{\mathrm{lin}}(x; \pm\epsilon d) = f_0(x) \pm \epsilon j_x(d)$ and directional sensitivity $\mathcal{S}_{q,S}(d)$ vs adverse-direction loss $D_{q,S}(d)$.
   - (`M52`) **First-Order Residual Sandwich**: Defining $\delta_{\epsilon,d} = \|f_{\mathrm{actual}} - f_{\mathrm{lin}}\|_\infty$ over $x \in \{0..255\}$, exact strict counts and margins satisfy $N_{\mathrm{lin}}^- \le N_{\mathrm{actual}} \le N_{\mathrm{lin}}^+$ and $|\rho_q^{\mathrm{actual}} - \rho_q^{\mathrm{lin}}| \le \delta_{\epsilon,d}$.
-- **Proof Status**: `DERIVED` (`empirical_application: PENDING` in Sprint 36).
+- **Proof Status**: `VERIFIED` / `VERIFIED_APPLICATION` (Sprint 36 CPU+GPU `6/6` sweep: `R35-P01 PASS`, `R35-P02..P06 CONFIRMED`; `M47` `5330/5331/5332` angles `1.23°/0.54°/4.23°`; `M52` 100% pass across all 24 perturbed states).
+- **Novelty Audit**: `NOT_AUDITED` (`publication: FROZEN`)
+
+### 62. `SPECTRA-D-C16..C17` (Candidates, `CERTIFICATE_PENDING`) & `SPECTRA-D-E49..E51` — Structured Nuisance Leakage & Functional Compatibility
+- **Class**: `C` (`C16..C17`, `CERTIFICATE_PENDING`) / `E` (`E49..E51`)
+- **Statement**:
+  - (`C16`, `CERTIFICATE_PENDING`) Exact finite Walsh-$a_0$ leakage structure on `5332 K/W` Step 3000 (`E_Y_a0 = 98.69% / 97.70%` of `E_add`), certified in Sprint 37 CPU (`M53..M55`).
+  - (`C17`, `CERTIFICATE_PENDING`) Exact cooperative failure input sets $E_{\mathrm{coop}} = \{x : 1+a > 0, 1+m > 0, 1+a+m \le 0\}$ on fixed 4 failed singletons, certified in Sprint 37 CPU (`M56`).
+  - (`E49`, **`STRONG_SUPPORT`**) Structured Non-Target Bit Leakage: non-target Walsh-1 bit $a_0 \in \{\pm 1\}$ dominates `5332 K/W` `E_add` explosion (`187.5x / 108.9x`), simultaneously driving FSNR drop and flat-residual margin buffering.
+  - (`E50`, **`OBSERVED`**) Direction-Dependent Functional Trade-Off: on `5332_W_step3000`, `BACKBONE_GRADIENT -0.001` rescued `h6` (`-0.1520 -> +0.0092`, `239 -> 244`) while breaking the weakest pair (`-> -0.0422`).
+  - (`E51`, **`HYPOTHESIS`**) Local Functional Compatibility via Function-Derived Directions (`H6_GRADIENT`, fixed 1:1 `FIXED_MEAN_GRADIENT`); tested in Sprint 37 GPU (`R36-P05/P06`).
+- **Novelty Audit**: `NOT_AUDITED` (`publication: FROZEN`)
+
+### 63. `SPECTRA-D-M53..M59` (Candidates) — Flat Walsh Leakage, Structured Bound, Adverse Fiber, Cooperative Failure, Symmetric Response, & Local Compatibility
+- **Class**: `M`
+- **Statement**:
+  - (`M53`) **Flat Walsh Leakage Theorem**: Projecting $z_X = b t_X + c u + w$ onto fixed non-target Walsh mode $u = a_0 \in \{\pm 1\}$ ($b > 0$, $\ell = c/b$, $\chi(x) = t_X(x) u(x) \in \{\pm 1\}$, $e(x) = t_X(x) w(x)/b$) yields $f(x) = 1 + \ell \chi(x) + e(x)$ with exact orthogonal energy $\mathrm{FSNR}^{-1} = \ell^2 + \|e\|_2^2/256$.
+  - (`M54`) **Structured Leakage Residual Lower Bound**: $\rho_{100} \ge L_{\mathrm{structured}} = 1 - |\ell| - \|e\|_\infty$ (vs unstructured energy bound $L_{\mathrm{energy}} = 1 - \sqrt{256/\mathrm{FSNR}}$).
+  - (`M55`) **Adverse-Fiber Tail Decomposition**: Partitioning $\{0..255\} = G_- \sqcup G_+$ by $\ell \chi(x) = \mp |\ell|$, every adverse-fiber input satisfies $f(x) = 1 - |\ell| + e(x)$, concentrating lowest-margin tails into $G_-$.
+  - (`M56`) **Cooperative Failure Input Set**: $E_{\mathrm{coop}} = \{x : 1+a(x)>0, 1+m(x)>0, 1+a(x)+m(x) \le 0\}$ necessarily satisfies $-1 < a(x) < 0$ and $-1 < m(x) < 0$ on every $x \in E_{\mathrm{coop}}$.
+  - (`M57`) **Even–Odd Directional Response Decomposition**: For $f_+ = f(\theta_0 + \epsilon d)$, $f_- = f(\theta_0 - \epsilon d)$, $E_d = \frac{f_+ + f_-}{2} - f_0$ isolates even nonlinear curvature while $R_{\mathrm{odd}} = \frac{f_+ - f_-}{2} - \epsilon j$ isolates odd higher-order remainder, with $f_\pm - (f_0 \pm \epsilon j) = E_d \pm R_{\mathrm{odd}}$.
+  - (`M58`) **Model-Nonlinearity vs Rank-Switch Decomposition**: For $q$-th order statistic margin $\rho_q$ with baseline critical input $x_k$, $\Delta \rho_q^\pm = \pm \epsilon j_{x_k} + R_{\mathrm{model}}^\pm + R_{\mathrm{switch}}^\pm$ where $R_{\mathrm{model}}^\pm = (f_\pm(x_k) - f_0(x_k)) \mp \epsilon j_{x_k}$ and $R_{\mathrm{switch}}^\pm = \rho_q^\pm - f_\pm(x_k)$.
+  - (`M59`) **Local Functional Compatibility Constraint**: Simultaneous recovery of failed head $h$ and preservation of all pairs/full mask under $-\epsilon d$ requires aligned local margin derivatives along $d$ with bounded curvature $R_{\mathrm{model}} + R_{\mathrm{switch}}$.
+- **Proof Status**: `DERIVED` (`empirical_application: PENDING` in Sprint 37).
 - **Novelty Audit**: `NOT_AUDITED` (`publication: FROZEN`)
