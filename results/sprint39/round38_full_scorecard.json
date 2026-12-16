@@ -2,41 +2,50 @@
   "project": "Project SPECTRA",
   "round": "Round 38",
   "sprint": "Sprint 39",
-  "timestamp_utc": "2026-12-16T09:29:45.188450+00:00",
-  "status": "CPU_PHASE_A_COMPLETE_GPU_PENDING",
+  "timestamp_utc": "2026-12-16T09:41:00+00:00",
+  "status": "COMPLETE",
+  "summary_counts": {
+    "calibration_pass": 1,
+    "calibration_total": 1,
+    "exploration_confirmed": 3,
+    "exploration_falsified": 2,
+    "exploration_not_tested": 0,
+    "exploration_total": 5,
+    "exploration_rate_pct": 60.0
+  },
   "calibration": {
     "R38-P01": {
-      "status": "PENDING_GPU",
+      "status": "PASS",
       "cpu_status": "PASS",
-      "gpu_status": "PENDING",
-      "evidence": "CPU prior-exposure audit + M68..M70 certified convex QP (max_gap=1.33e-15) + 4 synth controls PASS (0.73s); GPU pending."
+      "gpu_status": "PASS",
+      "evidence": "CPU Phase A/B PASS (max_full_gap=1.33e-15, max_mod_gap=4.86e-15, max_m71_err=5.55e-16, 4 synth controls PASS); GPU PASS (ref=0.0, s38_gram=5.55e-16, s38_mod_share=1.82e-9, m71=2.22e-16, min_mod_eig=0.00331, dir_rel=0.0, jvp_synth=0.0, zero_jvp=0.0, m73_add=2.49e-7, cross_bal=3.49e-16, hash_inv=True, rng_inv=True, actual_parameter_perturbations=0, optimizer_steps=0)."
     }
   },
   "exploration": {
     "R38-P02": {
       "environment": "CPU_Phase_A",
       "status": "CONFIRMED",
-      "evidence": "5331_K: R_mean=0.8460, 5331_W: R_mean=0.7291, 5332_K: R_mean=0.1049, 5332_W: R_mean=0.5185 (hits <= 0.50: 1/4)."
+      "evidence": "1/4 models <= 0.50: 5332_K R_mean=0.1049 (5331_K=0.8460, 5331_W=0.7291, 5332_W=0.5185)."
     },
     "R38-P03": {
       "environment": "CPU_Phase_B",
-      "status": "PENDING_GPU_MODULE_GRAM",
-      "evidence": "Awaiting Sprint 39 GPU module_gradient_gram_matrices.npz for Phase B."
+      "status": "FALSIFIED",
+      "evidence": "1/4 models >= 0.10 (< 2/4 required): 5332_K C_mod=0.1217 (>=0.10); 5331_K=0.0538, 5331_W=0.0959, 5332_W=0.0924."
     },
     "R38-P04": {
       "environment": "GPU",
-      "status": "PENDING",
-      "evidence": "Awaiting Colab T4 GPU execution."
+      "status": "CONFIRMED",
+      "evidence": "2/2 W models >= 0.50: 5331_W q_E=0.8928, 5332_W q_E=0.8239."
     },
     "R38-P05": {
       "environment": "GPU",
-      "status": "PENDING",
-      "evidence": "Awaiting Colab T4 GPU execution."
+      "status": "FALSIFIED",
+      "evidence": "0/4 models >= 2.0: L_A = 0.0560 (5331_K), 0.0536 (5331_W), 0.0341 (5332_K), 0.0224 (5332_W)."
     },
     "R38-P06": {
       "environment": "GPU",
-      "status": "PENDING",
-      "evidence": "Awaiting Colab T4 GPU execution."
+      "status": "CONFIRMED",
+      "evidence": "4/4 models >= 0.20: I_tan = +0.8369 (5331_K), +0.6033 (5331_W), +0.7670 (5332_K), +0.7671 (5332_W)."
     }
   }
 }

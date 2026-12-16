@@ -1,0 +1,98 @@
+{
+  "backbone_modules": {
+    "EMBED_LN": [
+      "pos_emb",
+      "bit_proj.weight",
+      "bit_proj.bias",
+      "blocks.0.ln1.weight",
+      "blocks.0.ln1.bias",
+      "blocks.0.ln2.weight",
+      "blocks.0.ln2.bias",
+      "blocks.1.ln1.weight",
+      "blocks.1.ln1.bias",
+      "blocks.1.ln2.weight",
+      "blocks.1.ln2.bias",
+      "ln_f.weight",
+      "ln_f.bias"
+    ],
+    "MLP": [
+      "blocks.0.mlp.0.weight",
+      "blocks.0.mlp.0.bias",
+      "blocks.0.mlp.2.weight",
+      "blocks.0.mlp.2.bias",
+      "blocks.1.mlp.0.weight",
+      "blocks.1.mlp.0.bias",
+      "blocks.1.mlp.2.weight",
+      "blocks.1.mlp.2.bias"
+    ],
+    "ATTN": [
+      "blocks.0.qkv.weight",
+      "blocks.0.proj.weight",
+      "blocks.1.qkv.weight",
+      "blocks.1.proj.weight"
+    ]
+  },
+  "readout_excluded": [
+    "head.weight",
+    "head.bias"
+  ],
+  "partition_disjoint_complete": true,
+  "gemini_aux_within_module_renormalized": {
+    "seed_5331_K_step3000": {
+      "EMBED_LN": {
+        "A_tilde_within_module": 0.5316580337819102,
+        "mean_off_diag_cos": 0.46475203860789743
+      },
+      "MLP": {
+        "A_tilde_within_module": 0.685415531002749,
+        "mean_off_diag_cos": 0.6404748925745702
+      },
+      "ATTN": {
+        "A_tilde_within_module": 0.125,
+        "mean_off_diag_cos": 0.0
+      }
+    },
+    "seed_5331_W_step3000": {
+      "EMBED_LN": {
+        "A_tilde_within_module": 0.43744527043076503,
+        "mean_off_diag_cos": 0.35708030906373145
+      },
+      "MLP": {
+        "A_tilde_within_module": 0.527201119794926,
+        "mean_off_diag_cos": 0.45965842262277257
+      },
+      "ATTN": {
+        "A_tilde_within_module": 0.125,
+        "mean_off_diag_cos": 0.0
+      }
+    },
+    "seed_5332_K_step3000": {
+      "EMBED_LN": {
+        "A_tilde_within_module": 0.2185294289284909,
+        "mean_off_diag_cos": 0.10689077591827531
+      },
+      "MLP": {
+        "A_tilde_within_module": 0.19709925716156984,
+        "mean_off_diag_cos": 0.0823991510417941
+      },
+      "ATTN": {
+        "A_tilde_within_module": 0.125,
+        "mean_off_diag_cos": 0.0
+      }
+    },
+    "seed_5332_W_step3000": {
+      "EMBED_LN": {
+        "A_tilde_within_module": 0.42084208225662145,
+        "mean_off_diag_cos": 0.3381052368647102
+      },
+      "MLP": {
+        "A_tilde_within_module": 0.472183149500892,
+        "mean_off_diag_cos": 0.3967807422867337
+      },
+      "ATTN": {
+        "A_tilde_within_module": 0.125,
+        "mean_off_diag_cos": 0.0
+      }
+    }
+  }
+}

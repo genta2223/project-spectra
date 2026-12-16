@@ -1,0 +1,25 @@
+{
+  "max_ref_logit_diff": 0.0,
+  "ref_logit_tol": 0.0,
+  "ref_logit_match_ok": true,
+  "max_s38_gram_diff": 5.551115123125783e-16,
+  "max_s38_mod_share_diff": 1.824575268649653e-09,
+  "param_partition_disjoint_complete": true,
+  "max_m71_err": 2.220446049250313e-16,
+  "min_mod_gram_eig": 0.0033054405383627864,
+  "max_dir_decomp_rel_err": 0.0,
+  "jvp_synthetic_linear_control": {
+    "max_abs_err": 0.0,
+    "tol": 1e-06,
+    "pass": true
+  },
+  "max_zero_jvp_err": 0.0,
+  "max_m73_jvp_add_rel_err": 2.489482561622523e-07,
+  "max_cross_bal_rel_err": 3.493265287773425e-16,
+  "all_model_hashes_unchanged": true,
+  "rng_invariance_ok": true,
+  "actual_parameter_perturbations": 0,
+  "training_updates": 0,
+  "optimizer_steps": 0,
+  "all_pass": true
+}

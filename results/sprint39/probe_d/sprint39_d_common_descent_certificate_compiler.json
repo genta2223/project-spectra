@@ -3,16 +3,16 @@
   "experiment": "COMMON-DESCENT-CERTIFICATE-COMPILER",
   "sprint": "Sprint 39",
   "round": "Round 38",
-  "phase": "PHASE_A_COMPLETE",
-  "timestamp_utc": "2026-12-16T09:29:45.132121+00:00",
+  "phase": "PHASE_B_COMPLETE",
+  "timestamp_utc": "2026-12-16T09:40:18.952033+00:00",
   "platform": "Windows-10-10.0.26300-SP0",
-  "elapsed_sec": 0.7341868999938015,
+  "elapsed_sec": 0.9994117000023834,
   "cpu_guards": {
     "stage0_prior_exposure_all_unexposed": true,
     "all_4_full_gram_certs_pass": true,
     "max_full_duality_gap": 1.3322676295501878e-15,
     "synthetic_4_controls_pass": true,
-    "phase_b_executed": false,
+    "phase_b_executed": true,
     "phase_b_certs_pass": true,
     "actual_parameter_perturbations": 0,
     "optimizer_steps": 0,
@@ -29,7 +29,7 @@
   "predictions": {
     "R38-P01_cpu": "PASS",
     "R38-P02": "CONFIRMED",
-    "R38-P03": "PENDING_GPU_MODULE_GRAM"
+    "R38-P03": "FALSIFIED"
   },
   "full_gram_summary": {
     "seed_5331_K_step3000": {
