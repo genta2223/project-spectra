@@ -1,0 +1,62 @@
+{
+  "project": "Project SPECTRA",
+  "round": "Round 41",
+  "sprint": "Sprint 42",
+  "lock_status": "LOCKED_BEFORE_GPU",
+  "locked_timestamp_utc": "2026-12-16T11:36:00+00:00",
+  "confirmed_unused_seeds": [5338, 5339],
+  "architectures": ["REF (2L x 4H = 8H, d_model=64)", "DEEP (4L x 2H = 8H, d_model=64)"],
+  "checkpoints": [1000, 2000],
+  "allowed_statuses": ["CONFIRMED", "FALSIFIED", "NOT_TESTED"],
+  "note": "Locked after CPU Phase A (Tasks A1..A4) all PASS, including fixed rational LDL^T PSD + Exact Rational KKT + Sprint 41 36/36 QP recertification. Strict outward Fraction interval scoring applies.",
+  "predictions": [
+    {
+      "id": "R41-P01",
+      "probe": "Probe D",
+      "environment": "CPU+GPU",
+      "category": "calibration",
+      "statement": "Unused seeds [5338, 5339], zero prior exposure (full recursive scan), fixed Rational PSD 7 controls PASS, Exact Rational KKT PASS, Sprint 41 36/36 QP recertification complete, all 8 CPs complete, Gram residual <= 1e-10, ATTN offdiag == 0.0, JVP linear reconstruction residual <= 1e-5 across 4 calibration directions per CP, param/opt/RNG hash invariance, diagnostic_parameter_perturbations == 0, diagnostic_optimizer_steps == 0, AST assert == 0, zero .tex/.pdf.",
+      "threshold": {"all_guards_pass": true}
+    },
+    {
+      "id": "R41-P02",
+      "probe": "Probe D",
+      "environment": "CPU+GPU",
+      "category": "exploration",
+      "statement": "At Step 2000, at least 3/4 models (including BOTH REF and DEEP) satisfy q_S(p*) >= 0.95 AND T_{S/A}(p*) >= 3.0.",
+      "threshold": {"min_models": 3, "total_models": 4, "must_include_both_arch": true, "min_q_S_pstar": 0.95, "min_T_S_over_A_pstar": 3.0}
+    },
+    {
+      "id": "R41-P03",
+      "probe": "Probe D",
+      "environment": "CPU_Phase_B",
+      "category": "exploration",
+      "statement": "At Step 2000, at least 3/4 models (including BOTH REF and DEEP) have certified global simplex lower bound L_Delta >= 0.90 (forall p in Delta_8, q_S(p) >= 0.90); falsified if >= 2 models have concrete counterexample witness U_Delta < 0.90; otherwise NOT_TESTED.",
+      "threshold": {"min_models": 3, "total_models": 4, "must_include_both_arch": true, "min_L_Delta": 0.90}
+    },
+    {
+      "id": "R41-P04",
+      "probe": "Probe D",
+      "environment": "CPU_Phase_B",
+      "category": "exploration",
+      "statement": "At Step 2000, at least 1/4 models admits a concrete signed unit-sphere counterexample witness ||p||_2 = 1 (with denominator guard p^T K_T p >= 1e-12 Tr(K_T)) achieving q_S(p) <= 0.80.",
+      "threshold": {"min_models": 1, "total_models": 4, "max_witness_q_S": 0.80}
+    },
+    {
+      "id": "R41-P05",
+      "probe": "Probe D",
+      "environment": "CPU_Phase_B",
+      "category": "exploration",
+      "statement": "At Step 2000 under R_mod > 1e-6 guard, at least 3/4 models satisfy Attention role asymmetry q_A(p*) <= 0.05 AND R_A / R_mod >= 0.40.",
+      "threshold": {"min_models": 3, "total_models": 4, "min_R_mod": 1e-6, "max_q_A_pstar": 0.05, "min_R_A_share": 0.40}
+    },
+    {
+      "id": "R41-P06",
+      "probe": "Probe D",
+      "environment": "CPU_Phase_B",
+      "category": "exploration",
+      "statement": "At least 2/4 models satisfy |q_min^Delta(2000) - q_min^Delta(1000)| <= 0.10 AND |R_mean(2000) - R_mean(1000)| >= 0.20 under certified intervals.",
+      "threshold": {"min_models": 2, "total_models": 4, "max_abs_dqmin": 0.10, "min_abs_dRmean": 0.20}
+    }
+  ]
+}

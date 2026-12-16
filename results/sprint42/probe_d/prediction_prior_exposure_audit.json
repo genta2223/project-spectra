@@ -1,0 +1,16 @@
+{
+  "schema_version": "1.0",
+  "sprint": "Sprint 42",
+  "round": "Round 41",
+  "full_recursive_scan_no_truncation": true,
+  "files_scanned": 370,
+  "tokens_checked": [
+    "checkpoint_param_and_func_grams",
+    "q_min_Delta",
+    "seed_5338",
+    "seed_5339"
+  ],
+  "found_by_file": {},
+  "all_R41_P02_to_P06_unexposed": true,
+  "all_pass": true
+}

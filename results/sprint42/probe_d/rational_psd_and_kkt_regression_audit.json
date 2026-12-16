@@ -1,0 +1,60 @@
+{
+  "schema_version": "1.0",
+  "sprint": "Sprint 42",
+  "psd_7_controls": {
+    "1_rank1_psd_ones": {
+      "expected": true,
+      "ldlt_fixed": true,
+      "principal_minors": true,
+      "pass": true
+    },
+    "2_rank_deficient_psd": {
+      "expected": true,
+      "ldlt_fixed": true,
+      "principal_minors": true,
+      "pass": true
+    },
+    "3_nondiag_spd": {
+      "expected": true,
+      "ldlt_fixed": true,
+      "principal_minors": true,
+      "pass": true
+    },
+    "4_indefinite": {
+      "expected": false,
+      "ldlt_fixed": false,
+      "principal_minors": false,
+      "pass": true
+    },
+    "5_zero_diag_nonzero_offdiag": {
+      "expected": false,
+      "ldlt_fixed": false,
+      "principal_minors": false,
+      "pass": true
+    },
+    "6_exact_rational_XtX": {
+      "expected": true,
+      "ldlt_fixed": true,
+      "principal_minors": true,
+      "pass": true
+    },
+    "7_zero_matrix": {
+      "expected": true,
+      "ldlt_fixed": true,
+      "principal_minors": true,
+      "pass": true
+    }
+  },
+  "exact_rational_kkt_control": {
+    "certificate_tier": "FORMAL_INTERVAL_CERTIFIED",
+    "exact_kkt": true,
+    "Gamma_star_iv": {
+      "lo_float_outward": 0.803822334992117,
+      "hi_float_outward": 0.8038223349921171,
+      "lo_exact": "7413952447165604471/9223372036854775808",
+      "hi_exact": "14827904894331208943/18446744073709551616"
+    },
+    "pass": true
+  },
+  "all_pass": true
+}

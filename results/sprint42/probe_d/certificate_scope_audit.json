@@ -1,0 +1,12 @@
+{
+  "schema_version": "1.0",
+  "sprint": "Sprint 42",
+  "round": "Round 41",
+  "certified_scope": [
+    "Fixed pivoted rational LDL^T PSD verification & Exact Rational KKT on stored float64 Gram matrices.",
+    "Outward Fraction interval arithmetic for Gamma_*, C_mod, R_mean, beta_bdry, q_S(p*), T_{S/A}(p*), and global simplex lower bound q_min^Delta (M86/M87)."
+  ],
+  "non_certified_scope": [
+    "Non-stored real-arithmetic NN dynamics, finite perturbations, or unobserved architectures."
+  ]
+}

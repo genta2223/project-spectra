@@ -526,3 +526,16 @@
     - (`E69`, **`CONFIRMED 3/3`**) Interior-dominated dual regret at Step 1000 (`beta_bdry = 0.1017, 0.2261, 0.0311 <= 0.30`; `R40-P06 CONFIRMED`).
 - **Proof Status**: `VERIFIED_APPLICATION` (Sprint 41: `R40-P01 PASS`, `4/5` exploration `CONFIRMED`, `max_gram_err=2.22e-16`, `attn_offdiag=0.0`, `max_m81_err=1.11e-16`, `max_m82_err=2.78e-17`, `max_gap=2.50e-15`, `non_unique=0/9`; `5/9` CPs `FORMAL_INTERVAL_CERTIFIED`, `4/9` CPs `FLOAT64_PRIMAL_DUAL_BOUNDS`).
 - **Novelty Audit**: `NOT_AUDITED` (`publication: FROZEN`)
+
+### 70. `SPECTRA-D-M84..M89` & `SPECTRA-D-E70..E74` (Candidates, Sprint 42 / Round 41) — Functional Gradient Span Geometry & Functional–Geometric Role Asymmetry
+- **Class**: `M` (`M84..M89`) / `E` (`E70..E74`)
+- **Statement**:
+  - (`M84`) **Module-Resolved Functional Response Gram**: For singleton basis JVP columns $W_m = [J_m v_1^{(m)}, \dots, J_m v_8^{(m)}] \in \mathbb{R}^{2048 \times 8}$ ($m \in \{E, M, A\}$), the $8 \times 8$ module functional Gram matrices $K_m = W_m^\top W_m \succeq 0$ and cross-Grams $W_m^\top W_{m'}$ capture exact quadratic tangent energy $T_m(p) = p^\top K_m p$ for any linear combination $p \in \mathbb{R}^8$.
+  - (`M85`) **Shared–Total Functional Gram Decomposition**: Defining $K_S = (W_E + W_M)^\top (W_E + W_M) \succeq 0$ and $K_T = K_E + K_M + K_A \succeq 0$, the shared-layer response share for mixture $p$ is $q_S(p) = \frac{p^\top (K_E + K_M) p}{p^\top K_T p} = 1 - q_A(p)$.
+  - (`M86`) **Simplex Uniform Functional Dominance Inequality**: $\inf_{p \in \Delta_8} q_S(p) \ge \alpha$ holds iff $H_\alpha = (1-\alpha)(K_E + K_M) - \alpha K_A$ is copositive on $\Delta_8$ (sufficient conditions: $H_\alpha \succeq 0$ or entrywise $(H_\alpha)_{ij} \ge 0$).
+  - (`M87`) **Exact Rational Simplex Subdivision Certificate**: Partitioning $\Delta_8$ into rational sub-simplices $B \Delta_8$ certifies copositivity of $H_\alpha$ whenever $B^\top H_\alpha B$ is entrywise non-negative (or PSD) on every leaf, yielding rigorous global interval $[L_\Delta, U_\Delta]$ on $q_{\min}^\Delta$.
+  - (`M88`) **Optimal-Mixture Directional Sensitivity Ratio**: Evaluating $\mathcal{T}_{S/A}(p^*) = \frac{\sqrt{{p^*}^\top K_S p^*} / \sqrt{{p^*}^\top (G_E + G_M) p^*}}{\sqrt{{p^*}^\top K_A p^*} / \sqrt{{p^*}^\top G_A p^*}}$ at the exact rational KKT common-descent optimum $p^*$ transfers shared-layer dominance beyond the equal-weight mean $u$.
+  - (`M89`) **Functional–Geometric Role Asymmetry (FGRA)**: Contrasting Attention's functional tangent share $q_A(p^*)$ against its dual-regret share $\mathcal{R}_A / \mathcal{R}_{\mathrm{mod}}$ separates geometric bottlenecking from functional response amplitude.
+  - (`E70..E74`, **`HYPOTHESIS`**): (`E70`) Optimal-mixture shared dominance $q_S(p^*) \ge 0.95, \mathcal{T}_{S/A}(p^*) \ge 3.0$ across `REF`/`DEEP` (`R41-P02`); (`E71`) Uniform simplex dominance $q_{\min}^\Delta \ge 0.90$ (`R41-P03`); (`E72`) Signed-span counterexample witness $q_S(p) \le 0.80$ (`R41-P04`); (`E73`) Attention FGRA $q_A(p^*) \le 0.05$ with $\mathcal{R}_A / \mathcal{R}_{\mathrm{mod}} \ge 0.40$ (`R41-P05`); (`E74`) Temporal stability of $q_{\min}^\Delta$ vs instability of $R_{\mathrm{mean}}$ (`R41-P06`).
+- **Proof Status**: `DERIVED` (`empirical_application: PENDING` in Sprint 42).
+- **Novelty Audit**: `NOT_AUDITED` (`publication: FROZEN`)
