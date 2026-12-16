@@ -1,0 +1,66 @@
+{
+  "schema_version": "1.0",
+  "project": "Project SPECTRA",
+  "audit_stage": "STAGE_3_LITERATURE_FOLLOWUP_2025_2026",
+  "base_commit": "c23569a9af2917d6da2afceabca4f7d2a4e94897",
+  "timestamp_utc": "2026-12-16T13:03:00+00:00",
+  "cross_audit_note": "Primary web check of 6 recent 2025-2026 candidate papers integrated with Stage 2 blind ChatGPT audit and CPU discriminative analysis (FGRA-PAIRWISE-CONFLICT-DISCRIMINATION).",
+  "papers_checked_count": 6,
+  "papers": [
+    {
+      "id": "LIT-2025-01",
+      "citation": "Qin et al. (CVPR 2025, ConsMTL)",
+      "venue_year": "CVPR 2025",
+      "identifier": "ConsMTL",
+      "overlap_verdict": "NO_OVERLAP_RELATED_WORK",
+      "summary": "Multi-task learning gradient-balancing/consistency method; does not decompose module-level dual regret against functional tangent response share in masked transformers.",
+      "relation_to_spectra": "Cite as related work in multi-task optimization."
+    },
+    {
+      "id": "LIT-2025-02",
+      "citation": "Jeong & Yoon (ICCV 2025, DTME-MTL, arXiv:2507.07485)",
+      "venue_year": "ICCV 2025",
+      "identifier": "arXiv:2507.07485",
+      "overlap_verdict": "NO_OVERLAP_DISTINGUISHED_BY_ANALYSIS_A",
+      "summary": "Conflict-aware multi-task optimization relying on pairwise negative gradient inner products.",
+      "relation_to_spectra": "Directly distinguished by Analysis A (novelty_audit/fgra_pairwise_conflict_comparison.json): in SPECTRA, ATTN has strictly zero pairwise negative cosines (C_pair=0, C_severity=0 on 8/8 CPs) yet carries 50.3%-81.2% of module dual regret on 3/4 Step-2000 models."
+    },
+    {
+      "id": "LIT-2026-01",
+      "citation": "Sun et al. (IEEE TPAMI 2026, DR-MGF, DOI:10.1109/TPAMI.2025.3635844, arXiv:2305.19844v2)",
+      "venue_year": "IEEE TPAMI 2026",
+      "identifier": "DOI:10.1109/TPAMI.2025.3635844 / arXiv:2305.19844v2",
+      "overlap_verdict": "NO_OVERLAP",
+      "summary": "Multi-gradient fusion / optimization framework; does not study masked-transformer Functional-Geometric Role Asymmetry (FGRA) or direction-selective functional tangent span collapse.",
+      "relation_to_spectra": "No conceptual or empirical overlap with N04/N05/N06."
+    },
+    {
+      "id": "LIT-2026-02",
+      "citation": "Kerce (arXiv:2603.18029, 2026)",
+      "venue_year": "arXiv 2026",
+      "identifier": "arXiv:2603.18029",
+      "overlap_verdict": "NO_OVERLAP_RELATED_MOTIVATION",
+      "summary": "Related motivational context without overlap on exact rational KKT module dual-regret vs singleton functional tangent Gram asymmetry.",
+      "relation_to_spectra": "Cite for related motivation only."
+    },
+    {
+      "id": "LIT-2026-03",
+      "citation": "Rajaraman, Sundaram, Tesfaye (arXiv:2609.04046, 2026)",
+      "venue_year": "arXiv 2026",
+      "identifier": "arXiv:2609.04046",
+      "overlap_verdict": "NO_OVERLAP_TASK_BACKGROUND",
+      "summary": "Background on synthetic / formal task structure; no overlap with SPECTRA's common-descent dual regret or FGRA.",
+      "relation_to_spectra": "Cite as task background only."
+    },
+    {
+      "id": "LIT-2026-04",
+      "citation": "Xu (arXiv:2605.24059v2, 2026, Spectral Probe-Circuits)",
+      "venue_year": "arXiv 2026",
+      "identifier": "arXiv:2605.24059v2",
+      "overlap_verdict": "NO_OVERLAP_CONTRASTIVE_CITATION",
+      "summary": "Spectral circuit probing framework distinct from SPECTRA's module-resolved common-descent dual-regret vs functional tangent share analysis.",
+      "relation_to_spectra": "Cite contrastively to distinguish circuit probing from FGRA & direction-selective tangent span geometry."
+    }
+  ],
+  "blocking_overlap_found": false
+}

@@ -1,0 +1,75 @@
+{
+  "schema_version": "1.0",
+  "project": "Project SPECTRA",
+  "audit_status": "LOCKED_STAGE3_COMPLETE",
+  "base_commit": "c23569a9af2917d6da2afceabca4f7d2a4e94897",
+  "timestamp_utc": "2026-12-16T13:03:00+00:00",
+  "cross_audit_note": "Stage 2 ChatGPT audit was blind; Stage 3 Gemini synthesis was non-blind critical cross-audit + primary web check of 6 recent papers.",
+  "novelty_score": 7,
+  "novelty_score_max": 10,
+  "world_first_claimed": false,
+  "exploration_gate_official_preserved": 95,
+  "indicative_revised_total": 94,
+  "claim_classifications": {
+    "N01": {
+      "tier": "N1",
+      "score_of_100": 31,
+      "role": "STRUCTURAL_LEMMA"
+    },
+    "N02": {
+      "tier": "N1",
+      "score_of_100": 38,
+      "role": "OPTIMIZATION_BACKGROUND"
+    },
+    "N03": {
+      "tier": "N1",
+      "score_of_100": 51,
+      "role": "DIAGNOSTIC_METHOD"
+    },
+    "N04": {
+      "tier": "N3",
+      "score_of_100": 66,
+      "role": "POSITIVE_COMPONENT_OF_N05",
+      "robust_under_energy_and_coherent": true
+    },
+    "N05": {
+      "tier": "N3",
+      "score_of_100": 75,
+      "role": "PRIMARY_CONTRIBUTION_2",
+      "signed_span_robust_both_defs": true,
+      "simplex_lt_090_energy_definition_dependent": true
+    },
+    "N06": {
+      "tier": "N4",
+      "score_of_100": 78,
+      "role": "PRIMARY_CONTRIBUTION_1",
+      "distinguished_from_pairwise_conflict": true,
+      "distinguished_from_grad_scale_amp_2.13x_to_4.93x": true
+    },
+    "N07": {
+      "tier": "N2",
+      "score_of_100": 41,
+      "role": "SUPPLEMENTARY_NEGATIVE_RESULTS"
+    },
+    "N08": {
+      "tier": "N3",
+      "score_of_100": 55,
+      "role": "FORMATION_SUPPLEMENT"
+    },
+    "N09": {
+      "tier": "N0",
+      "score_of_100": 26,
+      "role": "REPRODUCIBILITY_APPENDIX"
+    },
+    "N10": {
+      "tier": "NX",
+      "score_of_100": 68,
+      "role": "SUPPORTING_EXPLANATORY_FRAMEWORK",
+      "conservatively_downgraded_from_provisional_N4_due_to_earlier_sprint_scope": true
+    }
+  },
+  "new_gpu_experiment_required": false,
+  "sprint43_exploration": "NO_GO",
+  "publication_recommendation": "READY_FOR_USER_UNFREEZE_DECISION",
+  "publication_current_status": "FROZEN"
+}
