@@ -2,21 +2,30 @@
   "project": "Project SPECTRA",
   "round": "Round 34",
   "sprint": "Sprint 35",
-  "timestamp_utc": "2026-12-15T18:29:54.452758+00:00",
-  "status": "CPU_COMPLETE_GPU_PENDING",
+  "timestamp_utc": "2026-12-16T07:40:00+00:00",
+  "status": "COMPLETE",
+  "summary_counts": {
+    "calibration_pass": 1,
+    "calibration_total": 1,
+    "exploration_confirmed": 4,
+    "exploration_confirmed_note": "Includes R34-P06 CONFIRMED_AFTER_EVALUATOR_CORRECTION (raw evaluator output FALSIFIED due to N_bad_all aliasing; raw Sprint 35 JSON preserved unmodified).",
+    "exploration_falsified": 1,
+    "exploration_not_tested": 0,
+    "exploration_total": 5
+  },
   "calibration": {
     "R34-P01": {
-      "status": "PENDING_GPU",
+      "status": "PASS",
       "cpu_status": "PASS",
-      "gpu_status": "PENDING",
-      "evidence": "CPU M41..M43 exact rational + M45/M46 + synth controls PASS (27.75s); GPU pending."
+      "gpu_status": "PASS",
+      "evidence": "CPU M41..M43 exact rational + M45/M46 + synth controls PASS (27.75s); GPU bit-exact replay PASS (max_k_step2000_diff=0.0, max_k_step3000_diff=0.0, max_kw_init_diff=0.0, all_step2500_match=True, max_m44_err=4.44e-16, all_m45_ok=True, all_m46_ok=True, k0_v1=0.53125, ratio=7.03e-15, caps=0)."
     }
   },
   "exploration": {
     "R34-P02": {
       "environment": "CPU",
       "status": "CONFIRMED",
-      "evidence": "Delta_perp(5330)=0.0374, Delta_perp(5331)=0.0288, Delta_perp(5332)=0.1875; gap=+0.1501 vs +0.0500."
+      "evidence": "Delta_perp(5330)=0.0374, Delta_perp(5331)=0.0288, Delta_perp(5332)=0.1875; gap=+0.1501 >= +0.0500."
     },
     "R34-P03": {
       "environment": "CPU",
@@ -25,19 +34,20 @@
     },
     "R34-P04": {
       "environment": "CPU+GPU",
-      "status": "PENDING_GPU",
-      "cpu_precheck": "FALSIFIED",
-      "evidence": "CPU archived pre-check on 5332 K full-retained: rho_100 0.9477 -> 0.8908 (drop=+0.0569 vs +0.10); awaiting GPU K_keep bit-exact replay confirmation."
+      "status": "FALSIFIED",
+      "evidence": "On 5332 K full-retained mask (bit-exact GPU replay confirmed), rho_100 dropped 0.9477 -> 0.8908 (drop=+0.0569 < +0.10)."
     },
     "R34-P05": {
       "environment": "GPU",
-      "status": "PENDING",
-      "evidence": "Awaiting Colab T4 GPU execution of colab_sprint35_d_silent_robustness_erosion_fork.py."
+      "status": "CONFIRMED",
+      "evidence": "2/2 seeds exceeded +0.15 at Step 3000: M_{1,K} - M_{1,W} = +0.2916 (5331), +0.3713 (5332)."
     },
     "R34-P06": {
       "environment": "GPU",
-      "status": "PENDING",
-      "evidence": "Awaiting Colab T4 GPU execution of colab_sprint35_d_silent_robustness_erosion_fork.py."
+      "status": "CONFIRMED_AFTER_EVALUATOR_CORRECTION",
+      "raw_evaluator_status": "FALSIFIED (EVALUATOR_ERROR: N_bad_all aliasing)",
+      "audit_artifact": "results/sprint36/probe_d/round34_P06_evaluator_audit.json",
+      "evidence": "Sprint 35 raw JSON preserved unmodified. Separating N_bad_full_trajectory (=0, te_min=1.0) from N_insufficient_nonempty_masks_final (=1 on 5331 W, =3 on 5332 W) shows 5332 W satisfies all 5 criteria: N_shock=0, N_bad_full_trajectory=0, final_full_acc=1.0>=0.95, singleton_loss_final=3>=2, P_2=1.0>=0.90."
     }
   }
 }

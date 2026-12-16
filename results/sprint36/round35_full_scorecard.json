@@ -1,0 +1,42 @@
+{
+  "project": "Project SPECTRA",
+  "round": "Round 35",
+  "sprint": "Sprint 36",
+  "timestamp_utc": "2026-12-16T07:42:01.842234+00:00",
+  "status": "CPU_COMPLETE_GPU_PENDING",
+  "calibration": {
+    "R35-P01": {
+      "status": "PENDING_GPU",
+      "cpu_status": "PASS",
+      "gpu_status": "PENDING",
+      "evidence": "CPU Stage 0 P06 audit + M47..M50 exact rational + synth controls PASS (1.11s); GPU pending."
+    }
+  },
+  "exploration": {
+    "R35-P02": {
+      "environment": "CPU",
+      "status": "CONFIRMED",
+      "evidence": "5332 K N_eff ratio=1.5794, 5332 W N_eff ratio=1.5572 (both >= 1.50 required)."
+    },
+    "R35-P03": {
+      "environment": "CPU",
+      "status": "CONFIRMED",
+      "evidence": "3/4 failed singletons rescued by mixed-residual removal (['5331_W_h3', '5332_W_h4', '5332_W_h6']); >= 2/4 required."
+    },
+    "R35-P04": {
+      "environment": "CPU",
+      "status": "CONFIRMED",
+      "evidence": "3/4 failed singletons survive SCALE_ONLY while failing ACTUAL_FINAL (['5331_W_h3', '5332_W_h4', '5332_W_h6']); >= 2/4 required."
+    },
+    "R35-P05": {
+      "environment": "GPU",
+      "status": "PENDING",
+      "evidence": "Awaiting Colab T4 GPU execution of colab_sprint36_d_directional_parameter_reserve_probe.py."
+    },
+    "R35-P06": {
+      "environment": "GPU",
+      "status": "PENDING",
+      "evidence": "Awaiting Colab T4 GPU execution of colab_sprint36_d_directional_parameter_reserve_probe.py."
+    }
+  }
+}

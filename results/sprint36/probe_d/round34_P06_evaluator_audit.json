@@ -1,0 +1,60 @@
+{
+  "schema_version": "1.0",
+  "audit_target": "R34-P06 (Sprint 35 GPU)",
+  "raw_sprint35_json_unmodified": true,
+  "raw_sprint35_json_sha256": "d359c57571dde400f5b52d4c316672e9dbc05eb2790ec305654cc1e8b901ca35",
+  "raw_evaluator_verdict": "FALSIFIED",
+  "corrected_verdict": "CONFIRMED_AFTER_EVALUATOR_CORRECTION",
+  "root_cause": "Sprint 35 evaluator checked `N_bad_all == 0` where `N_bad_all` was aliased to `N_insufficient_nonempty_masks_final` (count of insufficient masks out of 255, which mathematically equals >= singleton_loss_final >= 2 whenever singletons fail), making the conjunction `N_bad_all == 0 AND singleton_loss >= 2` logically unsatisfiable. Separating `N_bad_full_trajectory` (=0) resolves the aliasing.",
+  "seed_recomputations": {
+    "seed_5331_W": {
+      "N_shock": 0,
+      "te_min": 1.0,
+      "N_bad_full_trajectory": 0,
+      "N_insufficient_nonempty_masks_final": 1,
+      "insufficient_mask_ids_final": [
+        8
+      ],
+      "raw_sprint35_N_bad_all_field": 1,
+      "n_1_step2000": 8,
+      "n_1_step3000": 7,
+      "singleton_loss_final": 1,
+      "final_full_both_bit_acc": 1.0,
+      "P_2_final": 1.0,
+      "raw_evaluator_pass": false,
+      "corrected_evaluator_pass": false
+    },
+    "seed_5332_W": {
+      "N_shock": 0,
+      "te_min": 1.0,
+      "N_bad_full_trajectory": 0,
+      "N_insufficient_nonempty_masks_final": 3,
+      "insufficient_mask_ids_final": [
+        8,
+        16,
+        64
+      ],
+      "raw_sprint35_N_bad_all_field": 3,
+      "n_1_step2000": 8,
+      "n_1_step3000": 5,
+      "singleton_loss_final": 3,
+      "final_full_both_bit_acc": 1.0,
+      "P_2_final": 1.0,
+      "raw_evaluator_pass": false,
+      "corrected_evaluator_pass": true
+    }
+  },
+  "static_audits": {
+    "a_gemini_aux_W3000_pair_rescue_semantics": "ORIG_ONLY_pass_of_28 (28/28) and ADD_ONLY_pass_of_28 (28/28) are independent per-condition counts of sufficient pairs out of 28, NOT mutually exclusive subsets.",
+    "b_sprint35_cpu_6_states_breakdown": [
+      "5330_step2000",
+      "5331_step2000",
+      "5332_step2000",
+      "5328_step2000",
+      "5331_step3000",
+      "5332_step3000"
+    ],
+    "c_sprint35_gpu_step2500_match_scope": "all_step2500_match verified against Sprint 34 colab_sprint34_d_results.json step2500_summary (F_all, R_1, R_2, FSNR_full), because Sprint 34 raw_logits.npz stored Step 2000 and Step 3000 cubes only."
+  },
+  "audit_pass": true
+}

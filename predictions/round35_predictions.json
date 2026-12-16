@@ -1,0 +1,57 @@
+{
+  "project": "Project SPECTRA",
+  "round": "Round 35",
+  "sprint": "Sprint 36",
+  "allowed_statuses": ["CONFIRMED", "FALSIFIED", "NOT_TESTED"],
+  "note": "Zero training updates / zero optimizer steps in both CPU and GPU experiments. Fixed relative perturbation norm 0.001 (+/-1) only. CPU and GPU calibrations are recorded independently.",
+  "predictions": [
+    {
+      "id": "R35-P01",
+      "probe": "Probe D",
+      "environment": "CPU+GPU",
+      "category": "calibration",
+      "statement": "CPU (R34-P06 evaluator audit, M47..M50 exact rational identities, Sprint 35 metric repro, SCALE_ONLY/SHAPE_ONLY RMS match, synthetic Flat/Positive-Spiky/Negative-Spiky/zero-denom/zero-margin controls) and GPU (4 final models exact FP32 eval match vs raw_logits.npz, deterministic 3-direction construction, relative perturbation norm 0.001 check, JVP synthetic linear model control within fixed tol 1e-6, M51/M52 checks, zero-direction exact match, model-hash & RNG invariance, optimizer_steps == 0, AST assert == 0) all pass.",
+      "threshold": {"all_cpu_and_gpu_guards_pass": true}
+    },
+    {
+      "id": "R35-P02",
+      "probe": "Probe D",
+      "environment": "CPU",
+      "category": "exploration",
+      "statement": "On BOTH 5332 K and 5332 W full-retained masks (2/2), effective residual support N_eff = (sum_x e(x)^2)^2 / sum_x e(x)^4 satisfies N_eff(3000) / N_eff(2000) >= 1.5.",
+      "threshold": {"required_branches": 2, "min_neff_ratio": 1.5}
+    },
+    {
+      "id": "R35-P03",
+      "probe": "Probe D",
+      "environment": "CPU",
+      "category": "exploration",
+      "statement": "Among the fixed 4 failed singleton heads (5331 W h3, 5332 W h3, 5332 W h4, 5332 W h6), at least 2/4 satisfy N_strict(1 + a + m) < 244 and N_strict(1 + a) >= 244 in exact rational arithmetic.",
+      "threshold": {"min_heads": 2, "total_heads": 4, "strict_min_ok": 244}
+    },
+    {
+      "id": "R35-P04",
+      "probe": "Probe D",
+      "environment": "CPU",
+      "category": "exploration",
+      "statement": "Among the same fixed 4 failed singleton heads (5331 W h3, 5332 W h3, 5332 W h4, 5332 W h6), at least 2/4 satisfy N_strict(SCALE_ONLY) >= 244 and N_strict(ACTUAL_FINAL) < 244 under exact rational squared-comparison sign evaluation (no float square-root rounding).",
+      "threshold": {"min_heads": 2, "total_heads": 4, "strict_min_ok": 244}
+    },
+    {
+      "id": "R35-P05",
+      "probe": "Probe D",
+      "environment": "GPU",
+      "category": "exploration",
+      "statement": "On 5332_K_step3000 and 5332_W_step3000 full-retained masks, ALL 12/12 perturbation conditions (3 fixed directions x {+0.001, -0.001}) maintain baseline-b_X-fixed normalized 100% margin rho_100^actual >= 0.75.",
+      "threshold": {"required_conditions": 12, "min_rho100_actual": 0.75}
+    },
+    {
+      "id": "R35-P06",
+      "probe": "Probe D",
+      "environment": "GPU",
+      "category": "exploration",
+      "statement": "On BOTH seeds 5331 and 5332 (2/2), worst-singleton adverse-direction loss D_B(d) = max(0, L_{1,B}^0 - L_{1,B}^+(d), L_{1,B}^0 - L_{1,B}^-(d)) satisfies D_K(d) < D_W(d) on at least 2 of the 3 fixed directions.",
+      "threshold": {"required_seeds": 2, "min_directions_per_seed": 2}
+    }
+  ]
+}

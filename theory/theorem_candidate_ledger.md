@@ -393,8 +393,8 @@
 - **Class**: `C` (`C12..C14`) / `E` (`E43..E44`) — `R33-P01: PASS`, `R33-P02/P03: CONFIRMED`, `R33-P04: FALSIFIED`, `R33-P05/P06: NOT_TESTED`
 - **Statement**:
   - (`C12` / `C13` / `C14`) Exact rational certification on `5330 W`: `BASE_ONLY` ($\widetilde r_\varnothing$) explains `92.9763%` of $C_0$ Frobenius energy (`C14`, `R33-P02 CONFIRMED`) and rescues `4/6` fixed pairs (`C12`, `h0_h7..h3_h7 = 256/256`; `R33-P03 CONFIRMED`), while `INCIDENCE_MEAN` explains `96.5665%` (vs SVD `96.6106%`) and rescues all `6/6` (`C13`). `M37` factorization holds identically on `7,168/7,168` entries (`num_rank = 8 <= 8`).
-  - (`E43`) Silent FSNR Decay: on `5332 K` (Step 2000→3000), full-retained FSNR dropped `12.66x` (`1644.9 -> 129.9`, peak ratio `15.08x`) while maintaining `R_1 = R_2 = F_all = 1.0` and `N_bad_all = 0`.
-  - (`E44`, `HYPOTHESIS`) Silent Classification Robustness Erosion under FSNR decay and coverage withdrawal; tested in Sprint 35.
+  - (`E43`, **`CONFIRMED`**) Silent FSNR Decay: on `5332 K` (Step 2000→3000), full-retained FSNR dropped `12.66x` (`1644.9 -> 129.9`, peak ratio `15.08x`) while maintaining `R_1 = R_2 = F_all = 1.0` and `N_bad_all = 0`.
+  - (`E44`, **`SPECIFIC_PREDICTION_FALSIFIED`**) Silent Classification Robustness Erosion under FSNR decay: on `5332 K` full-retained mask, exact $\rho_{100}$ dropped only `+0.0569` (`0.9477 -> 0.8908 < 0.10`, `R34-P04 FALSIFIED`), showing full-retained worst-case margin is much better buffered than quadratic FSNR decay suggests.
 - **Novelty Audit**: `NOT_AUDITED` (`publication: FROZEN`)
 
 ### 59. `SPECTRA-D-M41..M46` (Candidates) — Complete-Graph Common-Mode Decomposition, Spectral Concentration, Log-FSNR Budget, & Perturbation Radius
@@ -406,5 +406,27 @@
   - (`M44`) **Log-FSNR Signal–Residual Budget**: $\Delta \log \mathrm{FSNR} = 2\Delta \log b - \Delta \log(E_{\mathrm{tot}}/256)$ exactly partitions FSNR change into amplitude vs total-residual (`E_add + E_mix_res`) contributions.
   - (`M45`) **FSNR–Tail Margin Lower Bounds**: By Markov/Cantelli on $e = r/b$ ($\frac{1}{256}\sum e_x^2 = 1/\mathrm{FSNR}$), $\rho_{100} \ge 1 - \sqrt{256 / \mathrm{FSNR}}$ and $\rho_{95} \ge 1 - \sqrt{256 / (13 \cdot \mathrm{FSNR})}$.
   - (`M46`) **Normalized Logit Perturbation Radius**: Under additive worst-case normalized margin shift $\delta < 0$, $\rho_{100}$ is the exact 100%-accuracy margin radius and $\rho_{95}$ is the exact 95%-strict-sufficiency margin radius.
-- **Proof Status**: `DERIVED` (`empirical_application: PENDING` in Sprint 35).
+- **Proof Status**: `DERIVED` (`empirical_application: VERIFIED` in Sprint 35 CPU+GPU; `R34-P01 PASS`, `R34-P02/P03/P05 CONFIRMED`, `R34-P04 FALSIFIED`, `R34-P06 CONFIRMED_AFTER_EVALUATOR_CORRECTION`).
+- **Novelty Audit**: `NOT_AUDITED` (`publication: FROZEN`)
+
+### 60. `SPECTRA-D-C15` (Candidate) & `SPECTRA-D-E45..E48` — Sprint 35 Official Assets & Residual-Tail / Parameter-Geometry Hypotheses
+- **Class**: `C` (`C15`) / `E` (`E45..E48`) — **Research Track Status**: Track A/B/C = `SUCCESSFUL_HOLD`, Track D (fixed K/W withdrawal) = `CLOSED_WITH_EMPIRICAL_ASSETS`, Track E (Residual Tail & Parameter Geometry) = `STRONG_PROMOTE`
+- **Statement**:
+  - (`C15`) Exact rational orthogonal dispersion gap on Step-2000 unweighted $Q$: $\Delta_\perp(5332) = 0.1875$ vs $\Delta_\perp(5330) = 0.0374$, $\Delta_\perp(5331) = 0.0288$ (exact gap `+0.1501 >= +0.0500`, `R34-P02 CONFIRMED`); weighted $C_0$ top-1 SVD vs `INCIDENCE_MEAN` gap $g_s = 0.000087 (5331), 0.004329 (5332) \le 0.02$ (`R34-P03 CONFIRMED`).
+  - (`E45`, **`STRONG_SUPPORT`**) Separation of FSNR and Negative-Tail Shape: `5332 K` full-retained FSNR fell `12.66x` while $\rho_{100}$ dropped only `0.0569` (`0.9477 -> 0.8908`), pointing to residual flattening rather than negative-tail concentration.
+  - (`E46`, **`REPLICATED`**) Singleton Withdrawal Erosion on Fresh Seeds: same-seed `K` vs `W` at Step 3000 yielded median singleton reserve gap `M_{1,K} - M_{1,W} = +0.2916 (5331), +0.3713 (5332) >= +0.15` (`R34-P05 CONFIRMED 2/2`), with `5332 W` losing `3/8` singletons (`h3, h4, h6`) and `5331 W` losing `1/8` (`h3`) while preserving `P_2 = 1.0`, `N_shock = 0`, `N_bad_full_trajectory = 0` (`R34-P06 CONFIRMED_AFTER_EVALUATOR_CORRECTION`).
+  - (`E47`, **`HYPOTHESIS`**) Additive–Mixed Residual Cooperation in Singleton Failure: tested via `M50` (`R35-P03`) and energy-matched `SCALE_ONLY / SHAPE_ONLY` (`R35-P04`) in Sprint 36 CPU.
+  - (`E48`, **`HYPOTHESIS`**) Separation of Logit Margin Reserve and Directional Parameter Sensitivity: tested via zero-training JVP & fixed `±0.001` parameter perturbation (`M51/M52`, `R35-P05/P06`) in Sprint 36 GPU.
+- **Novelty Audit**: `NOT_AUDITED` (`publication: FROZEN`)
+
+### 61. `SPECTRA-D-M47..M52` (Candidates) — Spectral Direction Alignment, Tail Concentration, Scale–Shape Budget, Additive–Mixed Tail Attribution, & Parameter-Space Sandwich
+- **Class**: `M`
+- **Statement**:
+  - (`M47`) **Spectral Direction Alignment Upper Bound**: For unit direction $v$ and positive-semidefinite Gram matrix $G = C_0 C_0^\top$ with top eigenvalues $\lambda_1 > \lambda_2$ and gap $g = (\lambda_1 - v^\top G v) / \operatorname{tr}(G)$, the angle $\theta$ between $v$ and the top eigenvector $u_1$ satisfies $\sin^2\theta \le g \cdot \operatorname{tr}(G) / (\lambda_1 - \lambda_2)$.
+  - (`M48`) **Negative-Tail Concentration Factors**: For signed normalized residual $e(x) = t_X(x) r(x) / b$ with RMS $\sigma_e = \sqrt{\frac{1}{256}\sum_x e(x)^2} = \mathrm{FSNR}^{-1/2}$, define $\kappa_{100} = q_{(256)}(-e)/\sigma_e$, $\kappa_{95} = q_{(244)}(-e)/\sigma_e$, and effective support $N_{\mathrm{eff}} = (\sum e_x^2)^2 / \sum e_x^4$. Then $\rho_{100} = 1 - \sigma_e \kappa_{100}$ and $\rho_{95} = 1 - \sigma_e \kappa_{95}$.
+  - (`M49`) **Scale–Shape Margin Budget**: Across $t_0 \to t_1$, $\Delta(1 - \rho_q) = \sigma_1 \kappa_1 - \sigma_0 \kappa_0 = B_{\mathrm{scale}} + B_{\mathrm{shape}}$ with $B_{\mathrm{scale}} = \frac{\kappa_0+\kappa_1}{2}(\sigma_1 - \sigma_0)$ and $B_{\mathrm{shape}} = \frac{\sigma_0+\sigma_1}{2}(\kappa_1 - \kappa_0)$ (shape compensation ratio $C_{\mathrm{shape}} = -B_{\mathrm{shape}} / B_{\mathrm{scale}}$ when $B_{\mathrm{scale}} > 0$).
+  - (`M50`) **Additive–Mixed Tail Attribution**: Decomposing $e = a + m$ (additive + cross-token mixed residual), evaluating `CLEAN (1)`, `ADD_RES_ONLY (1+a)`, `MIX_RES_ONLY (1+m)`, `FULL_RES (1+a+m)` yields exact 2-factor Shapley attributions $\phi_A, \phi_M$ and tail synergy $I_{\mathrm{tail}}$.
+  - (`M51`) **Directional Parameter Functional Margin**: With baseline $b_X(\theta_0)$ fixed, first-order JVP $j_x(d) = D_\theta f_x(\theta_0)[d]$ defines linear prediction $f_{\mathrm{lin}}(x; \pm\epsilon d) = f_0(x) \pm \epsilon j_x(d)$ and directional sensitivity $\mathcal{S}_{q,S}(d)$ vs adverse-direction loss $D_{q,S}(d)$.
+  - (`M52`) **First-Order Residual Sandwich**: Defining $\delta_{\epsilon,d} = \|f_{\mathrm{actual}} - f_{\mathrm{lin}}\|_\infty$ over $x \in \{0..255\}$, exact strict counts and margins satisfy $N_{\mathrm{lin}}^- \le N_{\mathrm{actual}} \le N_{\mathrm{lin}}^+$ and $|\rho_q^{\mathrm{actual}} - \rho_q^{\mathrm{lin}}| \le \delta_{\epsilon,d}$.
+- **Proof Status**: `DERIVED` (`empirical_application: PENDING` in Sprint 36).
 - **Novelty Audit**: `NOT_AUDITED` (`publication: FROZEN`)
