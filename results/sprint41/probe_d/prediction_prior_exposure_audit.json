@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "sprint": "Sprint 41",
+  "round": "Round 40",
+  "full_recursive_scan_no_truncation": true,
+  "files_scanned": 353,
+  "confirmed_seeds_checked": [
+    5335,
+    5336,
+    5337
+  ],
+  "tokens_checked": [
+    "D_U_uniform_regret",
+    "beta_bdry",
+    "formation_dual_regret",
+    "seed_5335",
+    "seed_5336",
+    "seed_5337"
+  ],
+  "found_by_file": {},
+  "all_R40_P02_to_P06_unexposed": true,
+  "all_pass": true
+}

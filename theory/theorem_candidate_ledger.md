@@ -496,10 +496,10 @@
 - **Statement**:
   - (`C20`, **`NUMERICALLY_CERTIFIED [FLOAT64_PRIMAL_DUAL_BOUNDS]`**) Existing 4-model common-descent certificates (`5331_K/W`, `5332_K/W`, `max_gap <= 4.86e-15`); explicitly distinguished from formal exact rational/interval proofs.
   - (`C21`, **`STRUCTURAL_CERTIFICATE_CANDIDATE`**) Exact diagonal support of bias-free pre-projection masked Attention (`G^(A) = diag(a_0..a_7)`, `offdiag == 0.0`, $\tilde{\mathcal{A}}_A = 1/n$).
-  - (`E60..E64`, Candidates): (`E60`) Shared-layer (`EMBED_LN + MLP`) dominance in tangent response ($q_S \ge 0.95$) across `REF (2,4,64)` and `DEEP (4,2,64)` (`R39-P02`); (`E61`) Layer-block alignment $B_{\mathrm{layer}} \ge 0.10$ in 4-layer `DEEP` architecture (`R39-P03`); (`E62`) Cross-module constructive tangent interference $\mathcal{I}_{\mathrm{tan}} \ge 0.20$ transfer (`R39-P04`); (`E63`) Equal-weight mean inefficiency $R_{\mathrm{mean}} \le 0.50$ on fresh trained models (`R39-P05`); (`E64`) Shared-to-private directional sensitivity ratio $\mathcal{T}_{S/A} \ge 3.0$ in `DEEP` (`R39-P06`).
+  - (`E60..E64`, Sprint 40 commit `d94df84`): (`E60`, **`CONFIRMED`**) Shared-layer (`EMBED_LN + MLP`) dominance in tangent response ($q_S \ge 0.95$) across `REF` and `DEEP` (`4/4: 0.9888..0.9990`, `R39-P02 CONFIRMED`); (`E61`, **`FALSIFIED`**) Layer-block alignment $B_{\mathrm{layer}} \ge 0.10$ in 4-layer `DEEP` (`0/2: 0.0446, 0.0887`, `R39-P03 FALSIFIED`); (`E62`, **`CONFIRMED`**) Cross-module constructive tangent interference $\mathcal{I}_{\mathrm{tan}} \ge 0.20$ transfer (`4/4: +0.6528..+0.9626`, `R39-P04 CONFIRMED`); (`E63`, **`FALSIFIED`**) Equal-weight mean inefficiency $R_{\mathrm{mean}} \le 0.50$ at Step 1000 (`0/4: 0.7292..0.9333`, `R39-P05 FALSIFIED`); (`E64`, **`CONFIRMED`**) Shared-to-private directional sensitivity ratio $\mathcal{T}_{S/A} \ge 3.0$ in `DEEP` (`2/2: 6.4927, 5.5675`, all 4 `>= 3.77`, `R39-P06 CONFIRMED`).
 - **Novelty Audit**: `NOT_AUDITED` (`publication: FROZEN`)
 
-### 68. `SPECTRA-D-M74..M80` (Candidates) — Mask-Induced Support Separation, Private–Shared Gram Decomposition, & Directional Sensitivity Ratio
+### 68. `SPECTRA-D-M74..M80` (`VERIFIED_APPLICATION`, Sprint 40 commit `d94df84`) — Mask-Induced Support Separation, Private–Shared Gram Decomposition, & Directional Sensitivity Ratio
 - **Class**: `M`
 - **Statement**:
   - (`M74`) **Mask-Induced Support Separation**: In bias-free multi-head attention (`qkv/proj` `bias=False`) with pre-projection head mask $m = e_h$, the singleton gradient on `ATTN` parameters is strictly supported on head $h$'s disjoint slice, so $\langle v_{h,A}, v_{h',A}\rangle = 0$ for all $h \neq h'$.
@@ -509,5 +509,15 @@
   - (`M78`) **Layer-Block Alignment Index**: For fixed architecture partition into layers, $B_{\mathrm{layer}} = C_{\mathrm{within}} - C_{\mathrm{between}}$ measures within-layer vs between-layer off-diagonal cosine excess without post-hoc clustering.
   - (`M79`) **Dual-Minimizer Mismatch Identity**: $\Gamma_*^2 \mathcal{C}_{\mathrm{mod}} = \sum_{m \in \{E,M,A\}} [F_m(p^*) - F_m(p_m^*)] \ge 0$, where $F_m(p) = p^\top G^{(m)} p$.
   - (`M80`) **Shared-to-Private Directional Sensitivity Ratio**: $\mathcal{T}_{S/A} = \frac{\|U_E + U_M\|_2 / \|d_E + d_M\|_2}{\|U_A\|_2 / \|d_A\|_2}$ compares per-unit-parameter tangent response gain of shared layers vs private Attention slices.
-- **Proof Status**: `DERIVED` (`empirical_application: PENDING` in Sprint 40).
+- **Proof Status**: `VERIFIED_APPLICATION` (Sprint 40 commit `d94df84`: `attn_offdiag=0.0`, `M77_err<=2.78e-17`, `M79_err<=6.94e-17`, all 4 fresh models `FORMAL_INTERVAL_CERTIFIED` with `duality_gap<=2.22e-16`, `R39-P02/P04/P06 CONFIRMED`).
+- **Novelty Audit**: `NOT_AUDITED` (`publication: FROZEN`)
+
+### 69. `SPECTRA-D-M81..M83` & `SPECTRA-D-E65..E69` (Candidates, Sprint 41 / Round 40) — Formation Dual-Regret Decomposition & Trajectory Decoupling
+- **Class**: `M` (`M81..M83`) / `E` (`E65..E69`)
+- **Statement**:
+  - (`M81`) **Uniform-Regret Identity**: For uniform vector $u = \frac{1}{n}\mathbf{1}$, full minimizer $p^* \in \Delta_n$, and module minimizers $p_m^* \in \Delta_n$, $\sum_m [F_m(u) - F_m(p_m^*)] = D_U + \Gamma_*^2 \mathcal{C}_{\mathrm{mod}}$ where $D_U = F(u) - F(p^*) \ge 0$.
+  - (`M82`) **Quadratic–Boundary Dual-Regret Decomposition**: Writing $\delta_m = p^* - p_m^*$, $F_m(p^*) - F_m(p_m^*) = Q_m + L_m$ where $Q_m = \delta_m^\top G^{(m)} \delta_m \ge 0$ (interior curvature) and $L_m = 2\delta_m^\top G^{(m)} p_m^* \ge 0$ (boundary KKT linear regret, $= 0$ whenever $p_m^* \in \mathrm{int}(\Delta_n)$).
+  - (`M83`) **Boundary Regret Fraction**: When $\sum_m (Q_m + L_m) > 0$, $\beta_{\mathrm{bdry}} = \frac{\sum_m L_m}{\sum_m (Q_m + L_m)} \in [0, 1]$ (undefined / `null` when total regret $= 0$; tier-restricted under non-unique minimizers).
+  - (`E65..E69`, **`HYPOTHESIS`**): (`E65`) Early Step-500 shared-layer dominance ($q_S \ge 0.90, \mathcal{T}_{S/A} \ge 2.0$, `R40-P02`); (`E66`) Mid-to-late formation $\mathcal{C}_{\mathrm{mod}}$ decline (`R40-P03`); (`E67`) Trajectory decoupling between stable $(q_S, \mathcal{T}_{S/A})$ and shifting $\beta_{\mathrm{bdry}}$ (`R40-P04`); (`E68`) Mid-to-late $R_{\mathrm{mean}}$ erosion (`R40-P05`); (`E69`) Interior-dominated dual regret ($\beta_{\mathrm{bdry}}(1000) \le 0.30$, `R40-P06`).
+- **Proof Status**: `DERIVED` (`empirical_application: PENDING` in Sprint 41).
 - **Novelty Audit**: `NOT_AUDITED` (`publication: FROZEN`)

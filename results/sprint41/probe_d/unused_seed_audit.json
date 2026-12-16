@@ -1,0 +1,32 @@
+{
+  "schema_version": "1.0",
+  "sprint": "Sprint 41",
+  "round": "Round 40",
+  "files_scanned": 310,
+  "candidate_seeds_requested": [
+    5335,
+    5336,
+    5337
+  ],
+  "confirmed_unused_seeds": [
+    5335,
+    5336,
+    5337
+  ],
+  "auto_switched": false,
+  "per_seed_scan": {
+    "5335": {
+      "hits": [],
+      "unused": true
+    },
+    "5336": {
+      "hits": [],
+      "unused": true
+    },
+    "5337": {
+      "hits": [],
+      "unused": true
+    }
+  },
+  "all_pass": true
+}

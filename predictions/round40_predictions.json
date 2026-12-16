@@ -1,0 +1,62 @@
+{
+  "project": "Project SPECTRA",
+  "round": "Round 40",
+  "sprint": "Sprint 41",
+  "lock_status": "LOCKED_BEFORE_GPU",
+  "locked_timestamp_utc": "2026-12-16T10:47:00+00:00",
+  "confirmed_unused_seeds": [5335, 5336, 5337],
+  "architecture": "REF (2L x 4H = 8H, d_model=64)",
+  "checkpoints": [500, 1000, 2000],
+  "allowed_statuses": ["CONFIRMED", "FALSIFIED", "NOT_TESTED"],
+  "note": "Locked after CPU Phase A (Task A1/A2/A3) all PASS. All exploration predictions require valid data across all 3 seeds (no missing-model imputation); interval-endpoint scoring strictly applies (L>=a confirmed, U<a falsified, straddling -> NOT_TESTED).",
+  "predictions": [
+    {
+      "id": "R40-P01",
+      "probe": "Probe D",
+      "environment": "CPU+GPU",
+      "category": "calibration",
+      "statement": "All 3 seeds unused, zero prior exposure (full recursive scan), C01..C09 synthetic controls PASS, all 9 checkpoints complete, Gram residual <= 1e-10, JVP additivity <= 1e-5, ATTN offdiag == 0.0, M81/M82 regret residual <= 1e-8, pre/post diagnostic param/opt/RNG hash invariance, diagnostic_parameter_perturbations == 0, diagnostic_optimizer_steps == 0, AST assert == 0, zero .tex/.pdf.",
+      "threshold": {"all_guards_pass": true}
+    },
+    {
+      "id": "R40-P02",
+      "probe": "Probe D",
+      "environment": "GPU",
+      "category": "exploration",
+      "statement": "At Step 500, at least 2/3 seeds satisfy q_S(500) >= 0.90 AND T_{S/A}(500) >= 2.0.",
+      "threshold": {"min_seeds": 2, "total_seeds": 3, "min_q_S": 0.90, "min_T_S_over_A": 2.0}
+    },
+    {
+      "id": "R40-P03",
+      "probe": "Probe D",
+      "environment": "CPU_Phase_B",
+      "category": "exploration",
+      "statement": "At least 2/3 seeds satisfy Delta C_mod = C_mod(2000) - C_mod(1000) <= -0.025 under certified interval bounds.",
+      "threshold": {"min_seeds": 2, "total_seeds": 3, "max_delta_C_mod": -0.025}
+    },
+    {
+      "id": "R40-P04",
+      "probe": "Probe D",
+      "environment": "CPU+GPU",
+      "category": "exploration",
+      "statement": "At least 2/3 seeds simultaneously satisfy |q_S(2000) - q_S(500)| <= 0.04, |log(T_{S/A}(2000) / T_{S/A}(500))| <= log(2), AND |beta_bdry(2000) - beta_bdry(500)| >= 0.10.",
+      "threshold": {"min_seeds": 2, "total_seeds": 3, "max_abs_dqS": 0.04, "max_abs_dlogTSA": 0.6931471805599453, "min_abs_dbeta": 0.10}
+    },
+    {
+      "id": "R40-P05",
+      "probe": "Probe D",
+      "environment": "CPU_Phase_B",
+      "category": "exploration",
+      "statement": "At least 2/3 seeds satisfy R_mean(2000) - R_mean(1000) <= -0.08 under certified interval bounds.",
+      "threshold": {"min_seeds": 2, "total_seeds": 3, "max_delta_R_mean": -0.08}
+    },
+    {
+      "id": "R40-P06",
+      "probe": "Probe D",
+      "environment": "CPU_Phase_B",
+      "category": "exploration",
+      "statement": "Under domain guard C_mod(1000) > 1e-6, at least 2/3 seeds satisfy beta_bdry(1000) <= 0.30 (NOT_TESTED if undefined or non-unique indeterminate).",
+      "threshold": {"min_seeds": 2, "total_seeds": 3, "min_C_mod_domain": 1e-6, "max_beta_bdry": 0.30}
+    }
+  ]
+}

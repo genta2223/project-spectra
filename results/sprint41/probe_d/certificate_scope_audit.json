@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0",
+  "sprint": "Sprint 41",
+  "round": "Round 40",
+  "certified_scope": [
+    "Minimization of p^T G p over the simplex Delta_8 for stored float64 Gram matrices G, G_E, G_M, G_A.",
+    "Primal-dual interval bounds [L, U] on Gamma_*, C_mod, R_mean, and M81/M82/M83 dual-regret identities.",
+    "Two-tier certification: FLOAT64_PRIMAL_DUAL_BOUNDS vs FORMAL_INTERVAL_CERTIFIED (exact Fraction + rational LDL^T PSD + outward math.isqrt bounds)."
+  ],
+  "non_certified_scope": [
+    "Full real-arithmetic neural network forward/backward dynamics outside stored Gram matrices.",
+    "Unobserved data distributions or finite-step parameter perturbations.",
+    "Generalization to arbitrary architectures beyond tested REF (2L x 4H, d_model=64)."
+  ],
+  "tier_promotion_rules": {
+    "float64_sqrt_only_promotion_forbidden": true,
+    "timeout_promotion_forbidden": true,
+    "non_unique_minimizer_beta_bdry_restricted": true
+  }
+}

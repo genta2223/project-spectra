@@ -1,0 +1,51 @@
+{
+  "C01_orthogonal_complementarity": {
+    "R_mean": 0.9999999999999999,
+    "C_mod": 1.0,
+    "M81_rel_err": 0.0,
+    "pass": true
+  },
+  "C02_common_dual_zero_Cmod": {
+    "C_mod": 0.0,
+    "pass": true
+  },
+  "C03_interior_opt_zero_L": {
+    "L_1": -2.7755575615628914e-17,
+    "Q_1": 0.03149772305616454,
+    "pass": true
+  },
+  "C04_boundary_opt_Q_L_beta": {
+    "Q_sum": 0.19999999999999998,
+    "L_sum": 0.4,
+    "beta_bdry": 0.6666666666666667,
+    "pass": true
+  },
+  "C05_offdiag_psd_M81_M82": {
+    "M81_rel_err": 0.0,
+    "M82_rel_err": 6.938893903907228e-18,
+    "pass": true
+  },
+  "C06_non_unique_min_l2_tiebreak": {
+    "p_opt": [
+      0.25,
+      0.25,
+      0.5
+    ],
+    "non_unique_minimizer": true,
+    "pass": true
+  },
+  "C07_zero_regret_null_beta": {
+    "beta_bdry": null,
+    "beta_bdry_tier": "UNDEFINED_ZERO_REGRET",
+    "pass": true
+  },
+  "C08_zero_attn_response_null_TSA": {
+    "T_S_over_A": null,
+    "pass": true
+  },
+  "C09_synthetic_linear_jvp_additivity": {
+    "rel_err": 8.218860891746176e-17,
+    "pass": true
+  },
+  "all_pass": true
+}
