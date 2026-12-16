@@ -1,0 +1,40 @@
+{
+  "project": "Project SPECTRA",
+  "round": "Round 40",
+  "sprint": "Sprint 41",
+  "timestamp_utc": "2026-12-16T11:01:37.820210+00:00",
+  "status": "COMPLETE",
+  "confirmed_seeds": [
+    5335,
+    5336,
+    5337
+  ],
+  "calibration": {
+    "R40-P01": {
+      "status": "PASS",
+      "cp_complete": true,
+      "max_gram_err": 2.220446049250313e-16,
+      "max_attn_offdiag": 0.0,
+      "max_m81_err": 1.1102230246251565e-16,
+      "max_m82_err": 2.7755575615628914e-17,
+      "gpu_all_pass": true
+    }
+  },
+  "exploration": {
+    "R40-P02": {
+      "status": "CONFIRMED"
+    },
+    "R40-P03": {
+      "status": "CONFIRMED"
+    },
+    "R40-P04": {
+      "status": "FALSIFIED"
+    },
+    "R40-P05": {
+      "status": "CONFIRMED"
+    },
+    "R40-P06": {
+      "status": "CONFIRMED"
+    }
+  }
+}

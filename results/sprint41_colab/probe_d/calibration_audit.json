@@ -1,0 +1,94 @@
+{
+  "dry_run": false,
+  "device": "cuda",
+  "jvp_synthetic_linear_control": {
+    "max_abs_err": 0.0,
+    "tol": 1e-06,
+    "pass": true
+  },
+  "completed_checkpoints": 9,
+  "expected_checkpoints": 9,
+  "stopped_early_budget": false,
+  "all_invariance_ok": true,
+  "max_gram_add_err": 2.220446049250313e-16,
+  "max_attn_offdiag": 0.0,
+  "max_jvp_add_rel": 2.7356703988362936e-07,
+  "total_updates_run": 6000,
+  "diagnostic_parameter_perturbations": 0,
+  "diagnostic_optimizer_steps": 0,
+  "per_checkpoint_invariance": {
+    "seed_5335_REF_step500": {
+      "param_hash_match": true,
+      "opt_hash_match": true,
+      "rng_match": true,
+      "gram_add_err": 2.220446049250313e-16,
+      "attn_offdiag_max": 0.0,
+      "max_jvp_add_rel": 1.2247821082347383e-07
+    },
+    "seed_5335_REF_step1000": {
+      "param_hash_match": true,
+      "opt_hash_match": true,
+      "rng_match": true,
+      "gram_add_err": 2.220446049250313e-16,
+      "attn_offdiag_max": 0.0,
+      "max_jvp_add_rel": 1.4161655089417655e-07
+    },
+    "seed_5335_REF_step2000": {
+      "param_hash_match": true,
+      "opt_hash_match": true,
+      "rng_match": true,
+      "gram_add_err": 1.1102230246251565e-16,
+      "attn_offdiag_max": 0.0,
+      "max_jvp_add_rel": 1.0689814896267648e-07
+    },
+    "seed_5336_REF_step500": {
+      "param_hash_match": true,
+      "opt_hash_match": true,
+      "rng_match": true,
+      "gram_add_err": 2.220446049250313e-16,
+      "attn_offdiag_max": 0.0,
+      "max_jvp_add_rel": 7.636153254665791e-08
+    },
+    "seed_5336_REF_step1000": {
+      "param_hash_match": true,
+      "opt_hash_match": true,
+      "rng_match": true,
+      "gram_add_err": 2.220446049250313e-16,
+      "attn_offdiag_max": 0.0,
+      "max_jvp_add_rel": 2.7356703988362936e-07
+    },
+    "seed_5336_REF_step2000": {
+      "param_hash_match": true,
+      "opt_hash_match": true,
+      "rng_match": true,
+      "gram_add_err": 1.1102230246251565e-16,
+      "attn_offdiag_max": 0.0,
+      "max_jvp_add_rel": 1.0678153174140302e-07
+    },
+    "seed_5337_REF_step500": {
+      "param_hash_match": true,
+      "opt_hash_match": true,
+      "rng_match": true,
+      "gram_add_err": 1.1102230246251565e-16,
+      "attn_offdiag_max": 0.0,
+      "max_jvp_add_rel": 1.1094157110712163e-07
+    },
+    "seed_5337_REF_step1000": {
+      "param_hash_match": true,
+      "opt_hash_match": true,
+      "rng_match": true,
+      "gram_add_err": 2.220446049250313e-16,
+      "attn_offdiag_max": 0.0,
+      "max_jvp_add_rel": 1.3863144230842201e-07
+    },
+    "seed_5337_REF_step2000": {
+      "param_hash_match": true,
+      "opt_hash_match": true,
+      "rng_match": true,
+      "gram_add_err": 2.220446049250313e-16,
+      "attn_offdiag_max": 0.0,
+      "max_jvp_add_rel": 1.2309861953816329e-07
+    }
+  },
+  "all_pass": true
+}

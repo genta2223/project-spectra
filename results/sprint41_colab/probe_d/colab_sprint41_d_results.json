@@ -1,0 +1,55 @@
+{
+  "schema_version": "1.0",
+  "experiment": "FORMATION-TRAJECTORY-DECOUPLING-PROBE",
+  "sprint": "Sprint 41",
+  "round": "Round 40",
+  "dry_run": false,
+  "device": "cuda",
+  "seeds": [
+    5335,
+    5336,
+    5337
+  ],
+  "checkpoints": [
+    500,
+    1000,
+    2000
+  ],
+  "elapsed_sec": 82.368961958,
+  "guards": {
+    "dry_run": false,
+    "device": "cuda",
+    "jvp_synthetic_linear_control": {
+      "max_abs_err": 0.0,
+      "tol": 1e-06,
+      "pass": true
+    },
+    "completed_checkpoints": 9,
+    "expected_checkpoints": 9,
+    "stopped_early_budget": false,
+    "all_invariance_ok": true,
+    "max_gram_add_err": 2.220446049250313e-16,
+    "max_attn_offdiag": 0.0,
+    "max_jvp_add_rel": 2.7356703988362936e-07,
+    "total_updates_run": 6000,
+    "diagnostic_parameter_perturbations": 0,
+    "diagnostic_optimizer_steps": 0,
+    "all_pass": true
+  },
+  "runtime_budget": {
+    "device": "cuda",
+    "dry_run": false,
+    "T_cal_sec": 0.1168149450004421,
+    "t_update_hat_sec": 0.012428590858331215,
+    "t_diag_hat_sec": 0.6789715454441547,
+    "T_save_sec": 0.0553222979997372,
+    "T_total_estimated_full_sec": 80.85442630198486,
+    "soft_deadline_sec": 165.0,
+    "elapsed_actual_sec": 82.36444997699982,
+    "within_soft_deadline_on_this_device": true
+  },
+  "predictions_gpu_preliminary": {
+    "R40-P01_gpu": "PASS",
+    "R40-P02": "CONFIRMED"
+  }
+}

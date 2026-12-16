@@ -1,0 +1,12 @@
+{
+  "device": "cuda",
+  "dry_run": false,
+  "T_cal_sec": 0.1168149450004421,
+  "t_update_hat_sec": 0.012428590858331215,
+  "t_diag_hat_sec": 0.6789715454441547,
+  "T_save_sec": 0.0553222979997372,
+  "T_total_estimated_full_sec": 80.85442630198486,
+  "soft_deadline_sec": 165.0,
+  "elapsed_actual_sec": 82.36444997699982,
+  "within_soft_deadline_on_this_device": true
+}

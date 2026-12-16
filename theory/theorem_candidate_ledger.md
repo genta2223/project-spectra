@@ -512,12 +512,17 @@
 - **Proof Status**: `VERIFIED_APPLICATION` (Sprint 40 commit `d94df84`: `attn_offdiag=0.0`, `M77_err<=2.78e-17`, `M79_err<=6.94e-17`, all 4 fresh models `FORMAL_INTERVAL_CERTIFIED` with `duality_gap<=2.22e-16`, `R39-P02/P04/P06 CONFIRMED`).
 - **Novelty Audit**: `NOT_AUDITED` (`publication: FROZEN`)
 
-### 69. `SPECTRA-D-M81..M83` & `SPECTRA-D-E65..E69` (Candidates, Sprint 41 / Round 40) — Formation Dual-Regret Decomposition & Trajectory Decoupling
+### 69. `SPECTRA-D-M81..M83` (`VERIFIED_APPLICATION`) & `SPECTRA-D-E65..E69` (Sprint 41 / Round 40 Official Results) — Formation Dual-Regret Decomposition & Trajectory Decoupling
 - **Class**: `M` (`M81..M83`) / `E` (`E65..E69`)
 - **Statement**:
   - (`M81`) **Uniform-Regret Identity**: For uniform vector $u = \frac{1}{n}\mathbf{1}$, full minimizer $p^* \in \Delta_n$, and module minimizers $p_m^* \in \Delta_n$, $\sum_m [F_m(u) - F_m(p_m^*)] = D_U + \Gamma_*^2 \mathcal{C}_{\mathrm{mod}}$ where $D_U = F(u) - F(p^*) \ge 0$.
   - (`M82`) **Quadratic–Boundary Dual-Regret Decomposition**: Writing $\delta_m = p^* - p_m^*$, $F_m(p^*) - F_m(p_m^*) = Q_m + L_m$ where $Q_m = \delta_m^\top G^{(m)} \delta_m \ge 0$ (interior curvature) and $L_m = 2\delta_m^\top G^{(m)} p_m^* \ge 0$ (boundary KKT linear regret, $= 0$ whenever $p_m^* \in \mathrm{int}(\Delta_n)$).
   - (`M83`) **Boundary Regret Fraction**: When $\sum_m (Q_m + L_m) > 0$, $\beta_{\mathrm{bdry}} = \frac{\sum_m L_m}{\sum_m (Q_m + L_m)} \in [0, 1]$ (undefined / `null` when total regret $= 0$; tier-restricted under non-unique minimizers).
-  - (`E65..E69`, **`HYPOTHESIS`**): (`E65`) Early Step-500 shared-layer dominance ($q_S \ge 0.90, \mathcal{T}_{S/A} \ge 2.0$, `R40-P02`); (`E66`) Mid-to-late formation $\mathcal{C}_{\mathrm{mod}}$ decline (`R40-P03`); (`E67`) Trajectory decoupling between stable $(q_S, \mathcal{T}_{S/A})$ and shifting $\beta_{\mathrm{bdry}}$ (`R40-P04`); (`E68`) Mid-to-late $R_{\mathrm{mean}}$ erosion (`R40-P05`); (`E69`) Interior-dominated dual regret ($\beta_{\mathrm{bdry}}(1000) \le 0.30$, `R40-P06`).
-- **Proof Status**: `DERIVED` (`empirical_application: PENDING` in Sprint 41).
+  - (`E65..E69`, Sprint 41 on unused seeds `[5335, 5336, 5337]` × Steps `[500, 1000, 2000]`):
+    - (`E65`, **`CONFIRMED 3/3`**) Early Step-500 shared-layer dominance (`q_S = 0.9981, 0.9990, 0.9983 >= 0.90`, `T_{S/A} = 7.1551, 12.4812, 7.1516 >= 2.0`, `R40-P02 CONFIRMED`).
+    - (`E66`, **`CONFIRMED 2/3`**) Mid-to-late formation $\mathcal{C}_{\mathrm{mod}}$ decline (`5335: -0.1886`, `5337: -0.1815 <= -0.025`; `5336: +0.0144`; `R40-P03 CONFIRMED`).
+    - (`E67`, **`FALSIFIED 1/3`**) Trajectory decoupling criterion passed on `5337` only (`|dbeta| = 0.2025`), failing on `5335` (`|dbeta| = 0.0099`) and `5336` (`|dlogTSA| = 0.7165 > log 2`, `|dbeta| = 0.0612`; `R40-P04 FALSIFIED`).
+    - (`E68`, **`CONFIRMED 2/3`**) Mid-to-late $R_{\mathrm{mean}}$ erosion (`5335: 0.2841 -> 0.0106 [-0.2735]`, `5336: 0.8831 -> 0.0180 [-0.8651]`; `5337: -0.4012 -> +0.3968`; `R40-P05 CONFIRMED`).
+    - (`E69`, **`CONFIRMED 3/3`**) Interior-dominated dual regret at Step 1000 (`beta_bdry = 0.1017, 0.2261, 0.0311 <= 0.30`; `R40-P06 CONFIRMED`).
+- **Proof Status**: `VERIFIED_APPLICATION` (Sprint 41: `R40-P01 PASS`, `4/5` exploration `CONFIRMED`, `max_gram_err=2.22e-16`, `attn_offdiag=0.0`, `max_m81_err=1.11e-16`, `max_m82_err=2.78e-17`, `max_gap=2.50e-15`, `non_unique=0/9`; `5/9` CPs `FORMAL_INTERVAL_CERTIFIED`, `4/9` CPs `FLOAT64_PRIMAL_DUAL_BOUNDS`).
 - **Novelty Audit**: `NOT_AUDITED` (`publication: FROZEN`)
